@@ -1,0 +1,51 @@
+﻿{
+  "timestamp": "2026-06-17 12:49:58",
+  "decision": "promote_combo_candidate",
+  "gate_speedup": 1.02,
+  "baseline_json": "results/json/perlevel_yuv_direct_video_gate_100f_baseline.json",
+  "candidate_json": "results/json/perlevel_yuv_direct_video_gate_100f_candidate.json",
+  "rows": [
+    {
+      "name": "baseline_perlevel",
+      "json": "results/json/perlevel_yuv_direct_video_gate_100f_baseline.json",
+      "video_reader": "pipe",
+      "preprocess_variant": "current_scalar",
+      "output_profile": "perlevel_tail_fast",
+      "frames": 100,
+      "read_ms": 2.58935,
+      "preprocess_ms": 3.17838,
+      "inference_ms": 26.145,
+      "decode_ms": 0.550159,
+      "nms_ms": 0.0020358,
+      "draw_ms": 6.04e-05,
+      "encode_ms": 0.0001216,
+      "total_ms": 32.4651,
+      "p95_total_ms": 35.4001,
+      "fps": 30.8023,
+      "mean_kept": 2.27,
+      "output_video": "",
+      "speedup_vs_baseline": 1.0
+    },
+    {
+      "name": "candidate_perlevel_yuv_direct",
+      "json": "results/json/perlevel_yuv_direct_video_gate_100f_candidate.json",
+      "video_reader": "ffmpeg_linked_yuv420p",
+      "preprocess_variant": "yuv420p_direct_nearest_uv_omp",
+      "output_profile": "perlevel_tail_fast",
+      "frames": 100,
+      "read_ms": 1.1257,
+      "preprocess_ms": 0.506651,
+      "inference_ms": 25.0689,
+      "decode_ms": 0.565246,
+      "nms_ms": 0.0020122,
+      "draw_ms": 5.84e-05,
+      "encode_ms": 0.000117,
+      "total_ms": 27.2687,
+      "p95_total_ms": 30.9354,
+      "fps": 36.6721,
+      "mean_kept": 2.28,
+      "output_video": "",
+      "speedup_vs_baseline": 1.1905628064410845
+    }
+  ]
+}

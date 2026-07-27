@@ -1,0 +1,41 @@
+﻿{
+  "timestamp": "2026-06-15 14:39:27",
+  "args": {
+    "mode": "per_level",
+    "checkpoint": "outputs/d3_per_level_regmax/d3_structure_pl_i_all12_12_12_calib_detectcal_m10000_e6/weights/best_distill.pt",
+    "data": "datasets/coco2017/val2017.yaml",
+    "imgsz": 576,
+    "batch": 16,
+    "device": "0",
+    "profile": "pl_i",
+    "regmax": 12,
+    "rp_range": 15.0,
+    "dfl_centers": "",
+    "name": "d3_structure_pl_i_all12_12_12_calib_detectcal_m10000_e6_cocofull",
+    "project": "results/val_runs/d3_gpu_candidates",
+    "json": "results/json/d3_goal_val_d3_structure_pl_i_all12_12_12_calib_detectcal_m10000_e6_cocofull.json",
+    "csv": "results/raw_csv/d3_structure_calibration_val.csv",
+    "md": "docs/report/d3_goal_val_d3_structure_pl_i_all12_12_12_calib_detectcal_m10000_e6_cocofull.md"
+  },
+  "row": {
+    "timestamp": "2026-06-15 14:39:27",
+    "name": "d3_structure_pl_i_all12_12_12_calib_detectcal_m10000_e6_cocofull",
+    "mode": "per_level",
+    "checkpoint": "outputs/d3_per_level_regmax/d3_structure_pl_i_all12_12_12_calib_detectcal_m10000_e6/weights/best_distill.pt",
+    "data": "datasets/coco2017/val2017.yaml",
+    "imgsz": 576,
+    "batch": 16,
+    "device": "0",
+    "status": "passed",
+    "error": "",
+    "map50": 0.5161412878348914,
+    "map50_95": 0.35650322463169887,
+    "precision": 0.6361875628573802,
+    "recall": 0.471557190374502,
+    "fitness": 0.3724670309520181,
+    "elapsed_sec": 50.267196000000695
+  },
+  "runtime": {
+    "regmaxes": "12/12/12"
+  }
+}

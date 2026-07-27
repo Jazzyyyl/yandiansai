@@ -1,0 +1,4 @@
+﻿name,json,video_reader,preprocess_variant,output_profile,frames,read_ms,preprocess_ms,inference_ms,decode_ms,nms_ms,draw_ms,encode_ms,total_ms,p95_total_ms,fps,draw_enabled,mean_kept,output_video,speedup_vs_baseline
+baseline_perlevel,results/json/perlevel_yuv_direct_video_output_100f_baseline.json,pipe,current_scalar,perlevel_tail_fast,100,2.89567,3.54975,27.2227,0.569697,0.0022782,0.0211732,2.42674,36.6881,41.2214,27.2568,True,2.27,videos/output/perlevel_yuv_direct_video_output_100f_baseline.mp4,1.0
+candidate_perlevel_yuv_direct,results/json/perlevel_yuv_direct_video_output_100f_candidate.json,ffmpeg_linked_yuv420p,yuv420p_direct_nearest_uv_omp,perlevel_tail_fast,100,3.17768,1.28909,27.2056,0.55166,0.0022974,0.020653,2.38525,34.6322,39.9768,28.8748,True,2.28,videos/output/perlevel_yuv_direct_video_output_100f_candidate.mp4,1.0593638290377163
+

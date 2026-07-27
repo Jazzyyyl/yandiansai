@@ -1,0 +1,46 @@
+﻿{
+  "rows": [
+    {
+      "tag": "golden_gate_opening",
+      "status": "pass",
+      "baseline_ms": 284.7746,
+      "baseline_fps": 3.5115,
+      "optimized_ms": 41.0388,
+      "optimized_fps": 24.3672,
+      "speedup": 6.9392,
+      "frames": 120,
+      "baseline_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_golden_gate_opening_yolo11n_pytorch_baseline.json",
+      "optimized_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_golden_gate_opening_yolo11n_ncnn640_optimized.json",
+      "comparison_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_golden_gate_opening_baseline_vs_ncnn640_timesync.json",
+      "comparison_video": "E:\\研究生\\研电赛\\phytium_vision_turbo\\dist\\final_upload\\comparison_videos_gt6\\best3_recommended\\golden_gate_opening_yolo11n_baseline_vs_ncnn640_timesync.mp4"
+    },
+    {
+      "tag": "hanoi_traffic",
+      "status": "pass",
+      "baseline_ms": 280.5477,
+      "baseline_fps": 3.5645,
+      "optimized_ms": 42.2631,
+      "optimized_fps": 23.6613,
+      "speedup": 6.6381,
+      "frames": 120,
+      "baseline_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_hanoi_traffic_yolo11n_pytorch_baseline.json",
+      "optimized_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_hanoi_traffic_yolo11n_ncnn640_optimized.json",
+      "comparison_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_hanoi_traffic_baseline_vs_ncnn640_timesync.json",
+      "comparison_video": "E:\\研究生\\研电赛\\phytium_vision_turbo\\dist\\final_upload\\comparison_videos_gt6\\best3_recommended\\hanoi_traffic_yolo11n_baseline_vs_ncnn640_timesync.mp4"
+    },
+    {
+      "tag": "old_london_street",
+      "status": "pass",
+      "baseline_ms": 279.3836,
+      "baseline_fps": 3.5793,
+      "optimized_ms": 41.6228,
+      "optimized_fps": 24.0253,
+      "speedup": 6.7123,
+      "frames": 120,
+      "baseline_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_old_london_street_yolo11n_pytorch_baseline.json",
+      "optimized_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_old_london_street_yolo11n_ncnn640_optimized.json",
+      "comparison_json": "E:\\研究生\\研电赛\\phytium_vision_turbo\\results\\json\\open_video_old_london_street_baseline_vs_ncnn640_timesync.json",
+      "comparison_video": "E:\\研究生\\研电赛\\phytium_vision_turbo\\dist\\final_upload\\comparison_videos_gt6\\best3_recommended\\old_london_street_yolo11n_baseline_vs_ncnn640_timesync.mp4"
+    }
+  ]
+}

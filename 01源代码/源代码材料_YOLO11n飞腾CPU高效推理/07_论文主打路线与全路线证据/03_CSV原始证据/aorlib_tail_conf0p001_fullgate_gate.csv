@@ -1,0 +1,10 @@
+﻿group,name,total_ms,decode_ms,postprocess_ms,total_speedup_vs_exact,decode_speedup_vs_exact,postprocess_speedup_vs_exact,fast_map50,fast_map5095,map50_loss_vs_baseline,map5095_loss_vs_baseline,map5095_delta_vs_exact_tail,gate,decision,path
+tensor,exact,25.4916,0.669205,0.681043,1.0,1.0,1.0,,,,,,,HOLD_SPEED_GATE_FAILED,results/json/aorlib_tail_conf0p001_fullgate_exact_tensor_e2e.json
+tensor,aor,25.3946,0.66521,0.676926,1.0038197097020625,1.0060056222846923,1.0060819055554078,,,,,,,HOLD_SPEED_GATE_FAILED,results/json/aorlib_tail_conf0p001_fullgate_aor_tensor_e2e.json
+tensor,aorlib,25.589,0.67286,0.684634,0.9961936769705733,0.9945679636179889,0.9947548617217374,,,,,,,HOLD_SPEED_GATE_FAILED,results/json/aorlib_tail_conf0p001_fullgate_aorlib_tensor_e2e.json
+video,exact,36.354,0.655952,0.668038,1.0,1.0,1.0,,,,,,,HOLD_SPEED_GATE_FAILED,results/json/aorlib_tail_conf0p001_fullgate_exact_video_e2e_100f.json
+video,aor,36.076,0.645022,0.657152,1.0077059540969064,1.0169451584597113,1.0165654216984807,,,,,,,HOLD_SPEED_GATE_FAILED,results/json/aorlib_tail_conf0p001_fullgate_aor_video_e2e_100f.json
+video,aorlib,36.3298,0.6366,0.648606,1.0006661198244966,1.0303989946591265,1.0299596365127675,,,,,,,HOLD_SPEED_GATE_FAILED,results/json/aorlib_tail_conf0p001_fullgate_aorlib_video_e2e_100f.json
+coco,exact,,,,,,,0.5456790221328621,0.3882998339619961,0.0006562105317848843,0.0012927302066959578,0.0,PASS,HOLD_SPEED_GATE_FAILED,results/json/aorlib_tail_conf0p001_fullgate_coco500_exact_coco_eval.json
+coco,aorlib,,,,,,,0.5456790221328621,0.3882998339619961,0.0006562105317848843,0.0012927302066959578,0.0,PASS,HOLD_SPEED_GATE_FAILED,results/json/aorlib_tail_conf0p001_fullgate_coco500_aorlib_coco_eval.json
+

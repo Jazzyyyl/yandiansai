@@ -1,0 +1,9 @@
+﻿{
+  "figures": [
+    "results/figures/paper_refined/paper_01_overall_closed_loop.png",
+    "results/figures/paper_refined/paper_02_route_tradeoff.png",
+    "results/figures/paper_refined/paper_03_innovation_matrix.png",
+    "results/figures/paper_refined/paper_04_ablation_gate.png",
+    "results/figures/paper_refined/paper_05_decodeaware_roadmap.png"
+  ]
+}

@@ -1,0 +1,134 @@
+﻿{
+  "timestamp": "2026-06-17 01:16:08",
+  "microbench_json": "results/json/aor_fast_math_microbench.json",
+  "microbench": [
+    {
+      "name": "bit_fast_exp_neg",
+      "baseline": "scalar_exp",
+      "baseline_ms": 1.631588,
+      "candidate_ms": 0.121455,
+      "speedup": 13.43368325717344,
+      "max_abs_error": 0.043037
+    },
+    {
+      "name": "aor_advsimd_exp_neg",
+      "baseline": "scalar_exp",
+      "baseline_ms": 1.631588,
+      "candidate_ms": 0.347163,
+      "speedup": 4.699775033629736,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "fast_sigmoid_poly5",
+      "baseline": "scalar_sigmoid",
+      "baseline_ms": 1.978678,
+      "candidate_ms": 0.266326,
+      "speedup": 7.42953372933923,
+      "max_abs_error": 0.076636
+    },
+    {
+      "name": "aor_sigmoid",
+      "baseline": "scalar_sigmoid",
+      "baseline_ms": 1.978678,
+      "candidate_ms": 0.96537,
+      "speedup": 2.049657644219315,
+      "max_abs_error": 0.0
+    },
+    {
+      "name": "dfl_expectation_aor_exp",
+      "baseline": "dfl_expectation_scalar",
+      "baseline_ms": 3.54533,
+      "candidate_ms": 1.754899,
+      "speedup": 2.0202473190764825,
+      "max_abs_error": 3e-06
+    }
+  ],
+  "rows": [
+    {
+      "timestamp": "2026-06-17 01:16:08",
+      "route": "decodeaware9_traincenters_tensor",
+      "exact_total_ms": 26.115,
+      "aor_total_ms": 25.9679,
+      "total_speedup": 1.0056646860161969,
+      "exact_decode_ms": 0.940047,
+      "aor_decode_ms": 0.954844,
+      "decode_speedup": 0.9845032277523867,
+      "exact_postprocess_ms": 0.94235,
+      "aor_postprocess_ms": 0.956929,
+      "postprocess_speedup": 0.9847648049123812,
+      "gate": "HOLD"
+    },
+    {
+      "timestamp": "2026-06-17 01:16:08",
+      "route": "decodeaware9_traincenters_video",
+      "exact_total_ms": 36.2966,
+      "aor_total_ms": 36.5471,
+      "total_speedup": 0.9931458309961665,
+      "exact_decode_ms": 0.920227,
+      "aor_decode_ms": 0.762571,
+      "decode_speedup": 1.2067427164159141,
+      "exact_postprocess_ms": 0.922505,
+      "aor_postprocess_ms": 0.764767,
+      "postprocess_speedup": 1.2062562845938698,
+      "gate": "HOLD"
+    },
+    {
+      "timestamp": "2026-06-17 01:16:08",
+      "route": "regmax10_train_like_tensor",
+      "exact_total_ms": 25.7463,
+      "aor_total_ms": 25.8138,
+      "total_speedup": 0.9973851195871976,
+      "exact_decode_ms": 1.17653,
+      "aor_decode_ms": 1.16391,
+      "decode_speedup": 1.0108427627565706,
+      "exact_postprocess_ms": 1.1792,
+      "aor_postprocess_ms": 1.16649,
+      "postprocess_speedup": 1.0108959356702587,
+      "gate": "HOLD"
+    },
+    {
+      "timestamp": "2026-06-17 01:16:08",
+      "route": "regmax10_train_like_video",
+      "exact_total_ms": 36.1228,
+      "aor_total_ms": 36.276,
+      "total_speedup": 0.9957768221413605,
+      "exact_decode_ms": 0.923766,
+      "aor_decode_ms": 0.972597,
+      "decode_speedup": 0.9497931825823028,
+      "exact_postprocess_ms": 0.926189,
+      "aor_postprocess_ms": 0.97495,
+      "postprocess_speedup": 0.9499861531360583,
+      "gate": "HOLD"
+    },
+    {
+      "timestamp": "2026-06-17 01:16:08",
+      "route": "perlevel_all12_clean_tensor",
+      "exact_total_ms": 25.2453,
+      "aor_total_ms": 25.0701,
+      "total_speedup": 1.0069884045137434,
+      "exact_decode_ms": 0.567555,
+      "aor_decode_ms": 0.566917,
+      "decode_speedup": 1.0011253851974804,
+      "exact_postprocess_ms": 0.569305,
+      "aor_postprocess_ms": 0.568728,
+      "postprocess_speedup": 1.0010145447384338,
+      "gate": "HOLD"
+    },
+    {
+      "timestamp": "2026-06-17 01:16:08",
+      "route": "perlevel_all12_clean_video",
+      "exact_total_ms": 35.8152,
+      "aor_total_ms": 35.6846,
+      "total_speedup": 1.0036598420607208,
+      "exact_decode_ms": 0.55118,
+      "aor_decode_ms": 0.541276,
+      "decode_speedup": 1.0182975044154923,
+      "exact_postprocess_ms": 0.553087,
+      "aor_postprocess_ms": 0.54321,
+      "postprocess_speedup": 1.0181826549584876,
+      "gate": "HOLD"
+    }
+  ],
+  "batch_exp_gate": "PASS",
+  "e2e_gate": "HOLD"
+}

@@ -1,0 +1,8 @@
+﻿id,name,best_variant,speedup,accuracy_signal,failure_reason,decision,evidence
+B2,HardSwish Conv-SiLU approximation,all,1.0928,subset-500 mAP50 loss 0.082721,speed exists but accuracy loss is far above gate,reject_after_accuracy_gate,results/json/hardswish_approx_summary.json
+B3,FastSiLU-LUT512 fused activation,all,1.0001,activation p99 abs 0.00003432,low activation error but no runtime speedup,reject_before_accuracy_gate,results/json/fastsilu_lut_summary.json
+F,Full NCNN INT8,calib500,0.8750,mean candidates 0.91 vs fp32 9.21,slower than FP32 and suppresses detections,reject_before_full_coco,results/json/ncnn_int8_calib500_native_e2e_100f.json
+F3,Protected mixed-INT8 islands,conv9,0.9492,candidate retention 1.0727,quant/dequant overhead dominates graph-level performance,reject_mixed_int8_before_accuracy,results/json/ncnn_mixed_int8_summary.json
+C,Attention/C2PSA no-training ablation,residual_only,1.0122,residual candidate retention 0.9175; local candidate retention 0.0000,speed lower bound is below 3 percent and local-only collapses candidates,reject_attention_ablation_before_accuracy,results/json/attention_ablation_summary.json
+A3,Native full-video C++ runner,"threads=8, packing=True",0.9029,"100-frame demo output, p95 51.968 ms, frames 100",complete C++ video loop is slower after ffmpeg I/O and hand-written preprocessing,keep_demo_harness_not_promote,results/json/native_video_e2e_yolo11n_100f.json
+

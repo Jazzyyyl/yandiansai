@@ -1,0 +1,122 @@
+﻿{
+  "timestamp": "2026-06-17 13:11:38",
+  "rows": [
+    {
+      "route": "Baseline-ORT",
+      "innovation": "baseline",
+      "status": "measured",
+      "mechanism": "ONNX Runtime CPU baseline",
+      "map50": 0.5471387406820905,
+      "map5095": 0.390590928616613,
+      "video_ms": 68.46310753423798,
+      "video_fps": 14.606406808220123,
+      "evidence": "COCO full and 100-frame video benchmark",
+      "decision": "reference baseline"
+    },
+    {
+      "route": "Baseline-NCNN",
+      "innovation": "baseline",
+      "status": "measured",
+      "mechanism": "Ultralytics NCNN FP32 baseline",
+      "map50": 0.5464274369281921,
+      "map5095": 0.39031526150323054,
+      "video_ms": 43.33707758312812,
+      "video_fps": 23.07492927001883,
+      "evidence": "COCO full and 100-frame video benchmark",
+      "decision": "current fastest delivered route"
+    },
+    {
+      "route": "A-packing-layout",
+      "innovation": "A",
+      "status": "measured",
+      "mechanism": "Phytium-aware NCNN packing/layout selection",
+      "map50": 0.5464274369281921,
+      "map5095": 0.39031526150323054,
+      "model_segment_speedup": 1.3597849067261893,
+      "evidence": "video tensor speedup 1.360x; real tensor speedup 1.352x",
+      "decision": "keep as primary innovation"
+    },
+    {
+      "route": "B-conv-swish",
+      "innovation": "B",
+      "status": "screened",
+      "mechanism": "Conv+Swish repeated-chain fusion or approximation",
+      "candidate_count": 77,
+      "evidence": "77 direct Conv->Swish pairs found",
+      "decision": "no lossless param fusion; needs custom kernel or gated HardSwish approximation"
+    },
+    {
+      "route": "C-attention-ablation",
+      "innovation": "C",
+      "status": "screened",
+      "mechanism": "Attention/C2PSA bypass or lightweight replacement",
+      "candidate_count": 1,
+      "evidence": "1 MatMul/Softmax attention-like targets found",
+      "decision": "high novelty, high accuracy risk; subset-500 gate required"
+    },
+    {
+      "route": "D-candidate-pruning",
+      "innovation": "D",
+      "status": "measured",
+      "mechanism": "Detection-head candidate budget before NMS",
+      "postprocess_speedup": 1.0710575882589648,
+      "retention": 0.9851178861788619,
+      "evidence": "best strategy topk_1000 retention 0.9851, NMS speedup 1.071x",
+      "decision": "ablation until COCO gate passes"
+    },
+    {
+      "route": "E-input-size",
+      "innovation": "E",
+      "status": "measured",
+      "mechanism": "Input-size ladder and dynamic resolution policy",
+      "candidate_count": 3,
+      "map50": 0.00029527861740338563,
+      "map5095": 8.677587681720338e-05,
+      "video_fps": 0.665143497175575,
+      "evidence": "best non-640 size 576 map50 0.000295, speedup 0.029x",
+      "decision": "reject for current NCNN export"
+    },
+    {
+      "route": "H-winograd-n88",
+      "innovation": "H",
+      "status": "measured",
+      "mechanism": "NCNN source-level Winograd hot-branch schedule and memory-path tuning",
+      "map50": 0.5464274369281921,
+      "map5095": 0.39031526150323054,
+      "video_ms": 47.755,
+      "video_fps": 20.9402,
+      "model_segment_speedup": 1.0163421681749518,
+      "retention": 1.0,
+      "evidence": "tensor 1.0163x; video total 1.0155x; out0 exact=True",
+      "decision": "promote under relaxed industrial gate"
+    },
+    {
+      "route": "I-perlevel-yuv-direct",
+      "innovation": "I",
+      "status": "measured",
+      "mechanism": "Stack per-level RegMax tail decoder with FFmpeg-linked YUV420p direct NEON/OMP preprocessing",
+      "map50": 0.5464274369281921,
+      "map5095": 0.39031526150323054,
+      "video_ms": 27.2687,
+      "video_fps": 36.6721,
+      "model_segment_speedup": 1.1905628064410845,
+      "retention": 1.0,
+      "evidence": "100-frame no-draw video gate; pipe/current_scalar 32.465 ms -> ffmpeg_linked_yuv420p/yuv420p_direct_nearest_uv_omp 27.269 ms",
+      "decision": "promote video-chain combo candidate"
+    },
+    {
+      "route": "I-output-video",
+      "innovation": "I-output",
+      "status": "measured",
+      "mechanism": "Formal draw+encode demo path using YUV direct tensor input plus on-demand BGR frame materialization",
+      "map50": 0.5464274369281921,
+      "map5095": 0.39031526150323054,
+      "video_ms": 34.6322,
+      "video_fps": 28.8748,
+      "model_segment_speedup": 1.0593638290377163,
+      "retention": 1.0,
+      "evidence": "100-frame output-video gate; draw=True; 36.688 ms -> 34.632 ms",
+      "decision": "promote formal output-video path"
+    }
+  ]
+}

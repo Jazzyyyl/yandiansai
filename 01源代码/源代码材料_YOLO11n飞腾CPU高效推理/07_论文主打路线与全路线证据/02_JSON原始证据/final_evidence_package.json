@@ -1,0 +1,211 @@
+﻿{
+  "timestamp": "2026-06-17 13:11:39",
+  "routes": [
+    {
+      "profile": "accuracy_profile",
+      "route": "YOLO11n + NCNN FP32 + 640",
+      "role": "maximum-accuracy default",
+      "map50": "0.546427",
+      "map5095": "0.390315",
+      "precision": "0.647777",
+      "recall": "0.499602",
+      "native_ms_frame": "36.9476",
+      "native_fps": "27.0654",
+      "speedup_vs_accuracy_profile": "1.0000",
+      "threads": 8,
+      "evidence_json": "results/json/val_coco_val2017_full_yolo11n_ncnn_fp32.json",
+      "e2e_json": "results/json/native_ncnn_tensor_e2e_yolo11n_100f_after_silu_patch.json"
+    },
+    {
+      "profile": "speed_profile",
+      "route": "YOLO11n + NCNN FP32 + 576 size-specific export",
+      "role": "speed-priority candidate",
+      "map50": "0.531820",
+      "map5095": "0.378045",
+      "precision": "0.645366",
+      "recall": "0.487439",
+      "native_ms_frame": "28.6809",
+      "native_fps": "34.8664",
+      "speedup_vs_accuracy_profile": "1.2882",
+      "threads": 8,
+      "evidence_json": "results/json/val_coco_val2017_full_yolo11n_ncnn_img576_specific.json",
+      "e2e_json": "results/json/size_specific_yolo11n_ncnn_img576_native_e2e_100f.json"
+    }
+  ],
+  "innovations": [
+    {
+      "id": "A",
+      "name": "Phytium-aware NCNN packing/layout",
+      "mechanism": "Enable NCNN packing layout and choose measured thread/runtime settings on Phytium D3000.",
+      "metric": "video tensor model segment",
+      "baseline_ms": "49.5885",
+      "optimized_ms": "36.4679",
+      "speedup": "1.3598",
+      "map50_loss": "0.000000",
+      "decision": "promote_primary",
+      "evidence": "results/json/ncnn_runtime_options_yolo11n_video_tensors.json"
+    },
+    {
+      "id": "A-real",
+      "name": "Packing/layout real-image confirmation",
+      "mechanism": "Repeat packing/layout measurement on dumped COCO image tensors.",
+      "metric": "real COCO tensor model segment",
+      "baseline_ms": "49.4114",
+      "optimized_ms": "36.5598",
+      "speedup": "1.3515",
+      "map50_loss": "0.000000",
+      "decision": "support_primary",
+      "evidence": "results/json/ncnn_runtime_options_yolo11n_real_tensors.json"
+    },
+    {
+      "id": "A2",
+      "name": "Native tensor E2E harness",
+      "mechanism": "Remove Python wrapper overhead for model-output decode and NMS timing.",
+      "metric": "100 video tensors x 3 runs",
+      "baseline_ms": "42.9375",
+      "optimized_ms": "36.9476",
+      "speedup": "1.1621",
+      "map50_loss": "0.000000",
+      "decision": "promote_measurement_harness",
+      "evidence": "results/json/native_ncnn_tensor_e2e_yolo11n_100f_after_silu_patch.json"
+    },
+    {
+      "id": "G",
+      "name": "Size-specific NCNN 576 export",
+      "mechanism": "Re-export the NCNN model for 576 input instead of resizing a fixed 640 export.",
+      "metric": "full COCO + native tensor E2E",
+      "baseline_ms": "",
+      "optimized_ms": "",
+      "speedup": "1.2882",
+      "map50_loss": "0.014607",
+      "decision": "promote_speed_profile",
+      "evidence": "results/json/final_route_profiles.json"
+    },
+    {
+      "id": "H",
+      "name": "NCNN Winograd-N88 source-level hot branch",
+      "mechanism": "Tune NCNN Winograd63 blocked input-pack, pack8 output fast path, and TILE_N=88 schedule for the Phytium hot branch.",
+      "metric": "tensor replay + native video transfer",
+      "baseline_ms": "36.2638",
+      "optimized_ms": "35.6807",
+      "speedup": "1.0163",
+      "map50_loss": "0.000000",
+      "decision": "mainline_source_candidate_relaxed_gate",
+      "evidence": "results/json/winograd_n88_delivery_candidate.json"
+    },
+    {
+      "id": "I",
+      "name": "Per-level tail + YUV420p direct video chain",
+      "mechanism": "Stack the direction-3 per-level RegMax fast tail decoder with a FFmpeg-linked YUV420p direct NEON/OMP preprocessing path, removing pipe decode overhead and BGR/CHW materialization from the no-draw native video timing loop.",
+      "metric": "100-frame no-draw native video E2E",
+      "baseline_ms": "32.4651",
+      "optimized_ms": "27.2687",
+      "speedup": "1.1906",
+      "map50_loss": "0.000000",
+      "decision": "promote_combo_candidate",
+      "evidence": "results/json/perlevel_yuv_direct_video_gate_100f.json"
+    },
+    {
+      "id": "I-output",
+      "name": "Per-level tail + YUV420p direct output-video path",
+      "mechanism": "Use the same YUV direct tensor path, then materialize a BGR frame from the decoded AVFrame only when drawing/encoding is requested. This keeps the demo path faithful while accounting for output cost.",
+      "metric": "100-frame draw+encode native video E2E",
+      "baseline_ms": "36.6881",
+      "optimized_ms": "34.6322",
+      "speedup": "1.0594",
+      "map50_loss": "0.000000",
+      "decision": "promote_combo_candidate",
+      "evidence": "results/json/perlevel_yuv_direct_video_output_100f.json"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "B2",
+      "name": "HardSwish Conv-SiLU approximation",
+      "best_variant": "all",
+      "speedup": "1.0928",
+      "accuracy_signal": "subset-500 mAP50 loss 0.082721",
+      "failure_reason": "speed exists but accuracy loss is far above gate",
+      "decision": "reject_after_accuracy_gate",
+      "evidence": "results/json/hardswish_approx_summary.json"
+    },
+    {
+      "id": "B3",
+      "name": "FastSiLU-LUT512 fused activation",
+      "best_variant": "all",
+      "speedup": "1.0001",
+      "accuracy_signal": "activation p99 abs 0.00003432",
+      "failure_reason": "low activation error but no runtime speedup",
+      "decision": "reject_before_accuracy_gate",
+      "evidence": "results/json/fastsilu_lut_summary.json"
+    },
+    {
+      "id": "F",
+      "name": "Full NCNN INT8",
+      "best_variant": "calib500",
+      "speedup": "0.8750",
+      "accuracy_signal": "mean candidates 0.91 vs fp32 9.21",
+      "failure_reason": "slower than FP32 and suppresses detections",
+      "decision": "reject_before_full_coco",
+      "evidence": "results/json/ncnn_int8_calib500_native_e2e_100f.json"
+    },
+    {
+      "id": "F3",
+      "name": "Protected mixed-INT8 islands",
+      "best_variant": "conv9",
+      "speedup": "0.9492",
+      "accuracy_signal": "candidate retention 1.0727",
+      "failure_reason": "quant/dequant overhead dominates graph-level performance",
+      "decision": "reject_mixed_int8_before_accuracy",
+      "evidence": "results/json/ncnn_mixed_int8_summary.json"
+    },
+    {
+      "id": "C",
+      "name": "Attention/C2PSA no-training ablation",
+      "best_variant": "residual_only",
+      "speedup": "1.0122",
+      "accuracy_signal": "residual candidate retention 0.9175; local candidate retention 0.0000",
+      "failure_reason": "speed lower bound is below 3 percent and local-only collapses candidates",
+      "decision": "reject_attention_ablation_before_accuracy",
+      "evidence": "results/json/attention_ablation_summary.json"
+    },
+    {
+      "id": "A3",
+      "name": "Native full-video C++ runner",
+      "best_variant": "threads=8, packing=True",
+      "speedup": "0.9029",
+      "accuracy_signal": "100-frame demo output, p95 51.968 ms, frames 100",
+      "failure_reason": "complete C++ video loop is slower after ffmpeg I/O and hand-written preprocessing",
+      "decision": "keep_demo_harness_not_promote",
+      "evidence": "results/json/native_video_e2e_yolo11n_100f.json"
+    }
+  ],
+  "figures": [
+    "results/figures/final_evidence/final_route_latency.png",
+    "results/figures/final_evidence/innovation_speedup.png",
+    "results/figures/final_evidence/rejected_candidate_speedup.png"
+  ],
+  "outputs": {
+    "json": "results/json/final_evidence_package.json",
+    "md": "docs/report/final_evidence_package.md",
+    "route_csv": "results/raw_csv/final_route_comparison.csv",
+    "innovation_csv": "results/raw_csv/final_innovation_matrix.csv",
+    "rejected_csv": "results/raw_csv/final_rejected_candidates.csv",
+    "figure_dir": "results/figures/final_evidence"
+  },
+  "source_files": {
+    "final_route": "results/json/final_route_profiles.json",
+    "native_e2e": "results/json/native_ncnn_tensor_e2e_yolo11n_100f_after_silu_patch.json",
+    "native_video": "results/json/native_video_e2e_yolo11n_100f.json",
+    "layout_video": "results/json/ncnn_runtime_options_yolo11n_video_tensors.json",
+    "layout_real": "results/json/ncnn_runtime_options_yolo11n_real_tensors.json",
+    "hardswish": "results/json/hardswish_approx_summary.json",
+    "fastsilu": "results/json/fastsilu_lut_summary.json",
+    "int8": "results/json/ncnn_int8_calib500_native_e2e_100f.json",
+    "mixed_int8": "results/json/ncnn_mixed_int8_summary.json",
+    "attention": "results/json/attention_ablation_summary.json",
+    "winograd_n88": "results/json/winograd_n88_delivery_candidate.json",
+    "perlevel_yuv": "results/json/perlevel_yuv_direct_video_gate_100f.json",
+    "perlevel_yuv_output": "results/json/perlevel_yuv_direct_video_output_100f.json"
+  }
+}

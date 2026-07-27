@@ -1,0 +1,161 @@
+﻿#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_common.sh"
+cd "$ROOT"
+
+AOR_SRC="${AOR_SRC:-${ARM_OPTIMIZED_ROUTINES_SRC:-}}"
+if [[ -z "$AOR_SRC" ]]; then
+  for candidate in \
+    "/home/thtf/opt/phytium_accel/src/optimized-routines" \
+    "/home/thtf/opt/phytium_accel/src/optimized-routines-26.01" \
+    "$ROOT/../third_party_src/optimized-routines-26.01"; do
+    if [[ -d "$candidate/math" ]]; then
+      AOR_SRC="$candidate"
+      break
+    fi
+  done
+fi
+
+if [[ -z "$AOR_SRC" || ! -d "$AOR_SRC/math" ]]; then
+  echo "AOR source not found. Set AOR_SRC=/path/to/optimized-routines." >&2
+  exit 2
+fi
+
+JOBS="${JOBS:-$(nproc 2>/dev/null || echo 2)}"
+WANT_EXPERIMENTAL_MATH="${WANT_EXPERIMENTAL_MATH:-0}"
+WANT_SVE_TESTS="${WANT_SVE_TESTS:-0}"
+AOR_EXTRA_CFLAGS="${AOR_EXTRA_CFLAGS:-}"
+LOG="${LOG:-$ROOT/results/logs/aor_math_build_$(run_id).log}"
+ENV_OUT="${ENV_OUT:-$ROOT/env/aor_math.env}"
+mkdir -p "$ROOT/results/logs" "$ROOT/env"
+
+{
+  echo "=== AOR math build ==="
+  date -Is
+  echo "AOR_SRC=$AOR_SRC"
+  echo "JOBS=$JOBS"
+  echo "WANT_EXPERIMENTAL_MATH=$WANT_EXPERIMENTAL_MATH"
+  echo "WANT_SVE_TESTS=$WANT_SVE_TESTS"
+  echo "AOR_EXTRA_CFLAGS=$AOR_EXTRA_CFLAGS"
+  uname -a || true
+  gcc --version | head -1 || true
+
+  cd "$AOR_SRC"
+  AOR_SKIP_SVE_SRCS=0
+  if ! printf '#include <arm_sve.h>\n' | ${CC:-gcc} -E - >/dev/null 2>&1; then
+    AOR_SKIP_SVE_SRCS=1
+    echo "arm_sve.h not available; guard SVE declarations in math/include/mathlib.h for AdvSIMD-only build"
+    "$PYTHON_BIN" - <<'PY'
+from pathlib import Path
+
+path = Path("math/include/mathlib.h")
+text = path.read_text(encoding="utf-8")
+if "PHYTIUM_SKIP_SVE_DECLS" not in text:
+    backup = path.with_suffix(path.suffix + ".bak_no_sve")
+    backup.write_text(text, encoding="utf-8")
+    text = text.replace(
+        "#  include <arm_sve.h>\n",
+        "# if defined(__has_include)\n"
+        "#  if !__has_include(<arm_sve.h>)\n"
+        "#   define PHYTIUM_SKIP_SVE_DECLS 1\n"
+        "#  endif\n"
+        "# endif\n"
+        "# if !defined(PHYTIUM_SKIP_SVE_DECLS)\n"
+        "#  include <arm_sve.h>\n",
+        1,
+    )
+    text = text.replace(
+        "\n# endif\n#endif\n\n#endif\n",
+        "\n# endif\n# endif /* !PHYTIUM_SKIP_SVE_DECLS */\n#endif\n\n#endif\n",
+        1,
+    )
+    path.write_text(text, encoding="utf-8")
+    print(f"patched {path} backup={backup}")
+else:
+    print(f"{path} already has PHYTIUM_SKIP_SVE_DECLS guard")
+PY
+    "$PYTHON_BIN" - <<'PY'
+from pathlib import Path
+
+path = Path("math/Dir.mk")
+text = path.read_text(encoding="utf-8")
+if "PHYTIUM_SKIP_SVE_SRCS" not in text:
+    backup = path.with_suffix(path.suffix + ".bak_no_sve")
+    backup.write_text(text, encoding="utf-8")
+    needle = "math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/*/*.[cS])\nendif\n"
+    repl = (
+        "math-lib-srcs += $(wildcard $(math-src-dir)/$(ARCH)/*/*.[cS])\n"
+        "endif\n"
+        "\n"
+        "ifeq ($(PHYTIUM_SKIP_SVE_SRCS),1)\n"
+        "math-lib-srcs := $(filter-out $(math-src-dir)/aarch64/sve/%,$(math-lib-srcs))\n"
+        "math-lib-srcs := $(filter-out $(math-src-dir)/aarch64/experimental/sve/%,$(math-lib-srcs))\n"
+        "endif\n"
+    )
+    if needle not in text:
+        raise SystemExit(f"cannot find insertion point in {path}")
+    text = text.replace(needle, repl, 1)
+    path.write_text(text, encoding="utf-8")
+    print(f"patched {path} backup={backup}")
+else:
+    print(f"{path} already has PHYTIUM_SKIP_SVE_SRCS filter")
+PY
+  fi
+
+  if [[ ! -f config.mk || "${AOR_REWRITE_CONFIG:-1}" == "1" ]]; then
+    cat > config.mk <<EOF
+SUBS = math
+ARCH = aarch64
+CC ?= gcc
+HOST_CC ?= gcc
+CFLAGS = -std=c99 -pipe -O3 -g -Wall -Wno-missing-braces -Werror -Wno-error=cpp -Wno-error=unused-function ${AOR_EXTRA_CFLAGS}
+HOST_CFLAGS = -std=c99 -O2 -g -Wall -Wno-unused-function
+USE_MPFR = 0
+WANT_ERRNO = 0
+WANT_SVE_TESTS = ${WANT_SVE_TESTS}
+WANT_EXP10_TESTS = 0
+WANT_C23_TESTS = 0
+WANT_EXPERIMENTAL_MATH = ${WANT_EXPERIMENTAL_MATH}
+PHYTIUM_SKIP_SVE_SRCS = ${AOR_SKIP_SVE_SRCS}
+USE_GLIBC_ABI = 1
+math-cflags =
+math-ldlibs =
+math-ulpflags =
+math-testflags =
+EOF
+  fi
+  echo "=== config.mk ==="
+  sed -n '1,120p' config.mk
+
+  if [[ "${AOR_CLEAN:-0}" == "1" ]]; then
+    make clean-math || true
+  fi
+  make all-math -j "$JOBS"
+
+  LIB_A="$AOR_SRC/build/lib/libmathlib.a"
+  LIB_SO="$AOR_SRC/build/lib/libmathlib.so"
+  HDR="$AOR_SRC/build/include/mathlib.h"
+  [[ -f "$LIB_A" ]] && echo "LIB_A_OK $LIB_A" || echo "LIB_A_MISS $LIB_A"
+  [[ -f "$LIB_SO" ]] && echo "LIB_SO_OK $LIB_SO" || echo "LIB_SO_MISS $LIB_SO"
+  [[ -f "$HDR" ]] && echo "HEADER_OK $HDR" || echo "HEADER_MISS $HDR"
+  echo "=== symbol probe ==="
+  if [[ -f "$LIB_A" ]]; then
+    nm -g --defined-only "$LIB_A" | egrep '_ZGVnN4v_expf|_ZGVnN4v_expf_1u|arm_math_advsimd_fast_expf' || true
+  fi
+  if [[ -f "$LIB_SO" ]]; then
+    nm -D --defined-only "$LIB_SO" | egrep '_ZGVnN4v_expf|_ZGVnN4v_expf_1u|arm_math_advsimd_fast_expf' || true
+  fi
+
+  cat > "$ENV_OUT" <<EOF
+# Generated by scripts/168_build_aor_math.sh on $(date -Is)
+export AOR_MATH_ROOT=$AOR_SRC
+export AOR_MATH_LIB=$LIB_A
+export ARM_OPTIMIZED_ROUTINES_SRC=$AOR_SRC
+EOF
+  echo "ENV_OUT=$ENV_OUT"
+  cat "$ENV_OUT"
+  echo "AOR_MATH_BUILD_DONE"
+} 2>&1 | tee "$LOG"
+
+echo "AOR math build log: $LOG"
+

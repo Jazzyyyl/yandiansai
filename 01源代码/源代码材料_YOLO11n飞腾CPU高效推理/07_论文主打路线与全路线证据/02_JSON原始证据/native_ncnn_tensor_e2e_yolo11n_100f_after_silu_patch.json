@@ -1,0 +1,163 @@
+﻿{
+  "timestamp": "2026-06-11 11:01:42",
+  "rows": [
+    {
+      "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+      "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+      "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+      "meta_json": "results/json/ncnn_video_input_tensors.json",
+      "input": "in0",
+      "output": "out0",
+      "input_size": 640,
+      "input_samples": 100,
+      "threads": 8,
+      "packing": true,
+      "warmup": 2,
+      "runs": 3,
+      "measurements": 300,
+      "conf": 0.25,
+      "iou": 0.45,
+      "max_keep": 300,
+      "output_shape": [
+        8400,
+        84,
+        1,
+        2
+      ],
+      "timing": {
+        "inference": {
+          "mean_ms": 35.9459,
+          "p50_ms": 35.3446,
+          "p95_ms": 39.5537,
+          "min_ms": 34.4961,
+          "max_ms": 45.8079
+        },
+        "decode": {
+          "mean_ms": 0.999744,
+          "p50_ms": 0.97627,
+          "p95_ms": 1.13621,
+          "min_ms": 0.90054,
+          "max_ms": 1.16324
+        },
+        "nms": {
+          "mean_ms": 0.00192727,
+          "p50_ms": 0.00191,
+          "p95_ms": 0.00244,
+          "min_ms": 0.00142,
+          "max_ms": 0.0029
+        },
+        "postprocess": {
+          "mean_ms": 1.00167,
+          "p50_ms": 0.97815,
+          "p95_ms": 1.13803,
+          "min_ms": 0.90236,
+          "max_ms": 1.16518
+        },
+        "total": {
+          "mean_ms": 36.9476,
+          "p50_ms": 36.3355,
+          "p95_ms": 40.5401,
+          "min_ms": 35.5046,
+          "max_ms": 46.7548
+        }
+      },
+      "mean_candidates": 9.21,
+      "p95_candidates": 13,
+      "mean_kept": 1.93,
+      "p95_kept": 3,
+      "fps_mean": 27.0654,
+      "command": "build/ncnn_runner/ncnn_tensor_e2e --param models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param --bin models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin --input-bin results/ablation/ncnn_video_input_tensors.bin --meta-json results/json/ncnn_video_input_tensors.json --input-size 640 --threads 8 --packing 1 --warmup 2 --runs 3 --conf 0.25 --iou 0.45 --max-keep 300",
+      "inference_mean_ms": 35.9459,
+      "decode_mean_ms": 0.999744,
+      "nms_mean_ms": 0.00192727,
+      "postprocess_mean_ms": 1.00167,
+      "total_mean_ms": 36.9476,
+      "total_p50_ms": 36.3355,
+      "total_p95_ms": 40.5401
+    }
+  ],
+  "best": {
+    "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+    "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+    "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+    "meta_json": "results/json/ncnn_video_input_tensors.json",
+    "input": "in0",
+    "output": "out0",
+    "input_size": 640,
+    "input_samples": 100,
+    "threads": 8,
+    "packing": true,
+    "warmup": 2,
+    "runs": 3,
+    "measurements": 300,
+    "conf": 0.25,
+    "iou": 0.45,
+    "max_keep": 300,
+    "output_shape": [
+      8400,
+      84,
+      1,
+      2
+    ],
+    "timing": {
+      "inference": {
+        "mean_ms": 35.9459,
+        "p50_ms": 35.3446,
+        "p95_ms": 39.5537,
+        "min_ms": 34.4961,
+        "max_ms": 45.8079
+      },
+      "decode": {
+        "mean_ms": 0.999744,
+        "p50_ms": 0.97627,
+        "p95_ms": 1.13621,
+        "min_ms": 0.90054,
+        "max_ms": 1.16324
+      },
+      "nms": {
+        "mean_ms": 0.00192727,
+        "p50_ms": 0.00191,
+        "p95_ms": 0.00244,
+        "min_ms": 0.00142,
+        "max_ms": 0.0029
+      },
+      "postprocess": {
+        "mean_ms": 1.00167,
+        "p50_ms": 0.97815,
+        "p95_ms": 1.13803,
+        "min_ms": 0.90236,
+        "max_ms": 1.16518
+      },
+      "total": {
+        "mean_ms": 36.9476,
+        "p50_ms": 36.3355,
+        "p95_ms": 40.5401,
+        "min_ms": 35.5046,
+        "max_ms": 46.7548
+      }
+    },
+    "mean_candidates": 9.21,
+    "p95_candidates": 13,
+    "mean_kept": 1.93,
+    "p95_kept": 3,
+    "fps_mean": 27.0654,
+    "command": "build/ncnn_runner/ncnn_tensor_e2e --param models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param --bin models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin --input-bin results/ablation/ncnn_video_input_tensors.bin --meta-json results/json/ncnn_video_input_tensors.json --input-size 640 --threads 8 --packing 1 --warmup 2 --runs 3 --conf 0.25 --iou 0.45 --max-keep 300",
+    "inference_mean_ms": 35.9459,
+    "decode_mean_ms": 0.999744,
+    "nms_mean_ms": 0.00192727,
+    "postprocess_mean_ms": 1.00167,
+    "total_mean_ms": 36.9476,
+    "total_p50_ms": 36.3355,
+    "total_p95_ms": 40.5401
+  },
+  "wrapper_baseline": {
+    "path": "results/raw_csv/video_benchmark_real_100f.csv",
+    "candidate": "yolo11n_ncnn_fp32",
+    "model": "models/ncnn/yolo11n_ultralytics_ncnn_model",
+    "engine": "ncnn_pipeline",
+    "threads": "4",
+    "mean_ms": 42.93750766053563,
+    "fps": 23.28966105592365,
+    "frames": 100
+  }
+}

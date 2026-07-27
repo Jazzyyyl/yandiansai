@@ -1,0 +1,289 @@
+﻿{
+  "timestamp": "2026-06-14 02:06:53",
+  "video_probe": {
+    "width": 1280,
+    "height": 720,
+    "fps": 10.0
+  },
+  "rows": [
+    {
+      "param": "models/ncnn/d3/d3_decodeaware9_centeraware_auto_hybrid_f075_l8_img576_ncnn_model/model.ncnn.param",
+      "bin": "models/ncnn/d3/d3_decodeaware9_centeraware_auto_hybrid_f075_l8_img576_ncnn_model/model.ncnn.bin",
+      "video": "videos/input/contest_desc_demo_150.mp4",
+      "output_video": "videos/output/d3_centeraware_auto_hybrid_f075_l8_tail301_video_e2e_100f.mp4",
+      "read_command": "ffmpeg -nostdin -hide_banner -loglevel error -i 'videos/input/contest_desc_demo_150.mp4' -frames:v 100 -f rawvideo -pix_fmt bgr24 -",
+      "write_command": "ffmpeg -y -nostdin -hide_banner -loglevel error -f rawvideo -pix_fmt bgr24 -s 1280x720 -r 10.000000 -i - -an -c:v mpeg4 -q:v 4 -pix_fmt yuv420p 'videos/output/d3_centeraware_auto_hybrid_f075_l8_tail301_video_e2e_100f.mp4'",
+      "input": "in0",
+      "output": "301",
+      "output_profile": "tail301_fast",
+      "dfl_layout": "coord_bin",
+      "dfl_regmax_requested": 12,
+      "dfl_rp_range": 0,
+      "dfl_centers_arg": "0 1 2 3 4 5 6 7 8 10.3333 12.6667 15",
+      "dfl_effective_regmax": 12,
+      "dfl_effective_centers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10.3333,
+        12.6667,
+        15
+      ],
+      "preprocess_variant": "current_scalar",
+      "input_size": 576,
+      "width": 1280,
+      "height": 720,
+      "source_fps": 10,
+      "threads": 8,
+      "packing": true,
+      "warmup": 2,
+      "max_frames": 100,
+      "frames": 100,
+      "conf": 0.25,
+      "iou": 0.45,
+      "max_keep": 300,
+      "draw": false,
+      "reader_status": 0,
+      "writer_status": 0,
+      "output_shape": [
+        6804,
+        128,
+        1,
+        2
+      ],
+      "timing": {
+        "read": {
+          "mean_ms": 2.96224,
+          "p50_ms": 2.01945,
+          "p95_ms": 3.29864,
+          "min_ms": 1.53648,
+          "max_ms": 81.6675
+        },
+        "preprocess": {
+          "mean_ms": 3.65718,
+          "p50_ms": 3.4683,
+          "p95_ms": 4.7882,
+          "min_ms": 3.24358,
+          "max_ms": 5.03334
+        },
+        "inference": {
+          "mean_ms": 26.996,
+          "p50_ms": 26.3666,
+          "p95_ms": 29.9195,
+          "min_ms": 24.8619,
+          "max_ms": 44.0705
+        },
+        "decode": {
+          "mean_ms": 1.57158,
+          "p50_ms": 1.55594,
+          "p95_ms": 1.91105,
+          "min_ms": 1.27372,
+          "max_ms": 1.92914
+        },
+        "nms": {
+          "mean_ms": 0.002134,
+          "p50_ms": 0.00213,
+          "p95_ms": 0.002763,
+          "min_ms": 0.0014,
+          "max_ms": 0.0032
+        },
+        "postprocess": {
+          "mean_ms": 1.57371,
+          "p50_ms": 1.55805,
+          "p95_ms": 1.91333,
+          "min_ms": 1.27592,
+          "max_ms": 1.93124
+        },
+        "draw": {
+          "mean_ms": 6.06e-05,
+          "p50_ms": 6e-05,
+          "p95_ms": 6e-05,
+          "min_ms": 4e-05,
+          "max_ms": 0.0001
+        },
+        "encode": {
+          "mean_ms": 2.16093,
+          "p50_ms": 1.99059,
+          "p95_ms": 2.95273,
+          "min_ms": 1.49456,
+          "max_ms": 7.2631
+        },
+        "total": {
+          "mean_ms": 37.3502,
+          "p50_ms": 35.9055,
+          "p95_ms": 41.7071,
+          "min_ms": 34.1737,
+          "max_ms": 119.195
+        }
+      },
+      "mean_candidates": 14.91,
+      "p95_candidates": 20.05,
+      "mean_kept": 2.35,
+      "p95_kept": 3,
+      "fps_mean": 26.7737,
+      "command": "/home/thtf/phytium_vision_turbo/build/ncnn_runner/ncnn_video_e2e --param models/ncnn/d3/d3_decodeaware9_centeraware_auto_hybrid_f075_l8_img576_ncnn_model/model.ncnn.param --bin models/ncnn/d3/d3_decodeaware9_centeraware_auto_hybrid_f075_l8_img576_ncnn_model/model.ncnn.bin --video videos/input/contest_desc_demo_150.mp4 --width 1280 --height 720 --fps 10.000000 --output-video videos/output/d3_centeraware_auto_hybrid_f075_l8_tail301_video_e2e_100f.mp4 --preprocess-variant current_scalar --input-size 576 --threads 8 --packing 1 --warmup 2 --max-frames 100 --conf 0.25 --iou 0.45 --max-keep 300 --draw 0 --output-profile tail301_fast --dfl-layout coord_bin --dfl-regmax 12 --dfl-rp-range 0.0 --dfl-centers 0 1 2 3 4 5 6 7 8 10.3333 12.6667 15",
+      "read_mean_ms": 2.96224,
+      "preprocess_mean_ms": 3.65718,
+      "inference_mean_ms": 26.996,
+      "decode_mean_ms": 1.57158,
+      "nms_mean_ms": 0.002134,
+      "postprocess_mean_ms": 1.57371,
+      "draw_mean_ms": 6.06e-05,
+      "encode_mean_ms": 2.16093,
+      "total_mean_ms": 37.3502,
+      "total_p50_ms": 35.9055,
+      "total_p95_ms": 41.7071
+    }
+  ],
+  "best": {
+    "param": "models/ncnn/d3/d3_decodeaware9_centeraware_auto_hybrid_f075_l8_img576_ncnn_model/model.ncnn.param",
+    "bin": "models/ncnn/d3/d3_decodeaware9_centeraware_auto_hybrid_f075_l8_img576_ncnn_model/model.ncnn.bin",
+    "video": "videos/input/contest_desc_demo_150.mp4",
+    "output_video": "videos/output/d3_centeraware_auto_hybrid_f075_l8_tail301_video_e2e_100f.mp4",
+    "read_command": "ffmpeg -nostdin -hide_banner -loglevel error -i 'videos/input/contest_desc_demo_150.mp4' -frames:v 100 -f rawvideo -pix_fmt bgr24 -",
+    "write_command": "ffmpeg -y -nostdin -hide_banner -loglevel error -f rawvideo -pix_fmt bgr24 -s 1280x720 -r 10.000000 -i - -an -c:v mpeg4 -q:v 4 -pix_fmt yuv420p 'videos/output/d3_centeraware_auto_hybrid_f075_l8_tail301_video_e2e_100f.mp4'",
+    "input": "in0",
+    "output": "301",
+    "output_profile": "tail301_fast",
+    "dfl_layout": "coord_bin",
+    "dfl_regmax_requested": 12,
+    "dfl_rp_range": 0,
+    "dfl_centers_arg": "0 1 2 3 4 5 6 7 8 10.3333 12.6667 15",
+    "dfl_effective_regmax": 12,
+    "dfl_effective_centers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10.3333,
+      12.6667,
+      15
+    ],
+    "preprocess_variant": "current_scalar",
+    "input_size": 576,
+    "width": 1280,
+    "height": 720,
+    "source_fps": 10,
+    "threads": 8,
+    "packing": true,
+    "warmup": 2,
+    "max_frames": 100,
+    "frames": 100,
+    "conf": 0.25,
+    "iou": 0.45,
+    "max_keep": 300,
+    "draw": false,
+    "reader_status": 0,
+    "writer_status": 0,
+    "output_shape": [
+      6804,
+      128,
+      1,
+      2
+    ],
+    "timing": {
+      "read": {
+        "mean_ms": 2.96224,
+        "p50_ms": 2.01945,
+        "p95_ms": 3.29864,
+        "min_ms": 1.53648,
+        "max_ms": 81.6675
+      },
+      "preprocess": {
+        "mean_ms": 3.65718,
+        "p50_ms": 3.4683,
+        "p95_ms": 4.7882,
+        "min_ms": 3.24358,
+        "max_ms": 5.03334
+      },
+      "inference": {
+        "mean_ms": 26.996,
+        "p50_ms": 26.3666,
+        "p95_ms": 29.9195,
+        "min_ms": 24.8619,
+        "max_ms": 44.0705
+      },
+      "decode": {
+        "mean_ms": 1.57158,
+        "p50_ms": 1.55594,
+        "p95_ms": 1.91105,
+        "min_ms": 1.27372,
+        "max_ms": 1.92914
+      },
+      "nms": {
+        "mean_ms": 0.002134,
+        "p50_ms": 0.00213,
+        "p95_ms": 0.002763,
+        "min_ms": 0.0014,
+        "max_ms": 0.0032
+      },
+      "postprocess": {
+        "mean_ms": 1.57371,
+        "p50_ms": 1.55805,
+        "p95_ms": 1.91333,
+        "min_ms": 1.27592,
+        "max_ms": 1.93124
+      },
+      "draw": {
+        "mean_ms": 6.06e-05,
+        "p50_ms": 6e-05,
+        "p95_ms": 6e-05,
+        "min_ms": 4e-05,
+        "max_ms": 0.0001
+      },
+      "encode": {
+        "mean_ms": 2.16093,
+        "p50_ms": 1.99059,
+        "p95_ms": 2.95273,
+        "min_ms": 1.49456,
+        "max_ms": 7.2631
+      },
+      "total": {
+        "mean_ms": 37.3502,
+        "p50_ms": 35.9055,
+        "p95_ms": 41.7071,
+        "min_ms": 34.1737,
+        "max_ms": 119.195
+      }
+    },
+    "mean_candidates": 14.91,
+    "p95_candidates": 20.05,
+    "mean_kept": 2.35,
+    "p95_kept": 3,
+    "fps_mean": 26.7737,
+    "command": "/home/thtf/phytium_vision_turbo/build/ncnn_runner/ncnn_video_e2e --param models/ncnn/d3/d3_decodeaware9_centeraware_auto_hybrid_f075_l8_img576_ncnn_model/model.ncnn.param --bin models/ncnn/d3/d3_decodeaware9_centeraware_auto_hybrid_f075_l8_img576_ncnn_model/model.ncnn.bin --video videos/input/contest_desc_demo_150.mp4 --width 1280 --height 720 --fps 10.000000 --output-video videos/output/d3_centeraware_auto_hybrid_f075_l8_tail301_video_e2e_100f.mp4 --preprocess-variant current_scalar --input-size 576 --threads 8 --packing 1 --warmup 2 --max-frames 100 --conf 0.25 --iou 0.45 --max-keep 300 --draw 0 --output-profile tail301_fast --dfl-layout coord_bin --dfl-regmax 12 --dfl-rp-range 0.0 --dfl-centers 0 1 2 3 4 5 6 7 8 10.3333 12.6667 15",
+    "read_mean_ms": 2.96224,
+    "preprocess_mean_ms": 3.65718,
+    "inference_mean_ms": 26.996,
+    "decode_mean_ms": 1.57158,
+    "nms_mean_ms": 0.002134,
+    "postprocess_mean_ms": 1.57371,
+    "draw_mean_ms": 6.06e-05,
+    "encode_mean_ms": 2.16093,
+    "total_mean_ms": 37.3502,
+    "total_p50_ms": 35.9055,
+    "total_p95_ms": 41.7071
+  },
+  "best_output_video": "videos/output/d3_centeraware_auto_hybrid_f075_l8_tail301_video_e2e_100f.mp4",
+  "wrapper_baseline": {
+    "path": "results/raw_csv/video_benchmark_real_100f.csv",
+    "candidate": "yolo11n_ncnn_fp32",
+    "model": "models/ncnn/yolo11n_ultralytics_ncnn_model",
+    "engine": "ncnn_pipeline",
+    "threads": "4",
+    "mean_ms": 42.93750766053563,
+    "fps": 23.28966105592365,
+    "frames": 100
+  }
+}

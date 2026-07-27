@@ -1,0 +1,4 @@
+﻿profile,route,role,map50,map5095,precision,recall,native_ms_frame,native_fps,speedup_vs_accuracy_profile,threads,evidence_json,e2e_json
+accuracy_profile,YOLO11n + NCNN FP32 + 640,maximum-accuracy default,0.546427,0.390315,0.647777,0.499602,36.9476,27.0654,1.0000,8,results/json/val_coco_val2017_full_yolo11n_ncnn_fp32.json,results/json/native_ncnn_tensor_e2e_yolo11n_100f_after_silu_patch.json
+speed_profile,YOLO11n + NCNN FP32 + 576 size-specific export,speed-priority candidate,0.531820,0.378045,0.645366,0.487439,28.6809,34.8664,1.2882,8,results/json/val_coco_val2017_full_yolo11n_ncnn_img576_specific.json,results/json/size_specific_yolo11n_ncnn_img576_native_e2e_100f.json
+

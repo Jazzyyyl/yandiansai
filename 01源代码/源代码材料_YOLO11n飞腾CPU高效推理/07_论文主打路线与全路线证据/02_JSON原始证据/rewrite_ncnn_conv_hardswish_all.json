@@ -1,0 +1,519 @@
+﻿{
+  "timestamp": "2026-06-11 16:49:25",
+  "src_param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+  "src_bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+  "out_dir": "models/ncnn/hardswish_approx/yolo11n_hardswish_all_ncnn_model",
+  "out_param": "models/ncnn/hardswish_approx/yolo11n_hardswish_all_ncnn_model/model.ncnn.param",
+  "out_bin": "models/ncnn/hardswish_approx/yolo11n_hardswish_all_ncnn_model/model.ncnn.bin",
+  "topk": "all",
+  "fused_count": 71,
+  "pairs": [
+    {
+      "index": 1,
+      "conv": "conv_3",
+      "swish": "silu_87",
+      "old_top": "1",
+      "new_top": "2"
+    },
+    {
+      "index": 3,
+      "conv": "conv_4",
+      "swish": "silu_88",
+      "old_top": "3",
+      "new_top": "4"
+    },
+    {
+      "index": 5,
+      "conv": "conv_5",
+      "swish": "silu_89",
+      "old_top": "5",
+      "new_top": "6"
+    },
+    {
+      "index": 9,
+      "conv": "conv_6",
+      "swish": "silu_90",
+      "old_top": "12",
+      "new_top": "13"
+    },
+    {
+      "index": 11,
+      "conv": "conv_7",
+      "swish": "silu_91",
+      "old_top": "14",
+      "new_top": "15"
+    },
+    {
+      "index": 15,
+      "conv": "conv_8",
+      "swish": "silu_92",
+      "old_top": "18",
+      "new_top": "19"
+    },
+    {
+      "index": 17,
+      "conv": "conv_9",
+      "swish": "silu_93",
+      "old_top": "20",
+      "new_top": "21"
+    },
+    {
+      "index": 19,
+      "conv": "conv_10",
+      "swish": "silu_94",
+      "old_top": "22",
+      "new_top": "23"
+    },
+    {
+      "index": 23,
+      "conv": "conv_11",
+      "swish": "silu_95",
+      "old_top": "29",
+      "new_top": "30"
+    },
+    {
+      "index": 25,
+      "conv": "conv_12",
+      "swish": "silu_96",
+      "old_top": "31",
+      "new_top": "32"
+    },
+    {
+      "index": 29,
+      "conv": "conv_13",
+      "swish": "silu_97",
+      "old_top": "35",
+      "new_top": "36"
+    },
+    {
+      "index": 32,
+      "conv": "conv_14",
+      "swish": "silu_98",
+      "old_top": "39",
+      "new_top": "40"
+    },
+    {
+      "index": 34,
+      "conv": "conv_15",
+      "swish": "silu_99",
+      "old_top": "41",
+      "new_top": "42"
+    },
+    {
+      "index": 38,
+      "conv": "conv_16",
+      "swish": "silu_100",
+      "old_top": "48",
+      "new_top": "49"
+    },
+    {
+      "index": 41,
+      "conv": "conv_17",
+      "swish": "silu_101",
+      "old_top": "52",
+      "new_top": "53"
+    },
+    {
+      "index": 43,
+      "conv": "conv_18",
+      "swish": "silu_102",
+      "old_top": "54",
+      "new_top": "55"
+    },
+    {
+      "index": 47,
+      "conv": "conv_19",
+      "swish": "silu_103",
+      "old_top": "59",
+      "new_top": "60"
+    },
+    {
+      "index": 49,
+      "conv": "conv_20",
+      "swish": "silu_104",
+      "old_top": "61",
+      "new_top": "62"
+    },
+    {
+      "index": 52,
+      "conv": "conv_21",
+      "swish": "silu_105",
+      "old_top": "64",
+      "new_top": "65"
+    },
+    {
+      "index": 55,
+      "conv": "conv_22",
+      "swish": "silu_106",
+      "old_top": "67",
+      "new_top": "68"
+    },
+    {
+      "index": 58,
+      "conv": "conv_23",
+      "swish": "silu_107",
+      "old_top": "70",
+      "new_top": "71"
+    },
+    {
+      "index": 61,
+      "conv": "conv_24",
+      "swish": "silu_108",
+      "old_top": "74",
+      "new_top": "75"
+    },
+    {
+      "index": 63,
+      "conv": "conv_25",
+      "swish": "silu_109",
+      "old_top": "76",
+      "new_top": "77"
+    },
+    {
+      "index": 67,
+      "conv": "conv_26",
+      "swish": "silu_110",
+      "old_top": "83",
+      "new_top": "84"
+    },
+    {
+      "index": 70,
+      "conv": "conv_27",
+      "swish": "silu_111",
+      "old_top": "87",
+      "new_top": "88"
+    },
+    {
+      "index": 72,
+      "conv": "conv_28",
+      "swish": "silu_112",
+      "old_top": "89",
+      "new_top": "90"
+    },
+    {
+      "index": 76,
+      "conv": "conv_29",
+      "swish": "silu_113",
+      "old_top": "94",
+      "new_top": "95"
+    },
+    {
+      "index": 78,
+      "conv": "conv_30",
+      "swish": "silu_114",
+      "old_top": "96",
+      "new_top": "97"
+    },
+    {
+      "index": 81,
+      "conv": "conv_31",
+      "swish": "silu_115",
+      "old_top": "99",
+      "new_top": "100"
+    },
+    {
+      "index": 84,
+      "conv": "conv_32",
+      "swish": "silu_116",
+      "old_top": "102",
+      "new_top": "103"
+    },
+    {
+      "index": 87,
+      "conv": "conv_33",
+      "swish": "silu_117",
+      "old_top": "105",
+      "new_top": "106"
+    },
+    {
+      "index": 89,
+      "conv": "conv_34",
+      "swish": "silu_118",
+      "old_top": "107",
+      "new_top": "108"
+    },
+    {
+      "index": 98,
+      "conv": "conv_35",
+      "swish": "silu_119",
+      "old_top": "119",
+      "new_top": "120"
+    },
+    {
+      "index": 100,
+      "conv": "conv_36",
+      "swish": "silu_120",
+      "old_top": "121",
+      "new_top": "122"
+    },
+    {
+      "index": 120,
+      "conv": "conv_39",
+      "swish": "silu_121",
+      "old_top": "147",
+      "new_top": "148"
+    },
+    {
+      "index": 125,
+      "conv": "conv_41",
+      "swish": "silu_122",
+      "old_top": "152",
+      "new_top": "153"
+    },
+    {
+      "index": 130,
+      "conv": "conv_42",
+      "swish": "silu_123",
+      "old_top": "158",
+      "new_top": "159"
+    },
+    {
+      "index": 134,
+      "conv": "conv_43",
+      "swish": "silu_124",
+      "old_top": "165",
+      "new_top": "166"
+    },
+    {
+      "index": 136,
+      "conv": "conv_44",
+      "swish": "silu_125",
+      "old_top": "167",
+      "new_top": "168"
+    },
+    {
+      "index": 140,
+      "conv": "conv_45",
+      "swish": "silu_126",
+      "old_top": "171",
+      "new_top": "172"
+    },
+    {
+      "index": 145,
+      "conv": "conv_46",
+      "swish": "silu_127",
+      "old_top": "177",
+      "new_top": "178"
+    },
+    {
+      "index": 149,
+      "conv": "conv_47",
+      "swish": "silu_128",
+      "old_top": "184",
+      "new_top": "185"
+    },
+    {
+      "index": 151,
+      "conv": "conv_48",
+      "swish": "silu_129",
+      "old_top": "186",
+      "new_top": "187"
+    },
+    {
+      "index": 155,
+      "conv": "conv_49",
+      "swish": "silu_130",
+      "old_top": "190",
+      "new_top": "191"
+    },
+    {
+      "index": 158,
+      "conv": "conv_50",
+      "swish": "silu_131",
+      "old_top": "195",
+      "new_top": "196"
+    },
+    {
+      "index": 161,
+      "conv": "conv_51",
+      "swish": "silu_132",
+      "old_top": "198",
+      "new_top": "199"
+    },
+    {
+      "index": 165,
+      "conv": "conv_52",
+      "swish": "silu_133",
+      "old_top": "205",
+      "new_top": "206"
+    },
+    {
+      "index": 167,
+      "conv": "conv_53",
+      "swish": "silu_134",
+      "old_top": "207",
+      "new_top": "208"
+    },
+    {
+      "index": 171,
+      "conv": "conv_54",
+      "swish": "silu_135",
+      "old_top": "211",
+      "new_top": "212"
+    },
+    {
+      "index": 174,
+      "conv": "conv_55",
+      "swish": "silu_136",
+      "old_top": "216",
+      "new_top": "217"
+    },
+    {
+      "index": 177,
+      "conv": "conv_56",
+      "swish": "silu_137",
+      "old_top": "219",
+      "new_top": "220"
+    },
+    {
+      "index": 181,
+      "conv": "conv_57",
+      "swish": "silu_138",
+      "old_top": "226",
+      "new_top": "227"
+    },
+    {
+      "index": 184,
+      "conv": "conv_58",
+      "swish": "silu_139",
+      "old_top": "230",
+      "new_top": "231"
+    },
+    {
+      "index": 186,
+      "conv": "conv_59",
+      "swish": "silu_140",
+      "old_top": "232",
+      "new_top": "233"
+    },
+    {
+      "index": 190,
+      "conv": "conv_60",
+      "swish": "silu_141",
+      "old_top": "237",
+      "new_top": "238"
+    },
+    {
+      "index": 192,
+      "conv": "conv_61",
+      "swish": "silu_142",
+      "old_top": "239",
+      "new_top": "240"
+    },
+    {
+      "index": 195,
+      "conv": "conv_62",
+      "swish": "silu_143",
+      "old_top": "242",
+      "new_top": "243"
+    },
+    {
+      "index": 198,
+      "conv": "conv_63",
+      "swish": "silu_144",
+      "old_top": "245",
+      "new_top": "246"
+    },
+    {
+      "index": 201,
+      "conv": "conv_64",
+      "swish": "silu_145",
+      "old_top": "248",
+      "new_top": "249"
+    },
+    {
+      "index": 205,
+      "conv": "conv_65",
+      "swish": "silu_146",
+      "old_top": "253",
+      "new_top": "254"
+    },
+    {
+      "index": 207,
+      "conv": "conv_66",
+      "swish": "silu_147",
+      "old_top": "255",
+      "new_top": "256"
+    },
+    {
+      "index": 212,
+      "conv": "conv_68",
+      "swish": "silu_149",
+      "old_top": "260",
+      "new_top": "261"
+    },
+    {
+      "index": 216,
+      "conv": "conv_69",
+      "swish": "silu_151",
+      "old_top": "264",
+      "new_top": "265"
+    },
+    {
+      "index": 220,
+      "conv": "conv_71",
+      "swish": "silu_152",
+      "old_top": "268",
+      "new_top": "269"
+    },
+    {
+      "index": 222,
+      "conv": "conv_72",
+      "swish": "silu_153",
+      "old_top": "270",
+      "new_top": "271"
+    },
+    {
+      "index": 227,
+      "conv": "conv_74",
+      "swish": "silu_155",
+      "old_top": "275",
+      "new_top": "276"
+    },
+    {
+      "index": 231,
+      "conv": "conv_75",
+      "swish": "silu_157",
+      "old_top": "279",
+      "new_top": "280"
+    },
+    {
+      "index": 235,
+      "conv": "conv_77",
+      "swish": "silu_158",
+      "old_top": "283",
+      "new_top": "284"
+    },
+    {
+      "index": 237,
+      "conv": "conv_78",
+      "swish": "silu_159",
+      "old_top": "285",
+      "new_top": "286"
+    },
+    {
+      "index": 242,
+      "conv": "conv_80",
+      "swish": "silu_161",
+      "old_top": "290",
+      "new_top": "291"
+    },
+    {
+      "index": 246,
+      "conv": "conv_81",
+      "swish": "silu_163",
+      "old_top": "294",
+      "new_top": "295"
+    }
+  ],
+  "layer_count_before": 275,
+  "layer_count_after": 204,
+  "blob_count_after": 257,
+  "activation_type": 6,
+  "activation": "HardSwish",
+  "activation_params": {
+    "alpha": 0.1666666667,
+    "beta": 0.5
+  },
+  "activation_params_param_key": "-23310"
+}

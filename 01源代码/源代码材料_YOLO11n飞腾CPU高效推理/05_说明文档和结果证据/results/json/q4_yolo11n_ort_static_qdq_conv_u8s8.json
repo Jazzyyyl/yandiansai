@@ -1,0 +1,40 @@
+﻿{
+  "run_id": "20260610_115623",
+  "model": "models/onnx/yolo11n_640_static_qdq_conv_u8s8.onnx",
+  "source": "datasets/calib/contest_desc.jpg",
+  "engine": "onnxruntime_cpu",
+  "precision": "int8_static_qdq_conv_u8s8",
+  "imgsz": 640,
+  "threads": 8,
+  "warmup": 3,
+  "runs": 20,
+  "total_ms": {
+    "mean": 72.30149875103962,
+    "p50": 71.52157499513123,
+    "p95": 76.27279398875544,
+    "p99": 76.36435878259363,
+    "min": 70.75519501813687,
+    "max": 76.38724998105317
+  },
+  "fps_mean": 13.83097193383728,
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "output_shapes": [
+    [
+      1,
+      84,
+      8400
+    ]
+  ],
+  "environment": {
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "machine": "aarch64",
+    "python": "3.8.10",
+    "cpu_model": "Phytium D3000 EN8-C",
+    "affinity": "pid 311329 的当前亲和力列表：0-7",
+    "omp_num_threads": "8",
+    "openblas_num_threads": "8",
+    "onnxruntime": "1.17.3"
+  }
+}
