@@ -1,0 +1,43 @@
+{
+  "workflow": "rewrite_existing",
+  "scene": "competition",
+  "tier": "pro",
+  "output_language": "zh",
+  "target_name": "第二十一届中国研究生电子设计竞赛总决赛技术论文",
+  "materials_dir": "..",
+  "draft_path": "../03_初赛与研究材料/初赛技术论文.docx",
+  "user_motivation": "",
+  "official_urls": [],
+  "special_requirements": [
+    "继承初赛技术论文的 A4 版式、封面、摘要、目录、页眉页脚、标题层级和表格视觉系统",
+    "最终论文以 HALO-Core HC-CV44 为唯一最终部署版本，速度主值为统一完整视频口径下的加权推理段均值 26.673231 ms",
+    "最终准确率使用 HC-CV44 最终二进制直接复验的 COCO val2017 5000 图 mAP50-95 0.377431361",
+    "正式横向对比仅保留 PyTorch、ONNX Runtime、初赛最终 NCNN、当前最终 HC-CV44 四条路线，排除 stock NCNN",
+    "严格区分框架迁移、参数配置、混合量化、自研卷积内核和视频链路收益，禁止跨口径直接相减",
+    "量化每项优化贡献，保留负结果、输出一致性、perf、消融和复现实验记录",
+    "论文重点强化面向飞腾 CPU 的自研卷积与运行时优化路线，不把 NCNN 框架原生收益包装成自研收益",
+    "生成中文 Word 与 PDF，并逐页检查排版；避免初赛稿中由分页造成的大面积空白"
+  ],
+  "word_output": "docx",
+  "translation_package": "none",
+  "reference_mode": "specified_paths",
+  "reference_paths": [
+    "03_初赛与研究材料/初赛技术论文.docx",
+    "03_初赛与研究材料/初赛技术论文.pdf",
+    "02_核心证据/01_最终版本身份/HALO-Core_当前唯一最终版本_HC-CV44.json",
+    "02_核心证据/01_最终版本身份/HALO-Core_当前唯一最终版本_HC-CV44.md",
+    "02_核心证据/02_统一视频四路线/report.json",
+    "02_核心证据/02_统一视频四路线/report.md",
+    "02_核心证据/03_严格张量与卷积消融/report.json",
+    "02_核心证据/03_严格张量与卷积消融/report.md",
+    "02_核心证据/04_COCO精度/README.md",
+    "02_核心证据/04_COCO精度/HC-CV44_COCO_final_report.json",
+    "02_核心证据/05_专家意见整改",
+    "02_核心证据/06_实验台账与一致性/registry.csv",
+    "02_核心证据/06_实验台账与一致性/执行日志.md",
+    "02_核心证据/06_实验台账与一致性/最终一致性审计_R3.md",
+    "02_核心证据/07_复现说明"
+  ],
+  "citation_target_count": 20,
+  "humanize_tier": "medium"
+}

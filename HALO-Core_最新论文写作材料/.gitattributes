@@ -1,0 +1,11 @@
+/.gitattributes -text
+*.md -text
+*.txt -text
+*.json -text
+*.csv -text
+*.py -text
+*.tex -text
+*.bib -text
+*.pdf binary
+*.docx binary
+*.png binary

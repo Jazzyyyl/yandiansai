@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-07-30T00:00:00+08:00",
+  "status": "FINAL_DEPLOYMENT_KEEP",
+  "canonical_final_version": {
+    "name": "HALO-Core HC-CV44",
+    "experiment_id": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3",
+    "decision": "KEEP_VIDEO_CONV2_SHAPE_FIRST",
+    "selected_variant": "HC-CV44 conv2 shape-first outlined-H10",
+    "deployment_parent": "HC-CV40-CONV7-SPARSE-PADDING-OUTLINED-FORMAL-VIDEO-R1",
+    "model_route": "HC-CV12 three-island mixed-QAT INT8 with subsequent frozen graph/runtime chain",
+    "input_size": 640,
+    "ncnn_commit": "56775de50990ab7f16627efdcf5529b49541206f"
+  },
+  "artifact_identity": {
+    "param_sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+    "bin_sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b",
+    "final_video_runner_sha256": "6f958cc808ac3a23448a7c5c94c409c2d5c623376f5a8b362ded6f47c0903dc4",
+    "cumulative_patch": "HALO-Core_专家意见整改包/submission/patches/HC-CV44-CUMULATIVE-SOURCE-R1.patch"
+  },
+  "primary_video_measurement": {
+    "scope": "full source video with weighted inference segment reported separately",
+    "scenes": 3,
+    "restarts_per_scene": 3,
+    "measured_frames_all_runs": 25794,
+    "threads": 8,
+    "affinity": "0-7",
+    "packing": 1,
+    "warmup": 5,
+    "parent_weighted_inference_mean_ms": 27.3789675583469,
+    "final_weighted_inference_mean_ms": 26.673230642785143,
+    "weighted_inference_save_ms": 0.7057369155617579,
+    "weighted_inference_speedup": 1.0264586215675622,
+    "parent_weighted_total_mean_ms": 49.5485295029852,
+    "final_weighted_total_mean_ms": 48.86442448631464,
+    "weighted_complete_speedup": 1.0140000629059318,
+    "all_gates_passed": true
+  },
+  "fixed100_measurement": {
+    "valid_restarts": 9,
+    "mean_ms": 29.132688888888893,
+    "p50_ms": 28.866677777777777,
+    "p95_ms": 31.071055555555557,
+    "restart_cv_percent": 0.30220858893709696,
+    "paired_parent_mean_save_ms": 0.8165555555555556,
+    "registered_outputs_byte_identical": true,
+    "decision": "KEEP_CONV2_SHAPE_FIRST_FIXED100"
+  },
+  "accuracy": {
+    "dataset": "COCO val2017 5000 images",
+    "direct_measurement_experiment_id": "HC-COCO-VAL2017-FOUR-R2",
+    "decision_record_experiment_id": "HC-COCO-VAL2017-FOUR-R3",
+    "fp32_parent_map50_95": 0.379838604351121,
+    "final_mixed_int8_map50_95": 0.37743136079164386,
+    "delta_map50_95": -0.0024072435594771346,
+    "fp32_parent_map50": 0.5389403184270143,
+    "final_mixed_int8_map50": 0.5350963948851537,
+    "delta_map50": -0.0038439235418605833,
+    "final_mixed_int8_map75": 0.41036572658451653,
+    "previous_final_reference_map50_95": 0.3772110654284852,
+    "delta_vs_previous_final_map50_95": 0.00022029536315865128,
+    "fullval_images": 5000,
+    "prediction_count": 879606,
+    "prediction_sha256": "803340f27b275678e97ae2248e8d6a758e0ec48847fb1c47d97f047e475cf972",
+    "r2_measurement_status": "VALID_MEASUREMENT_GATE_FAIL_ONLY_BECAUSE_SYMMETRIC_ABS_DELTA_REJECTED_AN_IMPROVEMENT",
+    "r3_decision_status": "PASS_POST_HOC_ZERO_INFERENCE_ONE_SIDED_NON_REGRESSION",
+    "new_inference_runs_in_r3": 0,
+    "user_accepted": true,
+    "decision": "KEEP_USER_ACCEPTED_DIRECT_HC_CV44_FULLVAL"
+  },
+  "supersession": {
+    "current_final": "HC-CV44 26.673231 ms weighted video inference / directly measured COCO mAP50-95 0.377431361",
+    "historical_accuracy_milestone": "31.699122 ms fixed100 detection-level / mAP50-95 0.3892509604",
+    "direct_subtraction_forbidden": true,
+    "reason": "model, precision, workload, and timing boundary differ"
+  },
+  "evidence": [
+    "HALO-Core_卷积优化证据/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3.report.json",
+    "HALO-Core_卷积优化证据/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-R1/HC-CV44-CONV2-FIXED100-R1.json",
+    "HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-DEPLOYMENT-AND-ATTRIBUTION-DECISION-R2.json",
+    "HALO-Core_HC-CV54-57完整执行结果.md",
+    "HALO-Core_COCO准确率证据/HC-COCO-VAL2017-FOUR-R2/remote_result/formal/raw_evaluator_report.json",
+    "HALO-Core_COCO准确率证据/HC-COCO-VAL2017-FOUR-R3/remote_result/HC-COCO-VAL2017-FOUR-R3/formal/report.json"
+  ],
+  "strict_tensor_ablation_evidence": {
+    "experiment_id": "HC-TENSOR-ABLATION-FOUR-R1",
+    "status": "PASS",
+    "role": "supplemental strict tensor-level speed, correctness, and contribution evidence; it does not replace the frozen video measurement or accuracy result",
+    "formal_routes": [
+      "PyTorch original YOLO11n",
+      "ONNX Runtime original YOLO11n",
+      "preliminary-final NCNN",
+      "current-final HC-CV44"
+    ],
+    "stock_ncnn_in_formal_comparison": false,
+    "input": {
+      "count": 96,
+      "shape": "3x640x640 FP32 RGB CHW",
+      "sampling": "32 uniformly stratified frames from each of three frozen final videos",
+      "tensor_sha256": "6a8aad49847089cac79ccbe835f459c5971da57adf1e76f3bb2cfe93ba28f737"
+    },
+    "raw_forward_median_restart_mean_ms": {
+      "pytorch_original": 212.490703125,
+      "onnxruntime_original": 58.231166484375,
+      "preliminary_final_ncnn": 35.64875,
+      "current_final_hc_cv44": 25.37925
+    },
+    "equal_semantic_ncnn_core": {
+      "boundary": "forward plus route-correct decode plus class-aware NMS",
+      "preliminary_final_ncnn_ms": 36.269,
+      "current_final_hc_cv44_ms": 26.252,
+      "saving_ms": 10.018,
+      "reduction_percent": 27.62,
+      "speedup": 1.382
+    },
+    "isolated_convolution_median_saving_ms": {
+      "conv1_phytium_targeted": 1.08075,
+      "conv7_sparse_padding": 0.5557,
+      "conv2_shape_first_outlined": 0.8563,
+      "additive": false
+    },
+    "correctness": {
+      "pytorch_ort_allclose_passed_inputs": "96/96",
+      "pytorch_ort_cosine": 0.9999999999998822,
+      "accepted_ncnn_registered_outputs_byte_identical": true,
+      "frozen_map50_95_at_time_of_tensor_experiment": 0.377211065,
+      "later_direct_hc_cv44_fullval_map50_95": 0.37743136079164386,
+      "lineage_note": "The earlier frozen value is retained as historical protocol state; HC-COCO-VAL2017-FOUR-R2 later directly measured the final HC-CV44 binary."
+    },
+    "canonical_metric_boundary": {
+      "tensor_raw_forward_ms": 25.37925,
+      "frozen_weighted_video_inference_ms": 26.673230642785143,
+      "replacement_for_video_metric": false
+    },
+    "evidence": "HALO-Core_张量级与消融证据/HC-TENSOR-ABLATION-FOUR-R1/formal/report.json"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R3",
+  "status": "PASS",
+  "material_passport": {
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "origin_mode": "validate",
+    "verification_status": "VERIFIED",
+    "version_label": "coco_accuracy_zero_inference_gate_repair_v3"
+  },
+  "classification": "post-hoc semantic gate repair over immutable R2 outputs; not a new accuracy run and not an independent preregistration",
+  "new_inference_runs": 0,
+  "new_coco_evaluations": 0,
+  "lineage": {
+    "r2_raw_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/formal/raw_evaluator_report.json",
+      "bytes": 9998,
+      "sha256": "1226a2e2cc6a4a6a713c46fc5b3c76904da6c38fa4fe55ef093d3e896c6e40cf"
+    },
+    "r2_same_raw_comparison": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/smoke/HC-COCO-VAL2017-FOUR-R2_same_raw_comparison.json",
+      "bytes": 918,
+      "sha256": "1f5c9f30889299554c52669aa1710856da3cdcc2fe24b5ea25d8796b8036e8da"
+    },
+    "r2_failure_report": {
+      "path": "/home/thtf/phytium_vision_turbo/scripts/experiments/HC-COCO-VAL2017-FOUR-R2/formal_gate_failure_report.json",
+      "bytes": 1368,
+      "sha256": "84b7a6717e55b503b3a6748be1e1716466a5f05a61e26d40fa424d544042a06c"
+    },
+    "r2_protocol": {
+      "path": "/home/thtf/phytium_vision_turbo/scripts/experiments/HC-COCO-VAL2017-FOUR-R2/protocol.preregistered.json",
+      "bytes": 6773,
+      "sha256": "95fc5b27139313b6440ab0da35ef1ca2583a1aac62a0e20a615287493fb68d11"
+    },
+    "r3_protocol": {
+      "path": "/home/thtf/phytium_vision_turbo/scripts/experiments/HC-COCO-VAL2017-FOUR-R3/protocol.posthoc_zero_inference.json",
+      "bytes": 4108,
+      "sha256": "50f29be49c61439ec32f6f6f6e4ff55fc565f8ad57f5d468a62dace12d314854"
+    }
+  },
+  "repair_rationale": {
+    "r2_failed_gate": "abs(current mAP50-95 - previous-final mAP50-95) <= 0.0002",
+    "why_semantically_wrong_for_acceptance": "a symmetric gate rejects improvements; R2 was +0.000220295 rather than a regression",
+    "r3_primary_gate": "current mAP50-95 - previous-final mAP50-95 >= -0.0002",
+    "independent_accuracy_guard": "current mixed-precision mAP50-95 - FP32 parent mAP50-95 >= -0.003",
+    "reproducibility_absolute_difference_retained_as_descriptive": 0.00022029536315865128
+  },
+  "data_and_execution": {
+    "dataset": "COCO val2017",
+    "images": 5000,
+    "predictions": 879606,
+    "prediction_artifact": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/formal/HC-COCO-VAL2017-FOUR-R2_predictions.json",
+      "bytes": 96878755,
+      "sha256": "803340f27b275678e97ae2248e8d6a758e0ec48847fb1c47d97f047e475cf972"
+    },
+    "image_ids_sha256": "650f780b44aa5a9b65c66ecb0a7ea5345919bb427ea4e6ef8dd42bd3083351b8",
+    "current_final_runtime": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/build/halo_hc_cv44_coco_predict",
+      "bytes": 4227040,
+      "sha256": "178cd9580d5ac6ff5845d86c5bd8017d270373aa3f9a8f7f3404ffc332847091"
+    },
+    "model": {
+      "param": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param",
+        "bytes": 18153,
+        "sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384"
+      },
+      "bin": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.bin",
+        "bytes": 9639920,
+        "sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+      }
+    }
+  },
+  "current_final_metrics": {
+    "map50_95": 0.37743136079164386,
+    "map50": 0.5350963948851537,
+    "map75": 0.41036572658451653,
+    "map_small": 0.20541014606825608,
+    "map_medium": 0.4131766409706924,
+    "map_large": 0.550938481291747,
+    "ar100": 0.5855509320367465,
+    "coco_stats": [
+      0.37743136079164386,
+      0.5350963948851537,
+      0.41036572658451653,
+      0.20541014606825608,
+      0.4131766409706924,
+      0.550938481291747,
+      0.31883132667891295,
+      0.5291925048932732,
+      0.5855509320367465,
+      0.3754387142401706,
+      0.6490840354874873,
+      0.7700593750292782
+    ]
+  },
+  "comparisons": {
+    "previous_final": {
+      "reference_map50_95": 0.3772110654284852,
+      "current_map50_95": 0.37743136079164386,
+      "delta_map50_95": 0.00022029536315865128,
+      "allowed_drop": 0.0002,
+      "passed": true
+    },
+    "fp32_parent": {
+      "reference_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-FP32-FULLVAL-R1.json",
+        "bytes": 5536,
+        "sha256": "4a0ad24396d16f5e88ceabe2ae64894c8e68ef519a30db3f114821f96a71ab7e"
+      },
+      "reference_map50_95": 0.379838604351121,
+      "current_map50_95": 0.37743136079164386,
+      "delta_map50_95": -0.0024072435594771346,
+      "allowed_drop": 0.003,
+      "passed": true
+    }
+  },
+  "same_raw_decoder_validation": {
+    "schema_version": 1,
+    "experiment_id": "HC-COCO-VAL2017-FOUR-R1",
+    "scope": "first 20 frozen COCO val2017 images",
+    "status": "PASS",
+    "candidate": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/smoke/HC-COCO-VAL2017-FOUR-R2_smoke20_cpp_predictions.json",
+      "sha256": "4520d93d3528fe4325063cb0a0978d230b1a3b4714f9b3ad3a273a82ebd2486d",
+      "predictions": 3489
+    },
+    "reference": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/smoke/HC-COCO-VAL2017-FOUR-R2_smoke20_python_same_raw_predictions.json",
+      "sha256": "4c26c6535f383b779fe6ef4becb1aa0a1340a24c8a7fe3923b6602be0be9298a",
+      "predictions": 3489
+    },
+    "compared_predictions": 3489,
+    "count_mismatches": [],
+    "max_score_abs": 4.974670675395032e-10,
+    "max_bbox_abs": 9.200585941471218e-05,
+    "score_atol": 1e-05,
+    "bbox_atol": 0.001,
+    "finite": true
+  },
+  "four_route_accuracy": [
+    {
+      "route": "PyTorch 原始 YOLO11n",
+      "map50_95": 0.39174198577055164,
+      "map50": 0.5481436397116815,
+      "map75": 0.42733139386242974,
+      "source_kind": "reused deterministic full-COCO artifact",
+      "source_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/json/val_coco_val2017_full_yolo11n_pt.json",
+        "bytes": 3000,
+        "sha256": "e9d10a3031885d12b827ada0b78ba1be9ee0128e0fbf41b96eb0b47c718f1d26"
+      }
+    },
+    {
+      "route": "ONNX Runtime 原始 YOLO11n",
+      "map50_95": 0.390590928616613,
+      "map50": 0.5471387406820905,
+      "map75": 0.42597944628062434,
+      "source_kind": "reused deterministic full-COCO artifact",
+      "source_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/json/val_coco_val2017_full_yolo11n_ort_fp32.json",
+        "bytes": 3007,
+        "sha256": "2fae777a7c9b563e119eff34cc835273bc6312dc9b2738de51de338d9a2fe463"
+      }
+    },
+    {
+      "route": "初赛最终 NCNN",
+      "map50_95": 0.39031526150323054,
+      "map50": 0.5464274369281921,
+      "map75": 0.4262353321256647,
+      "source_kind": "reused deterministic full-COCO artifact",
+      "source_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/json/val_coco_val2017_full_yolo11n_ncnn_fp32.json",
+        "bytes": 3011,
+        "sha256": "3368870227bc67b9c6c9e1e4634f1603e749f425b323210bcd509f0a38819798"
+      }
+    },
+    {
+      "route": "当前最终 HC-CV44",
+      "map50_95": 0.37743136079164386,
+      "map50": 0.5350963948851537,
+      "map75": 0.41036572658451653,
+      "source_kind": "new direct HC-CV44 final-runtime full-COCO run",
+      "source_report": null
+    }
+  ],
+  "gates": {
+    "r2_exactly_5000_images": true,
+    "r2_image_ids_sha256_exact": true,
+    "r2_all_predictions_finite": true,
+    "r2_map50_95_min": true,
+    "same_raw_independent_decoder_smoke": true,
+    "one_sided_non_regression_vs_previous_final": true,
+    "accepted_drop_vs_fp32_within_0_003": true,
+    "exactly_four_routes_no_stock": true,
+    "zero_new_inference_and_zero_new_cocoeval": true
+  },
+  "boundary_notes": [
+    "The direct HC-CV44 accuracy value is measured by R2; R3 only repairs gate semantics.",
+    "The first three routes are unchanged deterministic full-COCO artifacts; HC-CV44 was directly rerun.",
+    "Cross-model mAP differences include HALO graph and mixed-precision changes and are not convolution-kernel attribution.",
+    "Accuracy-run timing is diagnostic and does not replace strict tensor/video speed evidence."
+  ]
+}
