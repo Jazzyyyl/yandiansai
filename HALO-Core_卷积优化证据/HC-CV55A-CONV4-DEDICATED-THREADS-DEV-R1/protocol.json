@@ -1,0 +1,15 @@
+{
+  "experiment_id": "HC-CV55A-CONV4-DEDICATED-THREADS-DEV-R1",
+  "parent": "HC54 single-team source",
+  "only_change": "conv4 single-team worksharing thread count in {4,6,8}; logical tasks remain 8 and all workspace extents remain nT=8 sized",
+  "routes": ["HC44 parent", "C3 two-team", "single-team-8", "single-team-6", "single-team-4"],
+  "environment": {"cpus": "0-7", "network_threads": 8, "OMP_WAIT_POLICY": "unset", "GOMP_SPINCOUNT": "unset"},
+  "candidate_gate": {
+    "parent_mean_median_and_trimmed_gain_ms_min": 0.30,
+    "parent_mean_wins_min": 4,
+    "p95_signal_vs_single_team_8_ms_min_exclusive": 0.0,
+    "p95_wins_vs_single_team_8_min": 3,
+    "route_cv_percent_max": 1.5
+  },
+  "promotion": "one selected 4/6-thread route advances to Slovenska first-600-frame three-pair gate"
+}

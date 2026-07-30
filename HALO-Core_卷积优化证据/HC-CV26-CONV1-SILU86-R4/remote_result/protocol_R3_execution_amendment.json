@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV26-CONV1-SILU86-R3",
+  "registered_at": "2026-07-29T12:50:00+08:00",
+  "status": "REGISTERED_UNEXECUTED",
+  "verification_status": "UNVERIFIED",
+  "execution_attempt": 3,
+  "scientific_protocol_parent": {
+    "experiment_id": "HC-CV26-CONV1-SILU86-R1",
+    "path": "HALO-Core_卷积优化证据/HC-CV26-CONV1-SILU86-PLAN-R1/protocol.json",
+    "sha256": "4ab48c172529f7a37bb20713c98e96da4508366d3f3437783a94ae8203e857e7"
+  },
+  "prior_attempts": [
+    {
+      "experiment_id": "HC-CV26-CONV1-SILU86-R1",
+      "result": "HARNESS_FAILURE_BEFORE_PERFORMANCE_DATA",
+      "reason": "Graph output directory was pre-created by the wrapper."
+    },
+    {
+      "experiment_id": "HC-CV26-CONV1-SILU86-R2",
+      "result": "ANALYZER_POLICY_ERROR_BEFORE_FIXED100_DATA",
+      "correctness": "PASS",
+      "profile_block_regression_ms": 0.025033333333333463,
+      "preregistered_profile_gate_ms_max": 0.1,
+      "reason": "The analyzer incorrectly treated any vector stack access as a hard profile failure. The preregistration requires spill evidence to be recorded; its Stage-D early-stop gate is only fused block regression greater than 0.10 ms."
+    }
+  ],
+  "change_from_attempt_2": "Keep recording vector stack accesses, but do not convert their presence into an unregistered hard gate. The preregistered block-regression, correctness, fixed100, stability, and deployment gates remain authoritative.",
+  "scientific_protocol_inheritance": {
+    "candidate_source_unchanged": true,
+    "parent_unchanged": true,
+    "model_weights_unchanged": true,
+    "fixed100_inputs_unchanged": true,
+    "correctness_gates_unchanged": true,
+    "profile_block_regression_gate_unchanged": true,
+    "Latin_orders_unchanged": true,
+    "keep_thresholds_unchanged": true,
+    "video_gate_unchanged": true
+  },
+  "candidate": {
+    "convolution_3x3_pack1to8_fp16s_h_sha256": "4a618abc700aed1a2542a1eddce06eee4e36abb344cba4586b0711f563223a4a",
+    "convolution_arm_asimdhp_cpp_sha256": "eda1479707c7b6d490ea71e90b92cdab712e74cae194fd11cac54c05113a7511",
+    "make_graphs_sha256": "689e8d60c220368156ed1592eff2b82722279b66dfacbb0741e71ad8e204f7c6"
+  },
+  "fixed100_keep_gates": {
+    "c0_minus_f1_paired_median_ms_min": 0.3,
+    "c0_minus_f1_trimmed_mean_ms_min": 0.3,
+    "f1_pair_wins_min": 8,
+    "pair_count": 9,
+    "c0_restart_cv_percent_max": 1.5,
+    "f1_restart_cv_percent_max": 1.5,
+    "paired_median_p95_save_ms_min": 0.0,
+    "c0_vs_p_median_regression_ms_max": 0.1,
+    "p_minus_f1_paired_median_ms_min": 0.2,
+    "p_minus_f1_trimmed_mean_ms_min": 0.2
+  },
+  "planned_paths": {
+    "remote_source": "/home/thtf/opt/halo_conv_20260729/HC-CV26-conv1-silu86-r3",
+    "remote_script": "/home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV26/HC-CV26-CONV1-SILU86-R3.sh",
+    "remote_output": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R3",
+    "local_evidence": "HALO-Core_卷积优化证据/HC-CV26-CONV1-SILU86-R3"
+  }
+}

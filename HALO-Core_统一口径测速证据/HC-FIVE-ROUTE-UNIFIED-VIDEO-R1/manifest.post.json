@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-30T03:41:46+0800",
+  "machine": "aarch64",
+  "compiler": "c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0",
+  "artifacts": [
+    {
+      "path": "/home/thtf/phytium_vision_turbo/scripts/experiments/HC-FIVE-ROUTE-UNIFIED-VIDEO-R1/python_video_route.py",
+      "bytes": 22165,
+      "sha256": "5452e64304031be45e44bd1f0c730a58d19d7b9ea68bb5d8e1846eaec30c0758",
+      "post_sha256": "5452e64304031be45e44bd1f0c730a58d19d7b9ea68bb5d8e1846eaec30c0758",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/scripts/experiments/HC-FIVE-ROUTE-UNIFIED-VIDEO-R1/summarize_five_route.py",
+      "bytes": 18107,
+      "sha256": "647beb40be8612836cc620376eae0d05be24319a70db93f0358097373d32b24e",
+      "post_sha256": "647beb40be8612836cc620376eae0d05be24319a70db93f0358097373d32b24e",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/scripts/experiments/HC-FIVE-ROUTE-UNIFIED-VIDEO-R1/protocol.preregistered.json",
+      "bytes": 7983,
+      "sha256": "c4d226549b46dc7e07843bc9637625c86fe81c2cf034d5774d663e6d814660d7",
+      "post_sha256": "c4d226549b46dc7e07843bc9637625c86fe81c2cf034d5774d663e6d814660d7",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_yolov8n/.venv/bin/python",
+      "bytes": 5238816,
+      "sha256": "6b2c480ac7b0ead0a2bd1b46bc94cf7a12941320aac561e0e7bf6698fdd84ecd",
+      "post_sha256": "6b2c480ac7b0ead0a2bd1b46bc94cf7a12941320aac561e0e7bf6698fdd84ecd",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/models/raw/yolo11n.pt",
+      "bytes": 5613764,
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "post_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/models/onnx/yolo11n_640.onnx",
+      "bytes": 10701164,
+      "sha256": "7b0b2f3a6f2357dd9c623d0027d9bd3f3af4b1613f8c9ee25567a2dd4f8f2be2",
+      "post_sha256": "7b0b2f3a6f2357dd9c623d0027d9bd3f3af4b1613f8c9ee25567a2dd4f8f2be2",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+      "bytes": 22716,
+      "sha256": "226e237180f495dfc2faaa75cfd5d3fb22732b3a9647537967780527b59e5252",
+      "post_sha256": "226e237180f495dfc2faaa75cfd5d3fb22732b3a9647537967780527b59e5252",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+      "bytes": 10566144,
+      "sha256": "78a65d1b67d0197dd1b94f79527a96a6fe7e8f8768fa03725a2f93eae6f8bb4a",
+      "post_sha256": "78a65d1b67d0197dd1b94f79527a96a6fe7e8f8768fa03725a2f93eae6f8bb4a",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param",
+      "bytes": 18153,
+      "sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+      "post_sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.bin",
+      "bytes": 9639920,
+      "sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b",
+      "post_sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/build/expert_review_ncnn_stock/ncnn_video_e2e",
+      "bytes": 4269688,
+      "sha256": "bbcb9bd1199c41fbd5e0253103aa5964ecd4e684cb78330128856acec73ce015",
+      "post_sha256": "bbcb9bd1199c41fbd5e0253103aa5964ecd4e684cb78330128856acec73ce015",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/build/ncnn_runner/ncnn_video_e2e",
+      "bytes": 4505752,
+      "sha256": "bd830ddfdbe4a706a1aa37f5cf026f2e2cb08da58fbe92352a9ff4b7c1a4f42c",
+      "post_sha256": "bd830ddfdbe4a706a1aa37f5cf026f2e2cb08da58fbe92352a9ff4b7c1a4f42c",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R1/bin/halo_video_e2e_final",
+      "bytes": 4347824,
+      "sha256": "6f958cc808ac3a23448a7c5c94c409c2d5c623376f5a8b362ded6f47c0903dc4",
+      "post_sha256": "6f958cc808ac3a23448a7c5c94c409c2d5c623376f5a8b362ded6f47c0903dc4",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/opt/ncnn_20240410_stock_review/build-cpu/src/libncnn.a",
+      "bytes": 6611638,
+      "sha256": "1815b1b736ff05f1105b03f21b700f8341f7f81b2852cb7f6bee832273b60067",
+      "post_sha256": "1815b1b736ff05f1105b03f21b700f8341f7f81b2852cb7f6bee832273b60067",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/opt/ncnn_20240410/build-cpu/src/libncnn.a",
+      "bytes": 6638526,
+      "sha256": "ea71851df672a20739188872ef53370f417dca001115fe1fd18f02a95a3ce4f6",
+      "post_sha256": "ea71851df672a20739188872ef53370f417dca001115fe1fd18f02a95a3ce4f6",
+      "unchanged_during_experiment": true
+    },
+    {
+      "path": "/home/thtf/opt/halo_conv_20260729/HC-CV44-conv2-shape-first-r1/build-release-hc-cv44-dev-r1/src/libncnn.a",
+      "bytes": 6676152,
+      "sha256": "0907913c5171b123b7dbf102a6aae609bcac6563768a17a6a65d38ecb20e621e",
+      "post_sha256": "0907913c5171b123b7dbf102a6aae609bcac6563768a17a6a65d38ecb20e621e",
+      "unchanged_during_experiment": true
+    }
+  ],
+  "post_timestamp": "2026-07-30T05:23:03+0800",
+  "all_unchanged": true
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T00:44:16+08:00",
+  "experiment_id": "HC-CV15-DEPLOYMENT-AND-ATTRIBUTION-DECISION-R2",
+  "artifact_type": "derived_decision_without_additional_measurement",
+  "route": {
+    "runtime": "HC-CV01+HC-CV03+HC-CV04",
+    "excluded_runtime_candidate": "HC-CV05_K2",
+    "model": "HC-CV12_three_island_mixed_QAT_INT8"
+  },
+  "decisions": {
+    "deployment": "KEEP",
+    "formal_leave_one_out_attribution": "DROP",
+    "overall_label": "KEEP_DEPLOYMENT_WITH_ATTRIBUTION_CAUTION"
+  },
+  "decision_basis": {
+    "deployment": "The immutable R1 baseline-to-final primary gates, independent R1 integrity audit, and independent full-COCO accuracy gate all passed.",
+    "formal_leave_one_out_attribution": "The immutable R1 report and the preregistered R2 recovery both showed a bimodal hanoi no-exp route. R2 removal-route inference CV was 23.570245%, above the fixed 2% gate. The exact HC-CV01 mean contribution is therefore not stable enough for a formal additive claim.",
+    "no_additional_retry": true
+  },
+  "primary_deployment_result": {
+    "scope": "three complete public videos, baseline and final routes, three paired restarts per scene",
+    "video_runs_in_r1_all_routes": 45,
+    "measured_frames_in_r1_all_routes": 64485,
+    "baseline_weighted_inference_mean_ms": 32.671073622,
+    "final_weighted_inference_mean_ms": 29.857731682,
+    "inference_save_ms": 2.813341940,
+    "inference_speedup": 1.094224905,
+    "baseline_weighted_total_mean_ms": 54.786044871,
+    "final_weighted_total_mean_ms": 51.997185051,
+    "complete_pipeline_speedup": 1.053634823,
+    "baseline_weighted_total_p95_ms": 67.307396984,
+    "final_weighted_total_p95_ms": 64.450638823,
+    "p95_speedup": 1.044324745,
+    "minimum_scene_complete_pipeline_speedup": 1.044627964,
+    "paired_inference_wins": "3/3 in every scene",
+    "frame_integrity": "all source and output frames complete"
+  },
+  "accuracy_result": {
+    "dataset": "COCO val2017, 5000 images",
+    "fp32_map50_95": 0.379838604,
+    "mixed_int8_map50_95": 0.377211065,
+    "delta_map50_95": -0.002627539,
+    "fp32_map50": 0.538940318,
+    "mixed_int8_map50": 0.535468176,
+    "delta_map50": -0.003472143,
+    "decision": "KEEP"
+  },
+  "formal_attribution_result": {
+    "measurement_counts": {
+      "r1_video_runs": 45,
+      "r2_video_runs": 20,
+      "total_video_runs": 65,
+      "r1_frames": 64485,
+      "r2_frames": 29460,
+      "total_frames": 93945
+    },
+    "passed_scene_optimization_cells": 8,
+    "total_scene_optimization_cells": 9,
+    "stable_weighted_inference_contribution_ms": {
+      "HC-CV03_04_conv": 0.410782000,
+      "HC-CV12_QAT_INT8": 0.425083027
+    },
+    "unstable_HC_CV01_exp": {
+      "directional_result": "positive in all 8 hanoi pairs and all 6 pairs from the other two scenes",
+      "hanoi_r1_paired_saves_ms": [25.1542, 0.9312, 1.3162],
+      "hanoi_r2_paired_saves_ms": [0.7084, 0.8775, 20.4749, 0.6284, 0.7679],
+      "hanoi_all_eight_pair_median_save_ms": 0.904350000,
+      "hanoi_trimmed_six_ordinary_pair_mean_save_ms": 0.871600000,
+      "hanoi_r2_final_inference_cv_percent": 0.355208468,
+      "hanoi_r2_removed_inference_cv_percent": 23.570245078,
+      "hanoi_r2_final_total_cv_percent": 0.277904198,
+      "hanoi_r2_removed_total_cv_percent": 21.274313690,
+      "north_r1_mean_contribution_ms": 0.602400000,
+      "slovenska_r1_mean_contribution_ms": 0.751733333,
+      "descriptive_frame_weighted_scene_median_contribution_ms": 0.699685124,
+      "formal_mean_contribution_claim_allowed": false
+    },
+    "descriptive_only_decomposition": {
+      "HC_CV01_exp_robust_estimate_ms": 0.699685124,
+      "HC_CV03_04_conv_formal_ms": 0.410782000,
+      "HC_CV12_QAT_INT8_formal_ms": 0.425083027,
+      "sum_ms": 1.535550152,
+      "residual_and_interaction_vs_primary_route_save_ms": 1.277791788,
+      "warning": "The robust HC-CV01 estimate and the formal means come from different restart matrices. This decomposition is descriptive, not an additive causal identity."
+    }
+  },
+  "claim_policy": {
+    "allowed": [
+      "The complete HALO-Core route reduced weighted inference mean from 32.671074 ms to 29.857732 ms under the unified complete-video protocol.",
+      "The complete pipeline improved by 1.053635x and weighted p95 improved by 1.044325x.",
+      "HC-CV03/04 and HC-CV12 had stable positive leave-one-out contributions of 0.410782 ms and 0.425083 ms under the composite matrix.",
+      "HC-CV01 was directionally positive, but its exact mean contribution was unstable because the removed route was bimodal."
+    ],
+    "prohibited": [
+      "Do not report the R1 HC-CV01 weighted mean of 3.076471 ms as a stable contribution.",
+      "Do not report the R2 composite HC-CV01 weighted mean of 1.812663 ms as a stable contribution.",
+      "Do not claim that all formal leave-one-out gates passed.",
+      "Do not use different-precision full-COCO wall time as the speed attribution result."
+    ]
+  },
+  "evidence": {
+    "r1_report": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-FORMAL-VIDEO-R1/report.json",
+      "sha256": "a49b48f2ba31da5f5cdbb2b24c20b53d27cb6a7d53b9957e229622ad46beb95c"
+    },
+    "r1_integrity_audit": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-POST-AUDIT-R1.json",
+      "sha256": "da81dd33ed35020c526837ba3a135572c5e99a99c2808a3afbb3875b43f9a095"
+    },
+    "r2_recovery_report": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2.json",
+      "sha256": "d18620c03fa9bcd4bfe3a62f28eaf0484ab0110f4f78391c329c4be7fead9a78"
+    },
+    "r2_composite_gate": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-FORMAL-COMPOSITE-GATE-R2.json",
+      "sha256": "286052cf9f5c8371094239f9b6cbb97ac5bde1a8e88bb5cdc0843a9bb7c8bdd2"
+    },
+    "r2_independent_audit": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-POST-AUDIT-R2.json",
+      "sha256": "5d45a654dc8f3a22545d3dd080836ae89f18312307fe1bb8e438f385c1a2ff54"
+    },
+    "accuracy_gate": {
+      "path": "results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-COMPOSITE-GATE-R2.json",
+      "sha256": "82f7f2c743dab4ebf717e4e1dd18655fa017f5c0962717046f789f62191755de"
+    }
+  }
+}

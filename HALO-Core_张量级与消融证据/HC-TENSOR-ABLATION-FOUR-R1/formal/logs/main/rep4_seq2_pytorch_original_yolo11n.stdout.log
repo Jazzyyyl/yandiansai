@@ -1,0 +1,2 @@
+YOLO11n summary (fused): 238 layers, 2,616,248 parameters, 0 gradients, 6.5 GFLOPs
+{"cv_percent": 6.611511193047392, "mean_ms": 212.4578038020833, "p95_ms": 226.327978, "route": "pytorch_original_yolo11n"}

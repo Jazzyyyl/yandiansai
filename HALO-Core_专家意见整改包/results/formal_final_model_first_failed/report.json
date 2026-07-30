@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-FINAL-MODEL-MATRIX",
+  "decision": "FAIL_FINAL_MODEL_MATRIX",
+  "valid_attempts": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "arms": {
+    "ncnn_original_total": {
+      "valid_restarts": 5,
+      "restart_mean_ms": 40.53134,
+      "restart_median_ms": 40.4612,
+      "restart_min_ms": 40.2555,
+      "restart_max_ms": 40.8688,
+      "restart_std_ms": 0.20707788486460935,
+      "restart_cv_percent": 0.5109080648816677,
+      "mean_of_p50_ms": 40.1206,
+      "mean_of_p95_ms": 42.87944
+    },
+    "final_stock_total": {
+      "valid_restarts": 5,
+      "restart_mean_ms": 36.633199000000005,
+      "restart_median_ms": 36.642236,
+      "restart_min_ms": 36.57362,
+      "restart_max_ms": 36.690413,
+      "restart_std_ms": 0.045910443757385025,
+      "restart_cv_percent": 0.125324691838638,
+      "mean_of_p50_ms": 36.3726968,
+      "mean_of_p95_ms": 38.4040236
+    },
+    "final_flags00_total": {
+      "valid_restarts": 5,
+      "restart_mean_ms": 34.7231676,
+      "restart_median_ms": 33.012457,
+      "restart_min_ms": 32.817863,
+      "restart_max_ms": 41.832889,
+      "restart_std_ms": 3.5557971805014756,
+      "restart_cv_percent": 10.240417065237665,
+      "mean_of_p50_ms": 34.375979,
+      "mean_of_p95_ms": 37.1086308
+    },
+    "final_flags10_total": {
+      "valid_restarts": 5,
+      "restart_mean_ms": 32.7508938,
+      "restart_median_ms": 32.643841,
+      "restart_min_ms": 32.472467,
+      "restart_max_ms": 33.350311,
+      "restart_std_ms": 0.32150521605933385,
+      "restart_cv_percent": 0.9816685249039947,
+      "mean_of_p50_ms": 32.3836044,
+      "mean_of_p95_ms": 34.8507348
+    },
+    "final_flags11_total": {
+      "valid_restarts": 5,
+      "restart_mean_ms": 31.833422000000002,
+      "restart_median_ms": 31.862706,
+      "restart_min_ms": 31.643203,
+      "restart_max_ms": 31.985904,
+      "restart_std_ms": 0.11111365767177361,
+      "restart_cv_percent": 0.3490471670679125,
+      "mean_of_p50_ms": 31.605329,
+      "mean_of_p95_ms": 33.53096
+    }
+  },
+  "comparisons": {
+    "model_architecture_and_tail_composite": {
+      "control_ms": 40.53134,
+      "candidate_ms": 36.633199000000005,
+      "saving_ms": 3.8981409999999954,
+      "speedup": 1.1064100626319857,
+      "reduction_percent": 9.617597148280801
+    },
+    "cumulative_runtime_same_final_model": {
+      "control_ms": 36.633199000000005,
+      "candidate_ms": 34.7231676,
+      "saving_ms": 1.9100314000000083,
+      "speedup": 1.0550074066399406,
+      "reduction_percent": 5.213935588863009
+    },
+    "hc39_isolated_same_final_model": {
+      "control_ms": 34.7231676,
+      "candidate_ms": 32.7508938,
+      "saving_ms": 1.9722737999999964,
+      "speedup": 1.0602204572505436,
+      "reduction_percent": 5.679993895487797
+    },
+    "hc44_isolated_on_hc39_parent": {
+      "control_ms": 32.7508938,
+      "candidate_ms": 31.833422000000002,
+      "saving_ms": 0.9174717999999977,
+      "speedup": 1.028821023388563,
+      "reduction_percent": 2.8013641569684355
+    },
+    "total_self_runtime_same_final_model": {
+      "control_ms": 36.633199000000005,
+      "candidate_ms": 31.833422000000002,
+      "saving_ms": 4.799777000000002,
+      "speedup": 1.1507779151107287,
+      "reduction_percent": 13.102260056513224
+    },
+    "original_to_final_composite_endpoint": {
+      "control_ms": 40.53134,
+      "candidate_ms": 31.833422000000002,
+      "saving_ms": 8.697917999999998,
+      "speedup": 1.2732322651331671,
+      "reduction_percent": 21.459734615238474
+    }
+  },
+  "accuracy": {
+    "default_map50_95": 0.38925096039651835,
+    "strict_fp32_map50_95": 0.38960724873740676,
+    "delta_default_vs_strict": -0.000356288340888411,
+    "report": "/home/thtf/phytium_vision_turbo/results/expert_review/HC-REVIEW-R1/final_default_accuracy/HC-REVIEW-R1-FINAL-DEFAULT-ACC.json"
+  },
+  "fixed100_output_stream_sha256": {
+    "stock": "77be09ce692f2f0cf61b691c746b65645a9b7b654ca573c369cee6e19f90f99d",
+    "flags00": "77be09ce692f2f0cf61b691c746b65645a9b7b654ca573c369cee6e19f90f99d",
+    "flags10": "77be09ce692f2f0cf61b691c746b65645a9b7b654ca573c369cee6e19f90f99d",
+    "flags11": "77be09ce692f2f0cf61b691c746b65645a9b7b654ca573c369cee6e19f90f99d"
+  },
+  "gates": {
+    "five_valid_restarts": true,
+    "restart_cv_le_2_percent": false,
+    "default_precision_accuracy_pass": true,
+    "fixed100_all_runtime_routes_byte_exact": true,
+    "strict_horizontal_matrix_pass": true
+  },
+  "claim_boundary": {
+    "framework": "Only the strict original-graph PyTorch/ORT/stock-NCNN matrix.",
+    "model_composite": "Original NCNN total to final HALO HC-D4 total on stock NCNN; same detection-level boundary, different architecture/weights/tail.",
+    "self_runtime": "Only final_stock_total->final_flags00_total->final_flags10_total->final_flags11_total adjacent same-model deltas.",
+    "packing": "No contribution claimed; A4 numeric equivalence gate failed."
+  }
+}

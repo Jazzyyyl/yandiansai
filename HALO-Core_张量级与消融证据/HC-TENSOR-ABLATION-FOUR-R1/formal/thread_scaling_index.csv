@@ -1,0 +1,13 @@
+restart,sequence,threads,omp_threads,mean_ms,p50_ms,p95_ms,json_path
+1,1,1,1,87.3797,87.3674,87.5508,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep1_seq1_threads1.json
+1,2,2,2,50.343,50.3771,50.6969,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep1_seq2_threads2.json
+1,3,4,4,33.9226,33.8841,34.295,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep1_seq3_threads4.json
+1,4,8,8,29.1368,28.9075,30.5496,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep1_seq4_threads8.json
+2,1,2,2,49.9779,49.9501,50.4133,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep2_seq1_threads2.json
+2,2,4,4,33.8547,33.8609,34.2364,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep2_seq2_threads4.json
+2,3,8,8,29.4268,29.1606,31.6873,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep2_seq3_threads8.json
+2,4,1,1,87.3133,87.3128,87.4856,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep2_seq4_threads1.json
+3,1,4,4,33.8174,33.8728,34.3671,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep3_seq1_threads4.json
+3,2,8,8,29.346,29.135,31.0768,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep3_seq2_threads8.json
+3,3,1,1,87.2877,87.2838,87.4377,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep3_seq3_threads1.json
+3,4,2,2,50.2697,50.2238,50.8064,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/threads/rep3_seq4_threads2.json

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV52-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-FORMAL-R1",
+  "status": "PRE_REGISTERED_BEFORE_FORMAL_TIMING",
+  "parent_id": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3",
+  "screen_parent": "HC-CV51-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-DEV-R2 / SELECT_ALLOC_PRESERVED_MICROPACK12_FOR_FORMAL",
+  "implementation": "frozen HC-CV51 binary and source; no rebuild or source change after development timing",
+  "routes": {
+    "parent": "frozen HC-CV44 binary",
+    "c0": "frozen HC-CV51 binary with stock F63 tile heuristic and all HC-CV50/51 flags absent",
+    "candidate": "same HC-CV51 binary with TILE_N=92, MICRO_PACK=1, ALLOC_PRESERVE=1"
+  },
+  "candidate_invariants": {
+    "tile_n": 92,
+    "n_axis_tasks": 8,
+    "micro_pack_n": 12,
+    "scratch_allocation_per_worker_bytes": 188416,
+    "active_scratch_per_worker_bytes": 24576,
+    "gemm_and_output_transform_unchanged": true
+  },
+  "measurement": {
+    "valid_triplets": 9,
+    "maximum_attempts": 18,
+    "fixed_inputs_per_route": 100,
+    "warmup": 10,
+    "threads": 8,
+    "affinity": "CPU0-7",
+    "omp_proc_bind": false,
+    "orders": [
+      "parent-c0-candidate",
+      "candidate-c0-parent",
+      "c0-parent-candidate",
+      "candidate-parent-c0",
+      "parent-candidate-c0",
+      "c0-candidate-parent"
+    ]
+  },
+  "whole_triplet_invalid_if": [
+    "temperature drift exceeds 5 C",
+    "mean/p50 exceeds 1.10 on any route",
+    "p50 or p95 exceeds 60 ms",
+    "CPU admission busy exceeds 20 percent after all retries"
+  ],
+  "correctness": {
+    "inherited": "HC-CV51 seven fills and fixed100 outputs 11,12,out0 byte-identical; HC-CV51 R2 hash audit",
+    "fresh_formal": "rerun parent/c0/candidate stream hashes on outputs 11,12,out0 over fixed100",
+    "gate": "all byte-identical"
+  },
+  "gates": {
+    "screen_selected_alloc_preserved_micropack12": true,
+    "correctness_trace_source_audit": true,
+    "valid_restarts": 9,
+    "absolute_parent_to_c0_median_delta_ms_lte": 0.15,
+    "parent_to_candidate_median_mean_saving_ms_gte": 0.15,
+    "parent_to_candidate_20pct_trimmed_saving_ms_gte": 0.15,
+    "parent_to_candidate_wins_gte": "8/9",
+    "parent_to_candidate_median_p95_saving_ms_gte": 0.0,
+    "c0_to_candidate_median_mean_saving_ms_gte": 0.15,
+    "c0_to_candidate_20pct_trimmed_saving_ms_gte": 0.15,
+    "c0_to_candidate_wins_gte": "8/9",
+    "c0_to_candidate_median_p95_saving_ms_gte": 0.0,
+    "all_route_restart_cv_percent_lte": 1.5
+  },
+  "decision_if_all_pass": "KEEP_CONV4_W63_MICROPACK12_ALLOC_FIXED100",
+  "decision_otherwise": "DROP_CONV4_W63_MICROPACK12_ALLOC_FIXED100",
+  "next_if_keep": "complete the unchanged three-scene 25,794-frame video gate",
+  "claim_boundary": "Formal fixed100 only; no deployment contribution until the real-video gate passes."
+}

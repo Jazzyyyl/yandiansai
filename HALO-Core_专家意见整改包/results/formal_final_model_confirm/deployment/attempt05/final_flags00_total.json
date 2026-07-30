@@ -1,0 +1,16 @@
+{
+  "kind": "halo",
+  "input_samples": 100,
+  "runs": 1,
+  "mean_ms": 32.78887,
+  "p50_ms": 32.493266,
+  "p95_ms": 34.646746,
+  "min_ms": 31.635246,
+  "max_ms": 37.012206,
+  "validation": [
+    {
+      "all_finite": true
+    }
+  ],
+  "raw_report": "/home/thtf/phytium_vision_turbo/results/expert_review/HC-REVIEW-R1/formal_final_model_confirm/deployment/attempt05/final_flags00_total.raw.json"
+}

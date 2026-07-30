@@ -1,0 +1,459 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "HALO-Core 当前推理耗时与瓶颈诊断",
+    "description": "统一正式口径下的端到端阶段占比、优化贡献、内部算子与 RT7 覆盖分析。",
+    "generatedAt": "2026-07-28T15:15:13+08:00",
+    "filters": [],
+    "cards": [],
+    "charts": [
+      {
+        "id": "chart_current_stages",
+        "title": "各环节平均耗时",
+        "subtitle": "4,299 帧、3 个场景；按场景帧数加权，单位为毫秒/帧",
+        "type": "horizontalBar",
+        "dataset": "current_stages",
+        "sourceId": "src_current_stages",
+        "intent": "comparison",
+        "question": "当前 HALO-RT7 完整链路中哪个环节耗时最长？",
+        "rationale": "七个同单位环节需要按绝对耗时排序，横向条形图最便于比较长中文标签。",
+        "comparisonContext": {
+          "denominator": "HALO-RT7 正式端到端平均耗时 54.6727 ms/帧",
+          "grain": "每个正式视频帧",
+          "unit": "ms/帧"
+        },
+        "encodings": {
+          "x": {"field": "stage", "type": "nominal", "label": "环节"},
+          "y": {"field": "latency_ms", "type": "quantitative", "format": "number", "label": "平均耗时", "unit": "ms/帧"},
+          "label": {"field": "latency_ms", "type": "quantitative", "format": "number", "unit": "ms"},
+          "tooltip": [
+            {"field": "latency_ms", "type": "quantitative", "format": "number", "label": "耗时", "unit": "ms/帧"},
+            {"field": "share_pct", "type": "quantitative", "format": "number", "label": "占比", "unit": "%"}
+          ]
+        },
+        "xAxisTitle": "平均耗时（ms/帧）",
+        "yAxisTitle": "环节",
+        "valueFormat": "number",
+        "unit": "ms/帧",
+        "layout": "full",
+        "maxRows": 7,
+        "palette": {"kind": "sequential", "name": "blue"},
+        "labels": {"values": "all"},
+        "settings": {"sort": "descending", "showValues": true},
+        "surface": {"surface": "card", "viewMode": "visualization"}
+      },
+      {
+        "id": "chart_stage_savings",
+        "title": "各环节相对 YOLO640 基线的节省耗时",
+        "subtitle": "基线减 HALO-RT7；正值表示加速，负值表示该环节变慢",
+        "type": "horizontalBar",
+        "dataset": "stage_savings",
+        "sourceId": "src_stage_savings",
+        "intent": "decomposition",
+        "question": "正式总收益由哪些环节贡献？",
+        "rationale": "各环节差值可加总为总节省，带零线的有符号条形图能同时显示正贡献与回退。",
+        "comparisonContext": {
+          "baseline": "统一正式口径 YOLO640",
+          "denominator": "总节省 3.9899 ms/帧",
+          "grain": "每个正式视频帧",
+          "unit": "ms/帧"
+        },
+        "encodings": {
+          "x": {"field": "stage", "type": "nominal", "label": "环节"},
+          "y": {"field": "saved_ms", "type": "quantitative", "format": "number", "label": "节省耗时", "unit": "ms/帧"},
+          "label": {"field": "saved_ms", "type": "quantitative", "format": "number", "unit": "ms"},
+          "tooltip": [
+            {"field": "baseline_ms", "type": "quantitative", "format": "number", "label": "基线", "unit": "ms/帧"},
+            {"field": "halo_ms", "type": "quantitative", "format": "number", "label": "HALO-RT7", "unit": "ms/帧"},
+            {"field": "contribution_pct", "type": "quantitative", "format": "number", "label": "总收益贡献", "unit": "%"}
+          ]
+        },
+        "xAxisTitle": "节省耗时（ms/帧）",
+        "yAxisTitle": "环节",
+        "valueFormat": "number",
+        "unit": "ms/帧",
+        "layout": "full",
+        "maxRows": 7,
+        "palette": {"kind": "diverging", "name": "blue-orange", "midpoint": 0},
+        "referenceLines": [{"axis": "x", "value": 0, "label": "无变化", "color": "neutral", "lineStyle": "solid"}],
+        "labels": {"values": "all"},
+        "settings": {"sort": "descending", "showValues": true},
+        "surface": {"surface": "card", "viewMode": "visualization"}
+      },
+      {
+        "id": "chart_operator_profile",
+        "title": "网络内部算子耗时",
+        "subtitle": "最终 HALO 模型；3 次源码计时等权平均，单位为毫秒/帧",
+        "type": "horizontalBar",
+        "dataset": "operator_profile",
+        "sourceId": "src_operator",
+        "intent": "comparison",
+        "question": "当前最终模型内部哪个算子类别耗时最长？",
+        "rationale": "八个算子类别共享同一时间单位，排序横条能直接呈现绝对瓶颈和未插桩残差。",
+        "comparisonContext": {
+          "denominator": "源码计时网络均值 32.8258 ms/帧",
+          "grain": "最终 HALO 模型的单次网络前向",
+          "unit": "ms/帧"
+        },
+        "encodings": {
+          "x": {"field": "operator", "type": "nominal", "label": "算子类别"},
+          "y": {"field": "latency_ms", "type": "quantitative", "format": "number", "label": "耗时", "unit": "ms/帧"},
+          "label": {"field": "latency_ms", "type": "quantitative", "format": "number", "unit": "ms"},
+          "tooltip": [
+            {"field": "share_pct", "type": "quantitative", "format": "number", "label": "网络占比", "unit": "%"},
+            {"field": "restarts", "type": "quantitative", "format": "number", "label": "独立复测", "unit": "次"}
+          ]
+        },
+        "xAxisTitle": "耗时（ms/帧）",
+        "yAxisTitle": "算子类别",
+        "valueFormat": "number",
+        "unit": "ms/帧",
+        "layout": "full",
+        "maxRows": 8,
+        "palette": {"kind": "sequential", "name": "blue"},
+        "labels": {"values": "all"},
+        "settings": {"sort": "descending", "showValues": true},
+        "surface": {"surface": "card", "viewMode": "visualization"}
+      },
+      {
+        "id": "chart_conv_branch",
+        "title": "卷积内部算法分支耗时",
+        "subtitle": "互斥分支计时；3 次源码计时等权平均",
+        "type": "horizontalBar",
+        "dataset": "conv_branch",
+        "sourceId": "src_conv_branch",
+        "intent": "comparison",
+        "question": "卷积内部哪条算法分支最耗时？",
+        "rationale": "六个互斥分支共享毫秒单位，排序横条能清楚区分 SGEMM、Winograd 与 stride-2 direct 路径。",
+        "comparisonContext": {
+          "denominator": "卷积外层计时 21.7954 ms/帧",
+          "grain": "最终 HALO 模型的单次网络前向",
+          "unit": "ms/帧"
+        },
+        "encodings": {
+          "x": {"field": "branch", "type": "nominal", "label": "卷积分支"},
+          "y": {"field": "latency_ms", "type": "quantitative", "format": "number", "label": "耗时", "unit": "ms/帧"},
+          "label": {"field": "latency_ms", "type": "quantitative", "format": "number", "unit": "ms"},
+          "tooltip": [
+            {"field": "share_of_convolution_pct", "type": "quantitative", "format": "number", "label": "卷积占比", "unit": "%"},
+            {"field": "restarts", "type": "quantitative", "format": "number", "label": "独立复测", "unit": "次"}
+          ]
+        },
+        "xAxisTitle": "耗时（ms/帧）",
+        "yAxisTitle": "算法分支",
+        "valueFormat": "number",
+        "unit": "ms/帧",
+        "layout": "full",
+        "maxRows": 6,
+        "palette": {"kind": "sequential", "name": "blue"},
+        "labels": {"values": "all"},
+        "settings": {"sort": "descending", "showValues": true},
+        "surface": {"surface": "card", "viewMode": "visualization"}
+      },
+      {
+        "id": "chart_conv_resolution",
+        "title": "各输入分辨率的卷积耗时",
+        "subtitle": "卷积外层计时按输入特征图分辨率聚合",
+        "type": "horizontalBar",
+        "dataset": "conv_resolution",
+        "sourceId": "src_conv_resolution",
+        "intent": "comparison",
+        "question": "卷积耗时主要集中在哪个特征图分辨率？",
+        "rationale": "六个分辨率是离散类别且数值同单位，排序横条最适合定位集中区。",
+        "comparisonContext": {
+          "denominator": "卷积外层计时 21.7954 ms/帧",
+          "grain": "卷积输入特征图分辨率",
+          "unit": "ms/帧"
+        },
+        "encodings": {
+          "x": {"field": "resolution", "type": "nominal", "label": "输入分辨率"},
+          "y": {"field": "latency_ms", "type": "quantitative", "format": "number", "label": "卷积耗时", "unit": "ms/帧"},
+          "label": {"field": "latency_ms", "type": "quantitative", "format": "number", "unit": "ms"},
+          "tooltip": [
+            {"field": "share_pct", "type": "quantitative", "format": "number", "label": "卷积占比", "unit": "%"}
+          ]
+        },
+        "xAxisTitle": "卷积耗时（ms/帧）",
+        "yAxisTitle": "输入分辨率",
+        "valueFormat": "number",
+        "unit": "ms/帧",
+        "layout": "full",
+        "maxRows": 6,
+        "palette": {"kind": "sequential", "name": "blue"},
+        "labels": {"values": "all"},
+        "settings": {"sort": "descending", "showValues": true},
+        "surface": {"surface": "card", "viewMode": "visualization"}
+      }
+    ],
+    "tables": [
+      {
+        "id": "table_current_stages",
+        "title": "当前完整链路精确占比",
+        "subtitle": "HALO-RT7，4,299 帧正式视频，3 次独立复测",
+        "dataset": "current_stages",
+        "density": "spacious",
+        "sourceId": "src_current_stages",
+        "layout": "full",
+        "defaultSort": {"field": "latency_ms", "direction": "desc"},
+        "columns": [
+          {"field": "stage", "label": "环节", "type": "text", "align": "left"},
+          {"field": "latency_ms", "label": "耗时", "type": "number", "format": "number", "unit": "ms/帧", "align": "right"},
+          {"field": "share_pct", "label": "总耗时占比", "type": "number", "format": "number", "unit": "%", "align": "right"}
+        ]
+      },
+      {
+        "id": "table_stage_savings",
+        "title": "各环节优化贡献精确值",
+        "subtitle": "统一 YOLO640 基线对 HALO-RT7；负值代表回退",
+        "dataset": "stage_savings",
+        "density": "comfortable",
+        "sourceId": "src_stage_savings",
+        "layout": "full",
+        "defaultSort": {"field": "saved_ms", "direction": "desc"},
+        "columns": [
+          {"field": "stage", "label": "环节", "type": "text", "align": "left"},
+          {"field": "baseline_ms", "label": "基线", "type": "number", "format": "number", "unit": "ms/帧", "align": "right"},
+          {"field": "halo_ms", "label": "HALO-RT7", "type": "number", "format": "number", "unit": "ms/帧", "align": "right"},
+          {"field": "saved_ms", "label": "节省", "type": "number", "format": "number", "unit": "ms/帧", "align": "right", "movement": true},
+          {"field": "contribution_pct", "label": "总收益贡献", "type": "number", "format": "number", "unit": "%", "align": "right", "movement": true}
+        ]
+      },
+      {
+        "id": "table_rt7_profile",
+        "title": "RT7 已覆盖的 1×1 层",
+        "subtitle": "3 次各 102 次前向；占比使用同一命中计时器的网络分母",
+        "dataset": "rt7_profile",
+        "density": "spacious",
+        "sourceId": "src_rt7",
+        "layout": "full",
+        "defaultSort": {"field": "latency_ms", "direction": "desc"},
+        "columns": [
+          {"field": "shape_group", "label": "形状与层数", "type": "text", "align": "left"},
+          {"field": "layers", "label": "层数", "type": "number", "format": "number", "align": "right"},
+          {"field": "latency_ms", "label": "当前内核耗时", "type": "number", "format": "number", "unit": "ms/帧", "align": "right"},
+          {"field": "share_pct", "label": "命中计时网络占比", "type": "number", "format": "number", "unit": "%", "align": "right"}
+        ]
+      },
+      {
+        "id": "table_scene_summary",
+        "title": "各场景的网络与 I/O 占比",
+        "subtitle": "正式端到端均值；I/O 为读取加编码",
+        "dataset": "scene_summary",
+        "density": "comfortable",
+        "sourceId": "src_scene",
+        "layout": "full",
+        "defaultSort": {"field": "total_ms", "direction": "desc"},
+        "columns": [
+          {"field": "scene", "label": "场景", "type": "text", "align": "left"},
+          {"field": "frames", "label": "帧数", "type": "number", "format": "number", "align": "right"},
+          {"field": "total_ms", "label": "总耗时", "type": "number", "format": "number", "unit": "ms/帧", "align": "right"},
+          {"field": "inference_ms", "label": "网络", "type": "number", "format": "number", "unit": "ms/帧", "align": "right"},
+          {"field": "inference_share_pct", "label": "网络占比", "type": "number", "format": "number", "unit": "%", "align": "right"},
+          {"field": "io_ms", "label": "读取+编码", "type": "number", "format": "number", "unit": "ms/帧", "align": "right"},
+          {"field": "io_share_pct", "label": "I/O 占比", "type": "number", "format": "number", "unit": "%", "align": "right"}
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "src_current_stages",
+        "label": "HALO-RT7 正式阶段耗时",
+        "path": "HC-INFERENCE-BOTTLENECK-EVIDENCE.csv",
+        "query": {
+          "engine": "SQLite 3",
+          "language": "sql",
+          "executed_at": "2026-07-28T15:15:13+08:00",
+          "tables_used": ["HC-INFERENCE-BOTTLENECK-EVIDENCE.csv"],
+          "filters": ["record_type = formal_overall", "route = halo640_rt7", "4,299 complete formal frames"],
+          "metric_definitions": ["stage share = stage ms / route total ms", "unit = milliseconds per processed frame"],
+          "description": "Returns current formal stage latency and share from the normalized evidence snapshot.",
+          "sql": "SELECT CASE item WHEN 'inference_ms' THEN '网络前向' WHEN 'read_ms' THEN '视频读取' WHEN 'encode_ms' THEN '视频编码' WHEN 'decode_ms' THEN '输出解码' WHEN 'preprocess_ms' THEN '预处理' WHEN 'draw_ms' THEN '绘制' WHEN 'nms_ms' THEN 'NMS' END AS stage, ms AS latency_ms, share_pct, total_ms, frames FROM evidence_snapshot WHERE record_type = 'formal_overall' AND route = 'halo640_rt7' ORDER BY latency_ms DESC;"
+        }
+      },
+      {
+        "id": "src_stage_savings",
+        "label": "统一基线到 HALO-RT7 的阶段差值",
+        "path": "HC-INFERENCE-BOTTLENECK-EVIDENCE.csv",
+        "query": {
+          "engine": "SQLite 3",
+          "language": "sql",
+          "executed_at": "2026-07-28T15:15:13+08:00",
+          "tables_used": ["HC-INFERENCE-BOTTLENECK-EVIDENCE.csv"],
+          "filters": ["record_type = formal_overall", "routes = prelim_yolo640 and halo640_rt7"],
+          "metric_definitions": ["saved ms = baseline stage ms - HALO stage ms", "contribution = stage saved ms / total saved ms"],
+          "description": "Joins the unified YOLO640 baseline to HALO-RT7 by stage and computes additive savings.",
+          "sql": "WITH b AS (SELECT item, ms, total_ms FROM evidence_snapshot WHERE record_type='formal_overall' AND route='prelim_yolo640'), h AS (SELECT item, ms, total_ms FROM evidence_snapshot WHERE record_type='formal_overall' AND route='halo640_rt7') SELECT CASE b.item WHEN 'inference_ms' THEN '网络前向' WHEN 'encode_ms' THEN '视频编码' WHEN 'read_ms' THEN '视频读取' WHEN 'preprocess_ms' THEN '预处理' WHEN 'nms_ms' THEN 'NMS' WHEN 'draw_ms' THEN '绘制' WHEN 'decode_ms' THEN '输出解码' END AS stage, b.ms AS baseline_ms, h.ms AS halo_ms, b.ms-h.ms AS saved_ms, 100.0*(b.ms-h.ms)/(b.total_ms-h.total_ms) AS contribution_pct FROM b JOIN h USING(item) ORDER BY saved_ms DESC;"
+        }
+      },
+      {
+        "id": "src_operator",
+        "label": "最终 HALO 模型源码级算子计时",
+        "path": "HC-INFERENCE-BOTTLENECK-EVIDENCE.csv",
+        "query": {
+          "engine": "SQLite 3",
+          "language": "sql",
+          "executed_at": "2026-07-28T15:15:13+08:00",
+          "tables_used": ["HC-INFERENCE-BOTTLENECK-EVIDENCE.csv"],
+          "filters": ["record_type = source_operator", "3 independent restarts", "8 threads", "CPU affinity 0-7"],
+          "metric_definitions": ["operator ms = equal-weight mean of restart-level ms", "operator share = mean operator ms / mean profiled network ms"],
+          "description": "Aggregates non-overlapping outer operator scopes and an explicit unprofiled residual.",
+          "sql": "SELECT CASE item WHEN 'convolution' THEN '卷积' WHEN 'swish' THEN 'SiLU / Swish' WHEN 'unprofiled_residual' THEN '未插桩残差' WHEN 'concat' THEN 'Concat' WHEN 'slice' THEN 'Slice' WHEN 'depthwise_conv' THEN '深度卷积' WHEN 'split' THEN 'Split' WHEN 'convert_packing' THEN 'Packing 转换' END AS operator, AVG(ms) AS latency_ms, 100.0*AVG(ms)/AVG(total_ms) AS share_pct, COUNT(*) AS restarts FROM evidence_snapshot WHERE record_type='source_operator' GROUP BY item ORDER BY latency_ms DESC;"
+        }
+      },
+      {
+        "id": "src_conv_branch",
+        "label": "最终 HALO 模型卷积互斥分支计时",
+        "path": "HC-INFERENCE-BOTTLENECK-EVIDENCE.csv",
+        "query": {
+          "engine": "SQLite 3",
+          "language": "sql",
+          "executed_at": "2026-07-28T15:15:13+08:00",
+          "tables_used": ["HC-INFERENCE-BOTTLENECK-EVIDENCE.csv"],
+          "filters": ["record_type = conv_branch", "3 independent restarts"],
+          "metric_definitions": ["branch ms = equal-weight mean of exclusive branch scopes", "branch share = branch ms / convolution outer ms"],
+          "description": "Ranks SGEMM, Winograd, direct stride-2, and residual convolution time.",
+          "sql": "SELECT CASE item WHEN 'sgemm' THEN 'SGEMM（含 1×1）' WHEN 'winograd63' THEN 'Winograd F(6×6,3×3)' WHEN 'direct_3x3s2_pack8' THEN 'Direct 3×3 s2 pack8' WHEN 'direct_3x3s2_pack1to8' THEN 'Direct 3×3 s2 pack1→8' WHEN 'winograd43' THEN 'Winograd F(4×4,3×3)' WHEN 'other_conv_overhead' THEN '卷积其余开销' END AS branch, AVG(ms) AS latency_ms, 100.0*AVG(ms)/AVG(total_ms) AS share_of_convolution_pct, COUNT(*) AS restarts FROM evidence_snapshot WHERE record_type='conv_branch' GROUP BY item ORDER BY latency_ms DESC;"
+        }
+      },
+      {
+        "id": "src_conv_resolution",
+        "label": "卷积耗时按输入分辨率聚合",
+        "path": "HC-INFERENCE-BOTTLENECK-EVIDENCE.csv",
+        "query": {
+          "engine": "SQLite 3",
+          "language": "sql",
+          "executed_at": "2026-07-28T15:15:13+08:00",
+          "tables_used": ["HC-INFERENCE-BOTTLENECK-EVIDENCE.csv"],
+          "filters": ["record_type = conv_resolution", "3-restart equal-weight average"],
+          "metric_definitions": ["resolution share = resolution convolution ms / total convolution ms"],
+          "description": "Returns outer convolution time grouped by input feature-map resolution.",
+          "sql": "SELECT REPLACE(item, 'x', '×') AS resolution, ms AS latency_ms, share_pct, total_ms AS convolution_total_ms FROM evidence_snapshot WHERE record_type='conv_resolution' ORDER BY latency_ms DESC;"
+        }
+      },
+      {
+        "id": "src_rt7",
+        "label": "RT7 精确 1×1 微内核命中计时",
+        "path": "HC-INFERENCE-BOTTLENECK-EVIDENCE.csv",
+        "query": {
+          "engine": "SQLite 3",
+          "language": "sql",
+          "executed_at": "2026-07-28T15:15:13+08:00",
+          "tables_used": ["HC-INFERENCE-BOTTLENECK-EVIDENCE.csv", "HC-UNIFIED-R4-CONSOLIDATED.json"],
+          "filters": ["record_type = rt7_hit", "3 independent 102-forward restarts", "exact RT7 shape conditions"],
+          "metric_definitions": ["selected microkernel ms = sum of all four selected layer calls per forward", "share denominator = network mean from the same RT7 hit profiler"],
+          "description": "Aggregates exact RT7 microkernel hits by selected shape group.",
+          "sql": "SELECT CASE item WHEN '160x160_32_32' THEN '160×160，32→32（1 层）' WHEN '80x80_80_80_x2' THEN '80×80，80→80（2 层）' WHEN '80x80_96_128' THEN '80×80，96→128（1 层）' END AS shape_group, CASE item WHEN '80x80_80_80_x2' THEN 2 ELSE 1 END AS layers, AVG(ms) AS latency_ms, 100.0*AVG(ms)/AVG(total_ms) AS share_pct, COUNT(*) AS restarts FROM evidence_snapshot WHERE record_type='rt7_hit' GROUP BY item ORDER BY latency_ms DESC;"
+        }
+      },
+      {
+        "id": "src_scene",
+        "label": "HALO-RT7 正式场景分解",
+        "path": "HC-INFERENCE-BOTTLENECK-EVIDENCE.csv",
+        "query": {
+          "engine": "SQLite 3",
+          "language": "sql",
+          "executed_at": "2026-07-28T15:15:13+08:00",
+          "tables_used": ["HC-INFERENCE-BOTTLENECK-EVIDENCE.csv"],
+          "filters": ["record_type = scene_component", "route = halo640_rt7", "3 complete scenes"],
+          "metric_definitions": ["I/O = read + encode", "other = total - inference - I/O"],
+          "description": "Pivots scene-level inference, I/O, and other latency components.",
+          "sql": "SELECT scene, MAX(total_ms) AS total_ms, MAX(frames) AS frames, MAX(CASE WHEN item='inference' THEN ms END) AS inference_ms, MAX(CASE WHEN item='inference' THEN share_pct END) AS inference_share_pct, MAX(CASE WHEN item='io_read_encode' THEN ms END) AS io_ms, MAX(CASE WHEN item='io_read_encode' THEN share_pct END) AS io_share_pct FROM evidence_snapshot WHERE record_type='scene_component' GROUP BY scene ORDER BY total_ms DESC;"
+        }
+      }
+    ],
+    "blocks": [
+      {"id": "title", "type": "markdown", "layout": "full", "body": "# HALO-Core 当前推理耗时与瓶颈诊断"},
+      {"id": "technical_summary", "type": "markdown", "layout": "full", "body": "## 技术结论\n\n**完整链路最长的是网络前向。** 当前 HALO-RT7 为 54.6727 ms/帧，其中网络前向 32.5447 ms，占 59.53%；视频读取与编码合计 20.3715 ms，占 37.26%。\n\n**网络内部最长的是普通卷积，最大算法分支是 SGEMM，最集中的分辨率是 80×80。** 插桩网络中，卷积 21.7954 ms，占 66.40%；SGEMM 11.9275 ms，占卷积 54.72%；80×80 卷积 7.8666 ms，占卷积 36.09%。\n\n**下一轮速度实验应首先打 80×80 的 SGEMM/1×1 及相邻卷积，但必须逐层 A/B。** RT7 目前只覆盖 4 个 1×1 层，命中计时合计 1.7852 ms；正式链路相对同模型基础运行时只净省 0.2353 ms，因此不能把整个 SGEMM 热点视为已经解决。"},
+      {"id": "pipeline_finding", "type": "markdown", "layout": "full", "sourceId": "src_current_stages", "body": "## 完整链路中，网络前向占 59.53%\n\n网络前向 32.5447 ms，是第二名视频读取 10.5985 ms 的 3.07 倍，也是唯一超过总耗时一半的单项。读取与编码分别占 19.39% 和 17.88%；两者合计 37.26%，说明继续只优化模型仍有效，但端到端收益会被视频 I/O 稀释。下图先看绝对耗时，随后表格给出精确占比。"},
+      {"id": "pipeline_chart", "type": "chart", "layout": "full", "chartId": "chart_current_stages"},
+      {"id": "pipeline_table", "type": "table", "layout": "full", "tableId": "table_current_stages"},
+      {"id": "savings_finding", "type": "markdown", "layout": "full", "sourceId": "src_stage_savings", "body": "## 现有 3.990 ms 收益中，95.75% 来自网络前向\n\n相对统一 YOLO640 基线，HALO-RT7 总耗时下降 3.9899 ms/帧。网络前向独自贡献 3.8204 ms，占全部净收益的 95.75%；编码、读取和预处理合计只贡献 5.64%。输出解码反而慢 0.0552 ms，抵消 1.38% 的净收益。这证明当前自研路线的真实提升主要来自模型/运行时，而不是视频 I/O 波动。"},
+      {"id": "savings_chart", "type": "chart", "layout": "full", "chartId": "chart_stage_savings"},
+      {"id": "savings_table", "type": "table", "layout": "full", "tableId": "table_stage_savings"},
+      {"id": "operator_finding", "type": "markdown", "layout": "full", "sourceId": "src_operator", "body": "## 网络内部，卷积占 66.40%\n\n三次源码计时中，卷积平均 21.7954 ms/帧，占插桩网络均值 66.40%，且三次 CV 仅 0.213%。第二名 SiLU/Swish 为 4.3277 ms（13.18%），第三个可识别类别 Concat 为 2.1843 ms（6.65%）。未插桩残差为 3.6363 ms（11.08%），因此卷积第一的结论稳固，但剩余时间不能强行归给任何已计时算子。"},
+      {"id": "operator_chart", "type": "chart", "layout": "full", "chartId": "chart_operator_profile"},
+      {"id": "branch_finding", "type": "markdown", "layout": "full", "sourceId": "src_conv_branch", "body": "## SGEMM 是卷积内部最大分支\n\nSGEMM（包含所有 1×1 以及部分由 NCNN 选择的卷积）平均 11.9275 ms，占卷积外层计时 54.72%，约占同一插桩网络总时间 36.34%。Winograd F(6×6,3×3) 为 4.7133 ms，两个 stride-2 direct 分支合计 3.1879 ms。所以下一轮不应泛化为“优化所有卷积”，而应先在 SGEMM 热点中继续细分层与形状。"},
+      {"id": "branch_chart", "type": "chart", "layout": "full", "chartId": "chart_conv_branch"},
+      {"id": "resolution_finding", "type": "markdown", "layout": "full", "sourceId": "src_conv_resolution", "body": "## 80×80 是卷积最密集的分辨率段\n\n80×80 输入特征图上的卷积合计 7.8666 ms，占全部卷积时间 36.09%，约占插桩网络 23.97%；160×160 与 40×40 分别为 4.5882 和 4.0436 ms。80×80 因此是最有希望形成可量化整网收益的形状簇，但该值是多个层的聚合，不能直接等同于某一个 1×1 层。"},
+      {"id": "resolution_chart", "type": "chart", "layout": "full", "chartId": "chart_conv_resolution"},
+      {"id": "rt7_finding", "type": "markdown", "layout": "full", "sourceId": "src_rt7", "body": "## RT7 已覆盖 4 个 1×1 层，但只占命中计时网络的 5.63%\n\nRT7 的形状条件命中 160×160 32→32 一层、80×80 80→80 两层、80×80 96→128 一层。三组当前内核耗时合计 1.7852 ms/帧，三次 CV 1.256%。正式测试中，同模型从基础运行时切到 RT7，网络前向净省 0.2329 ms、完整链路净省 0.2353 ms。结论是：RT7 有真实增益，但它覆盖的只是 SGEMM 热点的一小部分。"},
+      {"id": "rt7_table", "type": "table", "layout": "full", "tableId": "table_rt7_profile"},
+      {"id": "scene_finding", "type": "markdown", "layout": "full", "sourceId": "src_scene", "body": "## 1080p 场景中，视频 I/O 已逼近网络耗时\n\n低分辨率 hanoi 场景里，网络占 89.02%，I/O 仅占 6.22%；在 north_beach_roundabout 中，网络占 56.59%，I/O 占 40.42%；在 slovenska_street 中，网络 32.7513 ms 与 I/O 32.6850 ms 几乎持平，仅差 0.0664 ms。由此可见，模型优化仍是跨场景第一优先级，但高分辨率视频的最终成绩必须同时关注读取与编码。"},
+      {"id": "scene_table", "type": "table", "layout": "full", "tableId": "table_scene_summary"},
+      {"id": "definitions", "type": "markdown", "layout": "full", "body": "## 口径：当前、占比与贡献分别怎么算\n\n**“当前”**指最终 HALO 模型、D4 tail、RT7 运行时、640 输入的正式交付路线。正式阶段占比的分母是 3 个完整视频、共 4,299 帧的加权平均端到端耗时；每条路线和场景均有 3 次独立复测。\n\n**“优化贡献”**按同一环节的 `YOLO640 基线耗时 - HALO-RT7 耗时` 计算，再除以完整链路总节省 3.9899 ms。因而负贡献表示该环节在 HALO 中更慢。\n\n**“网络内部占比”**使用同一最终模型的源码计时器分母，三次重启先各自归一化，再对重启等权平均。RT7 命中占比也只使用其自身计时器分母，不能与正式视频总耗时混用。"},
+      {"id": "limitations", "type": "markdown", "layout": "full", "body": "## 稳健性成立，但层级结论仍有一条边界\n\n正式 HALO-RT7 的最大重启 CV 为 0.224%，源码计时网络均值 CV 为 0.454%，卷积均值 CV 为 0.213%，RT7 命中总耗时 CV 为 1.256%；排序不是一次偶然采样造成的。\n\n一般算子计时器编译在基础 NCNN 上，而不是 RT7 库上。它测的是同一个最终 HALO 模型，且计时网络均值 32.8258 ms 与正式基础运行时网络均值 32.7776 ms 只差 0.147%；RT7 正式只再减少 0.2329 ms。因此卷积、SGEMM、80×80 的排序可用于决策，但 66.40% 等内部比例应视为基础运行时插桩代理，不冒充 RT7 的逐层精确分解。\n\n累计抽取内部 blob 会改变多分支图的执行与 packing 成本，不能可靠地给出单层绝对自耗时。因此本报告只把热点定位到算子、算法分支与形状簇，不武断指定某一层是最终第一名。"},
+      {"id": "next_steps", "type": "markdown", "layout": "full", "body": "## 下一轮实验优先级\n\n1. **P0：给 RT7 增加按层名与形状的前向计时，先拆 80×80 SGEMM。** 每个候选只改一个内核或一组精确形状，保留 base/candidate 三次配对复测、输出逐元素一致性、正式端到端复测和优化台账。\n\n2. **P0：优先选择能覆盖多个 80×80 层的方案。** 若卷积时间整体降低 10%，理论可省约 2.18 ms/帧，相当于完整链路约 3.99%；同样 10% 的 Swish 或 Concat 优化分别只约省 0.43 与 0.22 ms。\n\n3. **P1：网络候选通过后，再做高分辨率 I/O。** 对 slovenska 类场景，读取与编码合计已占 48.59%；需要单独记录读取、编码、并行流水与最终总耗时，不能把 I/O 收益混进模型贡献。\n\n4. **每次优化必须写入同一台账。** 至少记录实验 ID、唯一改动、模型哈希、运行时哈希、3 次均值/CV、网络/解码/I/O/总耗时、相对基线节省、输出误差和精度锚点。"},
+      {"id": "further_questions", "type": "markdown", "layout": "full", "body": "## 仍需回答的两个问题\n\n- 80×80 的 7.8666 ms 中，除 RT7 已覆盖的 4 个层之外，具体哪些 SGEMM 或 3×3 层贡献最大？这需要不改变图执行路径的 RT7 前向层级插桩。\n\n- 1080p 视频的读取与编码能否与网络前向形成稳定流水，而不牺牲输出一致性和场景间稳定性？这需要独立的串行/流水 A/B，而不是更换视频后直接比较总耗时。"}
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-28T15:15:13+08:00",
+    "status": "ready",
+    "datasets": {
+      "current_stages": [
+        {"stage": "网络前向", "latency_ms": 32.544745282, "share_pct": 59.526550390, "total_ms": 54.672654586, "frames": 4299},
+        {"stage": "视频读取", "latency_ms": 10.598518616, "share_pct": 19.385410670, "total_ms": 54.672654586, "frames": 4299},
+        {"stage": "视频编码", "latency_ms": 9.772961226, "share_pct": 17.875410111, "total_ms": 54.672654586, "frames": 4299},
+        {"stage": "输出解码", "latency_ms": 0.887699505, "share_pct": 1.623662711, "total_ms": 54.672654586, "frames": 4299},
+        {"stage": "预处理", "latency_ms": 0.842301747, "share_pct": 1.540627126, "total_ms": 54.672654586, "frames": 4299},
+        {"stage": "绘制", "latency_ms": 0.021194400, "share_pct": 0.038765999, "total_ms": 54.672654586, "frames": 4299},
+        {"stage": "NMS", "latency_ms": 0.005246479, "share_pct": 0.009596166, "total_ms": 54.672654586, "frames": 4299}
+      ],
+      "stage_savings": [
+        {"stage": "网络前向", "baseline_ms": 36.365104226, "halo_ms": 32.544745282, "saved_ms": 3.820358944, "contribution_pct": 95.750417278},
+        {"stage": "视频编码", "baseline_ms": 9.912618775, "halo_ms": 9.772961226, "saved_ms": 0.139657549, "contribution_pct": 3.500264972},
+        {"stage": "视频读取", "baseline_ms": 10.649051096, "halo_ms": 10.598518616, "saved_ms": 0.050532480, "contribution_pct": 1.266505613},
+        {"stage": "预处理", "baseline_ms": 0.877318786, "halo_ms": 0.842301747, "saved_ms": 0.035017039, "contribution_pct": 0.877639024},
+        {"stage": "NMS", "baseline_ms": 0.005466592, "halo_ms": 0.005246479, "saved_ms": 0.000220113, "contribution_pct": 0.005516736},
+        {"stage": "绘制", "baseline_ms": 0.020486101, "halo_ms": 0.021194400, "saved_ms": -0.000708299, "contribution_pct": -0.017752239},
+        {"stage": "输出解码", "baseline_ms": 0.832486742, "halo_ms": 0.887699505, "saved_ms": -0.055212763, "contribution_pct": -1.383808478}
+      ],
+      "operator_profile": [
+        {"operator": "卷积", "latency_ms": 21.795374638, "share_pct": 66.397018521, "restarts": 3},
+        {"operator": "SiLU / Swish", "latency_ms": 4.327676556, "share_pct": 13.183752296, "restarts": 3},
+        {"operator": "未插桩残差", "latency_ms": 3.636278833, "share_pct": 11.077491304, "restarts": 3},
+        {"operator": "Concat", "latency_ms": 2.184280342, "share_pct": 6.654150466, "restarts": 3},
+        {"operator": "Slice", "latency_ms": 0.645186558, "share_pct": 1.965484172, "restarts": 3},
+        {"operator": "深度卷积", "latency_ms": 0.230627626, "share_pct": 0.702579652, "restarts": 3},
+        {"operator": "Split", "latency_ms": 0.003424814, "share_pct": 0.010433290, "restarts": 3},
+        {"operator": "Packing 转换", "latency_ms": 0.002983968, "share_pct": 0.009090303, "restarts": 3}
+      ],
+      "conv_branch": [
+        {"branch": "SGEMM（含 1×1）", "latency_ms": 11.927516701, "share_of_convolution_pct": 54.724990504, "restarts": 3},
+        {"branch": "Winograd F(6×6,3×3)", "latency_ms": 4.713337217, "share_of_convolution_pct": 21.625401239, "restarts": 3},
+        {"branch": "Direct 3×3 s2 pack8", "latency_ms": 2.211799027, "share_of_convolution_pct": 10.148020229, "restarts": 3},
+        {"branch": "卷积其余开销", "latency_ms": 1.769543963, "share_of_convolution_pct": 8.118896751, "restarts": 3},
+        {"branch": "Direct 3×3 s2 pack1→8", "latency_ms": 0.976125473, "share_of_convolution_pct": 4.478590017, "restarts": 3},
+        {"branch": "Winograd F(4×4,3×3)", "latency_ms": 0.197052256, "share_of_convolution_pct": 0.904101258, "restarts": 3}
+      ],
+      "conv_resolution": [
+        {"resolution": "80×80", "latency_ms": 7.866603043, "share_pct": 36.092993003, "convolution_total_ms": 21.795374638},
+        {"resolution": "160×160", "latency_ms": 4.588243787, "share_pct": 21.051456390, "convolution_total_ms": 21.795374638},
+        {"resolution": "40×40", "latency_ms": 4.043581245, "share_pct": 18.552474149, "convolution_total_ms": 21.795374638},
+        {"resolution": "20×20", "latency_ms": 2.634663149, "share_pct": 12.088175555, "convolution_total_ms": 21.795374638},
+        {"resolution": "640×640", "latency_ms": 1.434067101, "share_pct": 6.579685483, "convolution_total_ms": 21.795374638},
+        {"resolution": "320×320", "latency_ms": 1.228216312, "share_pct": 5.635215420, "convolution_total_ms": 21.795374638}
+      ],
+      "rt7_profile": [
+        {"shape_group": "80×80，80→80（2 层）", "layers": 2, "latency_ms": 0.705802679, "share_pct": 2.223918150, "restarts": 3},
+        {"shape_group": "80×80，96→128（1 层）", "layers": 1, "latency_ms": 0.588921977, "share_pct": 1.855638002, "restarts": 3},
+        {"shape_group": "160×160，32→32（1 层）", "layers": 1, "latency_ms": 0.490513651, "share_pct": 1.545562581, "restarts": 3}
+      ],
+      "scene_summary": [
+        {"scene": "slovenska_street", "total_ms": 67.260233333, "frames": 1353, "inference_ms": 32.751333333, "inference_share_pct": 48.693457798, "io_ms": 32.684966667, "io_share_pct": 48.594786320, "other_ms": 1.823933333, "other_share_pct": 2.711755882},
+        {"scene": "north_beach_roundabout", "total_ms": 58.372200000, "frames": 1723, "inference_ms": 33.030300000, "inference_share_pct": 56.585669206, "io_ms": 23.593233333, "io_share_pct": 40.418612513, "other_ms": 1.748666667, "other_share_pct": 2.995718281},
+        {"scene": "hanoi_traffic", "total_ms": 35.535033333, "frames": 1223, "inference_ms": 31.632133333, "inference_share_pct": 89.016754358, "io_ms": 2.210213333, "io_share_pct": 6.219814999, "other_ms": 1.692686667, "other_share_pct": 4.763430643}
+      ]
+    },
+    "accessIssues": []
+  },
+  "sources": [],
+  "package_info": {
+    "report_id": "HC-INFERENCE-BOTTLENECK-ANALYSIS",
+    "evidence_status": "ready",
+    "analysis_type": "descriptive diagnostic"
+  }
+}

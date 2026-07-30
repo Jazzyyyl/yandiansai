@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T18:35:48+0800",
+  "experiment_id": "HC-CV06-SELECTIVE",
+  "parent_id": "HC-CV05",
+  "status": "FAIL",
+  "decision": "DROP",
+  "only_change": "remove four exact-shape dispatcher entries that failed or did not clear the NCNN layer gate",
+  "network": {
+    "base": {
+      "restart_means_ms": [
+        32.663444,
+        32.095406,
+        32.237702
+      ],
+      "mean_ms": 32.332184,
+      "cv_percent": 0.7464151320789463
+    },
+    "expanded": {
+      "restart_means_ms": [
+        30.854753,
+        30.813481,
+        30.990071
+      ],
+      "mean_ms": 30.886101666666665,
+      "cv_percent": 0.24419890041832495,
+      "save_vs_base_ms": 1.446082333333333,
+      "speedup_vs_base": 1.0468198398405841,
+      "paired_speedups": [
+        1.0586195261391331,
+        1.0416027322586499,
+        1.0402590558763158
+      ],
+      "paired_median_speedup": 1.0416027322586499,
+      "wins": 3
+    },
+    "selective": {
+      "restart_means_ms": [
+        32.108258,
+        32.278056,
+        32.091446
+      ],
+      "mean_ms": 32.15925333333333,
+      "cv_percent": 0.2620896808471324,
+      "save_vs_base_ms": 0.1729306666666659,
+      "speedup_vs_base": 1.0053773221932183,
+      "paired_speedups": [
+        1.0172910657438967,
+        0.9943413568648619,
+        1.0045574761573537
+      ],
+      "paired_median_speedup": 1.0045574761573537,
+      "wins": 2,
+      "save_vs_expanded_ms": -1.2731516666666671
+    }
+  },
+  "raw_output": {
+    "expanded": {
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    "selective": {
+      "max_abs_error": 0.0,
+      "passed": true
+    }
+  },
+  "correctness": {
+    "runner": true,
+    "semantics_exact": true
+  },
+  "stability": true,
+  "gate": false
+}

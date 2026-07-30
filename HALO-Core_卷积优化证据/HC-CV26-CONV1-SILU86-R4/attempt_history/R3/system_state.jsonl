@@ -1,0 +1,3 @@
+{"timestamp":"2026-07-29T12:53:16+08:00","restart":1,"sequence":1,"variant":"p","block_attempt":1,"quiet_attempt":1,"cpu_0_7_busy_percent":0.125,"temperature_c":49.000,"governor_performance":1,"load1":3.71,"passed":1}
+{"timestamp":"2026-07-29T12:53:24+08:00","restart":1,"sequence":2,"variant":"c0","block_attempt":1,"quiet_attempt":1,"cpu_0_7_busy_percent":0.063,"temperature_c":49.000,"governor_performance":1,"load1":3.49,"passed":1}
+{"timestamp":"2026-07-29T12:53:31+08:00","restart":1,"sequence":3,"variant":"f1","block_attempt":1,"quiet_attempt":1,"cpu_0_7_busy_percent":0.063,"temperature_c":49.000,"governor_performance":1,"load1":3.03,"passed":1}

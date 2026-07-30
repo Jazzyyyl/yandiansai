@@ -1,0 +1,35 @@
+架构：                              aarch64
+CPU 运行模式：                      32-bit, 64-bit
+字节序：                            Little Endian
+CPU:                                8
+在线 CPU 列表：                     0-7
+每个核的线程数：                    1
+每个座的核数：                      8
+座：                                1
+NUMA 节点：                         1
+厂商 ID：                           0x70
+型号：                              0
+型号名称：                          Phytium D3000 EN8-C
+步进：                              0x0
+CPU 最大 MHz：                      2500.0000
+CPU 最小 MHz：                      625.0000
+BogoMIPS：                          100.00
+L1d 缓存：                          512 KiB
+L1i 缓存：                          512 KiB
+L2 缓存：                           4 MiB
+L3 缓存：                           8 MiB
+L4 缓存：                           8 MiB
+NUMA 节点0 CPU：                    0-7
+Vulnerability Gather data sampling: Not affected
+Vulnerability Itlb multihit:        Not affected
+Vulnerability L1tf:                 Not affected
+Vulnerability Mds:                  Not affected
+Vulnerability Meltdown:             Not affected
+Vulnerability Mmio stale data:      Not affected
+Vulnerability Retbleed:             Not affected
+Vulnerability Spec store bypass:    Vulnerable
+Vulnerability Spectre v1:           Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:           Not affected
+Vulnerability Srbds:                Not affected
+Vulnerability Tsx async abort:      Not affected
+标记：                              fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop sha3 sm3 sm4 asimddp sha512

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV24-BATCH-CORRECTNESS-R1",
+  "status": "PASS",
+  "decision": "BYTE_IDENTICAL",
+  "input_samples": 100,
+  "output": "out0",
+  "comparison": "independent parent and final runtime executables; SHA-256 over self-describing metadata plus every raw output byte",
+  "parent_output_stream_sha256": "046a560cbd440e9b4526815c806aee7ad6c0be95b8eee9c3432d500580c76c45",
+  "final_output_stream_sha256": "046a560cbd440e9b4526815c806aee7ad6c0be95b8eee9c3432d500580c76c45"
+}

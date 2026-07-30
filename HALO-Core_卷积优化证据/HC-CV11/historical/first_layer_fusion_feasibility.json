@@ -1,0 +1,522 @@
+{
+  "timestamp": "2026-06-17 09:16:16",
+  "decision": "explore_only_if_fused_boundary_kernel_targets_data_movement",
+  "metrics": [
+    {
+      "metric": "yuv_neon_omp8_repeat_speedup_mean",
+      "value": 1.0897287280289756,
+      "unit": "x",
+      "note": "3-repeat video E2E mean"
+    },
+    {
+      "metric": "yuv_neon_omp8_candidate_total_ms",
+      "value": 39.022666666666666,
+      "unit": "ms",
+      "note": "current best video-input branch"
+    },
+    {
+      "metric": "yuv_neon_omp8_read_ms",
+      "value": 1.11552,
+      "unit": "ms",
+      "note": "decoded YUV420p reader stage"
+    },
+    {
+      "metric": "yuv_neon_omp8_preprocess_ms",
+      "value": 0.578846,
+      "unit": "ms",
+      "note": "YUV direct NEON+OMP8 preprocess"
+    },
+    {
+      "metric": "first_conv_ncnn_ms",
+      "value": 1.02194,
+      "unit": "ms",
+      "note": "Convolution_arm::branch_fp16sa_direct_3x3s2_pack1to8|kw=3|kh=3|sw=2|sh=2|dw=1|dh=1|in=3|out=16|act=0"
+    },
+    {
+      "metric": "first_conv_custom_micro_ms",
+      "value": 0.269879,
+      "unit": "ms",
+      "note": "standalone local direct kernel"
+    },
+    {
+      "metric": "current_preprocess_plus_first_conv_ms",
+      "value": 1.600786,
+      "unit": "ms",
+      "note": "current fusible boundary estimate"
+    },
+    {
+      "metric": "optimistic_fused_boundary_ms",
+      "value": 0.848725,
+      "unit": "ms",
+      "note": "preprocess plus standalone first-conv lower-bound proxy"
+    },
+    {
+      "metric": "optimistic_incremental_speedup_over_yuv",
+      "value": 1.0196511392202772,
+      "unit": "x",
+      "note": "additional speedup if boundary reaches optimistic estimate"
+    },
+    {
+      "metric": "direct3x3_best_split_speedup",
+      "value": 0.9941858062027252,
+      "unit": "x",
+      "note": "best isolated source gate among combined/split patches"
+    },
+    {
+      "metric": "yuv_coco500_map50_loss",
+      "value": 0.001307621188310959,
+      "unit": "mAP",
+      "note": "candidate yuv direct vs bgr baseline"
+    },
+    {
+      "metric": "yuv_coco500_map5095_loss",
+      "value": 0.0010739729032668843,
+      "unit": "mAP",
+      "note": "candidate yuv direct vs bgr baseline"
+    }
+  ],
+  "inputs": {
+    "yuv_repeat": {
+      "timestamp": "2026-06-17 00:51:25",
+      "rows": [
+        {
+          "rep": 0,
+          "baseline_total_ms": 42.471,
+          "candidate_total_ms": 39.014,
+          "candidate_read_ms": 1.11965,
+          "candidate_preprocess_ms": 0.565529,
+          "candidate_inference_ms": 36.4906,
+          "candidate_fps": 25.6318,
+          "speedup": 1.0886092172040804,
+          "yuv420p_neon_fast_path": true,
+          "preprocess_threads": 8
+        },
+        {
+          "rep": 1,
+          "baseline_total_ms": 42.2346,
+          "candidate_total_ms": 38.9345,
+          "candidate_read_ms": 1.11643,
+          "candidate_preprocess_ms": 0.611275,
+          "candidate_inference_ms": 36.4384,
+          "candidate_fps": 25.6841,
+          "speedup": 1.0847603025594268,
+          "yuv420p_neon_fast_path": true,
+          "preprocess_threads": 8
+        },
+        {
+          "rep": 2,
+          "baseline_total_ms": 42.8678,
+          "candidate_total_ms": 39.1195,
+          "candidate_read_ms": 1.11048,
+          "candidate_preprocess_ms": 0.559734,
+          "candidate_inference_ms": 36.6997,
+          "candidate_fps": 25.5627,
+          "speedup": 1.0958166643234193,
+          "yuv420p_neon_fast_path": true,
+          "preprocess_threads": 8
+        }
+      ],
+      "baseline_total_mean_ms": 42.52446666666667,
+      "candidate_total_mean_ms": 39.022666666666666,
+      "candidate_preprocess_mean_ms": 0.578846,
+      "candidate_read_mean_ms": 1.11552,
+      "speedup_mean": 1.0897287280289756,
+      "speedup_min": 1.0847603025594268
+    },
+    "yuv_ablation_best": {
+      "route": "neon_omp8",
+      "preprocess_variant": "yuv420p_direct_nearest_uv_omp",
+      "preprocess_threads": 8,
+      "neon_fast_path": true,
+      "baseline_total_ms": 42.146,
+      "candidate_read_ms": 1.12215,
+      "candidate_preprocess_ms": 0.569047,
+      "candidate_inference_ms": 36.3059,
+      "candidate_total_ms": 38.8429,
+      "candidate_fps": 25.7447,
+      "speedup": 1.0850374199660684
+    },
+    "coco_candidate": {
+      "timestamp": "2026-06-17 00:31:05",
+      "route": "candidate_yuv420p_direct_nearest_uv",
+      "images": 500,
+      "prediction_count": 61144,
+      "map50": 0.5615253286745628,
+      "map5095": 0.4107918607864997,
+      "map75": 0.44588830508880717,
+      "map50_loss_vs_baseline": 0.001307621188310959,
+      "map5095_loss_vs_baseline": 0.0010739729032668843,
+      "relative_prediction_count": 1.0051949759978958,
+      "gate": "PASS"
+    },
+    "first_conv": {
+      "tag": "Convolution_arm::branch_fp16sa_direct_3x3s2_pack1to8|kw=3|kh=3|sw=2|sh=2|dw=1|dh=1|in=3|out=16|act=0",
+      "dims": 3,
+      "w": 642,
+      "h": 642,
+      "c": 3,
+      "elempack": 1,
+      "elemsize": 2,
+      "target_elempack": -1,
+      "input_count": 1,
+      "calls": 100,
+      "total_us": 102194,
+      "mean_us": 1021.94,
+      "max_us": 1443.48,
+      "group": "conv",
+      "total_ms": 102.194,
+      "mean_ms": 1.02194,
+      "max_ms": 1.44348,
+      "shape": "642x642x3"
+    },
+    "first_microbench": {
+      "name": "direct_642x642_c3_to16_3x3s2_pack1to8",
+      "w": 642,
+      "h": 642,
+      "out_w": 320,
+      "out_h": 320,
+      "in_c": 3,
+      "out_c": 16,
+      "pack1_input": true,
+      "gmacs": 0.0442368,
+      "ncnn_layer": {
+        "mean_ms": 0.850547,
+        "p50_ms": 0.77823,
+        "p95_ms": 1.16825,
+        "min_ms": 0.77052,
+        "max_ms": 1.29308
+      },
+      "custom_direct": {
+        "mean_ms": 0.269879,
+        "p50_ms": 0.26872,
+        "p95_ms": 0.281262,
+        "min_ms": 0.25794,
+        "max_ms": 0.2833
+      },
+      "diff_vs_ncnn": {
+        "mean_abs": 0.00948354,
+        "max_abs": 0.0576782,
+        "cosine": 0.661638,
+        "compared": 1638400
+      },
+      "speedup_custom_vs_ncnn": 3.15159,
+      "decision": "promote_to_ncnn_direct3x3s2_patch_candidate"
+    },
+    "split_gates": {
+      "combined": {
+        "timestamp": "2026-06-17 08:58:08",
+        "decision": "reject_e2e_regression",
+        "gates": {
+          "speedup": 1.02,
+          "mean_abs": 0.01,
+          "max_abs": 0.25,
+          "cosine": 0.999
+        },
+        "row": {
+          "baseline_mean_ms": 36.0774,
+          "candidate_mean_ms": 36.5559,
+          "speedup": 0.9869104576826174,
+          "baseline_p50_ms": 35.2053,
+          "candidate_p50_ms": 35.7676,
+          "baseline_p95_ms": 41.0803,
+          "candidate_p95_ms": 41.3847,
+          "diff_mean_abs": 0.0,
+          "diff_max_abs": 0.0,
+          "diff_cosine": 1.0,
+          "threads": 8,
+          "runs": 10,
+          "input_samples": 100,
+          "decision": "reject_e2e_regression"
+        },
+        "output_diff": {
+          "count": 705600,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "cosine": 1.0
+        },
+        "baseline": {
+          "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+          "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+          "input": "in0",
+          "output": "out0",
+          "input_size": 640,
+          "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+          "input_samples": 100,
+          "threads": 8,
+          "packing": true,
+          "winograd": "default",
+          "sgemm": "default",
+          "bf16_storage": "default",
+          "fp16_storage": "default",
+          "fp16_arithmetic": "default",
+          "warmup": 3,
+          "runs": 10,
+          "mean_ms": 36.0774,
+          "p50_ms": 35.2053,
+          "p95_ms": 41.0803,
+          "min_ms": 34.2574,
+          "max_ms": 52.8348,
+          "fps_mean": 27.7182,
+          "output_shape": [
+            8400,
+            84,
+            1,
+            2
+          ]
+        },
+        "candidate": {
+          "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+          "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+          "input": "in0",
+          "output": "out0",
+          "input_size": 640,
+          "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+          "input_samples": 100,
+          "threads": 8,
+          "packing": true,
+          "winograd": "default",
+          "sgemm": "default",
+          "bf16_storage": "default",
+          "fp16_storage": "default",
+          "fp16_arithmetic": "default",
+          "warmup": 3,
+          "runs": 10,
+          "mean_ms": 36.5559,
+          "p50_ms": 35.7676,
+          "p95_ms": 41.3847,
+          "min_ms": 34.986,
+          "max_ms": 56.8647,
+          "fps_mean": 27.3553,
+          "output_shape": [
+            8400,
+            84,
+            1,
+            2
+          ]
+        },
+        "artifact_paths": {
+          "baseline_json": "results/json/ncnn_direct3x3s2_gate_baseline.json",
+          "candidate_json": "results/json/ncnn_direct3x3s2_gate_candidate.json",
+          "baseline_bin": "results/ablation/ncnn_direct3x3s2_gate_baseline_out0.bin",
+          "candidate_bin": "results/ablation/ncnn_direct3x3s2_gate_candidate_out0.bin",
+          "json": "results/json/ncnn_direct3x3s2_gate.json",
+          "csv": "results/raw_csv/ncnn_direct3x3s2_gate.csv",
+          "md": "docs/report/ncnn_direct3x3s2_gate.md"
+        }
+      },
+      "pack1to8": {
+        "timestamp": "2026-06-17 09:06:01",
+        "decision": "reject_e2e_regression",
+        "gates": {
+          "speedup": 1.02,
+          "mean_abs": 0.01,
+          "max_abs": 0.25,
+          "cosine": 0.999
+        },
+        "row": {
+          "baseline_mean_ms": 36.2577,
+          "candidate_mean_ms": 36.6017,
+          "speedup": 0.9906015294371573,
+          "baseline_p50_ms": 35.4092,
+          "candidate_p50_ms": 35.7294,
+          "baseline_p95_ms": 40.7693,
+          "candidate_p95_ms": 41.6866,
+          "diff_mean_abs": 0.0,
+          "diff_max_abs": 0.0,
+          "diff_cosine": 1.0,
+          "threads": 8,
+          "runs": 10,
+          "input_samples": 100,
+          "decision": "reject_e2e_regression"
+        },
+        "output_diff": {
+          "count": 705600,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "cosine": 1.0
+        },
+        "baseline": {
+          "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+          "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+          "input": "in0",
+          "output": "out0",
+          "input_size": 640,
+          "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+          "input_samples": 100,
+          "threads": 8,
+          "packing": true,
+          "winograd": "default",
+          "sgemm": "default",
+          "bf16_storage": "default",
+          "fp16_storage": "default",
+          "fp16_arithmetic": "default",
+          "warmup": 3,
+          "runs": 10,
+          "mean_ms": 36.2577,
+          "p50_ms": 35.4092,
+          "p95_ms": 40.7693,
+          "min_ms": 34.6453,
+          "max_ms": 62.2943,
+          "fps_mean": 27.5803,
+          "output_shape": [
+            8400,
+            84,
+            1,
+            2
+          ]
+        },
+        "candidate": {
+          "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+          "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+          "input": "in0",
+          "output": "out0",
+          "input_size": 640,
+          "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+          "input_samples": 100,
+          "threads": 8,
+          "packing": true,
+          "winograd": "default",
+          "sgemm": "default",
+          "bf16_storage": "default",
+          "fp16_storage": "default",
+          "fp16_arithmetic": "default",
+          "warmup": 3,
+          "runs": 10,
+          "mean_ms": 36.6017,
+          "p50_ms": 35.7294,
+          "p95_ms": 41.6866,
+          "min_ms": 34.5518,
+          "max_ms": 80.2382,
+          "fps_mean": 27.3212,
+          "output_shape": [
+            8400,
+            84,
+            1,
+            2
+          ]
+        },
+        "artifact_paths": {
+          "baseline_json": "results/json/ncnn_direct3x3s2_pack1to8_gate_baseline.json",
+          "candidate_json": "results/json/ncnn_direct3x3s2_pack1to8_gate_candidate.json",
+          "baseline_bin": "results/ablation/ncnn_direct3x3s2_pack1to8_gate_baseline_out0.bin",
+          "candidate_bin": "results/ablation/ncnn_direct3x3s2_pack1to8_gate_candidate_out0.bin",
+          "json": "results/json/ncnn_direct3x3s2_pack1to8_gate.json",
+          "csv": "results/raw_csv/ncnn_direct3x3s2_pack1to8_gate.csv",
+          "md": "docs/report/ncnn_direct3x3s2_pack1to8_gate.md"
+        }
+      },
+      "pack8": {
+        "timestamp": "2026-06-17 09:08:43",
+        "decision": "reject_e2e_regression",
+        "gates": {
+          "speedup": 1.02,
+          "mean_abs": 0.01,
+          "max_abs": 0.25,
+          "cosine": 0.999
+        },
+        "row": {
+          "baseline_mean_ms": 36.0795,
+          "candidate_mean_ms": 36.2905,
+          "speedup": 0.9941858062027252,
+          "baseline_p50_ms": 35.312,
+          "candidate_p50_ms": 35.5321,
+          "baseline_p95_ms": 40.7288,
+          "candidate_p95_ms": 41.0306,
+          "diff_mean_abs": 0.0,
+          "diff_max_abs": 0.0,
+          "diff_cosine": 1.0,
+          "threads": 8,
+          "runs": 10,
+          "input_samples": 100,
+          "decision": "reject_e2e_regression"
+        },
+        "output_diff": {
+          "count": 705600,
+          "max_abs": 0.0,
+          "mean_abs": 0.0,
+          "cosine": 1.0
+        },
+        "baseline": {
+          "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+          "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+          "input": "in0",
+          "output": "out0",
+          "input_size": 640,
+          "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+          "input_samples": 100,
+          "threads": 8,
+          "packing": true,
+          "winograd": "default",
+          "sgemm": "default",
+          "bf16_storage": "default",
+          "fp16_storage": "default",
+          "fp16_arithmetic": "default",
+          "warmup": 3,
+          "runs": 10,
+          "mean_ms": 36.0795,
+          "p50_ms": 35.312,
+          "p95_ms": 40.7288,
+          "min_ms": 34.593,
+          "max_ms": 49.4979,
+          "fps_mean": 27.7166,
+          "output_shape": [
+            8400,
+            84,
+            1,
+            2
+          ]
+        },
+        "candidate": {
+          "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+          "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+          "input": "in0",
+          "output": "out0",
+          "input_size": 640,
+          "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+          "input_samples": 100,
+          "threads": 8,
+          "packing": true,
+          "winograd": "default",
+          "sgemm": "default",
+          "bf16_storage": "default",
+          "fp16_storage": "default",
+          "fp16_arithmetic": "default",
+          "warmup": 3,
+          "runs": 10,
+          "mean_ms": 36.2905,
+          "p50_ms": 35.5321,
+          "p95_ms": 41.0306,
+          "min_ms": 34.7451,
+          "max_ms": 51.0971,
+          "fps_mean": 27.5554,
+          "output_shape": [
+            8400,
+            84,
+            1,
+            2
+          ]
+        },
+        "artifact_paths": {
+          "baseline_json": "results/json/ncnn_direct3x3s2_pack8_gate_baseline.json",
+          "candidate_json": "results/json/ncnn_direct3x3s2_pack8_gate_candidate.json",
+          "baseline_bin": "results/ablation/ncnn_direct3x3s2_pack8_gate_baseline_out0.bin",
+          "candidate_bin": "results/ablation/ncnn_direct3x3s2_pack8_gate_candidate_out0.bin",
+          "json": "results/json/ncnn_direct3x3s2_pack8_gate.json",
+          "csv": "results/raw_csv/ncnn_direct3x3s2_pack8_gate.csv",
+          "md": "docs/report/ncnn_direct3x3s2_pack8_gate.md"
+        }
+      }
+    }
+  },
+  "artifact_paths": {
+    "yuv_repeat_json": "results/json/ffmpeg_yuv420p_direct_video_e2e_neon_omp8_repeat_summary.json",
+    "yuv_ablation_json": "results/json/ffmpeg_yuv420p_direct_kernel_ablation.json",
+    "coco500_gate_json": "results/json/yuv420p_coco500_img640_gate.json",
+    "conv_exact_profile_json": "results/json/ncnn_conv_exact_profile_yolo11n_640.json",
+    "direct3x3_microbench_json": "results/json/ncnn_direct3x3s2_microbench.json",
+    "direct3x3_split_summary": "docs/report/ncnn_direct3x3s2_split_gate_summary.md",
+    "json": "results/json/first_layer_fusion_feasibility.json",
+    "csv": "results/raw_csv/first_layer_fusion_feasibility.csv",
+    "md": "docs/report/first_layer_fusion_feasibility.md"
+  }
+}

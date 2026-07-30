@@ -1,0 +1,1 @@
+Linux thtf-pc 5.4.18-116-generic #105oemtff870t3m50u SMP Wed Nov 13 04:17:26 CET 2024 aarch64 aarch64 aarch64 GNU/Linux

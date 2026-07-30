@@ -1,0 +1,66 @@
+0000000000000028 0000000000000001 b ncnn::conv3x3s2_pack1to8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&)::hc_cv29_enabled
+0000000000000000 0000000000000001 b ncnn::Convolution_arm::forward_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Option const&) const::hc_cv42_conv2_outlined
+0000000000000010 0000000000000001 b ncnn::Convolution_arm::forward_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Option const&) const::hc_cv39_conv7_sparse_pad
+0000000000000000 0000000000000008 V DW.ref.__gxx_personality_v0
+0000000000000020 0000000000000008 b guard variable for ncnn::conv3x3s2_pack1to8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&)::hc_cv29_enabled
+0000000000000008 0000000000000008 b guard variable for ncnn::Convolution_arm::forward_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Option const&) const::hc_cv42_conv2_outlined
+0000000000000018 0000000000000008 b guard variable for ncnn::Convolution_arm::forward_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Option const&) const::hc_cv39_conv7_sparse_pad
+0000000000002bc0 0000000000000184 t ncnn::hc_cv39_materialize_conv7_sparse_padding(ncnn::Mat const&, ncnn::Mat&, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000000000 00000000000001a8 t int ncnn::phyt_quantize_fp16sa_segmented_pack8_impl<2>(std::vector<ncnn::Mat, std::allocator<ncnn::Mat> > const&, ncnn::Mat&, float, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000014750 00000000000001a8 t ncnn::conv3x3s1_winograd_get_optimal_tile_mnk_fp16(int, int, int, int, int&, int&, int&, int) [clone .isra.0]
+00000000000007f8 00000000000001dc t ncnn::convolution_im2col_gemm_get_optimal_tile_mnk_fp16sa(int, int, int, int&, int&, int&, int)
+0000000000014f10 0000000000000218 t ncnn::hc_cv42_conv3x3s2_pack8_fp16sa_neon_conv2_outlined_h10(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone .isra.1]
+00000000000001a8 0000000000000220 t int ncnn::phyt_quantize_fp16sa_segmented_pack8_impl<4>(std::vector<ncnn::Mat, std::allocator<ncnn::Mat> > const&, ncnn::Mat&, float, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000031b20 0000000000000288 T ncnn::phyt_quantize_fp16sa_segmented_pack8(std::vector<ncnn::Mat, std::allocator<ncnn::Mat> > const&, ncnn::Mat&, float, int, ncnn::Option const&)
+0000000000002d48 00000000000002a8 t ncnn::hc_cv39_conv3x3s2_pack8_fp16sa_neon_conv7_sparse_padding(ncnn::Mat const&, ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000022d50 00000000000002b4 t ncnn::hc_cv42_conv3x3s2_pack8_border_group4(ncnn::Mat const&, half*, int, int, half const*) [clone .constprop.0]
+0000000000002ff0 00000000000002f4 t ncnn::conv3x3s1_winograd23_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, ncnn::Option const&) [clone ._omp_fn.0]
+000000000000aed8 00000000000002f4 t ncnn::conv3x3s1_winograd43_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, ncnn::Option const&) [clone ._omp_fn.0]
+000000000000bb30 00000000000002f4 t ncnn::conv3x3s1_winograd63_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000031da8 00000000000002f8 T ncnn::Convolution_arm::forward_fp16sa_segmented(std::vector<ncnn::Mat, std::allocator<ncnn::Mat> > const&, ncnn::Mat&, ncnn::Option const&) const
+0000000000034d28 0000000000000374 T ncnn::Convolution_arm::forward_fp16s(ncnn::Mat const&, ncnn::Mat&, ncnn::Option const&) const
+00000000000009d8 00000000000003e0 t ncnn::convolution_transform_kernel_packed_fp16s_neon(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int, int)
+00000000000003c8 0000000000000430 t ncnn::hc_cv42_conv3x3s2_pack8_border_group4(ncnn::Mat const&, half*, int, int, half const*)
+00000000000142b0 000000000000049c t ncnn::conv3x3s2_pack1to4_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000011898 000000000000049c t ncnn::conv3x3s2_pack1to8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000023008 00000000000004b8 t ncnn::hc_cv42_conv3x3s2_pack8_fp16sa_neon_conv2_outlined_h10(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000009958 000000000000050c t ncnn::conv3x3s1_winograd23_transform_input_tile_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int) [clone ._omp_fn.0]
+0000000000011d38 000000000000052c t ncnn::hc_cv29_conv3x3s2_pack1to8_fp16sa_neon_ho16(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+00000000000315b0 000000000000056c T hc_cv40_conv3x3s2_pack8_group4_thunk
+0000000000017d60 0000000000000610 t ncnn::convolution_im2col_gemm_transform_kernel_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, ncnn::Option const&) [clone .isra.1]
+00000000000148f8 0000000000000614 t ncnn::conv3x3s1_winograd23_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, ncnn::Option const&)
+000000000002aea8 0000000000000654 t ncnn::conv3x3s1_winograd23_transform_kernel_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000030f20 0000000000000690 t void ncnn::phyt_conv1x1s1_pack8_fp16sa_neon<2>(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, bool, ncnn::Option const&) [clone ._omp_fn.0]
+00000000000111b8 00000000000006dc t ncnn::conv3x3s1_pack1to8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000013bc8 00000000000006e4 t ncnn::conv3x3s1_pack1to4_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+000000000000be28 00000000000008e0 t ncnn::conv3x3s1_winograd63_transform_input_tile_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int) [clone ._omp_fn.0]
+0000000000002288 0000000000000938 t ncnn::hc_cv30_conv3x3s2_pack1to8_fp16sa_neon_nopad_ho16(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+000000000000b1d0 000000000000095c t ncnn::conv3x3s1_winograd43_transform_input_tile_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int) [clone ._omp_fn.0]
+0000000000013138 0000000000000a8c t ncnn::conv3x3s1_pack4_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+000000000002d9c0 0000000000000b24 t ncnn::convolution_packed_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, int, int, int, int, int, int, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+00000000000221e0 0000000000000b6c t ncnn::conv3x3s1_winograd63_transform_kernel_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000030378 0000000000000ba8 t void ncnn::phyt_conv1x1s1_pack8_fp16sa_neon<4>(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, bool, ncnn::Option const&) [clone ._omp_fn.0]
+00000000000256d0 0000000000000de4 t ncnn::convolution_im2col_gemm_transform_kernel_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, ncnn::Option const&) [clone ._omp_fn.0]
+000000000000c708 0000000000000e6c t ncnn::conv3x3s1_pack8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+000000000000d578 0000000000000ea4 t ncnn::conv3x3s2_pack8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000012268 0000000000000ecc t ncnn::conv7x7s2_pack1to8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+00000000000264b8 0000000000000f0c t ncnn::convolution_packed_fp16s(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, int, int, int, int, int, int, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+000000000002f448 0000000000000f2c t ncnn::phyt_conv1x1s1_pack8_fp16sa_segmented_neon(std::vector<ncnn::Mat, std::allocator<ncnn::Mat> > const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, bool, ncnn::Option const&) [clone ._omp_fn.0]
+000000000002e4e8 0000000000000f5c t void ncnn::phyt_conv1x1s1_pack8_fp16sa_neon<6>(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, bool, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000010248 0000000000000f6c t ncnn::conv5x5s2_pack8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+000000000002b500 000000000000101c t ncnn::conv3x3s1_winograd43_transform_kernel_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000009e68 000000000000106c t ncnn::conv3x3s1_winograd_transpose_pack_B_tile_fp16(ncnn::Mat const&, ncnn::Mat&, int, int, int, int) [clone ._omp_fn.0]
+0000000000008658 00000000000012fc t ncnn::conv3x3s1_winograd63_transform_input_tile_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int)
+000000000002c520 00000000000014a0 t void ncnn::phyt_conv1x1s1_pack8_fp16sa_neon<8>(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, bool, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000000db8 00000000000014d0 t ncnn::conv3x3s1_winograd23_transform_input_tile_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int)
+0000000000029158 0000000000001d50 t ncnn::convolution_packed_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, int, int, int, int, int, int, ncnn::Mat const&, ncnn::Option const&) [clone .isra.1]
+00000000000273c8 0000000000001d8c t ncnn::convolution_packed_fp16s(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, int, int, int, int, int, int, ncnn::Mat const&, ncnn::Option const&) [clone .isra.1]
+000000000000e420 0000000000001e24 t ncnn::conv5x5s1_pack8_fp16sa_neon(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, ncnn::Option const&) [clone ._omp_fn.0]
+00000000000234c0 000000000000220c t ncnn::convolution_im2col_gemm_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, int, int, int, int, int, int, ncnn::Option const&) [clone ._omp_fn.0]
+0000000000015128 0000000000002c38 t ncnn::convolution_im2col_gemm_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, int, int, int, int, int, int, ncnn::Option const&) [clone ._omp_fn.1]
+00000000000320a0 0000000000002c84 T ncnn::Convolution_arm::create_pipeline_fp16s(ncnn::Option const&)
+0000000000018370 0000000000002e2c t ncnn::conv3x3s1_winograd23_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, ncnn::Option const&) [clone ._omp_fn.1]
+00000000000350a0 0000000000002e34 T ncnn::Convolution_arm::forward_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Option const&) const
+000000000001f120 00000000000030bc t ncnn::conv3x3s1_winograd63_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, ncnn::Option const&) [clone ._omp_fn.1]
+000000000001b1a0 0000000000003f7c t ncnn::conv3x3s1_winograd43_fp16sa(ncnn::Mat const&, ncnn::Mat&, ncnn::Mat const&, ncnn::Mat const&, int, ncnn::Option const&) [clone ._omp_fn.1]
+00000000000032e8 0000000000005370 t ncnn::conv3x3s1_winograd43_transform_input_tile_fp16sa(ncnn::Mat const&, ncnn::Mat&, int, int, int, int, int)

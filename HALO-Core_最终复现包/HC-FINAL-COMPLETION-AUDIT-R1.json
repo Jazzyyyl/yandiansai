@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T12:13:24+0800",
+  "audit_id": "HC-FINAL-COMPLETION-AUDIT-R1",
+  "status": "PASS",
+  "scope": "HALO-Core training, accuracy, deployment, speed, complete-video validation and optimization records; presentation materials are explicitly deferred.",
+  "source_plan": {
+    "name": "HALO-Core 总决赛攻坚方案 v2.0.pdf",
+    "sha256": "97cf60a070fd032e6852d37f0a21eb03c7ad61aecfd4e027ce959c334d338bf4"
+  },
+  "authoritative_override": "The user's later 48-hour/four-GPU instruction supersedes the PDF's proposed 100 actual epochs.",
+  "requirements": [
+    {
+      "id": "USER-FOCUS-HALO-CORE",
+      "requirement": "Use the current campaign exclusively for HALO-Core experiments; defer PPT and other materials.",
+      "resolution": "PASS",
+      "evidence": [
+        "experiments/final/HC-FINAL-REPORT-R1.json",
+        "experiments/deployment/HC-VIDEO-R2.json"
+      ]
+    },
+    {
+      "id": "USER-TRAIN-WITHIN-48H",
+      "requirement": "Complete the four-card training route within 48 hours.",
+      "resolution": "PASS",
+      "result": {
+        "actual_epochs": 50,
+        "schedule_epochs": 125,
+        "elapsed_hours": 4.1579999999999995,
+        "budget_hours": 48
+      },
+      "evidence": [
+        "experiments/final/HC-FINAL-REPORT-R1.json"
+      ]
+    },
+    {
+      "id": "USER-FOUR-GPU",
+      "requirement": "Use all four training GPUs and retain synchronization/utilization evidence.",
+      "resolution": "PASS",
+      "result": {
+        "world_size": 4,
+        "minimum_gpu_active_sample_fraction": 0.9952136752136752,
+        "parameter_rank_spread": 0.0,
+        "frozen_signature_drift": 0.0,
+        "scaling_audit_decision": "DROP",
+        "scaling_audit_note": "The separate >=2.6x scaling hypothesis failed and remains DROP; this does not alter the verified four-GPU main run or the 48-hour gate."
+      },
+      "evidence": [
+        "experiments/training/HC-TRAIN-SCALE-R1.json",
+        "experiments/final/HC-FINAL-REPORT-R1.json"
+      ]
+    },
+    {
+      "id": "USER-OPTIMIZATION-LEDGER",
+      "requirement": "Quantify every attempted optimization and retain unsuccessful routes.",
+      "resolution": "PASS",
+      "result": {
+        "video_r1": "DROP",
+        "video_r2": "KEEP"
+      },
+      "evidence": [
+        "experiments/optimization_ledger.csv",
+        "experiments/final/HC-FINAL-CONTRIBUTIONS-R2.csv"
+      ]
+    },
+    {
+      "id": "PLAN-100-EPOCHS",
+      "requirement": "Original PDF proposed a 100-epoch final run.",
+      "resolution": "SUPERSEDED_BY_LATER_USER_INSTRUCTION",
+      "result": "The later 48-hour/four-card directive is authoritative; 50 actual epochs used a 125-epoch schedule and completed in 4.158 hours.",
+      "evidence": [
+        "experiments/final/HC-FINAL-REPORT-R1.json"
+      ]
+    },
+    {
+      "id": "PLAN-ACCURACY",
+      "requirement": "Preserve YOLO11n baseline accuracy through training and deployment.",
+      "resolution": "PASS",
+      "result": {
+        "baseline_experiment_id": "HC-B0-20260727-235421",
+        "baseline_map50_95": 0.39031526150323054,
+        "final_validation_experiment_id": "HC-FINAL-VAL-R1",
+        "final_map50_95": 0.38857604728046324,
+        "delta": -0.0017392142227672935,
+        "retention": 0.9955440783533059,
+        "gate_minimum": 0.3873,
+        "gate_passed": true,
+        "deployment_validation_experiment_id": "HC-FINAL-CV-R1",
+        "deployment_map50_95": 0.38960724873740676,
+        "deployment_delta_vs_pytorch": 0.0010312014569435202,
+        "deployment_gate": {
+          "map50_95_min": 0.375,
+          "reference_report": {
+            "path": "/home/thtf/phytium_vision_turbo/results/halo_core_staging/HC-FINAL-NC1-R1/HC-FINAL-VAL-R1.json",
+            "bytes": 4753,
+            "sha256": "d17451dfad3f64033a1b5aa72ed47a51f5a4e8b9a43a0bbec4d579b676e86654"
+          },
+          "reference_map50_95": 0.38857604728046324,
+          "delta_map50_95": 0.0010312014569435202,
+          "max_allowed_drop": 0.003,
+          "absolute_gate_passed": true,
+          "reference_gate_passed": true,
+          "passed": true
+        }
+      },
+      "evidence": [
+        "experiments/final/HC-FINAL-REPORT-R1.json"
+      ]
+    },
+    {
+      "id": "PLAN-MODEL-TAIL-SPEED",
+      "requirement": "Formal model-plus-tail speedup must be at least 1.08x.",
+      "resolution": "PASS",
+      "result": {
+        "production_default_speedup": 1.1069193599626481,
+        "strict_fp32_speedup": 1.1418497296278902,
+        "production_candidate_fps": 31.1018021804499
+      },
+      "evidence": [
+        "experiments/final/HC-FINAL-REPORT-R1.json"
+      ]
+    },
+    {
+      "id": "PLAN-COMPLETE-VIDEO",
+      "requirement": "Complete annotated-video pipeline including draw and encode must improve by at least 1.05x.",
+      "resolution": "PASS",
+      "result": {
+        "source_frames_per_route_per_restart": 4299,
+        "measured_frames_all_runs": 25794,
+        "baseline_weighted_total_mean_ms": 58.479699286655816,
+        "candidate_weighted_total_mean_ms": 54.58835854849964,
+        "baseline_weighted_p95_ms": 71.26918281770953,
+        "candidate_weighted_p95_ms": 67.37244759246336,
+        "complete_video_speedup": 1.0712851758438362,
+        "p95_speedup": 1.0578387065409522,
+        "minimum_scene_speedup": 1.0546123981102737
+      },
+      "evidence": [
+        "experiments/deployment/HC-VIDEO-R1.json",
+        "experiments/deployment/HC-VIDEO-R2.json"
+      ]
+    },
+    {
+      "id": "PLAN-THREE-PUBLIC-VIDEOS",
+      "requirement": "Measure three full public videos with mean, P50, P95 and FPS evidence.",
+      "resolution": "PASS",
+      "result": {
+        "scenes": [
+          "hanoi_traffic",
+          "north_beach_roundabout",
+          "slovenska_street"
+        ],
+        "full_source_frames_per_route_per_restart": 4299,
+        "measured_frames": 25794,
+        "independent_restarts": 3
+      },
+      "evidence": [
+        "experiments/deployment/HC-VIDEO-R2.json"
+      ]
+    },
+    {
+      "id": "MATERIALS-DEFERRED",
+      "requirement": "PPT and other presentation materials.",
+      "resolution": "DEFERRED_BY_USER_AND_OUT_OF_CURRENT_SCOPE"
+    }
+  ],
+  "ledger": {
+    "rows": 109,
+    "unfinished": [],
+    "passed": true
+  },
+  "failure_retention": {
+    "experiment_id": "HC-VIDEO-R1",
+    "status": "FAIL",
+    "decision": "DROP",
+    "complete_video_speedup": 1.0307871072486459,
+    "p95_speedup": 0.7995858213241885,
+    "minimum_scene_speedup": 0.977198378368995
+  },
+  "selected_video_validation": {
+    "experiment_id": "HC-VIDEO-R2",
+    "status": "PASS",
+    "decision": "KEEP",
+    "overall": {
+      "source_frames_per_route_per_restart": 4299,
+      "measured_frames_all_runs": 25794,
+      "baseline_weighted_total_mean_ms": 58.479699286655816,
+      "candidate_weighted_total_mean_ms": 54.58835854849964,
+      "baseline_weighted_p95_ms": 71.26918281770953,
+      "candidate_weighted_p95_ms": 67.37244759246336,
+      "complete_video_speedup": 1.0712851758438362,
+      "p95_speedup": 1.0578387065409522,
+      "minimum_scene_speedup": 1.0546123981102737
+    },
+    "gates": {
+      "weighted_complete_video_speedup_ge_1p05": true,
+      "each_scene_speedup_gt_1p0": true,
+      "each_scene_p95_decreased": true,
+      "restart_cv_le_2_percent": true,
+      "all_full_source_and_output_frames": true
+    },
+    "system_state_records": 18
+  }
+}

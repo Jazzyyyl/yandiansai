@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-TENSOR-ABLATION-FOUR-R1",
+  "registered_at": "2026-07-30T06:05:00+08:00",
+  "status": "FROZEN_BEFORE_FORMAL_TIMING",
+  "objective": "Use one immutable tensor corpus to compare exactly four selected deployment routes, then quantify accepted HALO convolution changes with paired single-variable ablations.",
+  "formal_route_scope": [
+    "pytorch_original_yolo11n",
+    "onnxruntime_original_yolo11n",
+    "preliminary_final_ncnn",
+    "halo_hc_cv44_final"
+  ],
+  "explicit_exclusion": {
+    "route": "stock NCNN",
+    "policy": "discarded as a formal route; it must not appear as a fifth comparison row, denominator, or conclusion",
+    "historical_evidence": "older five-route evidence remains archived without deletion but is not reused as this experiment's result"
+  },
+  "input_contract": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/shared_tensor_96.bin",
+    "sha256": "6a8aad49847089cac79ccbe835f459c5971da57adf1e76f3bb2cfe93ba28f737",
+    "bytes": 471859220,
+    "manifest_sha256": "b086d628ac5c811ef34971187f0aced7cc6fead00934e4ad3d9ddf8a227d9ac6",
+    "format": "NTEN little-endian header followed by 96 contiguous planar RGB float32 CHW tensors",
+    "shape_per_tensor": [3, 640, 640],
+    "count": 96,
+    "sampling": "32 uniform-stratified midpoint frames from each complete registered source",
+    "sources": [
+      {
+        "label": "hanoi_traffic",
+        "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/hanoi_traffic.ogv",
+        "sha256": "37c5cee5c687bbdf6d20cf754e1d1fbbc4e4f2368bd63fa321aae727e2996778",
+        "frames": 1223
+      },
+      {
+        "label": "north_beach_roundabout",
+        "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/north_beach_roundabout.ogv",
+        "sha256": "458b66db2cb188e58aa6bce12d446721a6467d30d5fc8c52c1891a2a877b7d6a",
+        "frames": 1723
+      },
+      {
+        "label": "slovenska_street",
+        "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/slovenska_street.webm",
+        "sha256": "ae8f684c170da8e0ac10f00b62705d51c121a80a05414008c6726491ecd63db5",
+        "frames": 1353
+      }
+    ],
+    "preprocessing": {
+      "resize": "OpenCV INTER_LINEAR letterbox to 640x640",
+      "padding": "centered uint8 canvas value 114; left/top=int(round(pad-0.1))",
+      "color": "BGR to RGB",
+      "normalization": "float32 divided by 255",
+      "layout": "contiguous CHW",
+      "timing_policy": "performed once before all formal runs and excluded from every tensor-forward measurement"
+    }
+  },
+  "hardware": {
+    "host": "Phytium D3000 EN8-C",
+    "physical_cpu_scope": "CPU 0-7",
+    "memory": "15 GiB",
+    "temperature_limit_c": 75.0,
+    "idle_busy_limit_percent_cpu_0_7": 20.0,
+    "admission_policy": "sample for two seconds before every timing process; wait at most 12 admissions; abort without substituting a result if the gate cannot be met"
+  },
+  "main_four_route_benchmark": {
+    "boundary": "one raw backend forward call on one prebuilt [1,3,640,640] FP32 tensor",
+    "excluded": [
+      "video decode",
+      "letterbox/color conversion/normalization",
+      "model or session load",
+      "warm-up",
+      "output inspection",
+      "decode and NMS outside the backend graph"
+    ],
+    "warmup": 10,
+    "passes_over_96": 1,
+    "independent_process_restarts": 4,
+    "orders": [
+      ["pytorch_original_yolo11n", "onnxruntime_original_yolo11n", "preliminary_final_ncnn", "halo_hc_cv44_final"],
+      ["onnxruntime_original_yolo11n", "preliminary_final_ncnn", "halo_hc_cv44_final", "pytorch_original_yolo11n"],
+      ["preliminary_final_ncnn", "halo_hc_cv44_final", "pytorch_original_yolo11n", "onnxruntime_original_yolo11n"],
+      ["halo_hc_cv44_final", "pytorch_original_yolo11n", "onnxruntime_original_yolo11n", "preliminary_final_ncnn"]
+    ],
+    "primary_statistic": "median of the four independent-process mean latencies",
+    "secondary_statistics": ["mean of restart means", "median p50", "median p95", "restart CV"],
+    "route_native_cpu_policy": {
+      "pytorch_original_yolo11n": "Ultralytics default fused inference graph, CPU float32, intra-op 8, inter-op 2, no explicit affinity",
+      "onnxruntime_original_yolo11n": "ORT_ENABLE_ALL, CPUExecutionProvider, intra-op 8, inter-op 1, ORT_SEQUENTIAL, no explicit affinity",
+      "preliminary_final_ncnn": "preliminary runtime, threads 8, packing 1, no explicit affinity and no imported final OMP policy",
+      "halo_hc_cv44_final": "taskset CPU0-7, NCNN threads 8, packing 1, OMP_NUM_THREADS 2, HC_CV39_CONV7_SPARSE_PAD=1, HC_CV44_CONV2_OUTLINED=1"
+    },
+    "output_contract_warning": "PyTorch, ORT, and preliminary NCNN emit decoded 84x8400 predictions; HC-CV44 emits a 1113600-element concatenated three-level HALO head and applies D4 decode outside the graph. Cross-route raw-forward differences are full route/model differences, not pure convolution attribution."
+  },
+  "semantic_ncnn_pair": {
+    "routes": ["preliminary_final_ncnn", "halo_hc_cv44_final"],
+    "boundary": "NCNN extract(out0) plus route-correct decode plus class-aware NMS",
+    "confidence": 0.25,
+    "iou": 0.7,
+    "topk_final": 1000,
+    "max_keep": 300,
+    "warmup": 10,
+    "runs_over_96": 1,
+    "independent_process_restarts": 4,
+    "paired_order": ["preliminary,final", "final,preliminary", "preliminary,final", "final,preliminary"],
+    "purpose": "measure a semantically comparable NCNN deployment core so graph-external D4 decode is charged back to HC-CV44"
+  },
+  "isolated_convolution_ablations": {
+    "common": {
+      "input_sha256": "6a8aad49847089cac79ccbe835f459c5971da57adf1e76f3bb2cfe93ba28f737",
+      "model_param_sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+      "model_bin_sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b",
+      "threads": 8,
+      "packing": 1,
+      "OMP_NUM_THREADS": 8,
+      "affinity": "CPU0-7",
+      "warmup": 10,
+      "runs_over_96": 1,
+      "paired_restarts": 6,
+      "order": "alternating control,candidate and candidate,control",
+      "primary_statistic": "median paired control_mean - candidate_mean",
+      "correctness": "registered blobs 20, 21, and out0 must be byte-identical on all 96 inputs"
+    },
+    "conv1": {
+      "control": "HC-CV24 parent binary",
+      "candidate": "HC-CV32 binary",
+      "attribution": "accepted Conv1 Phytium-targeted implementation"
+    },
+    "conv7": {
+      "binary": "one HC-CV40 binary for both arms",
+      "control": "HC_CV39_CONV7_SPARSE_PAD=0",
+      "candidate": "HC_CV39_CONV7_SPARSE_PAD=1",
+      "attribution": "Conv7 sparse-padding path"
+    },
+    "conv2": {
+      "binary": "one HC-CV44 binary for both arms; Conv7 remains enabled",
+      "control": "HC_CV44_CONV2_OUTLINED=0",
+      "candidate": "HC_CV44_CONV2_OUTLINED=1",
+      "attribution": "Conv2 shape-first outlined path"
+    },
+    "non_additivity": "paired effects use different registered parents and may interact; they must not be added to framework, model, precision, or thread gains as if independent"
+  },
+  "compatibility_probe": {
+    "combination": "preliminary runtime + final HC model",
+    "smoke_result": "blobs 20 and 21 matched HC24 byte-for-byte, final out0 did not",
+    "formal_policy": "repeat full-96 output hash audit but exclude this combination from latency attribution and do not claim a pure model/graph contribution"
+  },
+  "thread_scaling": {
+    "route": "HC-CV44 final",
+    "threads": [1, 2, 4, 8],
+    "OMP_NUM_THREADS": "equal to NCNN thread count",
+    "restarts_each": 3,
+    "orders": [[1, 2, 4, 8], [2, 4, 8, 1], [4, 8, 1, 2]],
+    "classification": "diagnostic and non-additive; not a single optimization contribution"
+  },
+  "configuration_compatibility": {
+    "packing_0_smoke": "FAIL extract -233; packing=1 is required, so no formal speed A/B is allowed",
+    "all_ncnn_fp16_options_off_smoke": "FAIL extract exit 6; final model is mixed INT8/FP16, so this is not a valid strict-FP32 route and no formal speed A/B is allowed",
+    "naming_rule": "never describe the failed option-off combination as a strict whole-model FP32 version"
+  },
+  "correctness": {
+    "pytorch_vs_ort": {
+      "scope": "all 96 first detector outputs",
+      "shape_normalization": "only an optional leading batch dimension of one may be removed",
+      "atol": 0.01,
+      "rtol": 0.001,
+      "gates": {
+        "sample_count": 96,
+        "aggregate_cosine_min": 0.999999,
+        "aggregate_mean_abs_max": 0.0001,
+        "aggregate_max_abs_max": 0.05,
+        "finite": true
+      }
+    },
+    "internal_runtime": {
+      "scope": "HC24, HC32, HC40 control/on, HC44 control/on/final over all 96 tensors",
+      "registered_outputs": ["20", "21", "out0"],
+      "gate": "each output stream SHA-256 equals HC24 reference"
+    }
+  },
+  "frozen_accuracy": {
+    "model": "HC-CV12 three-island mixed-QAT model used by HC-CV44",
+    "dataset": "COCO val2017 full 5000 images",
+    "map50_95": 0.377211065,
+    "acceptance": "accepted by user and frozen; this tensor-speed experiment does not retrain or reselect a model",
+    "evidence_identity": "HALO-Core_当前唯一最终版本_HC-CV44.json"
+  },
+  "formal_gates": {
+    "exactly_four_routes_no_stock": true,
+    "four_independent_restarts_per_main_route": true,
+    "main_restart_cv_percent_max": 5.0,
+    "shared_tensor_hash_and_count_exact": true,
+    "pytorch_ort_all96_equivalence": true,
+    "accepted_hc24_to_hc44_outputs_byte_identical": true,
+    "invalid_preliminary_runtime_plus_final_model_excluded": true,
+    "six_pairs_per_isolated_convolution": true,
+    "three_restarts_per_thread_count": true,
+    "frozen_accuracy_exact": 0.377211065
+  },
+  "failure_and_retry_policy": {
+    "formal_result_retry": "none; every successfully started formal process is retained",
+    "runtime_failure": "abort experiment, preserve all prior artifacts and status, and use a new experiment ID for any corrected rerun",
+    "gate_failure": "report REVIEW_REQUIRED without changing thresholds or silently dropping a result",
+    "admission_wait": "waiting before a process is allowed; it is not a measurement retry"
+  },
+  "frozen_artifacts": {
+    "models": {
+      "pytorch": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "onnx": "7b0b2f3a6f2357dd9c623d0027d9bd3f3af4b1613f8c9ee25567a2dd4f8f2be2",
+      "preliminary_param": "226e237180f495dfc2faaa75cfd5d3fb22732b3a9647537967780527b59e5252",
+      "preliminary_bin": "78a65d1b67d0197dd1b94f79527a96a6fe7e8f8768fa03725a2f93eae6f8bb4a",
+      "final_param": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+      "final_bin": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+    },
+    "runners": {
+      "preliminary_ncnn": "6225e025c868d63fa6e8eff5bd5d215f6eefe948de9aea5a5a0d4b805255f176",
+      "hc24": "f554018749d59fb2bacac365dac6f2c71c5eceef6923538735eeb828f10d212d",
+      "hc32": "1194a1aa08f1d959ce427381f7dd817d01bc6c3436f51423552b5f0105e90855",
+      "hc40": "8442fe3feff64a08ad3c20b8e14559826be142b6937573d68dfed05927e51ca3",
+      "hc44": "3b6faf2b259eb9dd46fffc40718c394049393bf660062185ad42f35682cf9ca2",
+      "semantic_preliminary": "db040e3ee6f1f07853be1b51bb2f768a9e8abb173a929790fd2b13ee5b4933f1",
+      "semantic_hc44": "3b250d1e0ceac64100f17daf98510b4883119eb5ef07b028e76c97963e908e77"
+    },
+    "scripts": {
+      "python_tensor_bench": "3961b1015c0750c51dabf16eca554573de52d6741b0dda40fff193af01004f54",
+      "python_output_equivalence": "8ad49359fbb5adb616586ed87c3fb565060e8981a9df734f28a4c6b279c4295a",
+      "formal_internal_correctness": "413f22d81c3b1170bf0737b2b39f1329babc7187b5365e838e99d284cb1b3cf4",
+      "formal_runner": "e76b05864e5a1f9c276e924f1c5ad77a1dfccbcacad9554e7a1cae8c4adcc37e",
+      "summarizer": "f00ff139128f4ff44c6d5daf073ec5d726cf6e6538bf6b68f17df66e6d54ed3f"
+    }
+  }
+}

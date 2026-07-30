@@ -1,0 +1,31 @@
+{
+  "experiment_id": "HC-CV54-CONV4-SINGLE-OMP-TEAM-BARRIER-ALLOC-PRESERVE-DEV-R1",
+  "parent_runtime": "HC51/52 T92 + allocation-preserved micro12 path in the same HC54 binary",
+  "only_change": "for exact conv4 F63 M=8,N=729,K=16, execute input-pack and GEMM-output static loops in one OpenMP parallel region separated by barriers; preserve allocation sizes and release-before-create order",
+  "runtime_environment": {
+    "cpus": "0-7",
+    "threads": 8,
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PROC_BIND": "FALSE",
+    "OMP_WAIT_POLICY": "unset",
+    "GOMP_SPINCOUNT": "unset"
+  },
+  "correctness": {
+    "synthetic_fills": [0, 1, -1, 0.25, -0.25, 0.01337, 3.5],
+    "outputs": ["11", "12", "out0"],
+    "fixed100_outputs": ["11", "12", "out0"],
+    "requirement": "byte exact c3 vs hc54"
+  },
+  "development_gate": {
+    "paired_blocks": 5,
+    "median_mean_saving_ms_min": 0.08,
+    "trimmed_mean_saving_ms_min": 0.08,
+    "wins_min": 4,
+    "whole_network_p95_median_saving_ms_min": 0.0,
+    "local_total_p95_saving_ms_min": 0.05,
+    "route_cv_percent_max": 1.5,
+    "allocation_events_exact": true,
+    "same_static_iteration_owner": true
+  },
+  "promotion": "SELECT only advances to a separate Slovenska first-600-frame three-pair gate"
+}

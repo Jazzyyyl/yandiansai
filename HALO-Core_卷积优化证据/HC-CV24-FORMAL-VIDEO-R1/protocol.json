@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T04:18:07+0800",
+  "experiment_id": "HC-CV24-FORMAL-VIDEO-R1",
+  "status": "REGISTERED",
+  "selected_variant": "a0_b1_c1",
+  "only_change": "HC-CV14 current formal parent runtime + original mixed-INT8 graph -> HC-CV17 foundation plus HC-CV24-selected B+C runtime/graph; model weights, inputs, reader, preprocess, tail decode, NMS, drawing, encoder, affinity, precision and thread counts are fixed",
+  "protocol": {
+    "scenes": [
+      "hanoi_traffic",
+      "north_beach_roundabout",
+      "slovenska_street"
+    ],
+    "full_source_video": true,
+    "routes": [
+      "parent",
+      "final"
+    ],
+    "independent_restarts": 3,
+    "paired_order": [
+      "parent,final",
+      "final,parent",
+      "parent,final"
+    ],
+    "input_size": 640,
+    "threads": 8,
+    "preprocess_threads": 8,
+    "omp_num_threads": 2,
+    "affinity": "0-7",
+    "packing": 1,
+    "precision": "default production runtime",
+    "warmup": 5,
+    "draw": true,
+    "encode": true,
+    "reader": "ffmpeg_linked_yuv420p",
+    "preprocess": "yuv420p_direct_nearest_uv_omp",
+    "frame_scope": "read+preprocess+inference+decode+nms+draw+encode_pipe_write"
+  },
+  "preregistered_gates": {
+    "fixed_output_byte_identical": true,
+    "decoded_video_frames_identical": true,
+    "weighted_inference_save_ms_min": 0.15,
+    "each_scene_inference_save_positive": true,
+    "each_scene_paired_inference_wins": 3,
+    "each_scene_inference_p95_non_regress": true,
+    "each_scene_complete_mean_non_regress": true,
+    "each_scene_complete_p95_regression_max_percent": 0.5,
+    "restart_cv_percent_max": 2.0,
+    "all_frames_complete": true
+  },
+  "inputs": {
+    "parent_param": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param",
+      "bytes": 18732,
+      "sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104"
+    },
+    "final_param": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/final/halo_core_hc_cv24_final.ncnn.param",
+      "bytes": 18153,
+      "sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384"
+    },
+    "model_bin": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin",
+      "bytes": 9639920,
+      "sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+    },
+    "hc24_summary": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/HC-CV24-SUMMARY-R1.json",
+      "bytes": 29684,
+      "sha256": "d9a05497e90a72a67c10126921c03c3d6406fdfbb2c789477fe0dbfedf0776a4"
+    }
+  }
+}

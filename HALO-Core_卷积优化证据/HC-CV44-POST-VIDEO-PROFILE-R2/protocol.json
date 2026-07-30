@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV44-POST-VIDEO-PROFILE-R2",
+  "registered_at": "2026-07-29T20:27:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_PROFILE",
+  "condition": "Run only after HC-CV44 full-video R3 zero-rerun field-mapping audit returns KEEP_VIDEO_CONV2_SHAPE_FIRST; R1/R2 remain preserved.",
+  "purpose": "Re-rank convolution hotspots after HC-CV44 before timing the pre-registered conv4 kernel.",
+  "source": "exact HC-CV44 source tree and exact frozen formal release runner",
+  "measurement": {
+    "release_restarts": 3,
+    "release_fixed_inputs": 100,
+    "release_warmup": 10,
+    "profile_frames": 300,
+    "profile_warmup": 0,
+    "threads": 8,
+    "affinity": "0-7",
+    "candidate_flag": "HC_CV39_CONV7_SPARSE_PAD=1 HC_CV44_CONV2_OUTLINED=1",
+    "optional_perf_events": [
+      "cycles",
+      "instructions",
+      "branches",
+      "branch-misses",
+      "cache-references",
+      "cache-misses",
+      "task-clock",
+      "context-switches",
+      "cpu-migrations",
+      "page-faults"
+    ]
+  },
+  "valid_if": {
+    "profile_and_release_output_byte_identical": true,
+    "each_profiled_layer_calls": 300,
+    "unparsed_profile_lines": 0
+  },
+  "interpretation": [
+    "NCNN_BENCHMARK layer time is diagnostic and must not be subtracted from release latency.",
+    "perf counters are mechanism evidence only and unavailable events do not invalidate the layer profile.",
+    "the next implementation target is selected from this profile plus existing failure/benefit evidence, not by subtracting HC-CV41 layer timings"
+  ],
+  "decision": "PROFILE_ONLY_NO_SPEED_CLAIM"
+}

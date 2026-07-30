@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-CROSS-FRAMEWORK",
+  "amendment_id": "A3",
+  "registered_at": "2026-07-30T00:43:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_FORMAL_TIMING",
+  "formal_samples_collected_before_amendment": 0,
+  "trigger": {
+    "arm": "pytorch_jit_cpu_fp32",
+    "old_artifact": "models/raw/yolo11n.torchscript",
+    "old_sha256": "1722755487a561f9986496060ddceff314cce9e881b2c12326e0d3bc76f94209",
+    "observed_failure": "The old artifact was traced at 512: 512 input produced [1,84,5376], while 640 input failed with 5376-versus-8400 anchor mismatch.",
+    "evidence": "results/preformal/torchscript_contract_failure.json"
+  },
+  "replacement": {
+    "source_checkpoint_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "path": "results/expert_review/HC-REVIEW-R1/model_exports/yolo11n.torchscript",
+    "bytes": 10998495,
+    "sha256": "525ba471d8d58755eb6577004c744d5c535c5458cc49287aaf56cd3f4e7c2a56",
+    "export_environment": "Ultralytics 8.3.0, PyTorch 2.4.1 CPU, Phytium D3000",
+    "export_contract": "format=torchscript,imgsz=640,device=cpu,half=false,optimize=false",
+    "verified_input_output": "[1,3,640,640] -> [1,84,8400]",
+    "smoke_mean_ms_excluded_from_formal": 294.3366098
+  },
+  "input_memory_alignment_fix": "Load the fixed tensor file once into writable contiguous RAM before warmup, matching the NCNN runner and avoiding a PyTorch non-writable-array warning. The copy remains outside timing.",
+  "claim_policy": "The failed 512 artifact remains preserved and is never included in the final timing table.",
+  "unchanged": "Checkpoint, 100 input tensors, CPU affinity, threads, FP32, timing boundary, order, restart count and gates."
+}

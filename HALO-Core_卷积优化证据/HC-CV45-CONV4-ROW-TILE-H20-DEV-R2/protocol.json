@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV45-CONV4-ROW-TILE-H20-DEV-R2",
+  "registered_at": "2026-07-29T20:31:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_BUILD_OR_TIMING",
+  "condition": "Run only after HC-CV44 full-video R3 zero-rerun audit returns KEEP_VIDEO_CONV2_SHAPE_FIRST and HC-CV44 post-video profile R2 confirms conv4 remains at least 0.9 ms.",
+  "parent": "HC-CV44 frozen source and library after R3 formal full-video promotion; R1 HC45 preregistration was not triggered by the erroneous R1 DROP and generated no build or timing",
+  "target": {
+    "layer": "conv_4",
+    "input": "160x160x2-pack8 before pad; 162x162x2-pack8 in the stock direct kernel",
+    "output": "160x160x1-pack8",
+    "kernel": "3x3 stride1 pad1 FP16SA pack8",
+    "profile_mean_ms": 0.9739666666666666,
+    "stock_parallel_tasks": 1
+  },
+  "only_change": "For the exact conv4 shape, flatten the existing p-only OpenMP iteration space into p-by-row-tile while retaining the same full padding, x4 inline assembly, weight order and per-element q accumulation order; H20 creates exactly eight output-row tasks.",
+  "variants": {
+    "parent": "frozen HC-CV44 binary",
+    "c0": "HC-CV45 binary with HC_CV45_CONV4_ROW_TILE unset; exact conv4 creates one H160 task",
+    "candidate": "same HC-CV45 binary with HC_CV45_CONV4_ROW_TILE=1; exact conv4 creates eight H20 tasks"
+  },
+  "pre_timing_gates": {
+    "synthetic": "seven constant fill cases plus corner and edge impulses",
+    "fixed100": "byte-identical target output blob12 and final out0 for parent/c0/candidate",
+    "trace": "candidate has one conv4 shape hit, exactly eight tasks and CPU0-7 coverage; c0 has one task",
+    "disassembly": "one stock x4 microkernel body, unchanged FMLA/load/store structure and no new vector spill"
+  },
+  "measurement": {
+    "fixed_real_tensors": 100,
+    "warmup": 10,
+    "threads": 8,
+    "affinity": "0-7",
+    "valid_triplets": 5,
+    "maximum_attempts": 10,
+    "orders": [
+      "parent-c0-candidate",
+      "candidate-c0-parent",
+      "c0-parent-candidate",
+      "candidate-parent-c0",
+      "parent-candidate-c0"
+    ],
+    "whole_block_contamination": "retain and invalidate the whole triplet if any route mean/p50 exceeds 1.10 or the quiet gate fails"
+  },
+  "promotion_gates": {
+    "all_pre_timing_gates": true,
+    "five_valid_triplets": true,
+    "parent_vs_c0_abs_median_delta_ms_max": 0.15,
+    "candidate_vs_c0_median_saving_ms_min": 0.15,
+    "candidate_vs_c0_trimmed_saving_ms_min": 0.15,
+    "candidate_vs_c0_wins_min": "4/5",
+    "candidate_vs_c0_p95_median_saving_nonnegative": true,
+    "candidate_vs_parent_median_saving_ms_min": 0.15,
+    "all_route_restart_cv_percent_max": 1.5
+  },
+  "decision": {
+    "pass": "SELECT_CONV4_ROW_TILE_H20_SCREEN",
+    "fail": "DROP_CONV4_ROW_TILE_H20_SCREEN"
+  },
+  "stop_rules": [
+    "do not run if HC-CV44 full-video fails",
+    "do not alter padding or the inner convolution assembly in HC-CV45",
+    "do not search H after viewing this screen",
+    "do not rerun a valid screen to seek a pass",
+    "if H20 fails only for a pre-registered load-balance mechanism, H10 may be a new experiment ID; otherwise move to the next route"
+  ]
+}

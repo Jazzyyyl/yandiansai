@@ -1,0 +1,34 @@
+In file included from /home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/cpu.cpp:131:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/ruapu.h: In function ‘int ruapu_detect_isa(ruapu_some_inst)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_mask’ [-Wmissing-field-initializers]
+  117 |     struct sigaction sa = { 0 };
+      |                               ^
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_flags’ [-Wmissing-field-initializers]
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_restorer’ [-Wmissing-field-initializers]
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/net.cpp: In member function ‘void ncnn::Extractor::set_num_threads(int)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/net.cpp:2477:37: warning: unused parameter ‘num_threads’ [-Wunused-parameter]
+ 2477 | void Extractor::set_num_threads(int num_threads)
+      |                                 ~~~~^~~~~~~~~~~
+In file included from /home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_arm_asimdhp.cpp:37:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_3x3_winograd_fp16s.h: In function ‘void ncnn::conv3x3s1_winograd63_fp16sa(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, int, const ncnn::Option&)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_3x3_winograd_fp16s.h:5961:19: warning: unused variable ‘MICRO_N’ [-Wunused-variable]
+ 5961 |         const int MICRO_N = 12;
+      |                   ^~~~~~~
+In file included from /home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_arm_asimdhp.cpp:44:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_3x3_pack1to8_fp16s.h: In function ‘void ncnn::hc_cv30_conv3x3s2_pack1to8_fp16sa_neon_nopad_ho16(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_3x3_pack1to8_fp16s.h:709:9: warning: unused variable ‘outh’ [-Wunused-variable]
+  709 |     int outh = top_blob.h;
+      |         ^~~~
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_3x3_pack1to8_fp16s.h: In function ‘void ncnn::hc_cv29_conv3x3s2_pack1to8_fp16sa_neon_ho16(const ncnn::Mat&, ncnn::Mat&, const ncnn::Mat&, const ncnn::Mat&, const ncnn::Option&)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_3x3_pack1to8_fp16s.h:1005:9: warning: unused variable ‘outh’ [-Wunused-variable]
+ 1005 |     int outh = top_blob.h;
+      |         ^~~~
+In file included from /home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_arm_asimdhp.cpp:46:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_3x3_pack8_fp16s.h: At global scope:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/arm/convolution_3x3_pack8_fp16s.h:978:43: warning: ‘naked’ attribute directive ignored [-Wattributes]
+  978 | void hc_cv40_conv3x3s2_pack8_group4_thunk()
+      |                                           ^
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/fold.cpp: In member function ‘virtual int ncnn::Fold::forward(const ncnn::Mat&, ncnn::Mat&, const ncnn::Option&) const’:
+/home/thtf/opt/halo_conv_20260729/HC-CV55A-conv4-dedicated-threads-r1/src/layer/fold.cpp:44:15: warning: unused variable ‘size’ [-Wunused-variable]
+   44 |     const int size = bottom_blob.w;
+      |               ^~~~

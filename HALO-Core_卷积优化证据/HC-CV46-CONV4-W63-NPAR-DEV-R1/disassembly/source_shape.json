@@ -1,0 +1,9 @@
+{
+  "single_f63_definition": true,
+  "exact_shape_guard": true,
+  "candidate_set_exact": true,
+  "parallel_m_times_n": true,
+  "k_loop_unchanged": true,
+  "stock_branch_retained": true,
+  "phase_trace_marker": true
+}

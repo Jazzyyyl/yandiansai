@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-CROSS-FRAMEWORK",
+  "arm": "ort",
+  "restart": 1,
+  "engine": "onnxruntime",
+  "model": {
+    "path": "/home/thtf/phytium_vision_turbo/models/onnx/yolo11n_640.onnx",
+    "bytes": 10701164,
+    "sha256": "7b0b2f3a6f2357dd9c623d0027d9bd3f3af4b1613f8c9ee25567a2dd4f8f2be2"
+  },
+  "input": {
+    "path": "/home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin",
+    "bytes": 491520020,
+    "sha256": "6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a",
+    "count": 100,
+    "width": 640,
+    "height": 640,
+    "channels": 3
+  },
+  "protocol": {
+    "threads": 8,
+    "warmup": 10,
+    "passes": 1,
+    "timing_boundary": "model_forward_only",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "latency": {
+    "n": 100,
+    "mean_ms": 58.7835124,
+    "p50_ms": 58.1745325,
+    "p95_ms": 61.70012415,
+    "min_ms": 57.7621,
+    "max_ms": 64.766068,
+    "fps_mean": 17.011572789243537
+  },
+  "validation": [
+    {
+      "sample": 0,
+      "shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "all_finite": true,
+      "min": -5.960464477539063e-08,
+      "max": 637.1655883789062,
+      "mean": 9.68777847290039,
+      "sha256_le_f32": "b0ea050b3d25d6154f605e0a42fbeaf737587bcf37087871487617a6cb46690c"
+    },
+    {
+      "sample": 1,
+      "shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "all_finite": true,
+      "min": -5.960464477539063e-08,
+      "max": 637.179931640625,
+      "mean": 9.713829040527344,
+      "sha256_le_f32": "ab37b2d91fe6252fb26adc794cb926fce1751293c545f815cabcde5e1d6fe7bb"
+    },
+    {
+      "sample": 2,
+      "shape": [
+        1,
+        84,
+        8400
+      ],
+      "dtype": "float32",
+      "all_finite": true,
+      "min": -5.960464477539063e-08,
+      "max": 637.174560546875,
+      "mean": 9.706647872924805,
+      "sha256_le_f32": "108fd9e5710ed37698d8d46feb77571e04d634d5862124170e378a8c3049d9fd"
+    }
+  ],
+  "temperature_c": {
+    "start": 53.0,
+    "end": 55.0
+  },
+  "resource_delta": {
+    "user_s": 46.630482,
+    "system_s": 0.031195000000000028,
+    "minor_faults": 941,
+    "major_faults": 0,
+    "voluntary_context_switches": 0,
+    "involuntary_context_switches": 14318,
+    "max_rss_kib": 988764
+  },
+  "environment": {
+    "python": "3.8.10 (default, Mar 16 2024, 01:29:31) \n[GCC 9.3.0]",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "numpy": "1.24.4",
+    "onnxruntime": "1.16.3",
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "input_name": "images",
+    "output_names": [
+      "output0"
+    ]
+  }
+}

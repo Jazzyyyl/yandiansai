@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-R1",
+  "registered_at": "2026-07-29T19:41:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_FORMAL_TIMING",
+  "screen_parent": "HC-CV44-CONV2-SHAPE-FIRST-DEV-R1 / SELECT_SHAPE_FIRST_CONV2_SCREEN",
+  "implementation": "exact frozen HC-CV44 screened binary; no rebuild and no source change",
+  "routes": {
+    "parent": "frozen HC-CV40 binary, HC_CV39_CONV7_SPARSE_PAD=1",
+    "c0": "frozen HC-CV44 binary, HC_CV39=1 and HC_CV44=0",
+    "candidate": "same HC-CV44 binary, HC_CV39=1 and HC_CV44=1"
+  },
+  "measurement": {
+    "valid_triplets": 9,
+    "maximum_attempts": 18,
+    "fixed_inputs_per_route": 100,
+    "warmup": 10,
+    "threads": 8,
+    "affinity": "CPU0-7",
+    "orders": [
+      "parent-c0-candidate",
+      "candidate-c0-parent",
+      "c0-parent-candidate",
+      "candidate-parent-c0",
+      "parent-candidate-c0",
+      "c0-candidate-parent"
+    ]
+  },
+  "whole_triplet_invalid_if": [
+    "temperature drift exceeds 5 C",
+    "mean/p50 exceeds 1.10 on any route",
+    "p50 or p95 exceeds 60 ms",
+    "CPU admission busy exceeds 20 percent after all retries"
+  ],
+  "gates": {
+    "screen_correctness_trace_disassembly": "PASS",
+    "valid_restarts": "9",
+    "absolute_parent_to_c0_median_delta_ms": "<=0.15",
+    "parent_to_candidate_median_mean_saving_ms": ">=0.15",
+    "parent_to_candidate_20pct_trimmed_saving_ms": ">=0.15",
+    "parent_to_candidate_wins": ">=8/9",
+    "parent_to_candidate_median_p95_saving_ms": ">=0",
+    "c0_to_candidate_median_mean_saving_ms": ">=0.15",
+    "c0_to_candidate_20pct_trimmed_saving_ms": ">=0.15",
+    "c0_to_candidate_wins": ">=8/9",
+    "c0_to_candidate_median_p95_saving_ms": ">=0",
+    "all_route_restart_cv_percent": "<=1.5"
+  },
+  "decision_if_all_pass": "KEEP_CONV2_SHAPE_FIRST_FIXED100",
+  "decision_otherwise": "DROP_CONV2_SHAPE_FIRST_FIXED100",
+  "next_if_keep": "complete-video gate against HC-CV40 using the unchanged formal binary",
+  "claim_boundary": "Formal fixed100 only; not a deployment contribution until complete-video passes."
+}

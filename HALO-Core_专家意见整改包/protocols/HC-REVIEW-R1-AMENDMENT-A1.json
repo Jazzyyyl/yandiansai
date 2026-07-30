@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-CROSS-FRAMEWORK",
+  "amendment_id": "A1",
+  "registered_at": "2026-07-30T00:31:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_FORMAL_TIMING",
+  "formal_samples_collected_before_amendment": 0,
+  "reasons": [
+    "The original NCNN Option defaults use_fp16_packed=true, so strict FP32 must explicitly disable it in addition to fp16 storage/arithmetic and BF16 storage.",
+    "The first harness draft repeated --packing 1 before --packing 0; ncnn_infer_bench consumes the first occurrence, so the packing-off arm would not have been isolated."
+  ],
+  "changes": [
+    "Add --fp16-packed -1|0|1 to the common ncnn_infer_bench measurement source and record it in JSON.",
+    "Move packing out of the shared argument array and set exactly one packing value per arm.",
+    "Link the identical measurement source separately against the clean NCNN 20240410 library and the same clean commit plus the frozen HC-CV44 cumulative patch."
+  ],
+  "measurement_binaries": {
+    "ncnn_stock": {
+      "path": "build/expert_review_ncnn_stock/ncnn_infer_bench",
+      "sha256": "72c879c08ee1f4b03afa54f989bf3b69516b170771985baa3465da5b53b91c51",
+      "library_sha256": "1815b1b736ff05f1105b03f21b700f8341f7f81b2852cb7f6bee832273b60067",
+      "source_commit": "56775de50990ab7f16627efdcf5529b49541206f"
+    },
+    "ncnn_hc44": {
+      "path": "build/expert_review_ncnn_hc44/ncnn_infer_bench",
+      "sha256": "9508de50a1ccee25130d49853495a56dbf63fb1a728d55039d3a0ada1abd9bc7",
+      "library_sha256": "7ff21a090db6d738b5425657e19eed82bce3f3ffe0a8b342c16532b15958847f",
+      "source_commit": "56775de50990ab7f16627efdcf5529b49541206f",
+      "cumulative_patch_sha256": "cc47786d41ffa67e5a1cd9fe2c273ce5b09cc99016b50adec0a9e681b261ea5e"
+    }
+  },
+  "preformal_equivalence_smoke": {
+    "scope": "excluded from formal aggregation",
+    "fixed100_frozen_hc44_mean_ms": 29.2992,
+    "fixed100_rebuilt_hc44_mean_ms": 29.1728,
+    "rebuilt_relative_delta_percent": -0.4314,
+    "gate": "absolute delta <= 5%",
+    "pass": true
+  },
+  "unchanged": [
+    "Input/model hashes, thread count, CPU affinity, warmup, measured sample count, route orders, admission rules, invalid-block policy and CV gate.",
+    "No smoke timing is eligible for the final table."
+  ]
+}
+

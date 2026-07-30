@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV26-CONV1-SILU86-R1",
+  "parent": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/final/halo_core_hc_cv24_final.ncnn.param",
+  "parent_sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+  "variants": {
+    "C0": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R4/graphs/hc_cv26_c0.ncnn.param",
+      "sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+      "layers": 252,
+      "blobs": 302,
+      "rewrites": []
+    },
+    "F1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R4/graphs/hc_cv26_f1.ncnn.param",
+      "sha256": "b4cdc5ab8c0241293df2dbebda70cadb29d00e5a85b9f76506d35df6c39d8d55",
+      "layers": 251,
+      "blobs": 301,
+      "rewrites": [
+        {
+          "factor": "HC-CV26",
+          "producer": "conv_1",
+          "removed_swish": "silu_86",
+          "old_blob": "1",
+          "new_blob": "2",
+          "activation_type": 7,
+          "expected_shape": "642x642x3_to_320x320x16_pack1to8"
+        }
+      ]
+    }
+  },
+  "frozen_components": {
+    "factor_A": 0,
+    "factor_B": 1,
+    "factor_C": 1,
+    "model_bin_unchanged": true
+  }
+}

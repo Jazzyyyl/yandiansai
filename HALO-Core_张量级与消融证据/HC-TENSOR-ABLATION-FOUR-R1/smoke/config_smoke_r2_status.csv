@@ -1,0 +1,6 @@
+configuration,exit_code,valid_json
+fp16_options_off,6,0
+threads1,0,1
+threads2,0,1
+threads4,0,1
+threads8,0,1

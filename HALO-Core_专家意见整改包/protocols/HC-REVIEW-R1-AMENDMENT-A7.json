@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-AMENDMENT-A7",
+  "registered_at": "2026-07-30T01:34:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_INDEPENDENT_CONFIRMATION_RUN",
+  "parent_amendment_sha256": "3836a2212de8b355eeecb0068e05f65e5e48730f2aecfcdfbb538421871ff9a9",
+  "trigger": {
+    "first_run_directory": "formal_final_model",
+    "first_run_report_sha256": "866c1741b4802d65d04995d45b7862fc67451cd4327ac9ef76fa1d933d9ad7e9",
+    "first_run_decision": "FAIL_FINAL_MODEL_MATRIX",
+    "failed_gate": "restart_cv_le_2_percent",
+    "observed_anomaly": "final_flags00_total attempt02 was 41.832889 ms versus 32.817863-33.049190 ms in the other four restarts; time -v CPU utilization was 299% versus approximately 361-363% in the other four restarts",
+    "interpretation": "The anomaly is consistent with transient run-time contention, but it did not violate an A6 pre-run admission or per-block correctness rule. It is therefore not deleted or retroactively reclassified."
+  },
+  "confirmation_run": {
+    "directory": "formal_final_model_confirm",
+    "protocol": "Exact independent repetition of A6",
+    "arms": [
+      "ncnn_original_total",
+      "final_stock_total",
+      "final_flags00_total",
+      "final_flags10_total",
+      "final_flags11_total"
+    ],
+    "orders": "Unchanged from A6",
+    "inputs_models_runners_precision_boundary": "Unchanged from A6",
+    "admission_and_gates": "Unchanged from A6",
+    "valid_restarts": 5,
+    "pool_with_first_run": false,
+    "drop_first_run_observation": false,
+    "post_hoc_outlier_removal": false
+  },
+  "decision_policy": {
+    "primary_result": "The confirmation run may be used as the primary final matrix only if it independently returns PASS_FINAL_MODEL_MATRIX with all A6 gates true.",
+    "failed_run_disclosure": "The first run and its failed CV gate must remain in the submitted evidence and be described alongside the confirmation run.",
+    "if_confirmation_fails": "Do not claim a stable final latency or adjacent runtime contribution from this matrix."
+  }
+}

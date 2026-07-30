@@ -1,0 +1,16 @@
+timestamp=2026-07-28T18:49:11+08:00
+experiment_id=HC-CV08
+parent_id=HC-CV00
+kleidiai_version=v1.23.0
+kleidiai_archive_sha256=8eb49ed06c653eedfc88e57ed23a60cb60ad92bd550caa522e0436ea4b800d58
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+compile_flags=-O3 -DNDEBUG -ffast-math -fopenmp -std=gnu++17 -march=armv8.2-a+fp16
+13bda53c9c05542c43076a8726ce0368b86c12d4d8c3d0260ded3c644c1b028c  /home/thtf/kleidiai_oracle.cpp
+007224442df3c8bed47a1f5aa157d5372ffcdd4cfc353f5ba83b5907d0299e84  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/kleidiai_oracle
+511241e8b6780ee2af08478ae45e84f9ef21a95a85c2cb010a77c2bc0f7aeb73  /home/thtf/opt/halo_conv_20260728/HC-CV00-rt7/build-cpu/src/libncnn.a
+1550b8027f1a24998a85a119e1aad1a5e6196ab337e5517deb00dbd26e80d61d  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/build/kai_6x16.o
+021db9061e227d2a7f7c4d4e40a8876d6bfdf6870ef0e5e452d761e71cf45a27  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/build/kai_6x32_asm.o
+fea863b032be9d0d8608f5d0ad2df7f34c311fe0d883d72a509b5184b8ebd6b9  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/build/kai_6x32.o
+4e08b53a8d74cf7cee57737dff58683273c09bbdb77a6c701e631cb86360b623  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/build/kai_pack16.o
+873403fb8183a61809dffc17e3c2561e2f7a0f8c6a2711e62ab24898a4af1ea8  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/build/kai_pack32_asm.o
+2e72a492b633a435a0f2bf9f103c0a6a199c6e0b20dc13ada6521bbc299448bd  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/build/kai_pack32.o

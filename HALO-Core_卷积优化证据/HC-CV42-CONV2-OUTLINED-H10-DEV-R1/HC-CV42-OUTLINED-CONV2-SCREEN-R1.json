@@ -1,0 +1,50 @@
+{
+  "decision": "DROP_OUTLINED_CONV2_SCREEN",
+  "effects": {
+    "control_minus_candidate_mean_of_paired_ms": 0.8970999999999997,
+    "control_minus_candidate_median_mean_ms": 0.7736999999999981,
+    "control_minus_candidate_median_p95_ms": 0.875,
+    "control_minus_candidate_trimmed_mean_ms": 0.7761999999999993,
+    "control_minus_candidate_wins": 5,
+    "parent_minus_candidate_median_mean_ms": 0.8962000000000003,
+    "parent_minus_control_median_mean_ms": 0.11019999999999897
+  },
+  "experiment_id": "HC-CV42-CONV2-OUTLINED-H10-DEV-R1",
+  "gates": {
+    "all_route_cv_lte_1p5": false,
+    "control_neutral_abs_median_lte_0p15": true,
+    "correctness": true,
+    "disassembly": true,
+    "five_valid_pairs": true,
+    "median_mean_saving_gte_0p15": true,
+    "median_p95_nonnegative": true,
+    "trace": true,
+    "trimmed_mean_saving_gte_0p15": true,
+    "wins_gte_4_of_5": true
+  },
+  "invalid_attempts_preserved": 0,
+  "route_summary": {
+    "candidate": {
+      "cv_pct": 1.086266268829583,
+      "mean_of_restart_means_ms": 28.91676,
+      "median_restart_mean_ms": 28.7858
+    },
+    "control": {
+      "cv_pct": 1.5485806051137736,
+      "mean_of_restart_means_ms": 29.81386,
+      "median_restart_mean_ms": 29.6422
+    },
+    "parent": {
+      "cv_pct": 1.1093216395368748,
+      "mean_of_restart_means_ms": 29.735239999999997,
+      "median_restart_mean_ms": 29.6407
+    }
+  },
+  "valid_attempts": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

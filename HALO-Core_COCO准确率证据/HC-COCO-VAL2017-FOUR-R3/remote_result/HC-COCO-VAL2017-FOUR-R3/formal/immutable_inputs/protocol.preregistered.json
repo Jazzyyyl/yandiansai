@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R2",
+  "registered_at": "2026-07-30T08:05:00+08:00",
+  "status": "FROZEN_AFTER_R1_PREFLIGHT_DIAGNOSIS_BEFORE_FORMAL_5000_IMAGE_INFERENCE",
+  "objective": "Directly validate the HC-CV44 final static runtime on all 5000 COCO val2017 images and report accuracy for exactly four selected routes, with an attribution-safe same-raw decoder preflight.",
+  "lineage": {
+    "r1": "HC-COCO-VAL2017-FOUR-R1",
+    "r1_status": "PREFLIGHT_FAIL_NO_FORMAL",
+    "r1_formal_inference_started": false,
+    "r1_failure_report_sha256": "e753df901b67eccf6a093c9d881cbf342e2263dae1c38e316b2462095c22454e",
+    "r1_failed_gate": "exact final detection JSON comparison against predictions produced by an older Python NCNN runtime",
+    "diagnosis": "the C++ exporter and established Python HALO decoder matched on the same HC-CV44 raw output: 3489/3489 predictions, zero count mismatches, max score abs 4.974670675395032e-10, max bbox abs 9.200585941471218e-05",
+    "repair": "use same-raw independent decoder comparison as the R2 smoke gate; retain the cross-runtime historical comparison only as a documented R1 diagnostic"
+  },
+  "formal_route_scope": [
+    "pytorch_original_yolo11n",
+    "onnxruntime_original_yolo11n",
+    "preliminary_final_ncnn",
+    "halo_hc_cv44_final"
+  ],
+  "explicit_exclusion": {
+    "route": "stock NCNN",
+    "included": false,
+    "policy": "must not appear as a fifth comparison row, denominator, ranking entry, or conclusion"
+  },
+  "execution_policy": {
+    "current_final": "new direct full-COCO run using HC-CV44 final static NCNN runtime and the accepted mixed INT8/FP16 HALO model",
+    "unchanged_first_three_routes": "reuse identity-checked deterministic full-COCO artifacts from the same Phytium host, COCO val2017 image set, image size and COCO metric",
+    "timing": "accuracy-run timing is diagnostic only; strict tensor and weighted-video results remain the speed evidence",
+    "automatic_retry": false,
+    "result_filtering": false
+  },
+  "dataset": {
+    "name": "COCO val2017",
+    "images": 5000,
+    "imgsz": 640,
+    "data_yaml_sha256": "add6ad3c45ab82ee1507f3417414bf22df3f6237e8accad5dc0cdb81ae9eda73",
+    "annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+    "image_ids_sha256": "650f780b44aa5a9b65c66ecb0a7ea5345919bb427ea4e6ef8dd42bd3083351b8",
+    "tensor_stream_bytes": 24576000020,
+    "tensor_stream_sha256": "def82992079ed2218668ad582b811853bfeaeed897d58f2af511cab0f37e9e22",
+    "first_tensor_sha256": "283aa059962794ce12f4ba803f31ee77823c43ce514b4837f2abc00bf8d2ae6c",
+    "metadata_sha256": "7b20e1ba259941ec5dc95dc91e107b82b50ff060d70508750e6577c7dd49ad8e",
+    "preprocessing": "OpenCV INTER_LINEAR centered letterbox, fill 114, BGR to RGB, divide by 255, contiguous CHW"
+  },
+  "current_final_runtime": {
+    "source_commit": "56775de50990ab7f16627efdcf5529b49541206f",
+    "cumulative_patch_sha256": "cc47786d41ffa67e5a1cd9fe2c273ce5b09cc99016b50adec0a9e681b261ea5e",
+    "static_ncnn_sha256": "0907913c5171b123b7dbf102a6aae609bcac6563768a17a6a65d38ecb20e621e",
+    "batch_output_streamer_sha256": "72587f0a4805cfec75cf18c556a2b903dbbca929b7cc8b95fbca548a25dbf7c6",
+    "param_sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+    "bin_sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b",
+    "affinity": "CPU0-7",
+    "ncnn_threads": 8,
+    "OMP_NUM_THREADS": 2,
+    "packing": true,
+    "runtime_switches": {
+      "HC_CV39_CONV7_SPARSE_PAD": 1,
+      "HC_CV44_CONV2_OUTLINED": 1
+    }
+  },
+  "postprocess": {
+    "confidence": 0.001,
+    "nms_iou": 0.7,
+    "multi_label": true,
+    "class_aware_nms": true,
+    "streaming_topk": 30000,
+    "max_det": 300,
+    "decoder": "HALO exact heterogeneous DFL",
+    "regmaxes": [12, 12, 16],
+    "residual_levels": [true, true, false],
+    "strides": [8, 16, 32]
+  },
+  "smoke_gate": {
+    "images": 20,
+    "raw_output_producer": "independent frozen HC-CV44 ncnn_batch_output_stream",
+    "decoder_a": "new C++ exporter",
+    "decoder_b": "established src/halo_core/validate_ncnn_coco.py Python functions",
+    "expected_predictions": 3489,
+    "prediction_count_exact": true,
+    "score_atol": 0.00001,
+    "bbox_atol": 0.001,
+    "known_preflight_diagnostic": {
+      "max_score_abs": 4.974670675395032e-10,
+      "max_bbox_abs": 0.00009200585941471218
+    },
+    "failure_policy": "stop before formal inference and preserve artifacts without same-ID retry"
+  },
+  "formal_metric": {
+    "implementation": "pycocotools COCOeval bbox",
+    "primary": "AP@[IoU=0.50:0.95]",
+    "secondary": ["AP50", "AP75", "AP-small", "AP-medium", "AP-large", "AR100"]
+  },
+  "formal_gates": {
+    "images_exact": 5000,
+    "image_ids_sha256_exact": true,
+    "all_predictions_finite": true,
+    "map50_95_min": 0.374211065,
+    "reference_map50_95": 0.3772110654284852,
+    "reference_abs_delta_max": 0.0002,
+    "same_raw_independent_decoder_smoke": true,
+    "exactly_four_routes_no_stock": true
+  },
+  "boundary_notes": [
+    "The first three routes use the original YOLO11n graph; HC-CV44 uses the accepted HALO mixed-precision graph, so cross-model accuracy differences include graph and quantization changes.",
+    "Runtime convolution contributions are supported by byte-identical output audits and may not be inferred from cross-model mAP differences.",
+    "The historical HC-CV12 prediction JSON remains useful as an mAP reference but is not a bit-exact prediction oracle for a newer static NCNN runtime."
+  ],
+  "frozen_sources": {
+    "cpp_exporter_r1_lineage_sha256": "60e2ad4b487ef30c04f80d7c534b4f6a9ea1c974b420b076079ef85d20c59ad9",
+    "make_meta_tsv_r1_lineage_sha256": "4302d1f5757461b5db5dc6413385963bace9593118bcfc7c88612b68bfb9c81b",
+    "compare_predictions_r1_lineage_sha256": "d2652eb234fcea72281af6e2e0080ecffb8f4be82679ae05471170d9bd07a9d5",
+    "evaluate_accuracy_r1_lineage_sha256": "4272cb0128b14fe484996f96e0d2f422bd772d0652a0fcfa8d9403b6a3017a26",
+    "make_nten_subset_sha256": "effe0c78866967d60ed73826ee845cb13350ba83f627b10b4818a1fc8fb3b286",
+    "decode_same_raw_python_sha256": "590fac2a66a5d580e8d035413f47ef5a1ea301cb40c975696198f4806e3273ae",
+    "finalize_r2_sha256": "358b6617294e7725bbff30882e04fef175b6162a44661f6d04ff766303c5bcf6"
+  },
+  "reused_route_report_sha256": {
+    "pytorch_original_yolo11n": "e9d10a3031885d12b827ada0b78ba1be9ee0128e0fbf41b96eb0b47c718f1d26",
+    "onnxruntime_original_yolo11n": "2fae777a7c9b563e119eff34cc835273bc6312dc9b2738de51de338d9a2fe463",
+    "preliminary_final_ncnn": "3368870227bc67b9c6c9e1e4634f1603e749f425b323210bcd509f0a38819798",
+    "accepted_current_final_reference": "9d91c0289697b9b7937fbe030bd45140912afdec33beeb1077ea5b8a830ddb8e"
+  }
+}

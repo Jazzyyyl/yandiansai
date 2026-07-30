@@ -1,0 +1,11 @@
+{
+  "exact_shape_guard_retained": true,
+  "single_new_env_guard": true,
+  "single_team_region": true,
+  "two_static_worksharing_loops_in_order": true,
+  "release_before_top_create": true,
+  "explicit_interstage_barrier": true,
+  "legacy_c3_branch_retained": true,
+  "task_map_trace_present": true,
+  "arithmetic_kernel_call_retained": true
+}

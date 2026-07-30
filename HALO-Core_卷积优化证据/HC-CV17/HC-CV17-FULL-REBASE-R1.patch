@@ -1,0 +1,21 @@
+diff --cc src/layer/arm/neon_mathfun_fp16s.h
+index 47f49212,34c6332b..00000000
+--- a/src/layer/arm/neon_mathfun_fp16s.h
++++ b/src/layer/arm/neon_mathfun_fp16s.h
+@@@ -195,8 -210,13 +195,15 @@@ static inline float16x4_t exp_ps_f16(fl
+      /* perform a floorf */
+      fx = vrndm_f16(fx);
+  
+++<<<<<<< ours
+++=======
++ #if _MSC_VER
++     tmp = vmul_f16(fx, vcvt_f16_f32(vdupq_n_f32(c_cephes_exp_C1)));
++     float16x4_t z = vmul_f16(fx, vcvt_f16_f32(vdupq_n_f32(c_cephes_exp_C2)));
++ #else
+++>>>>>>> theirs
+      tmp = vmul_f16(fx, vdup_n_f16(c_cephes_exp_C1));
+      float16x4_t z = vmul_f16(fx, vdup_n_f16(c_cephes_exp_C2));
+ -#endif
+      x = vsub_f16(x, tmp);
+      x = vsub_f16(x, z);
+  

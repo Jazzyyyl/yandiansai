@@ -1,0 +1,4 @@
+layer,layer_ms,kernel,stride,out_channels,int8_scale_term,swish_children,swish_ms
+conv_11,0.48316666666666663,1,,128,2,silu_96,0.1069
+conv_12,0.7239666666666666,3,2,128,2,silu_97,0.029900000000000003
+conv_44,0.9114333333333333,1,,64,2,silu_126,0.052333333333333336

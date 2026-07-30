@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T10:23:38+0800",
+  "experiment_id": "HC-TRAIN-SCALE-R1",
+  "status": "FAIL",
+  "decision": "DROP",
+  "claim_boundary": "Fixed 10k subset, global batch 64 and validation disabled. Throughput uses the median of epoch-2 and epoch-3 wall intervals; it is a training-resource scaling audit, not an accuracy result or an inference-speed claim.",
+  "fixed_protocol": {
+    "epochs": 3,
+    "schedule_epochs": 125,
+    "global_batch": 64,
+    "workers_per_rank": 8,
+    "imgsz": 640,
+    "seed": 20260728,
+    "optimizer": "AdamW",
+    "lr0": 0.0002,
+    "lrf": 0.01,
+    "warmup_epochs": 0.0,
+    "warmup_bias_lr": 0.0002,
+    "validation": false
+  },
+  "runs": {
+    "1": {
+      "status": "PASS",
+      "world_size": 1,
+      "global_batch": 64,
+      "local_batch": 64,
+      "workers_per_rank": 8,
+      "logical_train_images_per_epoch": 10000,
+      "cumulative_seconds": [
+        53.259,
+        98.3058,
+        143.787
+      ],
+      "epoch_intervals_seconds": [
+        53.259,
+        45.046800000000005,
+        45.4812
+      ],
+      "steady_state_intervals_seconds": [
+        45.046800000000005,
+        45.4812
+      ],
+      "steady_state_median_seconds": 45.264,
+      "effective_logical_train_images_per_second": 220.9261223047013,
+      "losses_finite": true,
+      "sync_passed": true,
+      "gpu_passed": true,
+      "selected_gpu": {
+        "0": {
+          "samples": 149,
+          "mean_utilization_percent": 63.11409395973154,
+          "p50_utilization_percent": 76.0,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.8657718120805369,
+          "max_memory_mib": 13006.0
+        }
+      },
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-1G-R1/results.csv",
+          "bytes": 399,
+          "sha256": "89a0f7c8aadd155c16004330e3e04afe129dbc8dce5417beddbffc469d30d299"
+        },
+        "exit": {
+          "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-1G-R1.exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "sync": {
+          "path": "experiments/training/HC-MAIN-TRAIN-SCALE-1G-R1_sync.json",
+          "bytes": 3189,
+          "sha256": "a8b4dd4516d3119cd98946c2ef8daa3fab2fdf4d879d08b3d633854261f949c5"
+        },
+        "gpu": {
+          "path": "experiments/training/HC-MAIN-TRAIN-SCALE-1G-R1_gpu.csv",
+          "bytes": 24693,
+          "sha256": "77de46b3de2c7bc0d95c5bbdd328bf89134428d5b19cfe634faee955b69938f3"
+        },
+        "components": {
+          "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-1G-R1_components.jsonl",
+          "bytes": 6552,
+          "sha256": "c572cb00927cedcd0678b1da7a1e5892a9759aecf9c8844ef7ac1b4160ea0ec2"
+        },
+        "resolved_config": {
+          "path": "experiments/configs/HC-MAIN-TRAIN-SCALE-1G-R1_resolved.json",
+          "bytes": 1814,
+          "sha256": "ea20acddb929a0ce7f6622114b3454ae1c0cffc3e53d6d33ba1a1e20b475a36e"
+        },
+        "best_checkpoint": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-1G-R1/weights/best.pt",
+          "bytes": 5346511,
+          "sha256": "1bfe3abd20480fc419c2f66f48c1cbc8e149bec57e80d747c4b46dc4bc85ce62"
+        },
+        "last_checkpoint": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-1G-R1/weights/last.pt",
+          "bytes": 5346319,
+          "sha256": "9418185eeeda749edc935781fcc5d91cf72730c619ba218d6caeb152f7893e5d"
+        }
+      },
+      "speedup_vs_1gpu": 1.0,
+      "scaling_efficiency": 1.0
+    },
+    "2": {
+      "status": "PASS",
+      "world_size": 2,
+      "global_batch": 64,
+      "local_batch": 32,
+      "workers_per_rank": 8,
+      "logical_train_images_per_epoch": 10000,
+      "cumulative_seconds": [
+        35.4018,
+        63.2382,
+        90.5941
+      ],
+      "epoch_intervals_seconds": [
+        35.4018,
+        27.836399999999998,
+        27.3559
+      ],
+      "steady_state_intervals_seconds": [
+        27.836399999999998,
+        27.3559
+      ],
+      "steady_state_median_seconds": 27.596149999999998,
+      "effective_logical_train_images_per_second": 362.3693884835385,
+      "losses_finite": true,
+      "sync_passed": true,
+      "gpu_passed": true,
+      "selected_gpu": {
+        "0": {
+          "samples": 98,
+          "mean_utilization_percent": 46.8469387755102,
+          "p50_utilization_percent": 58.0,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.8367346938775511,
+          "max_memory_mib": 6842.0
+        },
+        "1": {
+          "samples": 98,
+          "mean_utilization_percent": 59.87755102040816,
+          "p50_utilization_percent": 67.5,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.826530612244898,
+          "max_memory_mib": 6686.0
+        }
+      },
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-2G-R1/results.csv",
+          "bytes": 399,
+          "sha256": "ea72202ef6db200613602c6e86a3ca39e95306d64a01406f81635e55d79788e5"
+        },
+        "exit": {
+          "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-2G-R1.exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "sync": {
+          "path": "experiments/training/HC-MAIN-TRAIN-SCALE-2G-R1_sync.json",
+          "bytes": 3548,
+          "sha256": "40c01e963b9800b0034be0e78eca084325a4cf1fd5058c8fb0893fe9533e1fbe"
+        },
+        "gpu": {
+          "path": "experiments/training/HC-MAIN-TRAIN-SCALE-2G-R1_gpu.csv",
+          "bytes": 16551,
+          "sha256": "729be0ba525eeda0fec04465d204dbade1818ba945b41827b49fbcfeba614d91"
+        },
+        "components": {
+          "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-2G-R1_components.jsonl",
+          "bytes": 6540,
+          "sha256": "8f76fb78930d886493efc249fe0057570009675a1bddc0e080e9d9f83e3a2d0c"
+        },
+        "resolved_config": {
+          "path": "experiments/configs/HC-MAIN-TRAIN-SCALE-2G-R1_resolved.json",
+          "bytes": 1816,
+          "sha256": "6bbead80beaa7110de3bbaa72ebef655190c92434f82a7f0b8f3cfaecef1b0c1"
+        },
+        "best_checkpoint": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-2G-R1/weights/best.pt",
+          "bytes": 5346511,
+          "sha256": "8a46ba40261b7d760178af8b3901f2d067f02be1a4077e0f81f481f7b41d9ae5"
+        },
+        "last_checkpoint": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-2G-R1/weights/last.pt",
+          "bytes": 5346319,
+          "sha256": "14a4c91c73aabadd04f44d1dd18f44c862896c8ea5a6767f59235d89a854c4a9"
+        }
+      },
+      "speedup_vs_1gpu": 1.6402288000318888,
+      "scaling_efficiency": 0.8201144000159444
+    },
+    "4": {
+      "status": "PASS",
+      "world_size": 4,
+      "global_batch": 64,
+      "local_batch": 16,
+      "workers_per_rank": 8,
+      "logical_train_images_per_epoch": 10000,
+      "cumulative_seconds": [
+        29.9756,
+        52.8627,
+        75.8835
+      ],
+      "epoch_intervals_seconds": [
+        29.9756,
+        22.887099999999997,
+        23.0208
+      ],
+      "steady_state_intervals_seconds": [
+        22.887099999999997,
+        23.0208
+      ],
+      "steady_state_median_seconds": 22.95395,
+      "effective_logical_train_images_per_second": 435.6548655024517,
+      "losses_finite": true,
+      "sync_passed": true,
+      "gpu_passed": true,
+      "selected_gpu": {
+        "0": {
+          "samples": 85,
+          "mean_utilization_percent": 27.58823529411765,
+          "p50_utilization_percent": 36.0,
+          "max_utilization_percent": 44.0,
+          "active_sample_fraction": 0.8117647058823529,
+          "max_memory_mib": 3568.0
+        },
+        "1": {
+          "samples": 85,
+          "mean_utilization_percent": 52.21176470588235,
+          "p50_utilization_percent": 59.0,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.788235294117647,
+          "max_memory_mib": 3510.0
+        },
+        "2": {
+          "samples": 85,
+          "mean_utilization_percent": 50.76470588235294,
+          "p50_utilization_percent": 56.0,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.788235294117647,
+          "max_memory_mib": 3520.0
+        },
+        "3": {
+          "samples": 85,
+          "mean_utilization_percent": 52.84705882352941,
+          "p50_utilization_percent": 58.0,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.788235294117647,
+          "max_memory_mib": 3506.0
+        }
+      },
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-4G-R1/results.csv",
+          "bytes": 399,
+          "sha256": "0b3f117e13981b8ea5c7a5eb201b6eba90a0bc3fb1d3317adcb76baa6ce1b88c"
+        },
+        "exit": {
+          "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-4G-R1.exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "sync": {
+          "path": "experiments/training/HC-MAIN-TRAIN-SCALE-4G-R1_sync.json",
+          "bytes": 4204,
+          "sha256": "5b9f3c5c430a2562aa095643d586e224339d83226cf53ee0c3c0adfde714d9b7"
+        },
+        "gpu": {
+          "path": "experiments/training/HC-MAIN-TRAIN-SCALE-4G-R1_gpu.csv",
+          "bytes": 15011,
+          "sha256": "5b27677f59e1ec3ebf86196dd68dab575b636eaa94c3b6c14cc6e23f3d504b78"
+        },
+        "components": {
+          "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-4G-R1_components.jsonl",
+          "bytes": 6532,
+          "sha256": "795cdc24d4fe09dab7b59eaec3d53980710cba152fb9bc6cbe1101437a95d710"
+        },
+        "resolved_config": {
+          "path": "experiments/configs/HC-MAIN-TRAIN-SCALE-4G-R1_resolved.json",
+          "bytes": 1820,
+          "sha256": "3712363fb19065c196bdd5a71e922d2e3a1490cc4e75d2ff247f57c8aca83e42"
+        },
+        "best_checkpoint": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-4G-R1/weights/best.pt",
+          "bytes": 5346511,
+          "sha256": "f9edd5ef65a62d502de19fe2ad572a4899930fb53c894ecde7fab958cc6af8d2"
+        },
+        "last_checkpoint": {
+          "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-4G-R1/weights/last.pt",
+          "bytes": 5346319,
+          "sha256": "2a8c7f58e829420f59de41ba062372e530882183996fa45af5012bd423189db9"
+        }
+      },
+      "speedup_vs_1gpu": 1.9719481832102974,
+      "scaling_efficiency": 0.49298704580257435
+    }
+  },
+  "four_gpu_speedup_vs_1gpu": 1.9719481832102974,
+  "four_gpu_scaling_efficiency": 0.49298704580257435,
+  "gates": {
+    "all_runs_passed": true,
+    "four_gpu_speedup_at_least_2_6": false,
+    "four_gpu_scaling_efficiency_at_least_0_65": false
+  },
+  "source_artifacts": {
+    "final_checkpoint": {
+      "path": "outputs/halo_core/main/HC-MAIN-R3/weights/best.pt",
+      "bytes": 5380751,
+      "sha256": "2336cf54d3355af57299af1330f1061d4aec41f95f69fe22c43df1b1e5a5bc37"
+    },
+    "dataset": {
+      "path": "experiments/subsets/coco_train10000_val1000_seed20260728.yaml",
+      "bytes": 1337,
+      "sha256": "3e6543dd282f0349655e68a3458bdeee520d9e9fa38d4e7a0c90e6007e380d23"
+    },
+    "config": {
+      "path": "configs/halo_core/hc_main.json",
+      "bytes": 719,
+      "sha256": "c1edb55a835ee3ff2ed11849a3e3f9fa75539daf132ef953da48836a7a146f15"
+    }
+  }
+}

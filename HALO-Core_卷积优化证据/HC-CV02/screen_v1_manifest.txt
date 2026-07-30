@@ -1,0 +1,6 @@
+timestamp=2026-07-28T17:58:13+08:00
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+governor=performance
+freq_khz=2500000
+49b2b2959bcf4a1e6ae6f0711db0b087b27f4a1c16c8dc01d68280d9fb3b04ee  /home/thtf/rt7v2_microbench.cpp
+d3438fef60934a196ba09c416a1a50b55b826cad81ae91959ac537289d82517c  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV02/rt7v2_microbench

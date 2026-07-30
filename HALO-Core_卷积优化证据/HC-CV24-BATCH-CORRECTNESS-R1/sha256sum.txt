@@ -1,0 +1,12 @@
+b438eaaf6ba7b85a22e3cea183436229f117f7ce93350e454b536850181c292f  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/bin/ncnn_batch_output_stream_final
+b2aed5f2307961424e3478b129f55cb7aaa9854aad753b58237eec89a4dcc9dc  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/bin/ncnn_batch_output_stream_parent
+f0694356fe781bbb3065c17694137d46cae2b7c8e5ee125dce6ff792f81820e2  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/final_outputs.sha256
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/logs/final_build.stderr.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/logs/final_build.stdout.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/logs/final.stderr.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/logs/parent_build.stderr.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/logs/parent_build.stdout.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/logs/parent.stderr.log
+0341aff880306f05d57349b13ce3cfb3bb7e721fd5ef8638da589ecb006a43b7  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/manifest.txt
+f0694356fe781bbb3065c17694137d46cae2b7c8e5ee125dce6ff792f81820e2  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/parent_outputs.sha256
+9f696faf9c8dd75a9aa90888a905bba2849ab0fe2b56a415ed12213219027223  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-BATCH-CORRECTNESS-R1/report.json

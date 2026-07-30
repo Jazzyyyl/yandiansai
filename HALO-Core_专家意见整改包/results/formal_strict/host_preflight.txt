@@ -1,0 +1,45 @@
+2026-07-30T00:45:15+08:00
+Linux thtf-pc 5.4.18-116-generic #105oemtff870t3m50u SMP Wed Nov 13 04:17:26 CET 2024 aarch64 aarch64 aarch64 GNU/Linux
+Architecture:                       aarch64
+CPU op-mode(s):                     32-bit, 64-bit
+Byte Order:                         Little Endian
+CPU(s):                             8
+On-line CPU(s) list:                0-7
+Thread(s) per core:                 1
+Core(s) per socket:                 8
+Socket(s):                          1
+NUMA node(s):                       1
+Vendor ID:                          0x70
+Model:                              0
+Model name:                         Phytium D3000 EN8-C
+Stepping:                           0x0
+CPU max MHz:                        2500.0000
+CPU min MHz:                        625.0000
+BogoMIPS:                           100.00
+L1d cache:                          512 KiB
+L1i cache:                          512 KiB
+L2 cache:                           4 MiB
+L3 cache:                           8 MiB
+L4 cache:                           8 MiB
+NUMA node0 CPU(s):                  0-7
+Vulnerability Gather data sampling: Not affected
+Vulnerability Itlb multihit:        Not affected
+Vulnerability L1tf:                 Not affected
+Vulnerability Mds:                  Not affected
+Vulnerability Meltdown:             Not affected
+Vulnerability Mmio stale data:      Not affected
+Vulnerability Retbleed:             Not affected
+Vulnerability Spec store bypass:    Vulnerable
+Vulnerability Spectre v1:           Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:           Not affected
+Vulnerability Srbds:                Not affected
+Vulnerability Tsx async abort:      Not affected
+Flags:                              fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop sha3 sm3 sm4 asimddp sha512
+gcc (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+onnxruntime 1.16.3
+torch 2.1.2
+3

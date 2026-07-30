@@ -1,0 +1,125 @@
+--- /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV56-CONV4-DIRECT-PACKED-B-PHASE-R1/source_snapshot/parent_header.h	2026-07-29 23:11:09.145690966 +0800
++++ /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV56-CONV4-DIRECT-PACKED-B-PHASE-R1/source_snapshot/candidate_header.h	2026-07-29 23:11:09.145690966 +0800
+@@ -4487,7 +4487,7 @@
+     }
+ }
+ 
+-static inline void conv3x3s1_winograd63_transform_input_tile_fp16sa(const Mat& bottom_blob, Mat& B, int j, int max_jj, int k, int max_kk, int nT)
++static inline void conv3x3s1_winograd63_transform_input_tile_fp16sa(const Mat& bottom_blob, Mat& B, int j, int max_jj, int k, int max_kk, int nT, Mat* hc_cv56_BT = 0)
+ {
+     // const float itm[8][8] = {
+     //     {1.0f, 0.0f,-5.25f, 0.00f, 5.25f, 0.00f,-1.0f, 0.0f},
+@@ -4721,14 +4721,51 @@
+                 float16x8_t _tmp6 = vsubq_f16(_tmp56a, _tmp56b);
+                 float16x8_t _tmp7 = vfmaq_laneq_f16(vsubq_f16(_r7, _r1), vsubq_f16(_r3, _r5), _coeffs, 0);
+ 
+-                vst1q_f16(p0, _tmp0);
+-                vst1q_f16(p1, _tmp1);
+-                vst1q_f16(p2, _tmp2);
+-                vst1q_f16(p3, _tmp3);
+-                vst1q_f16(p4, _tmp4);
+-                vst1q_f16(p5, _tmp5);
+-                vst1q_f16(p6, _tmp6);
+-                vst1q_f16(p7, _tmp7);
++                if (hc_cv56_BT)
++                {
++                    // BT packs tiles contiguously inside each input channel.
++                    // max_jj is the current 12/8/4/2/1 micro group, and kk is
++                    // 0 or 8 for this exact K=16 route.  Lane stores preserve
++                    // every FP16 bit while deleting the B -> transpose -> BT path.
++                    __fp16* d0 = hc_cv56_BT->row<__fp16>(m * 8) + kk * max_jj + jj;
++                    __fp16* d1 = hc_cv56_BT->row<__fp16>(m * 8 + 1) + kk * max_jj + jj;
++                    __fp16* d2 = hc_cv56_BT->row<__fp16>(m * 8 + 2) + kk * max_jj + jj;
++                    __fp16* d3 = hc_cv56_BT->row<__fp16>(m * 8 + 3) + kk * max_jj + jj;
++                    __fp16* d4 = hc_cv56_BT->row<__fp16>(m * 8 + 4) + kk * max_jj + jj;
++                    __fp16* d5 = hc_cv56_BT->row<__fp16>(m * 8 + 5) + kk * max_jj + jj;
++                    __fp16* d6 = hc_cv56_BT->row<__fp16>(m * 8 + 6) + kk * max_jj + jj;
++                    __fp16* d7 = hc_cv56_BT->row<__fp16>(m * 8 + 7) + kk * max_jj + jj;
++
++#define HC_CV56_STORE8(ptr, value)                  \
++                    vst1q_lane_f16(ptr + max_jj * 0, value, 0); \
++                    vst1q_lane_f16(ptr + max_jj * 1, value, 1); \
++                    vst1q_lane_f16(ptr + max_jj * 2, value, 2); \
++                    vst1q_lane_f16(ptr + max_jj * 3, value, 3); \
++                    vst1q_lane_f16(ptr + max_jj * 4, value, 4); \
++                    vst1q_lane_f16(ptr + max_jj * 5, value, 5); \
++                    vst1q_lane_f16(ptr + max_jj * 6, value, 6); \
++                    vst1q_lane_f16(ptr + max_jj * 7, value, 7)
++                    HC_CV56_STORE8(d0, _tmp0);
++                    HC_CV56_STORE8(d1, _tmp1);
++                    HC_CV56_STORE8(d2, _tmp2);
++                    HC_CV56_STORE8(d3, _tmp3);
++                    HC_CV56_STORE8(d4, _tmp4);
++                    HC_CV56_STORE8(d5, _tmp5);
++                    HC_CV56_STORE8(d6, _tmp6);
++                    HC_CV56_STORE8(d7, _tmp7);
++#undef HC_CV56_STORE8
++                }
++                else
++                {
++                    vst1q_f16(p0, _tmp0);
++                    vst1q_f16(p1, _tmp1);
++                    vst1q_f16(p2, _tmp2);
++                    vst1q_f16(p3, _tmp3);
++                    vst1q_f16(p4, _tmp4);
++                    vst1q_f16(p5, _tmp5);
++                    vst1q_f16(p6, _tmp6);
++                    vst1q_f16(p7, _tmp7);
++                }
+ 
+                 p0 += max_jj * 8 * 8;
+                 p1 += max_jj * 8 * 8;
+@@ -5921,6 +5958,10 @@
+     // slice.  This isolates active-cache-footprint savings from downstream
+     // workspace allocator topology.
+     const bool hc_cv51_alloc_preserve = hc_cv50_micro_pack && getenv("HC_CV51_CONV4_ALLOC_PRESERVE") != 0;
++    // HC-CV56: direct Winograd transform output into packed BT while
++    // retaining the full allocation as an untouched topology control.
++    const bool hc_cv56_direct_pack = hc_cv51_alloc_preserve && getenv("HC_CV56_CONV4_DIRECT_PACK") != 0;
++    const bool hc_cv56_trace = hc_cv46_conv4_shape && getenv("HC_CV56_TRACE") != 0;
+     const bool hc_cv46_phase_trace = hc_cv46_conv4_shape && getenv("HC_CV46_PHASE_TRACE") != 0;
+     struct timespec hc_cv46_t0;
+     struct timespec hc_cv46_t1;
+@@ -5942,6 +5983,8 @@
+         const int MICRO_N = 12;
+         const int scratch_n = hc_cv51_alloc_preserve ? TILE_N : MICRO_N;
+         Mat B_microX(scratch_n * B * TILE_K, 1, nT, 2u, opt.workspace_allocator);
++        if (hc_cv56_trace)
++            fprintf(stderr, "HC_CV56_ALLOC dummy_bytes=%zu direct_pack=%d\n", B_microX.total() * B_microX.elemsize, hc_cv56_direct_pack ? 1 : 0);
+ 
+         #pragma omp parallel for num_threads(nT) schedule(static)
+         for (int ppjk = 0; ppjk < nn_NK; ppjk++)
+@@ -5965,13 +6008,19 @@
+                 const int remain_jj = max_jj - local_j;
+                 const int micro_jj = remain_jj >= 12 ? 12 : remain_jj >= 8 ? 8 : remain_jj >= 4 ? 4 : remain_jj >= 2 ? 2 : 1;
+ 
+-                conv3x3s1_winograd63_transform_input_tile_fp16sa(bottom_blob, B_micro, j + local_j, micro_jj, k, max_kk, 1);
+-
+                 // Preserve BT's original row stride while advancing every
+                 // row to the next packed tile group.
+                 Mat BT_micro = BT_tile;
+                 BT_micro.data = (unsigned char*)BT_tile.data + packed_offset * 2u;
+-                conv3x3s1_winograd_transpose_pack_B_tile_fp16(B_micro, BT_micro, B, micro_jj, max_kk, 1);
++                if (hc_cv56_direct_pack)
++                {
++                    conv3x3s1_winograd63_transform_input_tile_fp16sa(bottom_blob, B_micro, j + local_j, micro_jj, k, max_kk, 1, &BT_micro);
++                }
++                else
++                {
++                    conv3x3s1_winograd63_transform_input_tile_fp16sa(bottom_blob, B_micro, j + local_j, micro_jj, k, max_kk, 1);
++                    conv3x3s1_winograd_transpose_pack_B_tile_fp16(B_micro, BT_micro, B, micro_jj, max_kk, 1);
++                }
+ 
+                 packed_offset += (size_t)micro_jj * max_kk;
+                 local_j += micro_jj;
+@@ -6106,8 +6155,8 @@
+             (unsigned long long)(hc_cv46_t2.tv_sec - hc_cv46_t1.tv_sec) * 1000000000ull +
+             (unsigned long long)(hc_cv46_t2.tv_nsec - hc_cv46_t1.tv_nsec);
+         fprintf(stderr,
+-                "HC_CV46_CONV4_F63 tile_n=%d micro_pack=%d alloc_preserve=%d M=%d N=%d K=%d B=%d TILE_M=%d TILE_N=%d TILE_K=%d nn_M=%d nn_N=%d nn_K=%d input_tasks=%d output_tasks=%d input_ns=%llu gemm_output_ns=%llu\n",
+-                hc_cv46_tile_n, hc_cv50_micro_pack ? 1 : 0, hc_cv51_alloc_preserve ? 1 : 0, M, N, K, B, TILE_M, TILE_N, TILE_K, nn_M, nn_N, nn_K,
++                "HC_CV46_CONV4_F63 tile_n=%d micro_pack=%d alloc_preserve=%d direct_pack=%d M=%d N=%d K=%d B=%d TILE_M=%d TILE_N=%d TILE_K=%d nn_M=%d nn_N=%d nn_K=%d input_tasks=%d output_tasks=%d input_ns=%llu gemm_output_ns=%llu\n",
++                hc_cv46_tile_n, hc_cv50_micro_pack ? 1 : 0, hc_cv51_alloc_preserve ? 1 : 0, hc_cv56_direct_pack ? 1 : 0, M, N, K, B, TILE_M, TILE_N, TILE_K, nn_M, nn_N, nn_K,
+                 nn_N * nn_K, hc_cv46_parallel_n ? nn_M * nn_N : nn_M,
+                 input_ns, gemm_output_ns);
+     }

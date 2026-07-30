@@ -1,0 +1,8 @@
+timestamp=2026-07-28T19:09:41+08:00
+experiment_id=HC-CV09
+parent_id=HC-CV05
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+84864eb13bddfaf01115c0d88013466446b24410679fa879ebdb281dbe827f90  /home/thtf/winograd_algorithm_bench.cpp
+efa2a9352eb9cfe9cac524a5fa4cfaffe0b47b6307e3d48b672c1ffc15788f44  /home/thtf/hc_cv09_report.py
+6d8b3f01ffd4c983a7781aeb93445f3b42fa07ae69e91c65b693bba038833ad5  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV05/libncnn.a
+b57760131a64a8f2d91513201daa1baf8ef8d5d1750018db419e469c062eadd0  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV09/winograd_algorithm_bench

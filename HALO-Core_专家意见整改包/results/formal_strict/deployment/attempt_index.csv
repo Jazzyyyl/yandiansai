@@ -1,0 +1,6 @@
+attempt,valid_restart,order,status,min_temperature_c,max_temperature_c,delta_c
+1,1,ncnn_original_prod-halo_stock_p0-halo_stock_p1-halo_flags00-halo_flags10-halo_flags11,VALID,51.001,51.001,0.000
+2,2,halo_stock_p0-halo_stock_p1-halo_flags00-halo_flags10-halo_flags11-ncnn_original_prod,VALID,51.001,51.001,0.000
+3,3,halo_stock_p1-halo_flags00-halo_flags10-halo_flags11-ncnn_original_prod-halo_stock_p0,VALID,51.001,51.001,0.000
+4,4,halo_flags00-halo_flags10-halo_flags11-ncnn_original_prod-halo_stock_p0-halo_stock_p1,VALID,51.001,51.001,0.000
+5,5,halo_flags10-halo_flags11-ncnn_original_prod-halo_stock_p0-halo_stock_p1-halo_flags00,VALID,51.001,51.001,0.000

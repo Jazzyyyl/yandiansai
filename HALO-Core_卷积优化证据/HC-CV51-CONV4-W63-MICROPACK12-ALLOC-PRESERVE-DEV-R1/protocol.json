@@ -1,0 +1,60 @@
+{
+  "experiment_id": "HC-CV51-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-DEV-R1",
+  "status_class": "DEVELOPMENT_SCREEN",
+  "hypothesis": "HC-CV50's local 0.150 ms phase gain was hidden by allocator-topology changes. Restoring the exact T92 scratch allocation size/lifetime while touching only a 12-tile subset should preserve the local gain without perturbing downstream layers.",
+  "frozen_parent": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3",
+  "prior_evidence": {
+    "hc_cv50_phase_input_saving_ms": 0.12545,
+    "hc_cv50_phase_total_saving_ms": 0.15014,
+    "hc_cv50_end_to_end_regression_median_ms": 1.2575,
+    "hc_cv50_decision": "DROP_MICROPACK12_SCREEN"
+  },
+  "only_change_from_hc_cv50": "Allocate the original TILE_N=92 scratch extent for every worker, but read/write only the first native micro-group extent.",
+  "routes": {
+    "parent": "frozen HC44 binary",
+    "c0": "same HC51 binary, stock F63 tile heuristic",
+    "c1": "same HC51 binary, TILE_N=92, stock full-block transform-pack",
+    "c3": "same HC51 binary, TILE_N=92, micro-pack12 with full-size allocation preserved"
+  },
+  "workspace": {
+    "allocated_per_worker_bytes_c1_and_c3": 188416,
+    "actively_touched_transform_scratch_per_worker_bytes_c1": 188416,
+    "actively_touched_transform_scratch_per_worker_bytes_c3": 24576,
+    "allocation_size_and_lifetime_equal": true
+  },
+  "correctness": {
+    "synthetic_fills": [0.0, 1.0, -1.0, 0.25, -0.25, 0.01337, 3.5],
+    "outputs": ["11", "12", "out0"],
+    "fixed100_outputs": ["11", "12", "out0"],
+    "requirement": "c1 and c3 byte-identical for every registered output"
+  },
+  "timing": {
+    "data": "100 frozen real video tensors",
+    "threads": 8,
+    "warmup": 10,
+    "valid_blocks": 5,
+    "orders": [
+      "parent-c0-c1-c3",
+      "c3-c1-c0-parent",
+      "c0-c3-parent-c1",
+      "c1-parent-c3-c0",
+      "parent-c1-c0-c3"
+    ],
+    "cpu_affinity": "0-7",
+    "omp_dynamic": false,
+    "omp_wait_policy": "PASSIVE",
+    "omp_proc_bind": false
+  },
+  "promotion_gates": {
+    "parent_vs_c0_absolute_median_delta_max_ms": 0.15,
+    "c3_vs_c1_median_and_trimmed_saving_min_ms": 0.05,
+    "c3_vs_c1_wins": "4/5",
+    "c3_vs_c1_p95_median_nonnegative": true,
+    "c3_vs_parent_median_and_trimmed_saving_min_ms": 0.15,
+    "c3_vs_parent_wins": "4/5",
+    "c3_vs_parent_p95_median_nonnegative": true,
+    "all_route_cv_max_percent": 1.5,
+    "phase_input_median_saving_min_ms": 0.03
+  },
+  "claim_policy": "A SELECT authorizes a separate nine-restart formal gate only; no development result is a deployable speed claim."
+}

@@ -1,0 +1,19 @@
+{
+    "programs": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "mpeg4",
+            "width": 400,
+            "height": 300,
+            "avg_frame_rate": "30000/1001",
+            "duration": "40.807433",
+            "nb_read_frames": "1223"
+        }
+    ],
+    "format": {
+        "duration": "40.808000",
+        "size": "9221951"
+    }
+}

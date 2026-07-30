@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV20-SEGMENTED-CONCAT-1X1-R2",
+  "status": "PASS",
+  "purpose": "Targeted confirmation after one OS-latency outlier inflated R1 candidate CV",
+  "protocol": {
+    "fixed_tensors": 100,
+    "independent_restarts": 9,
+    "alternating_orders": [
+      [
+        "control",
+        "highres"
+      ],
+      [
+        "highres",
+        "control"
+      ],
+      [
+        "control",
+        "highres"
+      ],
+      [
+        "highres",
+        "control"
+      ],
+      [
+        "control",
+        "highres"
+      ],
+      [
+        "highres",
+        "control"
+      ],
+      [
+        "control",
+        "highres"
+      ],
+      [
+        "highres",
+        "control"
+      ],
+      [
+        "control",
+        "highres"
+      ]
+    ],
+    "threads": 8,
+    "affinity": "0-7",
+    "warmup": 10,
+    "same_candidate_binary": true,
+    "no_rebuild": true
+  },
+  "summaries": {
+    "control": {
+      "count": 9,
+      "mean_ms": 28.386333333333333,
+      "median_ms": 28.4313,
+      "min_ms": 28.146,
+      "max_ms": 28.592,
+      "stdev_ms": 0.14863091498368988,
+      "cv_percent": 0.5236002594570975
+    },
+    "highres": {
+      "count": 9,
+      "mean_ms": 27.630966666666666,
+      "median_ms": 27.5008,
+      "min_ms": 27.3418,
+      "max_ms": 28.872,
+      "stdev_ms": 0.4473395007026419,
+      "cv_percent": 1.6189788294388612
+    }
+  },
+  "comparison_vs_control": {
+    "pairs": [
+      {
+        "restart": 1,
+        "control_ms": 28.5118,
+        "candidate_ms": 27.5008,
+        "save_ms": 1.0109999999999992,
+        "win": true
+      },
+      {
+        "restart": 2,
+        "control_ms": 28.5046,
+        "candidate_ms": 27.6288,
+        "save_ms": 0.8758000000000017,
+        "win": true
+      },
+      {
+        "restart": 3,
+        "control_ms": 28.3282,
+        "candidate_ms": 28.872,
+        "save_ms": -0.543800000000001,
+        "win": false
+      },
+      {
+        "restart": 4,
+        "control_ms": 28.232,
+        "candidate_ms": 27.43,
+        "save_ms": 0.8019999999999996,
+        "win": true
+      },
+      {
+        "restart": 5,
+        "control_ms": 28.592,
+        "candidate_ms": 27.3418,
+        "save_ms": 1.2501999999999995,
+        "win": true
+      },
+      {
+        "restart": 6,
+        "control_ms": 28.4313,
+        "candidate_ms": 27.4129,
+        "save_ms": 1.0183999999999997,
+        "win": true
+      },
+      {
+        "restart": 7,
+        "control_ms": 28.146,
+        "candidate_ms": 27.5323,
+        "save_ms": 0.6137000000000015,
+        "win": true
+      },
+      {
+        "restart": 8,
+        "control_ms": 28.226,
+        "candidate_ms": 27.5724,
+        "save_ms": 0.6536000000000008,
+        "win": true
+      },
+      {
+        "restart": 9,
+        "control_ms": 28.5051,
+        "candidate_ms": 27.3877,
+        "save_ms": 1.1174,
+        "win": true
+      }
+    ],
+    "wins": 8,
+    "mean_save_ms": 0.7553666666666667,
+    "median_save_ms": 0.8758000000000017,
+    "trimmed_mean_save_ms": 0.8702714285714289
+  },
+  "correctness": {
+    "byte_identical": true,
+    "reference_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+    "candidate_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41"
+  },
+  "checks": {
+    "byte_identical": true,
+    "control_cv_le_2_percent": true,
+    "candidate_cv_le_1_5_percent": false,
+    "median_save_ge_0_20_ms": true,
+    "trimmed_mean_save_ge_0_20_ms": true,
+    "wins_ge_7_of_9": true
+  },
+  "decision": "DROP_HIGHRES",
+  "selected_variant": null,
+  "rows": [
+    {
+      "restart": 1,
+      "sequence": 1,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "control",
+      "mean_ms": 28.5118,
+      "p50_ms": 28.0825,
+      "p95_ms": 30.8097,
+      "min_ms": 27.4772,
+      "max_ms": 34.0892,
+      "raw_sha256": "2b60e825da3f5201c10594a3c974d80a58bc59d98dd93fd14d2ccbedc8dbf24b"
+    },
+    {
+      "restart": 1,
+      "sequence": 2,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "highres",
+      "mean_ms": 27.5008,
+      "p50_ms": 27.1258,
+      "p95_ms": 29.563,
+      "min_ms": 26.6099,
+      "max_ms": 31.7013,
+      "raw_sha256": "5dd8472a6e2ed2abf4fa85b5f4bb76fefabdec29ccff3d4e859f4bc0d0d886cd"
+    },
+    {
+      "restart": 2,
+      "sequence": 1,
+      "order": [
+        "highres",
+        "control"
+      ],
+      "variant": "highres",
+      "mean_ms": 27.6288,
+      "p50_ms": 27.1071,
+      "p95_ms": 30.2799,
+      "min_ms": 26.7842,
+      "max_ms": 33.2787,
+      "raw_sha256": "7c0f110ec3200d06c3161931b2b5ddfe99c44f9e0567bb54d0f82cfa3d5252fb"
+    },
+    {
+      "restart": 2,
+      "sequence": 2,
+      "order": [
+        "highres",
+        "control"
+      ],
+      "variant": "control",
+      "mean_ms": 28.5046,
+      "p50_ms": 28.0426,
+      "p95_ms": 31.0601,
+      "min_ms": 27.4793,
+      "max_ms": 35.2859,
+      "raw_sha256": "b004335d6c59d75098b2e1007832c3dbdbed6ae9b8d9dea330862eb80d70071b"
+    },
+    {
+      "restart": 3,
+      "sequence": 1,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "control",
+      "mean_ms": 28.3282,
+      "p50_ms": 27.938,
+      "p95_ms": 30.671,
+      "min_ms": 27.5564,
+      "max_ms": 33.5545,
+      "raw_sha256": "42fed6a63dce6c121ae1a226611c0f719e8e0a6f5e1316ecffcad5710472ca53"
+    },
+    {
+      "restart": 3,
+      "sequence": 2,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "highres",
+      "mean_ms": 28.872,
+      "p50_ms": 27.0492,
+      "p95_ms": 31.1167,
+      "min_ms": 26.6067,
+      "max_ms": 146.719,
+      "raw_sha256": "6200221f794234fdad009088f29810980d91878203af4baeba96deeb0836de37"
+    },
+    {
+      "restart": 4,
+      "sequence": 1,
+      "order": [
+        "highres",
+        "control"
+      ],
+      "variant": "highres",
+      "mean_ms": 27.43,
+      "p50_ms": 27.0064,
+      "p95_ms": 29.3968,
+      "min_ms": 26.6326,
+      "max_ms": 33.6302,
+      "raw_sha256": "a7692e40d455dac47af32d263d820e0e1d4c32fc7f4f030c4c75b76ac88e826f"
+    },
+    {
+      "restart": 4,
+      "sequence": 2,
+      "order": [
+        "highres",
+        "control"
+      ],
+      "variant": "control",
+      "mean_ms": 28.232,
+      "p50_ms": 27.8036,
+      "p95_ms": 30.3907,
+      "min_ms": 27.205,
+      "max_ms": 34.8244,
+      "raw_sha256": "9bab84cb9115e64568c882590304e05b188f96418c1d30e4832c9642b700821e"
+    },
+    {
+      "restart": 5,
+      "sequence": 1,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "control",
+      "mean_ms": 28.592,
+      "p50_ms": 28.1278,
+      "p95_ms": 31.5303,
+      "min_ms": 27.6298,
+      "max_ms": 35.4236,
+      "raw_sha256": "0dc48bd2eea9e61b24a5e04463f4f048fbf5b9be9ec80ec0adac2f8d724e3ec0"
+    },
+    {
+      "restart": 5,
+      "sequence": 2,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "highres",
+      "mean_ms": 27.3418,
+      "p50_ms": 26.9449,
+      "p95_ms": 29.4101,
+      "min_ms": 26.3974,
+      "max_ms": 32.5165,
+      "raw_sha256": "dbf8bd2e6d980af6047f8c623d311f7a1ca3cbc32ae7ab6ec07a5de0a1afbd7a"
+    },
+    {
+      "restart": 6,
+      "sequence": 1,
+      "order": [
+        "highres",
+        "control"
+      ],
+      "variant": "highres",
+      "mean_ms": 27.4129,
+      "p50_ms": 26.9742,
+      "p95_ms": 29.3556,
+      "min_ms": 26.5489,
+      "max_ms": 36.7236,
+      "raw_sha256": "eefd812500f187e45a15f884a254df74076c93bb88454f7b418b79323da20b0c"
+    },
+    {
+      "restart": 6,
+      "sequence": 2,
+      "order": [
+        "highres",
+        "control"
+      ],
+      "variant": "control",
+      "mean_ms": 28.4313,
+      "p50_ms": 27.9039,
+      "p95_ms": 30.4042,
+      "min_ms": 27.3167,
+      "max_ms": 39.9898,
+      "raw_sha256": "523938ef5304423dadd15e6e85368d395d8bb88b7df8fdd943f1851ba17b6380"
+    },
+    {
+      "restart": 7,
+      "sequence": 1,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "control",
+      "mean_ms": 28.146,
+      "p50_ms": 27.7265,
+      "p95_ms": 30.0845,
+      "min_ms": 27.2551,
+      "max_ms": 36.9068,
+      "raw_sha256": "c2ac69ad23adb1f615a4dd6b5480ce589ca8f1225985cee3e855cd3c6314bd5b"
+    },
+    {
+      "restart": 7,
+      "sequence": 2,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "highres",
+      "mean_ms": 27.5323,
+      "p50_ms": 27.123,
+      "p95_ms": 29.592,
+      "min_ms": 26.7529,
+      "max_ms": 37.2912,
+      "raw_sha256": "c619479bd00c96037646cde78084ccff49d806546023e571977ead1e1bd1e770"
+    },
+    {
+      "restart": 8,
+      "sequence": 1,
+      "order": [
+        "highres",
+        "control"
+      ],
+      "variant": "highres",
+      "mean_ms": 27.5724,
+      "p50_ms": 27.1443,
+      "p95_ms": 30.4972,
+      "min_ms": 26.8016,
+      "max_ms": 33.4129,
+      "raw_sha256": "a596bfc0ea61051788a6e0e0dddd054fe77f6adc9558dad71111bd955499d5b7"
+    },
+    {
+      "restart": 8,
+      "sequence": 2,
+      "order": [
+        "highres",
+        "control"
+      ],
+      "variant": "control",
+      "mean_ms": 28.226,
+      "p50_ms": 27.7947,
+      "p95_ms": 31.1584,
+      "min_ms": 27.2745,
+      "max_ms": 33.7589,
+      "raw_sha256": "16bf44fb9442da86c35f83fd10bbd34dbf8cccf2e58e062e2561384675789897"
+    },
+    {
+      "restart": 9,
+      "sequence": 1,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "control",
+      "mean_ms": 28.5051,
+      "p50_ms": 28.0864,
+      "p95_ms": 30.7824,
+      "min_ms": 27.1785,
+      "max_ms": 34.4211,
+      "raw_sha256": "009f68c0db6ac5782ffaf39c7453beccdfc551bae6c5a03c2c0bc4f08c26a94c"
+    },
+    {
+      "restart": 9,
+      "sequence": 2,
+      "order": [
+        "control",
+        "highres"
+      ],
+      "variant": "highres",
+      "mean_ms": 27.3877,
+      "p50_ms": 26.9982,
+      "p95_ms": 29.6269,
+      "min_ms": 26.5538,
+      "max_ms": 32.3966,
+      "raw_sha256": "36d75381ea9a97658cc68a5dc8514a16c5742b4cec4c12ba49ff4f2eef26e88d"
+    }
+  ],
+  "attribution": "HALO-Core self-developed segmented-input direct 1x1 kernel"
+}

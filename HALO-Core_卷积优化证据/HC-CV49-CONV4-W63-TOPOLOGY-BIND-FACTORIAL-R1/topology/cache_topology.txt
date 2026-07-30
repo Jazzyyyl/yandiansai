@@ -1,0 +1,26 @@
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL
+L1d       64K     512K    4 Data            1
+L1i       64K     512K    4 Instruction     1
+L2       512K       4M    8 Unified         2
+L3         4M       8M   16 Unified         3
+L4         8M       8M   16 Unified         4
+index0 level=1
+ type=Data
+ size=64K
+ shared=0
+index1 level=1
+ type=Instruction
+ size=64K
+ shared=0
+index2 level=2
+ type=Unified
+ size=512K
+ shared=0
+index3 level=3
+ type=Unified
+ size=4096K
+ shared=0-3
+index4 level=4
+ type=Unified
+ size=8192K
+ shared=0-7

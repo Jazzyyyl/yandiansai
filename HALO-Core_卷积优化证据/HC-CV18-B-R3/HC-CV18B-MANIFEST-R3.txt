@@ -1,0 +1,14 @@
+experiment_id=HC-CV18B-DUAL-SILU-INT8-R3
+parent_hc_cv18a_variant=cat10
+quantize_scale=70.734032
+removed_boundary=conv12_internal_fp16_pack8_quantize_pass
+a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-A/graphs/hc_cv18a_cat10.ncnn.param
+256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin
+b622469a6fdfa50a4fe6c72e4ddfbd90ec94ffa07563d3908f4eb7e72e2ce901  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/calibration.filtered.table
+a818d0548d3ee9a0e1773739d55565c026fd45dc0b37aea2807116d3fddf0500  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV18-B/make_hc_cv18b_params.py
+036b94c25c57fc213f23c7582800aff7507cc8d0d3636bd3b086f3bf10ce62fb  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV18-B/summarize_hc_cv18b.py
+bbb267a9b6093e0d5e1ea2511c4131dfffda011a3935f67b095d9a264082de7c  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV18-B/hc_cv18b_scale_probe.cpp
+e665e752287bcfc5f8ae983650476f0fb91f5ac8196883fad65356eef0a0b6a7  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-B-R3/bin/ncnn_infer_bench_hc_cv18b
+ca58f42cf16ab5054322d0d2e8380385da3f3ffeb3ad3b0d56f644d86cb173ea  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-B-R3/HC-CV18B-SUMMARY-R1.json
+c3439fb4600d2f412d418e882483e7a5c08959472c54c0021c100a9816afbea4  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-B-R3/graphs/HC-CV18B-GRAPH-MANIFEST-R1.json

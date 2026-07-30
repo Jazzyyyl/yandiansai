@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3",
+  "registered_at": "2026-07-29T20:24:00+08:00",
+  "status": "PRE_REGISTERED_REANALYSIS_NO_RERUN",
+  "parent_artifact": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R1",
+  "failed_audit_predecessor": "R2 exited before decision because R1 results did not contain runner.sh; R3 adds the frozen stage runner as an explicit hashed input.",
+  "only_change": "Correct the fixed100 compatibility mapping: HC44 records exactness as all_registered_outputs_byte_identical and trace_and_disassembly_pass, while the inherited HC40 adapter queried the absent key inherited_correctness_trace_disassembly and defaulted it to false.",
+  "measurement_policy": {
+    "new_video_runs": 0,
+    "new_timing_samples": 0,
+    "reuse_all_r1_valid_pairs": true,
+    "preserve_r1_fail_decision": true,
+    "reuse_thresholds_without_change": true
+  },
+  "admission_gates": [
+    "R1 final report SHA-256 matches the frozen value",
+    "R1 has exactly one false gate: fixed_synthetic_probe_output_byte_identical",
+    "all nine actual video gates are true",
+    "HC44 formal fixed100 decision is KEEP_CONV2_SHAPE_FIRST_FIXED100",
+    "HC44 formal all_registered_outputs_byte_identical and trace_and_disassembly_pass are true",
+    "R1 runner contains the absent-old-key get(..., False) adapter expression"
+    ,"R1 stage runner SHA-256 matches the frozen value"
+  ],
+  "decision": {
+    "pass": "KEEP_VIDEO_CONV2_SHAPE_FIRST",
+    "fail": "INVALID_R3_AUDIT"
+  },
+  "stop_rules": [
+    "do not rerun any video or timing command",
+    "do not edit or overwrite any R1 artifact",
+    "do not change any numeric threshold",
+    "any admission assertion failure makes R2 invalid"
+  ]
+}

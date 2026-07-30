@@ -1,0 +1,2 @@
+HC_CV42_CONV2_TASKS tile_rows=10 no_pad=1 outlined=1 count=16 cpus=1,1,6,6,7,7,0,0,3,3,5,5,4,4,2,2 boundary_groups_per_pq=199 direct_groups_per_pq=6201
+HC_CV42_CONV2_HIT tile_rows=10 no_pad=1 reservation=3317888 outlined=1

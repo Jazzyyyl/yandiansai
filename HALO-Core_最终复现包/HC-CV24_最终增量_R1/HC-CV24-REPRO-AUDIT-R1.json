@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T04:47:11+0800",
+  "experiment_id": "HC-CV24-REPRO-AUDIT-R1",
+  "status": "PASS",
+  "base_commit": "56775de50990ab7f16627efdcf5529b49541206f",
+  "checks": {
+    "base_commit_recorded": true,
+    "source_patch_byte_identical": true,
+    "all_100_outputs_match_frozen_digest": true,
+    "reference_and_reproduced_output_name_out0": true,
+    "reproduced_mean_within_5_percent": true
+  },
+  "output_stream_sha256": "046a560cbd440e9b4526815c806aee7ad6c0be95b8eee9c3432d500580c76c45",
+  "timing_rows": [
+    {
+      "restart": 1,
+      "route": "reference",
+      "mean_ms": 27.5436,
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/raw/rep1_1_reference.json"
+    },
+    {
+      "restart": 1,
+      "route": "reproduced",
+      "mean_ms": 27.3786,
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/raw/rep1_2_reproduced.json"
+    },
+    {
+      "restart": 2,
+      "route": "reference",
+      "mean_ms": 27.3984,
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/raw/rep2_2_reference.json"
+    },
+    {
+      "restart": 2,
+      "route": "reproduced",
+      "mean_ms": 27.2453,
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/raw/rep2_1_reproduced.json"
+    },
+    {
+      "restart": 3,
+      "route": "reference",
+      "mean_ms": 28.4832,
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/raw/rep3_1_reference.json"
+    },
+    {
+      "restart": 3,
+      "route": "reproduced",
+      "mean_ms": 27.178,
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/raw/rep3_2_reproduced.json"
+    }
+  ],
+  "timing_means_ms": {
+    "reference": 27.808400000000002,
+    "reproduced": 27.267300000000002
+  },
+  "reproduced_relative_difference": -0.01945814933617185
+}

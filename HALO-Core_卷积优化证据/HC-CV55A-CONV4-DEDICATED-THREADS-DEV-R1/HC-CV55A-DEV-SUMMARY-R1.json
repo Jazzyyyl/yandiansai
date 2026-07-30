@@ -1,0 +1,375 @@
+{
+  "experiment_id": "HC-CV55A-CONV4-DEDICATED-THREADS-DEV-R1",
+  "status": "PASS",
+  "decision": "DROP_HC55A_DEDICATED_THREADS",
+  "selected_route": null,
+  "valid_blocks": 5,
+  "route_summary": {
+    "parent": {
+      "mean_of_block_means_ms": 25.28884,
+      "median_of_block_means_ms": 25.2598,
+      "cv_percent": 0.4073419333611039
+    },
+    "c3": {
+      "mean_of_block_means_ms": 24.82414,
+      "median_of_block_means_ms": 24.8393,
+      "cv_percent": 0.20113379407211626
+    },
+    "t8": {
+      "mean_of_block_means_ms": 24.95082,
+      "median_of_block_means_ms": 24.9291,
+      "cv_percent": 0.6096551111074097
+    },
+    "t6": {
+      "mean_of_block_means_ms": 26.87738,
+      "median_of_block_means_ms": 26.8589,
+      "cv_percent": 0.8293949757461598
+    },
+    "t4": {
+      "mean_of_block_means_ms": 26.49872,
+      "median_of_block_means_ms": 26.5428,
+      "cv_percent": 0.524596934900305
+    }
+  },
+  "comparisons": {
+    "parent_vs_c3": {
+      "definition": "parent minus c3; positive means c3 is faster",
+      "mean_savings_ms": [
+        0.40060000000000073,
+        0.47369999999999735,
+        0.4457000000000022,
+        0.6130999999999993,
+        0.39039999999999964
+      ],
+      "mean_saving_median_ms": 0.4457000000000022,
+      "mean_saving_20pct_trimmed_ms": 0.4400000000000001,
+      "mean_wins": 5,
+      "p95_savings_ms": [
+        0.9935000000000009,
+        0.7469999999999999,
+        -0.3926000000000016,
+        0.7420000000000009,
+        0.3719999999999999
+      ],
+      "p95_saving_median_ms": 0.7420000000000009,
+      "p95_wins": 4
+    },
+    "parent_vs_t8": {
+      "definition": "parent minus t8; positive means t8 is faster",
+      "mean_savings_ms": [
+        0.5204999999999984,
+        0.06829999999999714,
+        0.3177000000000021,
+        0.5715000000000003,
+        0.21210000000000306
+      ],
+      "mean_saving_median_ms": 0.3177000000000021,
+      "mean_saving_20pct_trimmed_ms": 0.3501000000000012,
+      "mean_wins": 5,
+      "p95_savings_ms": [
+        1.3506999999999998,
+        -0.4724000000000004,
+        0.1958999999999982,
+        0.9741999999999997,
+        -1.5010999999999974
+      ],
+      "p95_saving_median_ms": 0.1958999999999982,
+      "p95_wins": 3
+    },
+    "parent_vs_t6": {
+      "definition": "parent minus t6; positive means t6 is faster",
+      "mean_savings_ms": [
+        -1.4023000000000003,
+        -1.5991,
+        -1.664399999999997,
+        -1.1857000000000006,
+        -2.091199999999997
+      ],
+      "mean_saving_median_ms": -1.5991,
+      "mean_saving_20pct_trimmed_ms": -1.5552666666666657,
+      "mean_wins": 0,
+      "p95_savings_ms": [
+        -1.5474999999999994,
+        -1.9476999999999975,
+        -4.205500000000001,
+        -3.1007999999999996,
+        -3.4236000000000004
+      ],
+      "p95_saving_median_ms": -3.1007999999999996,
+      "p95_wins": 0
+    },
+    "parent_vs_t4": {
+      "definition": "parent minus t4; positive means t4 is faster",
+      "mean_savings_ms": [
+        -0.9769000000000005,
+        -1.2898000000000032,
+        -1.198999999999998,
+        -1.090399999999999,
+        -1.4932999999999979
+      ],
+      "mean_saving_median_ms": -1.198999999999998,
+      "mean_saving_20pct_trimmed_ms": -1.1930666666666667,
+      "mean_wins": 0,
+      "p95_savings_ms": [
+        -0.39010000000000034,
+        -1.2890999999999977,
+        -1.9354000000000013,
+        -2.203400000000002,
+        -2.928699999999999
+      ],
+      "p95_saving_median_ms": -1.9354000000000013,
+      "p95_wins": 0
+    },
+    "t8_vs_t6": {
+      "definition": "t8 minus t6; positive means t6 is faster",
+      "mean_savings_ms": [
+        -1.9227999999999987,
+        -1.667399999999997,
+        -1.982099999999999,
+        -1.757200000000001,
+        -2.3033
+      ],
+      "mean_saving_median_ms": -1.9227999999999987,
+      "mean_saving_20pct_trimmed_ms": -1.8873666666666662,
+      "mean_wins": 0,
+      "p95_savings_ms": [
+        -2.898199999999999,
+        -1.4752999999999972,
+        -4.401399999999999,
+        -4.074999999999999,
+        -1.922500000000003
+      ],
+      "p95_saving_median_ms": -2.898199999999999,
+      "p95_wins": 0
+    },
+    "t8_vs_t4": {
+      "definition": "t8 minus t4; positive means t4 is faster",
+      "mean_savings_ms": [
+        -1.497399999999999,
+        -1.3581000000000003,
+        -1.5167000000000002,
+        -1.6618999999999993,
+        -1.705400000000001
+      ],
+      "mean_saving_median_ms": -1.5167000000000002,
+      "mean_saving_20pct_trimmed_ms": -1.5586666666666662,
+      "mean_wins": 0,
+      "p95_savings_ms": [
+        -1.7408000000000001,
+        -0.8166999999999973,
+        -2.1312999999999995,
+        -3.1776000000000018,
+        -1.4276000000000018
+      ],
+      "p95_saving_median_ms": -1.7408000000000001,
+      "p95_wins": 0
+    }
+  },
+  "phase": {
+    "c3": {
+      "input_median_ms": 0.215,
+      "gemm_output_median_ms": 0.08537,
+      "total_median_ms": 0.30108,
+      "total_p95_ms": 0.36382000000000003
+    },
+    "t8": {
+      "input_median_ms": 0.22393,
+      "gemm_output_median_ms": 0.08241,
+      "total_median_ms": 0.30723999999999996,
+      "total_p95_ms": 0.3385
+    },
+    "t6": {
+      "input_median_ms": 0.24927,
+      "gemm_output_median_ms": 0.10346,
+      "total_median_ms": 0.35203,
+      "total_p95_ms": 0.38154
+    },
+    "t4": {
+      "input_median_ms": 0.23336,
+      "gemm_output_median_ms": 0.0929,
+      "total_median_ms": 0.32732,
+      "total_p95_ms": 0.35932000000000003
+    }
+  },
+  "trace": {
+    "t8": {
+      "events": [
+        [
+          "bt_live",
+          "1507328"
+        ],
+        [
+          "b_micro_create",
+          "1507328"
+        ],
+        [
+          "b_micro_release",
+          "1507328"
+        ],
+        [
+          "top_tile_create",
+          "753664"
+        ]
+      ],
+      "events_exact": true,
+      "input_owner": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "output_owner": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "same_iteration_owner": true,
+      "unique_threads": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expected_threads_used": true,
+      "pass": true
+    },
+    "t6": {
+      "events": [
+        [
+          "bt_live",
+          "1507328"
+        ],
+        [
+          "b_micro_create",
+          "1507328"
+        ],
+        [
+          "b_micro_release",
+          "1507328"
+        ],
+        [
+          "top_tile_create",
+          "753664"
+        ]
+      ],
+      "events_exact": true,
+      "input_owner": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "output_owner": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "same_iteration_owner": true,
+      "unique_threads": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected_threads_used": true,
+      "pass": true
+    },
+    "t4": {
+      "events": [
+        [
+          "bt_live",
+          "1507328"
+        ],
+        [
+          "b_micro_create",
+          "1507328"
+        ],
+        [
+          "b_micro_release",
+          "1507328"
+        ],
+        [
+          "top_tile_create",
+          "753664"
+        ]
+      ],
+      "events_exact": true,
+      "input_owner": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "output_owner": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ],
+      "same_iteration_owner": true,
+      "unique_threads": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected_threads_used": true,
+      "pass": true
+    }
+  },
+  "common_gates": {
+    "correctness_pass": true,
+    "source_audit_all_true": true,
+    "all_trace_audits_pass": true,
+    "all_route_cv_le_1p5": true
+  },
+  "candidate_eligibility": {
+    "t6": {
+      "parent_median_gain_ge_0p30": false,
+      "parent_trimmed_gain_ge_0p30": false,
+      "parent_mean_wins_ge_4": false,
+      "p95_signal_vs_t8_positive": false,
+      "p95_wins_vs_t8_ge_3": false
+    },
+    "t4": {
+      "parent_median_gain_ge_0p30": false,
+      "parent_trimmed_gain_ge_0p30": false,
+      "parent_mean_wins_ge_4": false,
+      "p95_signal_vs_t8_positive": false,
+      "p95_wins_vs_t8_ge_3": false
+    }
+  },
+  "claim_policy": "thread-count screen only; selected route requires Slovenska600 before HC55B or formal work"
+}

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV26-dev-r1/make_hc_cv26_graphs.py", line 16, in <module>
+    def parse_rows(lines: list[str]) -> dict[str, list[str]]:
+TypeError: 'type' object is not subscriptable

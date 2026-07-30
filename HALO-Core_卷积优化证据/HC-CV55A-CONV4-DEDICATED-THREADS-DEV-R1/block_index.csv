@@ -1,0 +1,6 @@
+block,order,temp_before_c,temp_after_c
+1,parent-c3-t8-t6-t4,55.000,53.000
+2,t4-t6-t8-c3-parent,52.000,53.000
+3,c3-t6-parent-t4-t8,52.000,53.000
+4,t6-t8-t4-parent-c3,52.000,53.000
+5,t8-parent-c3-t4-t6,52.000,53.000

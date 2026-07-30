@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "expected_exact_routes": [
+    "hc32_conv1",
+    "hc40_control",
+    "hc40_conv7_on",
+    "hc44_control",
+    "hc44_final"
+  ],
+  "preliminary_runtime_final_model_is_compatibility_probe_only": true,
+  "audits": {
+    "20": {
+      "reference_route": "hc24_parent",
+      "reference_sha256": "a3379220f69fbd51cb78602480f3747d5ef4e909c7b38215d052f101006eed1c",
+      "matches_reference": {
+        "preliminary_runtime_final_model": true,
+        "hc24_parent": true,
+        "hc32_conv1": true,
+        "hc40_control": true,
+        "hc40_conv7_on": true,
+        "hc44_control": true,
+        "hc44_final": true
+      }
+    },
+    "21": {
+      "reference_route": "hc24_parent",
+      "reference_sha256": "e88c7f7f1195be1f07874470ef0e5d340c7e050c2fb45fe0df2e675142e7265d",
+      "matches_reference": {
+        "preliminary_runtime_final_model": true,
+        "hc24_parent": true,
+        "hc32_conv1": true,
+        "hc40_control": true,
+        "hc40_conv7_on": true,
+        "hc44_control": true,
+        "hc44_final": true
+      }
+    },
+    "out0": {
+      "reference_route": "hc24_parent",
+      "reference_sha256": "cb8d061b74d12dc84a297552338287132d1669eef5bdd04435f0c90caa3f65f9",
+      "matches_reference": {
+        "preliminary_runtime_final_model": false,
+        "hc24_parent": true,
+        "hc32_conv1": true,
+        "hc40_control": true,
+        "hc40_conv7_on": true,
+        "hc44_control": true,
+        "hc44_final": true
+      }
+    }
+  },
+  "accepted_runtime_chain_byte_identical": true
+}

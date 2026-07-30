@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T00:04:26+0800",
+  "experiment_id": "HC-CV15-POST-AUDIT-R1",
+  "status": "PASS",
+  "integrity_passed": true,
+  "formal_report_decision": "DROP",
+  "formal_report": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-FORMAL-VIDEO-R1/report.json",
+    "bytes": 83235,
+    "sha256": "a49b48f2ba31da5f5cdbb2b24c20b53d27cb6a7d53b9957e229622ad46beb95c"
+  },
+  "counts": {
+    "scenes": 3,
+    "routes": 5,
+    "restarts": 3,
+    "output_videos": 45,
+    "source_frames_per_route_restart": 4299,
+    "measured_frames_all_runs": 64485
+  },
+  "recomputed_overall": {
+    "baseline_weighted_total_mean_ms": 54.786044870900206,
+    "candidate_weighted_total_mean_ms": 51.997185050787,
+    "baseline_weighted_p95_ms": 67.30739698379467,
+    "candidate_weighted_p95_ms": 64.45063882298209,
+    "baseline_weighted_inference_mean_ms": 32.67107362177251,
+    "candidate_weighted_inference_mean_ms": 29.85773168178646,
+    "complete_video_speedup": 1.0536348230656958,
+    "p95_speedup": 1.0443247454638713,
+    "inference_save_ms": 2.8133419399860458,
+    "inference_speedup": 1.094224905293198
+  },
+  "recomputed_leave_one_out_inference_contribution_ms": {
+    "HC-CV01_exp": 3.0764711173141066,
+    "HC-CV03_04_conv": 0.3375815538497342,
+    "HC-CV12_QAT_INT8": 0.42508302706055545
+  },
+  "checks": {
+    "schema_and_identity": true,
+    "protocol_routes": true,
+    "protocol_restarts": true,
+    "protocol_full_video": true,
+    "protocol_stabilization": true,
+    "source_hashes": true,
+    "route_restart_matrix": true,
+    "all_runs_complete": true,
+    "unique_45_output_videos": true,
+    "output_video_hashes": true,
+    "measured_frame_count": true,
+    "overall_metrics_recomputed": true,
+    "loo_HC-CV01_exp_recomputed": true,
+    "loo_HC-CV03_04_conv_recomputed": true,
+    "loo_HC-CV12_QAT_INT8_recomputed": true,
+    "quiet_gate_for_all_45_runs": true,
+    "reported_gate_schema": true,
+    "decision_matches_gates": true
+  }
+}

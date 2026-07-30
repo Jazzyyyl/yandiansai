@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T12:18:06+0800",
+  "package_id": "HC-FINAL-REPRO-R2",
+  "status": "PASS",
+  "archive": {
+    "path": "outputs/halo_core/final/HC-FINAL-REPRO-R2.tar.gz",
+    "bytes": 877212947,
+    "sha256": "5c6605eea6eeedef3c8d436497682a5394dcf533140b68fce5e36fae08f3639b"
+  },
+  "manifest": {
+    "path": "experiments/final/HC-FINAL-REPRO-MANIFEST-R2.json",
+    "bytes": 304086,
+    "sha256": "1f6e70722d229f334f53c49388bca103f7a0e78fce8a8596e2f3870acbdc3d32"
+  },
+  "git_head": "01ab04ec94d4dc5ead8ced45097359b1e92ca52e",
+  "file_count": 1656
+}

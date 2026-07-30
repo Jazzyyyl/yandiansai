@@ -1,0 +1,354 @@
+    PID PSR COMMAND         COMMAND
+      1   1 systemd         /sbin/init splash
+      2   7 kthreadd        [kthreadd]
+      3   0 rcu_gp          [rcu_gp]
+      4   0 rcu_par_gp      [rcu_par_gp]
+      6   0 kworker/0:0H-kb [kworker/0:0H-kblockd]
+      8   0 mm_percpu_wq    [mm_percpu_wq]
+      9   0 ksoftirqd/0     [ksoftirqd/0]
+     10   7 rcu_sched       [rcu_sched]
+     11   0 migration/0     [migration/0]
+     12   0 idle_inject/0   [idle_inject/0]
+     14   0 cpuhp/0         [cpuhp/0]
+     15   1 cpuhp/1         [cpuhp/1]
+     16   1 idle_inject/1   [idle_inject/1]
+     17   1 migration/1     [migration/1]
+     18   1 ksoftirqd/1     [ksoftirqd/1]
+     20   1 kworker/1:0H-ev [kworker/1:0H-events_highpri]
+     21   2 cpuhp/2         [cpuhp/2]
+     22   2 idle_inject/2   [idle_inject/2]
+     23   2 migration/2     [migration/2]
+     24   2 ksoftirqd/2     [ksoftirqd/2]
+     26   2 kworker/2:0H-ev [kworker/2:0H-events_highpri]
+     27   3 cpuhp/3         [cpuhp/3]
+     28   3 idle_inject/3   [idle_inject/3]
+     29   3 migration/3     [migration/3]
+     30   3 ksoftirqd/3     [ksoftirqd/3]
+     32   3 kworker/3:0H-kb [kworker/3:0H-kblockd]
+     33   4 cpuhp/4         [cpuhp/4]
+     34   4 idle_inject/4   [idle_inject/4]
+     35   4 migration/4     [migration/4]
+     36   4 ksoftirqd/4     [ksoftirqd/4]
+     38   4 kworker/4:0H-kb [kworker/4:0H-kblockd]
+     39   5 cpuhp/5         [cpuhp/5]
+     40   5 idle_inject/5   [idle_inject/5]
+     41   5 migration/5     [migration/5]
+     42   5 ksoftirqd/5     [ksoftirqd/5]
+     44   5 kworker/5:0H-ev [kworker/5:0H-events_highpri]
+     45   6 cpuhp/6         [cpuhp/6]
+     46   6 idle_inject/6   [idle_inject/6]
+     47   6 migration/6     [migration/6]
+     48   6 ksoftirqd/6     [ksoftirqd/6]
+     50   6 kworker/6:0H-kb [kworker/6:0H-kblockd]
+     51   7 cpuhp/7         [cpuhp/7]
+     52   7 idle_inject/7   [idle_inject/7]
+     53   7 migration/7     [migration/7]
+     54   7 ksoftirqd/7     [ksoftirqd/7]
+     56   7 kworker/7:0H-ev [kworker/7:0H-events_highpri]
+     57   1 kdevtmpfs       [kdevtmpfs]
+     58   2 netns           [netns]
+     59   1 kauditd         [kauditd]
+     60   4 khungtaskd      [khungtaskd]
+     61   1 oom_reaper      [oom_reaper]
+     62   1 writeback       [writeback]
+     63   4 kcompactd0      [kcompactd0]
+     64   1 ksmd            [ksmd]
+     65   3 khugepaged      [khugepaged]
+    155   1 kintegrityd     [kintegrityd]
+    156   1 kblockd         [kblockd]
+    157   1 blkcg_punt_bio  [blkcg_punt_bio]
+    159   0 tpm_dev_wq      [tpm_dev_wq]
+    160   0 ata_sff         [ata_sff]
+    161   0 md              [md]
+    162   0 edac-poller     [edac-poller]
+    163   0 devfreq_wq      [devfreq_wq]
+    164   0 watchdogd       [watchdogd]
+    166   0 kysec_auth      [kysec_auth]
+    167   0 rpciod          [rpciod]
+    168   0 kworker/u17:0   [kworker/u17:0]
+    169   0 xprtiod         [xprtiod]
+    170   0 kswapd0         [kswapd0]
+    171   0 ecryptfs-kthrea [ecryptfs-kthread]
+    172   0 nfsiod          [nfsiod]
+    175   0 kthrotld        [kthrotld]
+    176   0 nvme-wq         [nvme-wq]
+    177   0 nvme-reset-wq   [nvme-reset-wq]
+    178   0 nvme-delete-wq  [nvme-delete-wq]
+    180   2 scsi_eh_0       [scsi_eh_0]
+    181   3 scsi_tmf_0      [scsi_tmf_0]
+    182   5 scsi_eh_1       [scsi_eh_1]
+    183   3 scsi_tmf_1      [scsi_tmf_1]
+    184   4 scsi_eh_2       [scsi_eh_2]
+    185   3 scsi_tmf_2      [scsi_tmf_2]
+    190   6 ion_system_heap [ion_system_heap]
+    191   2 ipv6_addrconf   [ipv6_addrconf]
+    202   2 kstrp           [kstrp]
+    208   2 zswap-shrink    [zswap-shrink]
+    224   7 kysec_notify_th [kysec_notify_thread]
+    225   3 charger_manager [charger_manager]
+    227   3 irq/29-ACPI:Eve [irq/29-ACPI:Event]
+    276   1 spi0            [spi0]
+    277   2 scto_sm2_kthrea [scto_sm2_kthread]
+    284   3 dma-cleanup-wor [dma-cleanup-wor]
+    285   3 mornitor_wkq    [mornitor_wkq]
+    286   3 pvr_timer       [pvr_timer]
+    287   3 pvr_fence_statu [pvr_fence_statu]
+    288   7 pvr_defer_free  [pvr_defer_free]
+    289   1 pvr_device_wdg  [pvr_device_wdg]
+    290   1 dp hpd_wq       [dp hpd_wq]
+    291   2 dp poll_wq      [dp poll_wq]
+    292   1 dp irq_event_wq [dp irq_event_wq]
+    293   1 hotplug         [hotplug]
+    294   2 scramble        [scramble]
+    295   2 vga auto_calib_ [vga auto_calib_]
+    384   3 kworker/3:1H-kb [kworker/3:1H-kblockd]
+    386   4 jbd2/nvme0n1p3- [jbd2/nvme0n1p3-8]
+    387   4 ext4-rsv-conver [ext4-rsv-conver]
+    468   6 kworker/6:1H-kb [kworker/6:1H-kblockd]
+    469   5 jbd2/nvme0n1p2- [jbd2/nvme0n1p2-8]
+    470   4 ext4-rsv-conver [ext4-rsv-conver]
+    473   0 jbd2/nvme0n1p5- [jbd2/nvme0n1p5-8]
+    474   4 ext4-rsv-conver [ext4-rsv-conver]
+    475   4 kworker/4:1H-kb [kworker/4:1H-kblockd]
+    534   0 systemd-journal /lib/systemd/systemd-journald
+    556   0 kworker/0:1H-kb [kworker/0:1H-kblockd]
+    580   7 systemd-udevd   /lib/systemd/systemd-udevd
+    616   5 acpi_thermal_pm [acpi_thermal_pm]
+    734   2 haveged         /usr/sbin/haveged --Foreground --verbose=1 -w 1024
+    735   7 kyseclogd       /usr/sbin/kyseclogd
+    739   7 systemd-resolve /lib/systemd/systemd-resolved
+    742   5 systemd-timesyn /lib/systemd/systemd-timesyncd
+    751   3 auditd          /sbin/auditd
+    803   4 audit_prune_tre [audit_prune_tree]
+    814   1 OptiDaemon      /opt/ol/OptiDaemon
+    815   3 accounts-daemon /usr/lib/accountsservice/accounts-daemon
+    818   2 auserver        /usr/lib/audesktop/auserver
+    819   0 avahi-daemon    avahi-daemon: running [thtf-pc.local]
+    820   5 biometric-authe /usr/lib/biometric-authentication/biometric-authenticationd
+    821   1 kylin-os-manage /usr/bin/kylin-os-manager-monitor
+    823   3 kylin-os-manage /usr/bin/kylin-os-manager-daemon
+    824   0 cron            /usr/sbin/cron -f
+    827   7 python3         python3 /usr/bin/kysdk-processsec-daemon.py
+    828   3 dbus-daemon     /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    829   1 NetworkManager  /usr/sbin/NetworkManager --no-daemon
+    831   3 python3         /usr/bin/python3 /usr/bin/application-security.py --daemon
+    832   1 secRiskBox      /usr/bin/secRiskBox --system
+    833   7 python3         /usr/bin/python3 /usr/bin/location.py
+    837   2 python3         /usr/bin/python3 /usr/bin/hedron-domain-hook.py
+    838   7 kyfs-service    /usr/bin/kyfs-service
+    840   7 kylin-daq-daemo /usr/sbin/kylin-daq-daemon
+    842   3 kylin-process-m /usr/bin/kylin-process-monitor
+    843   2 kylin-system-up /usr/bin/python3 /usr/share/kylin-system-updater/kylin-system-updater
+    844   3 systime         /usr/bin/systime
+    849   6 miracat_uibcctl /usr/bin/miracat_uibcctl
+    850   2 execstart.sh    /bin/bash /usr/bin/execstart.sh
+    851   5 nm-enhance-opti /usr/bin/nm-enhance-optimization
+    854   1 rsyslogd        /usr/sbin/rsyslogd -n -iNONE
+    859   4 oray_rundaemon  /usr/local/sunlogin/bin/oray_rundaemon -m server
+    870   0 smartd          /usr/sbin/smartd -n
+    878   6 systemd-drop-ca /lib/systemd/systemd-drop-cache
+    884   1 systemd-logind  /lib/systemd/systemd-logind
+    885   3 udisksd         /usr/lib/udisks2/udisksd
+    889   7 bluetoothServic /usr/bin/bluetoothService
+    890   0 ukui-input-gath /usr/bin/ukui-input-gather
+    891   4 wpa_supplicant  /sbin/wpa_supplicant -u -s -O /run/wpa_supplicant
+    895   3 avahi-daemon    avahi-daemon: chroot helper
+    900   3 atd             /usr/sbin/atd -f
+    917   0 cron            /usr/sbin/CRON -f
+    919   2 kworker/2:1H-kb [kworker/2:1H-kblockd]
+    920   1 kworker/1:1H-kb [kworker/1:1H-kblockd]
+    921   5 kworker/5:1H-kb [kworker/5:1H-kblockd]
+    922   7 kworker/7:1H-kb [kworker/7:1H-kblockd]
+    926   3 miracle-wifid   /usr/bin/miracle-wifid --use-dev --log-level info --lazy-managed --config-methods display
+    929   0 cryptd          [cryptd]
+   1074   3 sunloginclient  /usr/local/sunlogin/bin/sunloginclient -m service
+   1106   0 sh              /bin/sh -c /opt/kingsoft/wtool/wpsupdateserver
+   1110   6 wpsupdateserver /opt/kingsoft/wtool/wpsupdateserver
+   1149   6 kylin-software- /usr/bin/kylin-software-properties-service
+   1151   5 kysec-daemon    /usr/sbin/kysec-daemon
+   1167   0 miracle-sinkctl /usr/bin/miracle-sinkctl --log-level trace --uibc
+   1172   5 python3         /usr/bin/python3 -u /usr/bin/activeuser.py
+   1297   6 polkitd         /usr/lib/policykit-1/polkitd --no-debug
+   1374   1 obexd           /usr/lib/bluetooth/obexd -d
+   1479   5 certmonger      /usr/sbin/certmonger -S -p /run/certmonger.pid -n -d2
+   1480   3 kysdk-devicesec /usr/bin/kysdk-devicesec-daemon
+   1485   1 oddjobd         /usr/sbin/oddjobd -n -p /var/run/oddjobd.pid -t 300
+   1491   3 ToDesk_Service  /opt/apps/todesk/bin/ToDesk_Service
+   1514   0 lightdm         /usr/sbin/lightdm
+   1521   5 dnsmasq         /usr/sbin/dnsmasq -x /run/dnsmasq/dnsmasq.pid -u dnsmasq -7 /etc/dnsmasq.d,.dpkg-dist,.dpkg-old,.dpkg-new --local-service
+   1536   7 sshd            sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+   1547   7 kylin-unattende /usr/bin/python3 /usr/bin/kylin-unattended-upgrade-shutdown --wait-for-signal
+   1559   7 ukui-greeter-da /usr/lib/ukui-greeter/ukui-greeter-daemon
+   1569   5 avserver        /usr/sbin/antivirus/avserver
+   1571   4 avserver        /usr/sbin/antivirus/avserver
+   1642   1 Xorg            /usr/lib/xorg/Xorg -core :0 -seat seat0 -auth /var/run/lightdm/root/:0 -nolisten tcp vt7 -novtswitch
+   1670   2 pvr_misr        [pvr_misr]
+   1671   2 pvr_misr        [pvr_misr]
+   1684   2 kylin-process-m /usr/bin/kylin-process-manager-daemon
+   1686   4 kysec-sync-daem /usr/sbin/kysec-sync-daemon --init
+   1694   3 ukui-media-cont /usr/bin/ukui-media-control-led
+   1700   4 agetty          /sbin/agetty -o -p -- \u --noclear tty1 linux
+   1714   5 ksc-defender-da /usr/sbin/ksc-defender-daemon
+   1758   7 qaxsafed        /opt/qaxsafe/qaxsafed
+   1759   6 qaxsafed        /opt/qaxsafe/qaxsafed
+   2084   7 lightdm         lightdm --session-child 14 17
+   2111   0 systemd         /lib/systemd/systemd --user
+   2114   5 (sd-pam)        (sd-pam)
+   2164   5 ukui-session    ukui-session
+   2258   1 dbus-daemon     /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   2263   3 authoritydbus   /usr/bin/authoritydbus
+   2356   4 ssh-agent       /usr/bin/ssh-agent /opt/sogouimebs/files/bin/sogouimebs-session /usr/bin/im-launch ukui-session
+   2378   1 dconf-service   /usr/libexec/dconf-service
+   2391   0 ukuismserver    /usr/bin/ukuismserver
+   2401   5 kylin-upgrade-s /usr/bin/python3 /usr/share/kylin-system-updater/kylin-upgrade-strategies
+   2403   4 backup-daemon   /usr/bin/backup-daemon
+   2413   4 ukui-kwin_x11   /usr/bin/ukui-kwin_x11 -session 10a1d8d766000160943092500000028990006_1784807087_825231
+   2415   7 sni-daemon      /usr/bin/sni-daemon
+   2416   7 sni-xembed-prox /usr/bin/sni-xembed-proxy
+   2417   2 panel-daemon    /usr/bin/panel-daemon
+   2418   1 ukui-screensave /usr/bin/ukui-screensaver-backend
+   2419   1 ukui-settings-d /usr/bin/ukui-settings-daemon
+   2421   5 ukui-panel      /usr/bin/ukui-panel
+   2422   2 peony-qt-deskto /usr/bin/peony-qt-desktop -w -d
+   2433   6 pulseaudio      /usr/bin/pulseaudio --daemonize=no --log-target=journal
+   2504   6 gvfsd           /usr/libexec/gvfsd
+   2531   3 gvfsd-fuse      /usr/libexec/gvfsd-fuse /run/user/1000/gvfs -f -o big_writes
+   2534   0 gvfs-udisks2-vo /usr/libexec/gvfs-udisks2-volume-monitor
+   2553   0 kglobalaccel5   /usr/bin/kglobalaccel5
+   2554   0 gvfs-gphoto2-vo /usr/libexec/gvfs-gphoto2-volume-monitor
+   2563   6 gvfs-afc-volume /usr/libexec/gvfs-afc-volume-monitor
+   2569   1 gvfs-mtp-volume /usr/libexec/gvfs-mtp-volume-monitor
+   2576   4 gvfs-goa-volume /usr/libexec/gvfs-goa-volume-monitor
+   2578   6 ukui-powermanag /usr/bin/ukui-powermanagement-service
+   2590   0 gvfsd-network   /usr/libexec/gvfsd-network --spawner :1.40 /org/gtk/gvfs/exec_spaw/0
+   2591   3 upowerd         /usr/lib/upower/upowerd
+   2634   1 gnome-keyring-d /usr/bin/gnome-keyring-daemon --start --foreground --components=secrets
+   2649   5 gvfsd-dnssd     /usr/libexec/gvfsd-dnssd --spawner :1.40 /org/gtk/gvfs/exec_spaw/2
+   2652   4 kylin-proxy     /usr/lib/kylin-daemon/kylin-proxy
+   2656   5 gvfsd-computer  /usr/libexec/gvfsd-computer --spawner :1.40 /org/gtk/gvfs/exec_spaw/3
+   2664   7 gvfsd-trash     /usr/libexec/gvfsd-trash --spawner :1.40 /org/gtk/gvfs/exec_spaw/4
+   2762   1 gvfsd-metadata  /usr/libexec/gvfsd-metadata
+   2777   1 ksc-virus-dialo /usr/sbin/ksc-virus-dialog
+   2781   5 kylin-device-da /usr/bin/kylin-device-daemon
+   2782   1 kylin-id        /usr/bin/kylin-id
+   2783   6 kylin-nm        /usr/bin/kylin-nm
+   2784   7 kylin-os-manage /usr/bin/kylin-os-manager-process-manager
+   2786   3 kylin-printer-a /usr/bin/kylin-printer-applet
+   2787   3 kylin-process-m /usr/bin/kylin-process-manager
+   2789   7 kylin-updatefin /usr/bin/kylin-updatefinish-notify-new
+   2792   7 user-guide-daem /usr/bin/user-guide-daemon
+   2794   0 kylin-vpn       /usr/bin/kylin-vpn
+   2795   5 kylin-weather   /usr/bin/kylin-weather noshowmainwindow
+   2798   4 kylin_xinput_ca /usr/bin/kylin_xinput_calibrator
+   2803   4 sdk-date        /usr/bin/sdk-date
+   2810   2 miracle-agent   /usr/bin/miracle-agent
+   2813   6 operate_wireles /usr/bin/operate_wireless_screen
+   2814   2 ukui-menu       /usr/bin/ukui-menu
+   2816   5 polkit-ukui-aut /usr/lib/aarch64-linux-gnu/ukui-polkit/polkit-ukui-authentication-agent-1
+   2817   2 applet.py       /usr/bin/python3 /usr/share/system-config-printer/applet.py
+   2835   4 screenMonitorGe /usr/bin/screenMonitorGeneral
+   2850   7 secRiskBox      /usr/bin/secRiskBox --session
+   2879   6 sound-theme-pla /usr/bin/sound-theme-player
+   2920   3 sogouImeService /opt/sogouimebs/files/bin/sogouImeService-watchdog
+   2929   2 ukui-bluetooth  /usr/bin/ukui-bluetooth
+   2944   0 ukui-powermanag /usr/bin/ukui-powermanagement
+   2948   3 ukui-search-app /usr/bin/ukui-search-app-data-service
+   2953   5 ukui-search-ser /usr/bin/ukui-search-service-dir-manager
+   2963   6 kscreen_backend /usr/lib/aarch64-linux-gnu/libexec/kf5/kscreen_backend_launcher
+   2964   2 qaxtray_5       /opt/qaxsafe/qaxtray_5
+   2973   1 ukui-search-ser /usr/bin/ukui-search-service
+   2974   3 ukui-search     /usr/bin/ukui-search
+   2977   0 ukui-sidebar    /usr/bin/ukui-sidebar
+   2978   4 ukui-upower     /usr/bin/ukui-upower
+   2986   5 ukui-volume-con /usr/bin/ukui-volume-control-applet-qt
+   2987   4 ukui-watermark  /usr/bin/ukui-watermark
+   2994   5 vdclient        /usr/bin/vdclient
+   3098   2 kylin-activatio /usr/bin/kylin-activation-prompt
+   3101   1 NotifySend      /usr/bin/NotifySend --DesktopNotify
+   3102   5 acpid           /usr/sbin/acpid
+   3161   3 NotifySend      /usr/bin/NotifySend --WaitSignalNotify
+   3166   3 wpsd            /opt/kingsoft/wps-office/office6/wpsd --quickstart=wps,wpp,et --component=wps,wpp,et --mode=window
+   3201   6 yh-signature-se ./bin/yh-signature-server -c /opt/apps/sc-reader/server/bin/config.toml
+   3291   5 uniauth-backend /usr/bin/uniauth-backend
+   3296   6 ukui-search-sys /usr/bin/ukui-search-systemdbus
+   3363   3 yh-oes          /opt/apps/sc-reader/server/bin/yh-oes -m 1 -c /opt/apps/sc-reader/server/bin/oes.toml
+   3424   4 launchSysDbus   /usr/bin/launchSysDbus
+   3686   7 none            bpfilter_umh
+   3757   4 ukui-control-ce /usr/bin/ukui-control-center-session
+   3799   7 fcitx           fcitx
+   3806   4 dbus-daemon     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --config-file /usr/share/fcitx/dbus/daemon.conf
+   3810   4 fcitx-dbus-watc /usr/bin/fcitx-dbus-watcher unix:abstract=/tmp/dbus-NhZ7Pzqk53,guid=8e4358830071402b1942a1636a672602 3806
+   3984   7 sogouImeService /opt/sogouimebs/files/bin/sogouImeService
+   4013   0 sqaxsafeforcnos /opt/qaxsafe/sqaxsafeforcnos_5 --minishow
+   4050   4 ksc-virus-daemo /usr/sbin/ksc-virus-daemon
+   4539   1 vddaemon        /usr/bin/vddaemon
+   5616   1 kylin-cloud-syn /usr/bin/kylin-cloud-sync
+   5661   6 kylin-software- /usr/bin/kylin-software-center-plugin-synchrodata
+   6006   1 sh <defunct>    [sh] <defunct>
+  10414   0 dhclient        /sbin/dhclient -d -q -sf /usr/lib/NetworkManager/nm-dhcp-helper -pf /run/NetworkManager/dhclient-enp5s0.pid -lf /var/lib/NetworkManager/dhclient-d52e9a20-6961-3269-8b84-fc190667792f-enp5s0.lease -cf /var/lib/NetworkManager/dhclient-enp5s0.conf enp5s0
+  13602   5 sh <defunct>    [sh] <defunct>
+  18042   4 sh <defunct>    [sh] <defunct>
+  22298   6 sh <defunct>    [sh] <defunct>
+  26708   1 sh <defunct>    [sh] <defunct>
+  29724   0 uuidd           /usr/sbin/uuidd --socket-activation
+  31025   6 sh <defunct>    [sh] <defunct>
+  36027   4 sh <defunct>    [sh] <defunct>
+  41554   0 sh <defunct>    [sh] <defunct>
+  48072   4 sh <defunct>    [sh] <defunct>
+  53622   0 sh <defunct>    [sh] <defunct>
+  59838   1 sh <defunct>    [sh] <defunct>
+  67747   2 sh <defunct>    [sh] <defunct>
+  72455   4 sh <defunct>    [sh] <defunct>
+  75995   1 sh <defunct>    [sh] <defunct>
+  82096   7 sh <defunct>    [sh] <defunct>
+  87808   4 activation-daem /usr/sbin/activation-daemon
+  88549   5 sh <defunct>    [sh] <defunct>
+  97235   0 sh <defunct>    [sh] <defunct>
+ 103820   1 sh <defunct>    [sh] <defunct>
+ 107573   2 sh <defunct>    [sh] <defunct>
+ 116994   3 sh <defunct>    [sh] <defunct>
+ 135296   1 sh <defunct>    [sh] <defunct>
+ 145518   5 sh <defunct>    [sh] <defunct>
+ 150791   0 sh <defunct>    [sh] <defunct>
+ 162425   7 sh <defunct>    [sh] <defunct>
+ 167342   4 cupsd           /usr/sbin/cupsd -l
+ 168976   1 sh <defunct>    [sh] <defunct>
+ 174179   0 sh <defunct>    [sh] <defunct>
+ 190204   5 sh <defunct>    [sh] <defunct>
+ 205942   4 sh <defunct>    [sh] <defunct>
+ 212170   2 kworker/u16:2-e [kworker/u16:2-events_power_efficient]
+ 214744   3 kworker/u16:3-f [kworker/u16:3-flush-259:0]
+ 220224   1 sh <defunct>    [sh] <defunct>
+ 224828   2 sh <defunct>    [sh] <defunct>
+ 226727   7 kworker/7:1-eve [kworker/7:1-events]
+ 229427   0 sh <defunct>    [sh] <defunct>
+ 230433   2 kworker/2:0-eve [kworker/2:0-events]
+ 233199   6 sh <defunct>    [sh] <defunct>
+ 233589   3 kworker/3:2-eve [kworker/3:2-events]
+ 233859   1 kworker/u16:1-p [kworker/u16:1-pvr_misr]
+ 234090   5 kworker/5:0-mm_ [kworker/5:0-mm_percpu_wq]
+ 236917   5 sh <defunct>    [sh] <defunct>
+ 237494   2 kworker/2:1-mm_ [kworker/2:1-mm_percpu_wq]
+ 238107   3 kworker/3:0-cgr [kworker/3:0-cgroup_destroy]
+ 238232   0 kworker/0:0-mm_ [kworker/0:0-mm_percpu_wq]
+ 238631   5 kworker/5:1-eve [kworker/5:1-events]
+ 238902   1 kworker/1:1-mm_ [kworker/1:1-mm_percpu_wq]
+ 239590   4 kworker/4:0-mm_ [kworker/4:0-mm_percpu_wq]
+ 240213   6 kworker/6:0-mem [kworker/6:0-memcg_kmem_cache]
+ 240712   2 sh <defunct>    [sh] <defunct>
+ 241072   0 kworker/0:2-eve [kworker/0:2-events]
+ 241608   1 kworker/1:2-eve [kworker/1:2-events]
+ 241609   7 kworker/7:0     [kworker/7:0]
+ 241646   4 kworker/4:1-eve [kworker/4:1-events]
+ 241647   6 kworker/6:2-rcu [kworker/6:2-rcu_gp]
+ 242015   4 kworker/4:2-eve [kworker/4:2-events]
+ 242045   1 kworker/1:0-eve [kworker/1:0-events]
+ 242099   6 kworker/6:1-eve [kworker/6:1-events]
+ 242106   0 kworker/0:1-eve [kworker/0:1-events]
+ 242159   3 kworker/3:1-mm_ [kworker/3:1-mm_percpu_wq]
+ 242160   2 kworker/2:2     [kworker/2:2]
+ 242167   7 kworker/u16:0   [kworker/u16:0]
+ 242325   7 sshd            sshd: thtf [priv]
+ 242338   6 sshd            sshd: thtf@notty
+ 242339   6 bash            bash /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV25/HC-CV25-CURRENT-FINAL-PROFILE-R1.sh
+ 242367   6 ps              ps -eo pid,psr,comm,args --sort=pid

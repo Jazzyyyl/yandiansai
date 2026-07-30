@@ -1,0 +1,12 @@
+53ac04e97b9ea32592ce57c5daa155f94f1e2e833c93f653ab956edd0f07f31f  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/four_route_accuracy_summary.csv
+84b7a6717e55b503b3a6748be1e1716466a5f05a61e26d40fa424d544042a06c  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/immutable_inputs/formal_gate_failure_report.json
+1f5c9f30889299554c52669aa1710856da3cdcc2fe24b5ea25d8796b8036e8da  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/immutable_inputs/HC-COCO-VAL2017-FOUR-R2_same_raw_comparison.json
+4a0ad24396d16f5e88ceabe2ae64894c8e68ef519a30db3f114821f96a71ab7e  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/immutable_inputs/HC-CV12-QAT-CPU-FP32-FULLVAL-R1.json
+95fc5b27139313b6440ab0da35ef1ca2583a1aac62a0e20a615287493fb68d11  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/immutable_inputs/protocol.preregistered.json
+1226a2e2cc6a4a6a713c46fc5b3c76904da6c38fa4fe55ef093d3e896c6e40cf  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/immutable_inputs/raw_evaluator_report.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/logs/reanalysis.stderr.log
+b776f0cad48743fc47630ef1c922bed44fbf65869b5a6ed377ca795a527f509e  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/logs/reanalysis.stdout.log
+50f29be49c61439ec32f6f6f6e4ff55fc565f8ad57f5d468a62dace12d314854  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/protocol.posthoc_zero_inference.json
+94bb3801c7923cf42b421bbd044911f02de35a68319a67d36bb4abb2a89f0305  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/reanalyze_r2_zero_inference.py
+9e4f90ce760dabedfd05a94fa80acf42bda4744d0e2c5a05e369619d1e7ed5ea  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/report.json
+a638a4c2269bcdf90915405bc209ce9cb11bc49549a61563ca9adedc4038e5b1  /home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R3/formal/report.md

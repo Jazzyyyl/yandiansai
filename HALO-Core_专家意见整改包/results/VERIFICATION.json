@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "verification_id": "HC-REVIEW-R1-SUBMISSION-VERIFY",
+  "status": "PASS",
+  "checks": {
+    "sha256:submission/models/halo_packed_raw.torchscript": true,
+    "sha256:submission/models/halo_packed_raw.ncnn.param": true,
+    "sha256:submission/models/halo_packed_raw.ncnn.bin": true,
+    "sha256:submission/patches/HC-CV44-CUMULATIVE-SOURCE-R1.patch": true,
+    "sha256:results/final_default_accuracy/HC-REVIEW-R1-FINAL-DEFAULT-ACC.json": true,
+    "sha256:results/final_default_accuracy/HC-REVIEW-R1-FINAL-DEFAULT-ACC_predictions.json.gz": true,
+    "strict_matrix_pass": true,
+    "first_final_matrix_retained_as_fail": true,
+    "confirmation_matrix_pass": true,
+    "confirmation_is_five_restarts": true,
+    "confirmation_cv_le_2": true,
+    "default_accuracy_pass": true,
+    "default_map_expected": true,
+    "fixed100_runtime_routes_equal": true,
+    "sample0_runtime_routes_byte_exact": true,
+    "fixed100_hash_files_equal": true,
+    "final_perf_pass": true,
+    "final_cycles_improve": true,
+    "attribution_has_28_rows": true,
+    "attribution_has_primary_total": true,
+    "packing_is_excluded": true
+  }
+}

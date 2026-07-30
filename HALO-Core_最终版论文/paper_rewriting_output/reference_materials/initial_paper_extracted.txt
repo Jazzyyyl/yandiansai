@@ -1,0 +1,391 @@
+第二十一届中国研究生电子设计竞赛
+
+技术论文
+
+面向飞腾 CPU 的 YOLO11n 端到端高效推理与协同优化
+
+End-to-End Efficient Inference and Collaborative Optimization of YOLO11n on Phytium CPU
+
+参赛单位：北京电子科技学院
+
+队伍名称：七号特工
+
+指导老师：王志强
+
+参赛队员：杨力、吴仪滟、曹达锋
+
+完成时间：2026年6月
+
+摘  要
+
+本作品围绕赛题三“智能模型高效推理”，在飞腾 D3000 EN8-C aarch64 CPU 上构建 YOLO11n 目标检测模型的系统级优化闭环。作品以 YOLO11n PyTorch FP32 作为真实工程基线，单图总耗时为 203.47 ms/image、吞吐约 4.91 FPS；通过后端图优化、NCNN 运行时策略、飞腾感知 packing/layout/thread、native tensor E2E 测试、固定尺寸导出和视频数据路径优化，最终形成 640 高精度默认路线与 576 速度优先路线。默认路线在 COCO val2017 full 上取得 mAP50 0.546427、mAP50-95 0.390315，在飞腾端 native tensor E2E 口径下达到 36.9476 ms/frame、27.0654 FPS，相比 PyTorch 基线提升约 5.51 倍；正式视频演示中，PyTorch 基线为 3.60 FPS，NCNN 优化路线为 23.95 FPS，墙钟同步对比提升 6.65 倍。
+
+在默认交付路线之外，本文进一步构建自研 Decode-Aware DFL 协同优化路线，把检测头结构、DFL 中心设计、ONNX/NCNN 导出图、native multi-level tail decoder 与 AArch64 fast-math 纳入同一技术链。该分支定位为下一代主线升级方向：它不简单追求单点加速，而是研究“训练语义、导出语义、底层解码语义一致”的模型-算子联合优化，为后续把结构创新并入主分支提供明确技术路径。全文按“稳定交付方案、统一验证流程、下一代升级路线”组织，力求同时呈现作品在飞腾 CPU 上的工程成熟度与持续创新潜力。
+
+关键词：飞腾 CPU；YOLO11n；NCNN；Decode-Aware DFL；端到端推理；模型-算子协同优化；Winograd
+
+Abstract
+
+This paper presents a system-level optimization workflow for YOLO11n object detection on the Phytium D3000 EN8-C aarch64 CPU. Starting from the PyTorch FP32 baseline, the work builds a reproducible inference pipeline through ONNX/NCNN graph deployment, Phytium-aware packing, layout and thread configuration, native tensor end-to-end benchmarking, fixed-shape export, and video data-path optimization. The final 640 accuracy-oriented route achieves 0.546427 mAP50 and 0.390315 mAP50-95 on COCO val2017 full, while reducing native tensor latency from the PyTorch baseline to 36.9476 ms/frame on the Phytium CPU. In the official video demonstration, the optimized NCNN route reaches 23.95 FPS compared with 3.60 FPS for the PyTorch baseline.
+
+Beyond the deliverable route, the paper further develops a self-designed Decode-Aware DFL co-optimization route. It connects detection-head structure, DFL center design, ONNX/NCNN export semantics, native multi-level tail decoding, and AArch64 fast-math kernels into a single model-kernel co-design path. This route is positioned as the next-generation upgrade direction because its benefits can be accumulated across model structure, export consistency and low-level decoding kernels.
+
+关键词：Phytium CPU; YOLO11n; NCNN; Decode-Aware DFL; end-to-end inference; model-kernel co-optimization
+
+目  录
+
+1 背景与意义分析	1
+
+1.1 赛题背景与工程挑战	1
+
+1.2 作品目标与评分导向自评	1
+
+2 基线系统与实验环境	3
+
+2.1 硬件平台	3
+
+2.2 软件环境与基线模型	3
+
+3 高效推理优化技术方案与实现细节	4
+
+3.1 总体优化闭环	4
+
+3.2 推理后端图优化	5
+
+3.3 飞腾感知 NCNN packing/layout/thread 策略	5
+
+3.4 Native tensor E2E 测试	6
+
+3.5 视频数据路径优化	6
+
+3.6 源码级 Winograd-N88 热分支	7
+
+3.7 模型结构与检测头协同探索	7
+
+4 实验设计与性能对比分析	10
+
+4.1 实验设计原则	10
+
+4.2 主路线性能对比	10
+
+4.3 单项优化贡献	11
+
+4.4 负结果与工程取舍	12
+
+4.5 Speed-Accuracy 权衡	13
+
+4.6 自研 Decode-Aware DFL 路线证据	14
+
+5 创新点总结	15
+
+5.1 硬件感知部署策略搜索	15
+
+5.2 视频数据路径直达	15
+
+5.3 源码级热分支探索	16
+
+5.4 自研 Decode-Aware DFL 协同优化路线	16
+
+5.5 负结果消融与证据链	17
+
+6 应用前景与可复现性	18
+
+6.1 应用前景	18
+
+6.2 可复现性与提交材料	18
+
+6.3 下一步计划	18
+
+7 结论	19
+
+参考资料	19
+
+1 背景与意义分析
+
+1.1 赛题背景与工程挑战
+
+智能视觉模型在边缘部署中面临两类典型矛盾：一方面，目标检测模型需要在复杂图像或视频输入上保持较高的检测精度；另一方面，国产 CPU、低功耗边缘盒子和无专用加速卡场景对功耗、成本、可维护性和软硬件可控性有更严格要求。赛题要求核心 AI 计算必须在飞腾 CPU 上完成，因此不能把性能提升简单归因于 CUDA、NPU 或其他专用加速硬件，而必须在 CPU 用户态推理路径内寻找可解释、可复现、可推广的优化空间。
+
+本作品的研究意义在于验证一条从“能用”到“好用”再到“高效”的完整路径：首先保证主流 YOLO11n 模型可在飞腾 CPU 上稳定运行；其次通过 ONNX/NCNN 等适合 ARM/aarch64 的部署后端降低通用框架开销；最后围绕飞腾 CPU 的线程、内存布局、视频输入格式和底层热分支进行更深层的工程优化。与仅更换模型或只展示单算子 microbench 的方案不同，本作品坚持以同一 YOLO11n 单模型为主线，所有正式结论都同时接受公开数据集精度验证和飞腾端端到端性能测试。
+
+1.2 作品目标与自评
+
+本作品按赛题评分项反向设计交付形态，并在每个评分项上设置可核验的证据。技术论文侧强调“问题-方法-实验-取舍-创新”的闭环论证；作品展示侧提供可播放的前后对比视频、源码包和一键复现脚本；创新创意侧不仅完成框架和后端优化，还深入到飞腾 CPU 运行时策略、视频内存路径、NCNN 源码热分支和 Decode-Aware DFL 自研路线；应用价值侧则面向国产 CPU 边缘视觉场景，强调无专用加速卡条件下的可部署、可维护和可审计。
+
+表1-1  赛题评分项与作品自评
+
+从自评角度看，本作品已经超过“模型能在飞腾 CPU 上运行”的基础要求：一方面，默认路线在公开标准 COCO val2017 full 上保持接近 PyTorch 参考精度；另一方面，正式演示视频和 native tensor E2E 均显示数量级明确的吞吐提升；更重要的是，实验过程保留了未进入主线的候选路线和失败原因，使优化结论不是事后挑选，而是经过统一标准筛选得到。
+
+2 基线系统与实验环境
+
+2.1 硬件平台
+
+实验平台为 Phytium D3000 EN8-C，系统架构为 aarch64，逻辑核心数为 8。操作系统为 Kylin V10 SP1，内核版本为 5.4.18-116-generic。该平台代表典型国产 ARM 服务器/边缘 CPU 环境，具有多核并行、NEON SIMD 和较强的国产化适配需求。所有正式推理路径均在飞腾 CPU 上完成，不调用 CUDA 或外部专用 AI 加速卡。
+
+2.2 软件环境与基线模型
+
+表2-1  基线系统软硬件环境
+
+基线模型选取 YOLO11n PyTorch FP32，用于代表主流模型在飞腾 CPU 上直接运行时的真实工程起点。基线单图总耗时为 203.47 ms/image，其中模型推理耗时为 190.67 ms，平均吞吐约 4.91 FPS。后续优化始终围绕同一 YOLO11n 主线展开，重点比较推理后端、运行时策略、输入尺寸、视频链路和底层解码路径带来的系统收益。
+
+3 高效推理优化技术方案与实现细节
+
+3.1 总体优化闭环
+
+总体路线为：YOLO11n PyTorch FP32 基线 -> ONNX Runtime 静态图基线 -> NCNN FP32 轻量推理图 -> 飞腾感知 packing/layout/thread 策略 -> native tensor E2E 测试 -> 640 默认路线与 576 速度路线 -> Winograd-N88、YUV direct 和 Decode-Aware DFL 下一代升级路线。该闭环强调两点：第一，优化必须在飞腾 CPU 上以端到端口径成立；第二，每一条候选路线都要同时接受速度、精度、一致性和复现检查，而不是只展示单项 benchmark。
+
+为了保证优化结论可信，本文采用“速度、精度、一致性、可复现”四项验证：一是每个正式路线都记录平均延迟、FPS 和线程配置；二是使用 COCO val2017 full 作为公开精度主证据；三是对 NCNN/ORT/原始输出进行一致性或候选框保留检查；四是保留 JSON、CSV、脚本和报告索引，使关键结果能够回溯到原始实验文件。
+
+图3-1  总体优化流程与四项验证
+
+具体实现上，本文没有把优化写成若干互不关联的技巧，而是把端到端推理拆成三类可控对象：第一类是执行图与运行时，包括 ONNX/NCNN 图结构、packing layout、线程数和输入 shape；第二类是数据路径，包括固定 tensor 测试、真实视频读帧、预处理、画框与编码；第三类是模型尾部与底层热区，包括 DFL decode、NMS、Winograd 热分支和 fast-math 数学内核。每完成一类优化，都回到同一套验证流程中复测，确保局部收益不会被图级回退、数据搬运或精度损失抵消。
+
+3.2 推理后端图优化
+
+PyTorch eager 模式便于开发和验证，但在 CPU 端目标检测推理中会引入动态图调度、通用算子选择、Python 包装和内存分配开销。ONNX Runtime 将模型表达转为静态图，形成可复验的 CPU 部署基线；NCNN 面向端侧和 ARM/aarch64 CPU，提供轻量图执行、packing layout、多线程调度和较成熟的卷积/Winograd 路径。因此本文把后端图优化作为性能跃迁的第一层：先把模型从通用训练框架带到更适合 CPU 推理的执行图，再继续挖掘飞腾平台上的运行时和底层算子空间。
+
+这一层的实施动作包括三步。第一步，保持 YOLO11n 权重和输入尺寸不变，先导出 ONNX 静态图，用它确认 PyTorch 参考输出、图输入输出命名、后处理接口和 COCO 验证流程均可复现；第二步，把 ONNX 进一步转换为 NCNN param/bin，检查 Focus/Conv/C2PSA/Detect 等节点是否落到 NCNN 原生算子路径，避免出现不支持算子或额外回退；第三步，把模型输出统一收敛到同一套 decode/NMS 口径，使后续比较只反映后端执行效率和数据路径差异。这样设计的意义在于把“换框架”变成一个可审计的图级迁移过程，而不是把 PyTorch 与 NCNN 的差异直接说成最终优化。
+
+3.3 飞腾感知 NCNN packing/layout/thread 策略
+
+NCNN 的 packing layout 会改变张量在通道维度上的组织方式，使卷积、激活和逐点运算更容易利用 SIMD 宽度与缓存局部性。本文没有盲目采用默认线程数，而是把 packing、layout、线程数和输入 shape 作为飞腾相关设计变量，分别在视频 tensor 与 COCO real tensor 上复验。实验显示，video tensor 模型段从 49.5885 ms 降至 36.4679 ms，速度提升 1.3598 倍；COCO real tensor 复验从 49.4114 ms 降至 36.5598 ms，速度提升 1.3515 倍。该结果说明收益来自真实模型关键路径，而不是特定输入偶然性。
+
+在飞腾 D3000 EN8-C 上，运行时策略的关键不是单纯把线程数开到最大，而是让线程并行、pack 粒度和缓存访问之间保持平衡。本文围绕 NCNN 的 lightmode、num_threads、blob allocator、workspace allocator、packing layout 和 fixed-shape 导出进行组合筛选：若线程数过低，卷积主段无法吃满多核；若线程数过高，尾部 decode/NMS 与小张量算子会被同步和 cache 抖动拖慢；若 pack 布局和输入 shape 不匹配，则可能出现 layout 转换收益被搬运成本抵消。最终进入主线的配置不是单项最快配置，而是在 COCO real tensor、video tensor 和 native E2E 三个口径均稳定的折中点。
+
+3.4 Native tensor E2E 测试
+
+Python 视频流水线容易把解释器、数据搬运、画框和编码开销混入模型性能，使单项优化收益被噪声掩盖。为此本文构建 native tensor E2E 测试：先固定输入 tensor，再直接送入 C++/NCNN runner，统一统计推理、decode、NMS 和必要后处理路径。它的价值在于把评估对象从“某个 microbench 是否更快”提升为“整网关键路径是否真的更快”，并为后续源码级 Winograd 分支、tail decoder 和视频链路优化提供共同标尺。
+
+该测试的实现重点有三点。其一，输入端使用已保存的真实图像 tensor 或视频 tensor，避免把 OpenCV/FFmpeg 解码差异算入模型优化收益；其二，runner 内部按固定 warmup、固定迭代次数和固定线程配置输出平均耗时、p50/p95 和候选框统计，使结果既能看均值也能看抖动；其三，输出端记录 raw output、tail output、NMS 后框数和 JSON/CSV 索引，为后续 exact/tolerance 一致性检查提供依据。因此 native tensor E2E 测试不只是 benchmark 脚本，而是贯穿整篇论文的统一测量口径。凡是不能在这个口径下成立的优化，即使 microbench 看起来更快，也不会被纳入默认路线。
+
+3.5 视频数据路径优化
+
+真实作品展示面对的是视频，而不是单张图片循环。传统做法通常将视频解码为 BGR，再执行 RGB/CHW 转换、letterbox、归一化和 tensor 写入，期间存在多次格式转换和内存物化。本文探索 FFmpeg linked 读帧、YUV420p direct 预处理和 per-level tail 解码组合：在输入侧尽量减少 BGR 中间帧，在输出侧仅在需要画框编码时再物化显示帧。正式 output-video 口径包含绘制和编码，候选路径仍从 36.6881 ms/frame 降至 34.6322 ms/frame，取得 1.0594 倍端到端收益；在 no-output 上界口径下，速度提升达到 1.1906 倍。
+
+视频链路优化的实现并不是把视频逐帧拆成图片再调用推理接口，而是重新划分读帧、预处理和输出物化边界：读帧阶段尽量复用 FFmpeg 解码后的 YUV420p 平面；预处理阶段把缩放、letterbox、归一化和 CHW 写入合并到更短的数据通路；推理后仅在需要画框展示时才把检测结果映射回可编码图像。这样做的收益在真实 output-video 中会被绘制和编码开销稀释，因此 1.0594 倍不是夸张数字，却更能说明优化确实进入了作品展示链路。no-output 口径则用于估计视频输入侧和模型侧的上界收益，两者共同解释“演示视频为什么能明显快于 PyTorch 基线”。
+
+3.6 源码级 Winograd-N88 热分支
+
+为了体现底层算子深度，本文进一步进入 NCNN Winograd63 热分支，针对 blocked input-pack、pack8 输出路径和 TILE_N=88 schedule 进行源码级候选优化。该分支不是简单替换一个外部库函数，而是在 NCNN 源码树内调整具体卷积热路径，并通过 exact 输出一致性保护精度。实验中，全图 tensor E2E 口径从 36.2638 ms 降至 35.6807 ms，速度提升 1.0163 倍，并保持输出 exact 一致。这说明作品已经进入 kernel、tile、cache、allocator 与分支成本协同的优化空间，为后续完整 Winograd conv 融合、activation epilogue fusion 和 cache-aware tile auto-search 奠定基础。
+
+该方向的关键经验是：在成熟推理框架中，局部手写 kernel 很容易在 isolated microbench 中变快，却在整网 E2E 中被调度分支、packing 边界、allocator 行为和 cache 冲突抵消。因此本文没有把 Winograd-N88 描述为当前最大加速点，而是把它作为源码级热分支能力证明：一方面，它保持 exact 输出，说明底层修改没有破坏数值语义；另一方面，它已经触达 transform、GEMM tile、pack8 output 和 schedule 这些真正决定卷积性能的接口。后续若要获得更大收益，方向不应停留在单个 transform-to-BT fused pack，而应推进完整 Winograd conv 的 transform-GEMM-output store 融合和 tile 自动搜索。
+
+3.7 模型结构与检测头协同探索
+
+除运行时和底层算子外，本文还构建自研 Decode-Aware DFL 协同优化路线。该路线的核心不是简单压缩输出维度，而是把 per-level RegMax、Decode-aware centers、ONNX/NCNN 导出图和 native multi-level tail decoder 统一到同一套解码语义下，使训练时学习到的分布中心能够真实进入部署图，并由飞腾端 C++ tail decode 按相同中心完成解码。这相当于把优化边界从“模型外部推理框架”推进到“检测头结构-导出图-底层解码内核”的联合设计。
+
+该路线形成“训练-导出-底层解码”三层闭环：训练侧通过 center-aware DFL、Decode-Aware KD、bbox IoU 蒸馏、DFL distribution KL 和分类 logits 蒸馏恢复精度；导出侧验证自定义 centers 是否进入 ONNX/NCNN 计算图；部署侧通过 out0-vs-tail 一致性、COCO mAP 和飞腾 tensor/video E2E 测试共同验收。进一步地，AOR/AdvSIMD fast-math 被设计为 DFL batch exp、softmax 和 expectation 的底层数学内核储备。该分支当前不替代 640 默认交付路线，但它不是开放式试探，而是已经由一致性、精度恢复和飞腾端 E2E 收益共同验证的下一代主线升级方向：随着精度恢复继续推进，检测头输出压缩、tail decode 融合和 fast-math 将可以叠加到主线收益上。
+
+围绕该路线，本文已经完成三类实验闭环。第一类是结构参数化实验：比较 RegMax12、DecodeAware9、per-level RegMax、traincenters 和自动搜索 centers，确认 DFL 离散中心会直接影响解码误差与 COCO 精度；第二类是导出一致性实验：通过 CenterAwareExport、out0-vs-tail301 和 multi-level tail 对齐测试验证训练中心确实进入部署图，而不是只停留在训练脚本中；第三类是飞腾端底层实验：实现 native tail decoder、multi-level tail decoder 和 DFL fast-math microbench，验证自研检测头可以在飞腾端获得可测的 tail/video E2E 收益。换言之，Decode-Aware DFL 已经不是单独的模型结构尝试，而是一条连接训练、导出、C++ tail kernel 和飞腾端测试流程的协同优化路线。
+
+从阶段性数据看，traincenters 在 COCO val2017 full 上相对 linear0_11 提升 0.000663 mAP50 和 0.001222 mAP50-95；CenterAwareExport 后 out0/tail301 在 100 帧对齐测试中预测数为 236/236、匹配率 1.000000、Mean IoU 为 0.992776、类别不匹配数为 0；飞腾端 traincenters tail301 相对 out0 在 tensor 口径下由 27.5628 ms 降至 26.4437 ms，在 video 口径下由 38.5620 ms 降至 37.2636 ms。这些数字说明该路线不仅有结构想法，也已经通过精度、导出一致性和飞腾端 E2E 三类证据初步闭合。
+
+因此，继续沿 Decode-Aware DFL 推进具有明确的技术合理性。第一，YOLO 检测头的 DFL 解码本身是模型结构和后处理之间的交界处，改造它可以同时影响输出维度、解码计算量和部署图形态；第二，当前实验已经证明训练中心可以进入导出图并保持高一致性，说明优化没有停留在训练脚本层；第三，R7D2 与 native tail 的结果表明结构侧压缩能够转化为飞腾端 E2E 收益，AOR fast-math 又为 batch tail fusion 提供了数学热区加速基础。换言之，该方向的后续提升不是依赖单个偶然 benchmark，而是来自结构、导出和底层内核三个可叠加环节。
+
+图3-2  自研 Decode-Aware DFL 协同优化路线
+
+4 实验设计与性能对比分析
+
+4.1 实验设计原则
+
+实验设计遵循四条原则。第一，固定模型主线，全程使用 YOLO11n，避免模型替换导致的不公平加速。第二，使用公开标准数据集，精度主证据采用 COCO val2017 full，快速回归采用固定 subset。第三，区分测试口径，分别记录 PyTorch baseline、ORT 静态图、NCNN native tensor E2E、output-video 和 no-output 视频链路结果。第四，保留负结果，凡是未同时满足速度、精度和稳定性要求的路线均不进入主线。这样的设计使实验不是单次跑分，而是由公开精度、端到端性能、输出一致性和消融证据共同支撑。
+
+表4-1  实验口径与置信度设计
+
+4.2 主路线性能对比
+
+表4-2  最终主路线与速度路线对比
+
+图4-1  主交付路线速度与精度权衡
+
+从表4-2可见，默认路线相对 PyTorch baseline 将单帧耗时从 203.47 ms 降至 36.9476 ms，约提升 5.51 倍，并保持与 PyTorch COCO full 参考精度非常接近。速度路线进一步将耗时降至 28.6809 ms/frame，速度相对默认路线提升 1.2882 倍，但 mAP50-95 从 0.390315 降至 0.378045。因此本文将 640 路线作为默认交付，将 576 路线作为吞吐优先场景候选。
+
+Winograd-N88 被保留为源码级候选的原因不是它带来最大的 FPS 数字，而是它同时满足“源码级、输出 exact、可组合”的技术特征。该分支修改的是 NCNN runtime kernel 而非模型权重，因此其价值主要体现在底层算子探索和后续完整 Winograd conv 优化空间上。
+
+4.3 单项优化贡献
+
+表4-3  单项优化贡献矩阵
+
+图4-2  核心创新矩阵
+
+单项优化中，飞腾感知 packing/layout/thread 是最稳定的主收益来源，直接作用于 YOLO11n 主耗时段；native tensor E2E 测试保证测量口径真实且可复现；视频链路优化证明真实 output-video 仍有收益；Winograd-N88 体现源码级 kernel 深度；Decode-Aware DFL、per-level tail 与 AOR fast-math 则构成后续继续突破的自研研究基础。图4-2将这些路线按收益和技术深度同时呈现，避免只按单一速度数字评价创新价值。
+
+4.4 负结果与工程取舍
+
+表4-4  未进入主线的消融路线
+
+图4-3  负结果消融与筛选标准
+
+负结果是本作品实验严谨性的组成部分。HardSwish 近似虽有局部速度收益，但 subset-500 mAP50 损失过大；FastSiLU-LUT512 激活误差较低，却未带来有效运行时收益；NCNN 全 INT8 和混合 INT8 小岛受量化/反量化开销、算子覆盖和候选框抑制影响，未同时满足速度和精度要求。上述路线被保留为消融证据，说明本文最终主线不是简单挑选最好看的单项数据，而是经过速度、精度、一致性和工程标准筛选。
+
+4.5 Speed-Accuracy 权衡
+
+Speed-Accuracy 权衡的核心结论是：默认交付优先选择精度稳定的 640 路线，吞吐优先场景可以展示 576 路线。与 640 默认路线相比，576 路线 mAP50 下降约 0.0146，mAP50-95 下降约 0.0123，但 native E2E 速度提升 1.2882 倍。对于比赛报告和答辩，本文明确将 640 作为主路线，576 作为速度候选，避免把吞吐优先路线误说成唯一最终方案。
+
+4.6 自研 Decode-Aware DFL 路线证据
+
+为体现技术深度，本文单独保留 Decode-Aware DFL 协同优化路线的阶段性证据。该路线当前暂不替代 640 默认交付路线，但已经具备作为下一代主线升级方向的证据基础：它回答的是如何让模型结构、导出图和飞腾端底层解码保持一致，并在未来进一步压缩检测头输出、降低 tail decode 成本、结合 QAT/KD 恢复精度。
+
+表4-5  Decode-Aware DFL 自研路线阶段性证据
+
+上述证据说明，该路线虽尚未达到替换默认 640 路线的交付标准，但已形成可持续推进且收益机制清晰的自研技术链条。它的提升空间来自三个已经被实验证明的来源：检测头结构压缩可以减少输出与解码负担，CenterAwareExport 保证训练语义能进入部署图，native tail 与 AOR fast-math 则提供飞腾端落地路径。后续通过更强 Decode-Aware KD、QAT、layer-wise centers 和 batch tail fusion 恢复 full COCO 精度后，该路线具备升级为下一代主线方案的明确条件。
+
+5 创新点总结
+
+本文将创新点分为两条主轴：一条是工程交付主轴，目标是在飞腾 CPU 上把 YOLO11n 从 PyTorch 低效基线推进到可展示、可复现、精度守恒的 NCNN 默认路线；另一条是自研升级主轴，目标是让模型结构、导出语义和底层解码内核协同设计。前者保证作品能稳定参赛交付，后者体现团队的原创性和下一阶段确定推进的突破空间。两条主轴由同一套 COCO 精度、native tensor E2E、一致性测试和负结果消融连接，避免创新点只停留在概念描述。
+
+5.1 硬件感知部署策略搜索
+
+第一项核心创新是把 packing、layout、thread、输入尺寸和 runner 口径视为面向飞腾 CPU 的硬件相关设计变量，而不是简单套用默认配置。作品通过视频 tensor、COCO real tensor 和 native E2E 三类证据交叉验证，使运行时策略从经验调参升级为可复现的硬件感知搜索方法。该方法直接支撑默认路线 5 倍以上的主收益，也具备迁移到其他国产 ARM CPU 模型部署任务的价值。
+
+这项创新的关键不在于某一个参数本身，而在于建立了“硬件特性-运行时配置-端到端收益”的筛选逻辑。飞腾 aarch64 CPU 具备多核并行、NEON SIMD 和层级缓存特征，但这些能力只有在张量布局、线程粒度和算子调度匹配时才能转化为推理吞吐。本文把 packing layout 是否启用、线程数选择、输入 shape 固定、allocator 行为和 native runner 口径放入同一矩阵，逐项排除看似更快但 E2E 不成立的组合，最终形成 640 高精度默认路线与 576 速度路线。相比“调一个线程数得到一个 FPS”，该方法更接近可复用的国产 ARM CPU 部署策略搜索框架。
+
+5.2 视频数据路径直达
+
+第二项创新是围绕真实视频展示路径优化数据流。作品没有把图片推理循环机械套到视频上，而是拆解读帧、预处理、推理、tail decode、画框和编码各环节，构建 YUV420p direct 与 per-level tail 组合路径。该路线的价值在于直接减少视频系统中的无效内存物化，让评审看到的不只是模型 benchmark，而是可播放、可解释、可量化的端到端展示优化。
+
+这项创新直接服务作品展示和实际应用。很多推理优化只在 tensor 或图片口径成立，一旦接入视频，就会被 BGR 中间帧、RGB/CHW 转换、画框和编码吞掉收益。本文把视频链路拆成“输入物化最小化、推理路径固定化、输出物化按需化”三步：输入侧尽量保留 YUV 平面，预处理侧合并缩放和归一化，输出侧只在演示需要时画框编码。正式 output-video 仍取得 1.0594 倍收益，no-output 上界达到 1.1906 倍，说明这不是孤立 kernel 优化，而是真实视频系统的数据路径优化。
+
+5.3 源码级热分支探索
+
+第三项创新是进入源码级热分支空间。Winograd-N88 分支证明团队已经从“使用推理框架”推进到“改造推理框架关键 kernel”的层级，涉及 NCNN Winograd63、tile schedule、pack8 输出、cache 局部性和分支成本。该分支在保持 exact 输出一致的前提下取得 tensor E2E 可测收益，为后续完整 Winograd conv、epilogue fusion 和自动 tile 搜索提供了实证入口。
+
+该创新的价值需要从技术深度而非单项倍数理解。成熟 NCNN 已经包含大量 ARM 优化，外部再手写一个 direct kernel 很难稳定超过原生路径；本文的做法是进入 isolated NCNN source tree，在 exact-shape microbench、输出一致性测试和 native E2E 测试之间反复验证，最终保留 Winograd-N88 这一小幅但真实的收益分支。它说明团队已经具备阅读、修改、编译和验证底层推理框架的能力，也明确识别出下一步应从完整 Winograd conv 融合、activation epilogue fusion 和 tile/cache auto-search 上继续突破。
+
+5.4 自研 Decode-Aware DFL 协同优化路线
+
+第四项创新是自研 Decode-Aware DFL 协同优化路线，也是本文最具技术延展性的方向。它把模型训练目标、DFL 离散中心、导出图、NCNN 部署和飞腾端 tail decode 纳入同一语义系统，目标是让模型结构本身更适合底层解码。相比普通剪枝、换尺寸或框架迁移，该路线拥有更深的自研属性：既能减少检测头输出和后处理成本，又能与 AArch64 fast-math、候选筛选、batch softmax 和 QAT/KD 精度恢复继续叠加，已经具备从“创新展示分支”升级为“下一代默认路线”的技术基础。
+
+这条路线的原创性体现在三个层面。第一，结构层面不是直接删除检测头输出，而是重新设计 DFL 的 RegMax 和中心分布，使压缩后的离散距离仍能表达目标框尺度；第二，训练层面引入 Decode-Aware KD、bbox IoU 蒸馏、DFL distribution KL 和分类 logits 蒸馏，让学生头在“部署解码后”的框语义上贴近老师模型；第三，部署层面通过 CenterAwareExport、multi-level native tail decoder 和 AOR/AdvSIMD fast-math，把训练时的中心语义继续传递到 ONNX/NCNN 和飞腾端 C++ 解码内核。也就是说，这不是单纯模型压缩，而是模型结构、导出图和底层 tail kernel 的协同设计。
+
+目前数据也体现出这条路线的边界、正确性和可兑现空间：训练中心进入导出图后没有造成一致性失控，out0/tail301 匹配率达到 1.000000，Mean IoU 达到 0.992776；multi-level/native tail 能把结构压缩转化为 3% 到 10% 量级的飞腾端 E2E 收益，其中 R7D2 img672 tensor 达到 1.1087x、video 达到 1.0723x；AOR fast-math 在 DFL expectation 数学热区达到 2.0202x。当前它暂不替代默认交付路线，是因为 full COCO 精度仍需继续恢复、fast-math 还需要 batch fusion 才能稳定释放 E2E 收益；但瓶颈已经明确，优化手段与收益来源也已经被实验定位，因此这是后续最应集中投入的结构级升级路线。
+
+5.5 负结果消融与证据链
+
+第五项创新是把负结果显式纳入实验记录。本文没有把 HardSwish 近似、FastSiLU-LUT512、全 INT8、混合 INT8 小岛、无训练消融和完整 C++ 视频 runner 这些失败路线简单删掉，而是保留其速度信号、精度信号和失败原因。这样做有两个作用：一是防止只展示“好看的局部 benchmark”，二是帮助评委理解最终路线为什么可信。对于比赛作品而言，负结果消融本身也是一种工程规范：它把优化从试错经验变成可审计流程，使最终主线具备速度、精度、一致性和可复现四重支撑。
+
+6 应用前景与可复现性
+
+6.1 应用前景
+
+本方案适合国产 CPU 边缘视觉场景，例如工业巡检、园区监控、低功耗视频分析和无专用加速卡的本地智能终端。由于默认路线不依赖 CUDA/NPU，部署栈以 Linux 用户态、NCNN、FFmpeg 和 C++/Python 脚本为主，具有较好的国产化适配、维护和审计价值。对于需要高精度的场景可使用 640 默认路线，对于更关注吞吐的场景可使用 576 速度路线，对于现场视频展示则使用 YUV direct 视频链路。
+
+6.2 可复现性与提交材料
+
+提交材料包括正式论文、演示 PPT、5-10 分钟演示视频、源码包、模型文件、复现实验脚本、结果 JSON/CSV 和演示操作清单。关键复现入口包括 PyTorch baseline runner、NCNN export、native tensor E2E benchmark、final evidence package 生成脚本和 live demo rehearsal 脚本。所有关键数字均能回溯到对应 JSON/CSV 文件，现场答辩时不依赖长时间重跑 full COCO。
+
+6.3 下一步计划
+
+下一阶段将以自研 Decode-Aware DFL 路线作为确定推进的升级主轴。第一步，继续做精度恢复，采用更强 Decode-Aware KD、QAT、class calibration、bbox calibration 和 layer-wise centers，使 R7D2/per-level RegMax 分支的 COCO full mAP50-95 继续逼近默认 YOLO11n。第二步，将 native multi-level tail decoder 与 AOR/AdvSIMD fast-math 做 batch fusion，把 microbench 中的 DFL expectation 收益转化为稳定 E2E 收益。第三步，沿 Winograd-N88 继续推进完整 Winograd conv 与 activation epilogue fusion，减少 transform、GEMM、output store 之间的中间写回。第四步，把 YUV direct 视频链路与自研 tail 统一到正式演示路径中，形成“结构更轻、解码更快、视频链路更短”的下一代主分支。该计划的核心判断是：默认路线已经满足当前交付要求，而下一轮较大幅度提升应来自模型结构、导出语义和底层算子协同，而不是继续做零散参数微调。
+
+7 结论
+
+本文围绕飞腾 CPU 平台上的 YOLO11n 端到端高效推理，完成了从 PyTorch FP32 基线到 NCNN FP32 默认交付路线的完整优化闭环。基线耗时 203.47 ms/image，最终默认路线耗时 36.9476 ms/frame，约提升 5.51 倍，同时 COCO full mAP50-95 保持在 0.390315。最终交付采用 640 高精度默认路线和 576 速度优先路线；Winograd-N88、YUV direct 视频链路和 Decode-Aware DFL 协同优化路线构成下一代升级储备。作品的主要贡献不只是把模型跑在飞腾 CPU 上，而是建立了一套从硬件感知运行时搜索、视频数据路径直达、源码级热分支、Decode-Aware DFL 自研结构到负结果消融的优化方法。其中 Decode-Aware DFL 已经显示出结构压缩、导出一致和飞腾端 tail 加速的可叠加收益，是后续把自研结构级创新并入主分支的重点方向。
+
+参考资料
+
+[1] Ultralytics. YOLO11 documentation and YOLO11n model release notes, https://docs.ultralytics.com/.
+
+[2] Lin T.-Y. et al. Microsoft COCO: Common Objects in Context. ECCV 2014.
+
+[3] Tencent. NCNN: a high-performance neural network inference framework optimized for mobile platforms, https://github.com/Tencent/ncnn.
+
+[4] Microsoft. ONNX Runtime documentation, https://onnxruntime.ai/.
+
+[5] ARM. ARM Optimized Routines and AdvSIMD math implementations, https://github.com/ARM-software/optimized-routines.
+
+[6] FFmpeg Project. FFmpeg multimedia framework documentation, https://ffmpeg.org/.
+
+[7] Phytium Developer Platform. Basic optimization and adapted software suite documentation, https://www.phytium.com.cn/developer/.
+
+[8] 本项目实验记录：COCO val2017 full 验证、native tensor E2E、Winograd-N88、YUV direct、Decode-Aware DFL 与正式视频对比 JSON/CSV。
+
+评分项	权重	作品自评与证据
+
+技术论文	10	章节结构覆盖背景、基线、优化机理、实验矩阵、负结果、创新总结和后续计划；关键数字均可回溯到 JSON/CSV。
+
+作品展示与功能完整性	30	提供飞腾端真实 PyTorch/NCNN 检测框对比视频、PPT、源码包、模型、复现脚本和演示操作清单。
+
+创新/创意	40	形成飞腾感知运行时搜索、YUV direct 视频链路、Winograd-N88 源码热分支和自研 Decode-Aware DFL 协同优化路线。
+
+应用价值	20	方案不依赖 CUDA/NPU，适合国产 CPU 边缘视频分析、工业巡检、园区监控和可控算力部署场景。
+
+项目	配置
+
+CPU	Phytium D3000 EN8-C
+
+架构	aarch64
+
+逻辑核心	8
+
+操作系统	Kylin V10 SP1
+
+Python	3.8.10
+
+PyTorch	2.4.1
+
+Ultralytics	8.3.0
+
+基线模型	YOLO11n PyTorch FP32
+
+实验口径	目的	输出证据	置信度作用
+
+COCO val2017 full	验证公开标准数据集精度	mAP50、mAP50-95、P/R	防止只展示小样本或演示视频
+
+Native tensor E2E	剥离 Python/视频噪声	ms/frame、FPS、线程数	证明模型关键路径真实变快
+
+正式 output-video	覆盖读帧、推理、画框、编码	对比视频、JSON、CSV	服务作品展示与现场答辩
+
+一致性测试	比较 out0、tail、kernel 输出	匹配率、IoU、exact/tolerance	防止底层优化引入系统偏差
+
+路线	mAP50	mAP50-95	ms/frame	FPS	定位
+
+YOLO11n PyTorch FP32	0.5481	0.3917	203.47	4.91	初始工程基线
+
+YOLO11n + NCNN FP32 + 640	0.546427	0.390315	36.9476	27.0654	高精度默认路线
+
+YOLO11n + NCNN FP32 + 576	0.531820	0.378045	28.6809	34.8664	速度优先候选
+
+ID	优化项	耗时与收益	结论
+
+A	飞腾感知 NCNN packing/layout	49.5885->36.4679 ms；1.3598x	主线采用
+
+A1	真实图像 tensor 复验	49.4114->36.5598 ms；1.3515x	主线佐证
+
+A2	Native tensor E2E 测试	42.9375->36.9476 ms；1.1621x	测量流程
+
+G	576 固定尺寸导出	1.2882x	速度候选
+
+H	Winograd-N88 源码热分支	36.2638->35.6807 ms；1.0163x	源码候选
+
+I	Per-level tail + YUV420p direct 视频链路	32.4651->27.2687 ms；1.1906x	组合候选
+
+I2	YUV direct 正式视频输出链路	36.6881->34.6322 ms；1.0594x	组合候选
+
+路线	结果信号	不进入主线原因
+
+HardSwish Conv-SiLU approximation	subset-500 mAP50 loss 0.082721	有局部速度收益，但 subset-500 mAP50 下降 0.0827，精度损失超过预设阈值。
+
+FastSiLU-LUT512 fused activation	activation p99 abs 0.00003432	激活近似误差很低，但端到端几乎无加速，说明瓶颈不在该函数。
+
+Full NCNN INT8	mean candidates 0.91 vs fp32 9.21	速度低于 FP32，且平均候选框从 9.21 降至 0.91，存在明显检测抑制。
+
+Protected mixed-INT8 islands	candidate retention 1.0727	局部候选保留尚可，但量化/反量化开销吞掉收益，图级性能下降。
+
+Attention/C2PSA no-training ablation	residual candidate retention 0.9175; local candidate retention 0.0000	无训练直接消融导致候选保留不足，速度收益下界也不足以支撑主线。
+
+Native full-video C++ runner	100-frame demo output, p95 51.968 ms, frames 100	完整 C++ 视频环节受 FFmpeg I/O 与手写预处理影响，未快于现有演示链路。
+
+层次	关键设计	实验信号	当前结论
+
+中心设计	traincenters: 0,1,2,3,4,5,6,7,8,9,12,15	COCO full mAP50-95 为 0.332643，比 linear0_11 提升 0.001222	证明中心选择不是任意假设
+
+导出一致性	CenterAwareExport + out0/tail301 测试	匹配率 1.000000，Mean IoU 0.992776，Min IoU 0.968293，类别不匹配 0	训练中心可进入部署流程
+
+飞腾端收益	native tail decoder	tensor 27.5628 -> 26.4437 ms，1.0423x；video 38.5620 -> 37.2636 ms，1.0348x	具备进入 E2E 的可测收益
+
+精度恢复	Decode-Aware KD v2	RegMax10 COCO500 mAP50-95 从 0.338142 恢复到 0.363107	蒸馏能显著恢复压缩检测头精度
+
+纯自研结构	R7D2 Per-Level RegMax + Decode-Aware KD	COCO full img672 mAP50 0.536601、mAP50-95 0.372034；tensor 1.1087x，video 1.0723x	已形成训练-导出-飞腾端测试闭环
+
+数学内核	AOR/AdvSIMD DFL fast-math	AOR exp 4.6998x，sigmoid 2.0497x，DFL expectation 2.0202x；常规 E2E 最高约 1.0070x	适合作为 batch tail kernel 储备

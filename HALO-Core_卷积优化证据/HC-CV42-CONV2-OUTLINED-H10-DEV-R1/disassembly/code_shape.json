@@ -1,0 +1,9 @@
+{
+  "thunk_bytes": 1388,
+  "worker_bytes": 1208,
+  "worker_fmla_static": 0,
+  "thunk_fmla_static": 288,
+  "thunk_ld1_static": 28,
+  "thunk_st1_static": 1,
+  "thunk_vector_stack_spill": false
+}

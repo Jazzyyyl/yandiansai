@@ -1,0 +1,6 @@
+attempt,valid_restart,order,status,min_temperature_c,max_temperature_c,delta_c
+1,1,ncnn_original_total-final_stock_total-final_flags00_total-final_flags10_total-final_flags11_total,VALID,49.000,53.000,4.000
+2,2,final_stock_total-final_flags00_total-final_flags10_total-final_flags11_total-ncnn_original_total,VALID,53.000,53.000,0.000
+3,3,final_flags00_total-final_flags10_total-final_flags11_total-ncnn_original_total-final_stock_total,VALID,53.000,53.000,0.000
+4,4,final_flags10_total-final_flags11_total-ncnn_original_total-final_stock_total-final_flags00_total,VALID,53.000,53.000,0.000
+5,5,final_flags11_total-ncnn_original_total-final_stock_total-final_flags00_total-final_flags10_total,VALID,53.000,54.000,1.000

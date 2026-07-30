@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "source": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV19-R3/graphs/hc_cv19_highlow.ncnn.param",
+  "source_sha256": "63a9ff30183044b63653e92009f11b49e9055e22bd56ecbd118cee97826a0557",
+  "variants": {
+    "control": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-A/graphs/hc_cv18a_control.ncnn.param",
+      "sha256": "63a9ff30183044b63653e92009f11b49e9055e22bd56ecbd118cee97826a0557",
+      "selected": [],
+      "rewrites": []
+    },
+    "cat1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-A/graphs/hc_cv18a_cat1.ncnn.param",
+      "sha256": "cd17dfe3c333e58ef36940288d3a45cdc674541766cace606fa1b0ba6c2cdef8",
+      "selected": [
+        "cat1"
+      ],
+      "rewrites": [
+        {
+          "key": "cat1",
+          "removed_concat": "cat_1",
+          "consumer": "conv_11",
+          "segment_count": 3,
+          "segment_blobs": [
+            "24",
+            "26",
+            "33"
+          ],
+          "removed_materialized_fp16_blob": "34",
+          "output_blob": "36",
+          "segmented_param": 20,
+          "segmented_mode": 2,
+          "numerical_contract": "same FP16 values, same per-tensor scale, same FP16 multiply/round/saturate"
+        }
+      ]
+    },
+    "cat10": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-A/graphs/hc_cv18a_cat10.ncnn.param",
+      "sha256": "a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb",
+      "selected": [
+        "cat10"
+      ],
+      "rewrites": [
+        {
+          "key": "cat10",
+          "removed_concat": "cat_10",
+          "consumer": "conv_44",
+          "segment_count": 2,
+          "segment_blobs": [
+            "175",
+            "37"
+          ],
+          "removed_materialized_fp16_blob": "176",
+          "output_blob": "178",
+          "segmented_param": 20,
+          "segmented_mode": 2,
+          "numerical_contract": "same FP16 values, same per-tensor scale, same FP16 multiply/round/saturate"
+        }
+      ]
+    },
+    "both": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-A/graphs/hc_cv18a_both.ncnn.param",
+      "sha256": "2cd83beee7e7e806de6503cfce81edfede91e65f6f5f1f974e26e6b5e87b6fb1",
+      "selected": [
+        "cat1",
+        "cat10"
+      ],
+      "rewrites": [
+        {
+          "key": "cat1",
+          "removed_concat": "cat_1",
+          "consumer": "conv_11",
+          "segment_count": 3,
+          "segment_blobs": [
+            "24",
+            "26",
+            "33"
+          ],
+          "removed_materialized_fp16_blob": "34",
+          "output_blob": "36",
+          "segmented_param": 20,
+          "segmented_mode": 2,
+          "numerical_contract": "same FP16 values, same per-tensor scale, same FP16 multiply/round/saturate"
+        },
+        {
+          "key": "cat10",
+          "removed_concat": "cat_10",
+          "consumer": "conv_44",
+          "segment_count": 2,
+          "segment_blobs": [
+            "175",
+            "37"
+          ],
+          "removed_materialized_fp16_blob": "176",
+          "output_blob": "178",
+          "segmented_param": 20,
+          "segmented_mode": 2,
+          "numerical_contract": "same FP16 values, same per-tensor scale, same FP16 multiply/round/saturate"
+        }
+      ]
+    }
+  }
+}

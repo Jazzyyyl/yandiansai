@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-TENSOR-ABLATION-FOUR-R1",
+  "created_at": "2026-07-30T05:44:30.093756+08:00",
+  "route": "pytorch_original_yolo11n",
+  "engine": "pytorch",
+  "boundary": "one raw backend forward call on one prebuilt [1,3,640,640] FP32 tensor",
+  "excluded_from_timing": "video decode, letterbox, color conversion, normalization, model/session load, warmup, output inspection",
+  "model": {
+    "path": "/home/thtf/phytium_vision_turbo/models/raw/yolo11n.pt",
+    "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "bytes": 5613764
+  },
+  "input": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/smoke/shared_tensor_6.bin",
+    "sha256": "f4b60495b6ab10146ea8989c0203f13f98c0b63cb797ede0069bbfb2c79dddd5",
+    "bytes": 29491220,
+    "count": 6,
+    "shape_per_tensor": [
+      3,
+      640,
+      640
+    ],
+    "dtype": "float32",
+    "minimum": 0.0,
+    "maximum": 1.0,
+    "mean": 0.3965938922356039
+  },
+  "threads": 8,
+  "interop_threads_argument": 2,
+  "warmup": 2,
+  "passes": 1,
+  "timing": {
+    "count": 6,
+    "mean_ms": 218.769823,
+    "p50_ms": 220.9298685,
+    "p95_ms": 231.54268,
+    "min_ms": 203.61096,
+    "max_ms": 231.72609,
+    "std_ms": 12.350377446731187,
+    "cv_percent": 5.6453752521119815,
+    "fps_from_mean": 4.571014348720299
+  },
+  "first_output": {
+    "shape": [
+      1,
+      84,
+      8400
+    ],
+    "dtype": "float32",
+    "bytes": 2822400,
+    "sha256": "a2824463d1f7c2cc5a53545f78c806b9dac2a9cf58b28de679fcd8d7b39abd9f",
+    "finite_count": 705600,
+    "nonfinite_count": 0,
+    "minimum": -10.560173034667969,
+    "maximum": 637.1471557617188,
+    "mean": 9.033358461921276,
+    "std": 57.51486814182368
+  },
+  "first_output_npy": "/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/smoke/pytorch_first.npy",
+  "input_load_complete_ms": 66.48221201612614,
+  "process_wall_ms_including_load_warmup_and_inspection": 4900.629192008637,
+  "environment": {
+    "python": "3.8.10",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "machine": "aarch64",
+    "numpy": "1.24.4",
+    "logical_cpu_count": 8,
+    "environment_threads": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "8",
+      "MKL_NUM_THREADS": "8",
+      "NUMEXPR_NUM_THREADS": "8"
+    },
+    "torch": "2.4.1",
+    "ultralytics": "8.3.0",
+    "torch_threads": 8,
+    "torch_interop_threads": 2,
+    "model_call": "YOLO(checkpoint).model.eval()(torch.from_numpy(shared_tensor[None]))",
+    "device": "cpu",
+    "dtype": "float32"
+  }
+}

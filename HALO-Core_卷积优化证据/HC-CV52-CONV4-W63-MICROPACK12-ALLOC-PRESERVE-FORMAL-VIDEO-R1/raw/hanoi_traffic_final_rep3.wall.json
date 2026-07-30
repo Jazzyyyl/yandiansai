@@ -1,0 +1,6 @@
+{
+  "wall_ms_including_warmup_and_encoder_finalize": 35813.835329,
+  "frames": 1223,
+  "fps_wall": 34.14881396435317,
+  "output_video": "/home/thtf/phytium_vision_turbo/videos/output/halo_conv/HC-CV52-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-FORMAL-VIDEO-R1/hanoi_traffic_final_rep3.mp4"
+}

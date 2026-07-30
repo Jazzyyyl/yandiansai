@@ -1,0 +1,175 @@
+diff --git a/src/layer/arm/convolution_3x3_pack1to8_fp16s.h b/src/layer/arm/convolution_3x3_pack1to8_fp16s.h
+index 40e276cd..df730b78 100644
+--- a/src/layer/arm/convolution_3x3_pack1to8_fp16s.h
++++ b/src/layer/arm/convolution_3x3_pack1to8_fp16s.h
+@@ -391,6 +391,15 @@ static void conv3x3s1_pack1to8_fp16sa_neon(const Mat& bottom_blob, Mat& top_blob
+     }
+ }
+ 
++// HC-CV26: exact FP16 SiLU used only by the guarded conv_1 final-q store
++// epilogue.  This matches Swish_arm::forward_inplace_fp16sa exactly.
++static NCNN_FORCEINLINE float16x8_t phyt_conv3x3_exact_silu_fp16(float16x8_t _v)
++{
++    const float16x8_t _one = vdupq_n_f16(1.f);
++    return vdivq_f16(_v, vaddq_f16(_one, exp_ps_f16(vnegq_f16(_v))));
++}
++
++template<bool fuse_exact_silu>
+ static void conv3x3s2_pack1to8_fp16sa_neon(const Mat& bottom_blob, Mat& top_blob, const Mat& kernel, const Mat& _bias, const Option& opt)
+ {
+     int w = bottom_blob.w;
+@@ -440,6 +449,99 @@ static void conv3x3s2_pack1to8_fp16sa_neon(const Mat& bottom_blob, Mat& top_blob
+                 int j = 0;
+                 for (; j + 3 < outw; j += 4)
+                 {
++                    // The candidate graph can reach this path only for
++                    // conv_1 (642x642x3 -> 320x320x16).  Keep q0/q1 on the
++                    // frozen assembly path.  On final q, reproduce the same
++                    // nine FP16 FMLAs and apply exact FP16 SiLU while the four
++                    // rounded accumulators are still in registers.
++                    if (fuse_exact_silu && q + 1 == inch)
++                    {
++                        float16x8_t _sum0;
++                        float16x8_t _sum1;
++                        float16x8_t _sum2;
++                        float16x8_t _sum3;
++
++                        // Preserve the parent's lane-FMLA instruction form.
++                        // Expressing this block with vfmaq_laneq_f16 makes GCC
++                        // 9.3 emit 24 lane-dup instructions per four pixels.
++                        asm volatile(
++                            "prfm   pldl1keep, [%4, #512]       \n"
++                            "ld1    {v28.8h, v29.8h, v30.8h, v31.8h}, [%4] \n"
++
++                            "prfm   pldl1keep, [%5, #128]       \n"
++                            "ldr    q0, [%5]                    \n"
++                            "ldr    h1, [%5, #16]               \n"
++                            "fmla   v28.8h, %8.8h, v0.h[0]      \n"
++                            "fmla   v29.8h, %8.8h, v0.h[2]      \n"
++                            "fmla   v30.8h, %8.8h, v0.h[4]      \n"
++                            "fmla   v31.8h, %8.8h, v0.h[6]      \n"
++                            "fmla   v28.8h, %9.8h, v0.h[1]      \n"
++                            "fmla   v29.8h, %9.8h, v0.h[3]      \n"
++                            "fmla   v30.8h, %9.8h, v0.h[5]      \n"
++                            "fmla   v31.8h, %9.8h, v0.h[7]      \n"
++                            "fmla   v28.8h, %10.8h, v0.h[2]     \n"
++                            "fmla   v29.8h, %10.8h, v0.h[4]     \n"
++                            "fmla   v30.8h, %10.8h, v0.h[6]     \n"
++                            "fmla   v31.8h, %10.8h, v1.h[0]     \n"
++
++                            "prfm   pldl1keep, [%6, #128]       \n"
++                            "ldr    q2, [%6]                    \n"
++                            "ldr    h3, [%6, #16]               \n"
++                            "fmla   v28.8h, %11.8h, v2.h[0]     \n"
++                            "fmla   v29.8h, %11.8h, v2.h[2]     \n"
++                            "fmla   v30.8h, %11.8h, v2.h[4]     \n"
++                            "fmla   v31.8h, %11.8h, v2.h[6]     \n"
++                            "fmla   v28.8h, %12.8h, v2.h[1]     \n"
++                            "fmla   v29.8h, %12.8h, v2.h[3]     \n"
++                            "fmla   v30.8h, %12.8h, v2.h[5]     \n"
++                            "fmla   v31.8h, %12.8h, v2.h[7]     \n"
++                            "fmla   v28.8h, %13.8h, v2.h[2]     \n"
++                            "fmla   v29.8h, %13.8h, v2.h[4]     \n"
++                            "fmla   v30.8h, %13.8h, v2.h[6]     \n"
++                            "fmla   v31.8h, %13.8h, v3.h[0]     \n"
++
++                            "prfm   pldl1keep, [%7, #128]       \n"
++                            "ldr    q4, [%7]                    \n"
++                            "ldr    h5, [%7, #16]               \n"
++                            "fmla   v28.8h, %14.8h, v4.h[0]     \n"
++                            "fmla   v29.8h, %14.8h, v4.h[2]     \n"
++                            "fmla   v30.8h, %14.8h, v4.h[4]     \n"
++                            "fmla   v31.8h, %14.8h, v4.h[6]     \n"
++                            "fmla   v28.8h, %15.8h, v4.h[1]     \n"
++                            "fmla   v29.8h, %15.8h, v4.h[3]     \n"
++                            "fmla   v30.8h, %15.8h, v4.h[5]     \n"
++                            "fmla   v31.8h, %15.8h, v4.h[7]     \n"
++                            "fmla   v28.8h, %16.8h, v4.h[2]     \n"
++                            "fmla   v29.8h, %16.8h, v4.h[4]     \n"
++                            "fmla   v30.8h, %16.8h, v4.h[6]     \n"
++                            "fmla   v31.8h, %16.8h, v5.h[0]     \n"
++
++                            "mov    %0.16b, v28.16b             \n"
++                            "mov    %1.16b, v29.16b             \n"
++                            "mov    %2.16b, v30.16b             \n"
++                            "mov    %3.16b, v31.16b             \n"
++                            : "=w"(_sum0), "=w"(_sum1), "=w"(_sum2), "=w"(_sum3)
++                            : "r"(outptr0), "r"(r0), "r"(r1), "r"(r2),
++                            "w"(_k00), "w"(_k01), "w"(_k02), "w"(_k10), "w"(_k11), "w"(_k12), "w"(_k20), "w"(_k21), "w"(_k22)
++                            : "cc", "memory", "v0", "v1", "v2", "v3", "v4", "v5", "v28", "v29", "v30", "v31");
++
++                        _sum0 = phyt_conv3x3_exact_silu_fp16(_sum0);
++                        _sum1 = phyt_conv3x3_exact_silu_fp16(_sum1);
++                        _sum2 = phyt_conv3x3_exact_silu_fp16(_sum2);
++                        _sum3 = phyt_conv3x3_exact_silu_fp16(_sum3);
++
++                        vst1q_f16(outptr0, _sum0);
++                        vst1q_f16(outptr0 + 8, _sum1);
++                        vst1q_f16(outptr0 + 16, _sum2);
++                        vst1q_f16(outptr0 + 24, _sum3);
++
++                        outptr0 += 32;
++                        r0 += 8;
++                        r1 += 8;
++                        r2 += 8;
++                        continue;
++                    }
++
+                     asm volatile(
+                         "prfm   pldl1keep, [%0, #512]       \n"
+                         "ld1    {v28.8h, v29.8h, v30.8h, v31.8h}, [%0] \n" // sum0 sum1 sum2 sum3
+diff --git a/src/layer/arm/convolution_arm_asimdhp.cpp b/src/layer/arm/convolution_arm_asimdhp.cpp
+index 11c31283..4094aeb5 100644
+--- a/src/layer/arm/convolution_arm_asimdhp.cpp
++++ b/src/layer/arm/convolution_arm_asimdhp.cpp
+@@ -23,6 +23,11 @@
+ #include "arm_activation.h"
+ #include "arm_usability.h"
+ 
++#if NCNN_BENCHMARK
++#include <stdio.h>
++#include <stdlib.h>
++#endif
++
+ namespace ncnn {
+ 
+ #if __ARM_NEON
+@@ -885,11 +890,35 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv3x3s2_pack1to8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            if (activation_type == 7)
++            {
++                // HC-CV26 is intentionally shape-locked.  Sentinel 7 already
++                // exists for audited exact-SiLU fusions, but this new 3x3s2
++                // pack1->8 branch must never silently accept another layer.
++                const bool hc_cv26_conv1_shape =
++                    bottom_blob_bordered.w == 642 && bottom_blob_bordered.h == 642 && bottom_blob_bordered.c == 3 &&
++                    top_blob.w == 320 && top_blob.h == 320 && top_blob.c == 2 &&
++                    num_input == 3 && num_output == 16 &&
++                    elempack == 1 && out_elempack == 8 &&
++                    opt.use_fp16_storage && opt.use_fp16_arithmetic;
++                if (!hc_cv26_conv1_shape)
++                    return -233;
++
++#if NCNN_BENCHMARK
++                if (getenv("HC_CV26_TRACE_HITS"))
++                    fprintf(stderr, "HC_CV26_FUSED_HIT conv_1 642x642x3_to_320x320x16\n");
++#endif
+ 
+-            if (activation)
++                conv3x3s2_pack1to8_fp16sa_neon<true>(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
++            else
+             {
+-                activation->forward_inplace(top_blob, opt);
++                conv3x3s2_pack1to8_fp16sa_neon<false>(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++
++                if (activation)
++                {
++                    activation->forward_inplace(top_blob, opt);
++                }
+             }
+         }
+         else if (kernel_w == 7 && kernel_h == 7 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)

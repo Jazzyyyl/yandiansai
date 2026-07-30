@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-TENSOR-ABLATION-FOUR-R1",
+  "boundary": "NCNN extract(out0) + route-correct decode + class-aware NMS",
+  "profile": "halo_d4",
+  "param": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param",
+  "bin": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.bin",
+  "input_bin": "/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/smoke/shared_tensor_6.bin",
+  "output": "out0",
+  "input_samples": 6,
+  "threads": 8,
+  "packing": true,
+  "fp16_packed": "default",
+  "fp16_storage": "default",
+  "fp16_arithmetic": "default",
+  "bf16_storage": "default",
+  "warmup": 2,
+  "runs": 1,
+  "measurements": 6,
+  "conf": 0.25,
+  "iou": 0.7,
+  "topk": 1000,
+  "max_keep": 300,
+  "output_shape": [1113600, 1, 1, 1, 1, 1],
+  "timing": {
+    "inference": {"mean_ms": 28.8228, "p50_ms": 28.9281, "p95_ms": 29.1493, "min_ms": 28.2312, "max_ms": 29.1644, "std_ms": 0.354085, "cv_percent": 1.22849},
+    "decode": {"mean_ms": 0.948729, "p50_ms": 0.945649, "p95_ms": 1.03766, "min_ms": 0.847978, "max_ms": 1.04348, "std_ms": 0.0801815, "cv_percent": 8.45147},
+    "nms": {"mean_ms": 0.00521333, "p50_ms": 0.00478, "p95_ms": 0.00832, "min_ms": 0.00264, "max_ms": 0.0087, "std_ms": 0.00234843, "cv_percent": 45.0467},
+    "semantic_core": {"mean_ms": 29.7767, "p50_ms": 29.7997, "p95_ms": 30.1623, "min_ms": 29.2279, "max_ms": 30.2131, "std_ms": 0.339986, "cv_percent": 1.14178}
+  },
+  "mean_candidates": 45.5,
+  "mean_kept": 7.66667
+}

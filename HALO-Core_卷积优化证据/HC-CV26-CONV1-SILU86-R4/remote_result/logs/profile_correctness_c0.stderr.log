@@ -1,0 +1,251 @@
+Convolution              conv_1                             3.96ms    |     [640, 640,   3 *1] -> [320, 320,   2 *8]         kernel: 3 x 3     stride: 2 x 2
+Swish                    silu_86                            0.77ms    |     [320, 320,   2 *8] -> [320, 320,   2 *8]    
+Convolution              conv_2                             2.24ms    |     [320, 320,   2 *8] -> [160, 160,   4 *8]         kernel: 3 x 3     stride: 2 x 2
+Swish                    silu_87                            0.19ms    |     [160, 160,   4 *8] -> [160, 160,   4 *8]    
+Convolution              conv_3                             0.31ms    |     [160, 160,   4 *8] -> [160, 160,   4 *8]         kernel: 1 x 1     stride: 1 x 1
+Slice                    chunk_0                            0.14ms    |
+Split                    splitncnn_0                        0.00ms    |
+Convolution              conv_4                             1.08ms    |     [160, 160,   2 *8] -> [160, 160,   1 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_89                            0.19ms    |     [160, 160,   1 *8] -> [160, 160,   1 *8]    
+Convolution              conv_5                             0.78ms    |     [160, 160,   1 *8] -> [160, 160,   2 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_90                            0.19ms    |     [160, 160,   2 *8] -> [160, 160,   2 *8]    
+BinaryOp                 add_0                              0.08ms    |
+Concat                   cat_0                              0.79ms    |
+Convolution              conv_6                             1.05ms    |     [160, 160,   6 *8] -> [160, 160,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+Convolution              conv_7                             1.61ms    |     [160, 160,   8 *8] -> [ 80,  80,   8 *8]         kernel: 3 x 3     stride: 2 x 2
+Swish                    silu_92                            0.05ms    |     [ 80,  80,   8 *8] -> [ 80,  80,   8 *8]    
+Convolution              conv_8                             0.19ms    |     [ 80,  80,   8 *8] -> [ 80,  80,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_93                            0.05ms    |     [ 80,  80,   8 *8] -> [ 80,  80,   8 *8]    
+Slice                    chunk_1                            0.10ms    |
+Split                    splitncnn_1                        0.00ms    |
+Convolution              conv_9                             0.34ms    |     [ 80,  80,   4 *8] -> [ 80,  80,   2 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_94                            0.05ms    |     [ 80,  80,   2 *8] -> [ 80,  80,   2 *8]    
+Convolution              conv_10                            0.49ms    |     [ 80,  80,   2 *8] -> [ 80,  80,   4 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_95                            0.05ms    |     [ 80,  80,   4 *8] -> [ 80,  80,   4 *8]    
+BinaryOp                 add_1                              0.01ms    |
+Concat                   cat_1                              0.07ms    |
+Convolution              conv_11                            0.34ms    |     [ 80,  80,  12 *8] -> [ 80,  80,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_96                            0.10ms    |     [ 80,  80,  16 *8] -> [ 80,  80,  16 *8]    
+Split                    splitncnn_2                        0.00ms    |
+Convolution              conv_12                            0.70ms    |     [ 80,  80,  16 *8] -> [ 40,  40,  16 *8]         kernel: 3 x 3     stride: 2 x 2
+Swish                    silu_97                            0.03ms    |     [ 40,  40,  16 *8] -> [ 40,  40,  16 *8]    
+Convolution              conv_13                            0.17ms    |     [ 40,  40,  16 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_98                            0.02ms    |     [ 40,  40,  16 *8] -> [ 40,  40,  16 *8]    
+Slice                    chunk_2                            0.04ms    |
+Split                    splitncnn_3                        0.00ms    |
+Convolution              conv_14                            0.04ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   4 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_99                            0.01ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]    
+Split                    splitncnn_4                        0.00ms    |
+Convolution              conv_15                            0.08ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_100                           0.01ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]    
+Convolution              conv_16                            0.06ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_101                           0.01ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]    
+BinaryOp                 add_2                              0.00ms    |
+Split                    splitncnn_5                        0.00ms    |
+Convolution              conv_17                            0.05ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_102                           0.01ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]    
+Convolution              conv_18                            0.05ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_103                           0.01ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]    
+BinaryOp                 add_3                              0.00ms    |
+Convolution              conv_19                            0.04ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   4 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_104                           0.01ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]    
+Concat                   cat_2                              0.02ms    |
+Convolution              conv_20                            0.04ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_105                           0.01ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   8 *8]    
+Concat                   cat_3                              0.04ms    |
+Convolution              conv_21                            0.26ms    |     [ 40,  40,  24 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Split                    splitncnn_6                        0.00ms    |
+Convolution              conv_22                            0.49ms    |     [ 40,  40,  16 *8] -> [ 20,  20,  32 *8]         kernel: 3 x 3     stride: 2 x 2
+Swish                    silu_107                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Convolution              conv_23                            0.13ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_108                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Slice                    chunk_3                            0.01ms    |
+Split                    splitncnn_7                        0.00ms    |
+Convolution              conv_24                            2.51ms    |     [ 20,  20,  16 *8] -> [ 20,  20,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_109                           0.01ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Split                    splitncnn_8                        0.00ms    |
+Convolution              conv_25                            0.08ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_110                           0.02ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Convolution              conv_26                            0.06ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_111                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+BinaryOp                 add_4                              0.00ms    |
+Split                    splitncnn_9                        0.00ms    |
+Convolution              conv_27                            0.07ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_112                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Convolution              conv_28                            0.08ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_113                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+BinaryOp                 add_5                              0.00ms    |
+Convolution              conv_29                            0.03ms    |     [ 20,  20,  16 *8] -> [ 20,  20,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_114                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Concat                   cat_4                              0.01ms    |
+Convolution              conv_30                            0.04ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_115                           0.01ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]    
+Concat                   cat_5                              0.02ms    |
+Convolution              conv_31                            0.20ms    |     [ 20,  20,  48 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_116                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Convolution              conv_32                            0.07ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_117                           0.01ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]    
+Split                    splitncnn_10                       0.00ms    |
+Pooling                  maxpool2d_83                       0.03ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]    
+Split                    splitncnn_11                       0.00ms    |
+Pooling                  maxpool2d_84                       0.03ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]    
+Split                    splitncnn_12                       0.00ms    |
+Pooling                  maxpool2d_85                       0.03ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]    
+Concat                   cat_6                              0.04ms    |
+Convolution              conv_33                            0.21ms    |     [ 20,  20,  64 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_118                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Convolution              conv_34                            0.10ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_119                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Slice                    split_0                            0.01ms    |
+Split                    splitncnn_13                       0.00ms    |
+Convolution              conv_35                            0.06ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Reshape                  reshape_165                        0.03ms    |     [ 20,  20,  32 *8] -> [400, 128,   2 *1]    
+Slice                    split_1                            0.01ms    |
+Split                    splitncnn_14                       0.00ms    |
+Permute                  transpose_173                      0.02ms    |     [400,  32,   2 *1] -> [ 32, 400,   2 *1]    
+MatMul                   matmul_171                         0.18ms    |
+BinaryOp                 mul_6                              0.04ms    |     [400, 400,   2 *1] -> [400, 400,   2 *1]    
+Softmax                  softmax_0                          0.20ms    |     [400, 400,   2 *1] -> [400, 400,   2 *1]    
+MatMul                   matmultransb_0                     0.14ms    |
+Reshape                  reshape_166                        0.02ms    |     [400,  64,   2 *1] -> [ 20,  20,  16 *8]    
+Reshape                  reshape_167                        0.01ms    |     [400,  64,   2 *1] -> [ 20,  20,  16 *8]    
+ConvolutionDepthWise     convdw_175                         0.01ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]         kernel: 3 x 3     stride: 1 x 1
+BinaryOp                 add_7                              0.00ms    |
+Convolution              conv_36                            0.03ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+BinaryOp                 add_8                              0.01ms    |
+Split                    splitncnn_15                       0.00ms    |
+Convolution              conv_37                            0.05ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_120                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Convolution              conv_38                            0.06ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+BinaryOp                 add_9                              0.00ms    |
+Concat                   cat_7                              0.01ms    |
+Convolution              conv_39                            0.10ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_121                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Split                    splitncnn_16                       0.00ms    |
+Interp                   upsample_163                       0.04ms    |     [ 20,  20,  32 *8] -> [ 40,  40,  32 *8]    
+Concat                   cat_8                              0.41ms    |
+Convolution              conv_40                            0.52ms    |     [ 40,  40,  48 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_122                           0.03ms    |     [ 40,  40,  16 *8] -> [ 40,  40,  16 *8]    
+Slice                    chunk_4                            0.04ms    |
+Split                    splitncnn_17                       0.00ms    |
+Convolution              conv_41                            0.15ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   4 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_123                           0.01ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]    
+Convolution              conv_42                            0.06ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_124                           0.01ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   8 *8]    
+BinaryOp                 add_10                             0.01ms    |
+Concat                   cat_9                              0.03ms    |
+Convolution              conv_43                            0.23ms    |     [ 40,  40,  24 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Split                    splitncnn_18                       0.00ms    |
+Interp                   upsample_164                       0.06ms    |     [ 40,  40,  16 *8] -> [ 80,  80,  16 *8]    
+Convolution              conv_44                            0.76ms    |
+Swish                    silu_126                           0.05ms    |     [ 80,  80,   8 *8] -> [ 80,  80,   8 *8]    
+Slice                    chunk_5                            0.06ms    |
+Split                    splitncnn_19                       0.00ms    |
+Convolution              conv_45                            0.23ms    |     [ 80,  80,   4 *8] -> [ 80,  80,   2 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_127                           0.05ms    |     [ 80,  80,   2 *8] -> [ 80,  80,   2 *8]    
+Convolution              conv_46                            0.14ms    |     [ 80,  80,   2 *8] -> [ 80,  80,   4 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_128                           0.05ms    |     [ 80,  80,   4 *8] -> [ 80,  80,   4 *8]    
+BinaryOp                 add_11                             0.01ms    |
+Concat                   cat_11                             0.09ms    |
+Convolution              conv_47                            0.39ms    |     [ 80,  80,  12 *8] -> [ 80,  80,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_129                           0.05ms    |     [ 80,  80,   8 *8] -> [ 80,  80,   8 *8]    
+Split                    splitncnn_20                       0.00ms    |
+Convolution              conv_63                            0.58ms    |     [ 80,  80,   8 *8] -> [ 80,  80,   5 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_145                           0.05ms    |     [ 80,  80,   5 *8] -> [ 80,  80,   5 *8]    
+Convolution              conv_64                            0.24ms    |     [ 80,  80,   5 *8] -> [ 80,  80,   5 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_146                           0.07ms    |     [ 80,  80,   5 *8] -> [ 80,  80,   5 *8]    
+Split                    splitncnn_27                       0.00ms    |
+Convolution              conv_65                            0.14ms    |     [ 80,  80,   5 *8] -> [ 80,  80,   6 *8]         kernel: 1 x 1     stride: 1 x 1
+Convolution              conv_66                            0.16ms    |     [ 80,  80,   5 *8] -> [ 80,  80,   1 *4]         kernel: 1 x 1     stride: 1 x 1
+Concat                   cat_17                             0.05ms    |
+ConvolutionDepthWise     convdw_176                         0.05ms    |     [ 80,  80,   8 *8] -> [ 80,  80,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_147                           0.05ms    |     [ 80,  80,   8 *8] -> [ 80,  80,   8 *8]    
+Convolution              conv_67                            0.21ms    |     [ 80,  80,   8 *8] -> [ 80,  80,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_148                           0.10ms    |     [ 80,  80,  10 *8] -> [ 80,  80,  10 *8]    
+ConvolutionDepthWise     convdw_177                         0.20ms    |     [ 80,  80,  10 *8] -> [ 80,  80,  10 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_149                           0.10ms    |     [ 80,  80,  10 *8] -> [ 80,  80,  10 *8]    
+Convolution              conv_68                            0.29ms    |     [ 80,  80,  10 *8] -> [ 80,  80,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_150                           0.10ms    |     [ 80,  80,  10 *8] -> [ 80,  80,  10 *8]    
+Convolution              conv_69                            0.24ms    |     [ 80,  80,  10 *8] -> [ 80,  80,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Concat                   cat_18                             0.09ms    |
+Flatten                  flatten_168                        0.14ms    |     [ 80,  80,  33 *4] -> [105600 *8]           
+Convolution              conv_48                            0.22ms    |     [ 80,  80,   8 *8] -> [ 40,  40,   8 *8]         kernel: 3 x 3     stride: 2 x 2
+Swish                    silu_130                           0.01ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   8 *8]    
+Concat                   cat_12                             0.07ms    |
+Convolution              conv_49                            0.31ms    |     [ 40,  40,  24 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Slice                    chunk_6                            0.06ms    |
+Split                    splitncnn_21                       0.00ms    |
+Convolution              conv_50                            0.28ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   4 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_132                           0.01ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   4 *8]    
+Convolution              conv_51                            0.10ms    |     [ 40,  40,   4 *8] -> [ 40,  40,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_133                           0.01ms    |     [ 40,  40,   8 *8] -> [ 40,  40,   8 *8]    
+BinaryOp                 add_12                             0.01ms    |
+Concat                   cat_13                             0.07ms    |
+Convolution              conv_52                            0.24ms    |     [ 40,  40,  24 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Split                    splitncnn_22                       0.00ms    |
+Convolution              conv_70                            0.28ms    |     [ 40,  40,  16 *8] -> [ 40,  40,   6 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_151                           0.01ms    |     [ 40,  40,   6 *8] -> [ 40,  40,   6 *8]    
+Convolution              conv_71                            0.10ms    |     [ 40,  40,   6 *8] -> [ 40,  40,   6 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_152                           0.03ms    |     [ 40,  40,   6 *8] -> [ 40,  40,   6 *8]    
+Split                    splitncnn_28                       0.00ms    |
+Convolution              conv_72                            0.04ms    |     [ 40,  40,   6 *8] -> [ 40,  40,   6 *8]         kernel: 1 x 1     stride: 1 x 1
+Convolution              conv_73                            0.05ms    |     [ 40,  40,   6 *8] -> [ 40,  40,   1 *4]         kernel: 1 x 1     stride: 1 x 1
+Concat                   cat_19                             0.01ms    |
+ConvolutionDepthWise     convdw_178                         0.03ms    |     [ 40,  40,  16 *8] -> [ 40,  40,  16 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_153                           0.02ms    |     [ 40,  40,  16 *8] -> [ 40,  40,  16 *8]    
+Convolution              conv_74                            0.11ms    |     [ 40,  40,  16 *8] -> [ 40,  40,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_154                           0.03ms    |     [ 40,  40,  10 *8] -> [ 40,  40,  10 *8]    
+ConvolutionDepthWise     convdw_179                         0.02ms    |     [ 40,  40,  10 *8] -> [ 40,  40,  10 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_155                           0.03ms    |     [ 40,  40,  10 *8] -> [ 40,  40,  10 *8]    
+Convolution              conv_75                            0.07ms    |     [ 40,  40,  10 *8] -> [ 40,  40,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_156                           0.03ms    |     [ 40,  40,  10 *8] -> [ 40,  40,  10 *8]    
+Convolution              conv_76                            0.07ms    |     [ 40,  40,  10 *8] -> [ 40,  40,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Concat                   cat_20                             0.03ms    |
+Flatten                  flatten_169                        0.02ms    |     [ 40,  40,  33 *4] -> [26400 *8]            
+Convolution              conv_53                            0.31ms    |     [ 40,  40,  16 *8] -> [ 20,  20,  16 *8]         kernel: 3 x 3     stride: 2 x 2
+Swish                    silu_135                           0.01ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]    
+Concat                   cat_14                             0.02ms    |
+Convolution              conv_54                            0.16ms    |     [ 20,  20,  48 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_136                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Slice                    chunk_7                            0.02ms    |
+Split                    splitncnn_23                       0.00ms    |
+Convolution              conv_55                            0.02ms    |     [ 20,  20,  16 *8] -> [ 20,  20,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_137                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Split                    splitncnn_24                       0.00ms    |
+Convolution              conv_56                            0.06ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_138                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Convolution              conv_57                            0.07ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_139                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+BinaryOp                 add_13                             0.00ms    |
+Split                    splitncnn_25                       0.00ms    |
+Convolution              conv_58                            0.06ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_140                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Convolution              conv_59                            0.07ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_141                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+BinaryOp                 add_14                             0.00ms    |
+Convolution              conv_60                            0.03ms    |     [ 20,  20,  16 *8] -> [ 20,  20,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_142                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Concat                   cat_15                             0.01ms    |
+Convolution              conv_61                            0.03ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_143                           0.01ms    |     [ 20,  20,  16 *8] -> [ 20,  20,  16 *8]    
+Concat                   cat_16                             0.02ms    |
+Convolution              conv_62                            0.16ms    |     [ 20,  20,  48 *8] -> [ 20,  20,  32 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_144                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Split                    splitncnn_26                       0.00ms    |
+Convolution              conv_77                            0.20ms    |     [ 20,  20,  32 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_157                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Convolution              conv_78                            0.08ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_158                           0.00ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]    
+Convolution              conv_79                            0.02ms    |     [ 20,  20,   8 *8] -> [ 20,  20,   8 *8]         kernel: 1 x 1     stride: 1 x 1
+ConvolutionDepthWise     convdw_180                         0.02ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_159                           0.01ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  32 *8]    
+Convolution              conv_80                            0.06ms    |     [ 20,  20,  32 *8] -> [ 20,  20,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_160                           0.01ms    |     [ 20,  20,  10 *8] -> [ 20,  20,  10 *8]    
+ConvolutionDepthWise     convdw_181                         0.01ms    |     [ 20,  20,  10 *8] -> [ 20,  20,  10 *8]         kernel: 3 x 3     stride: 1 x 1
+Swish                    silu_161                           0.01ms    |     [ 20,  20,  10 *8] -> [ 20,  20,  10 *8]    
+Convolution              conv_81                            0.02ms    |     [ 20,  20,  10 *8] -> [ 20,  20,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Swish                    silu_162                           0.01ms    |     [ 20,  20,  10 *8] -> [ 20,  20,  10 *8]    
+Convolution              conv_82                            0.02ms    |     [ 20,  20,  10 *8] -> [ 20,  20,  10 *8]         kernel: 1 x 1     stride: 1 x 1
+Concat                   cat_21                             0.01ms    |
+Flatten                  flatten_170                        0.01ms    |     [ 20,  20,  18 *8] -> [7200 *8]             
+Concat                   cat_22                             0.30ms    |

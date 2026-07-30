@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV22-GPU-NONTRIGGER-AUDIT-R1",
+  "timestamp": "2026-07-29T04:31:21+08:00",
+  "status": "PASS",
+  "decision": "CONDITIONAL_NOT_TRIGGERED",
+  "host_role": "four-GPU training host",
+  "gpus": [
+    {"index": 0, "name": "NVIDIA GeForce RTX 4080 SUPER", "memory_used_mib": 1, "utilization_percent": 0},
+    {"index": 1, "name": "NVIDIA GeForce RTX 4080 SUPER", "memory_used_mib": 1, "utilization_percent": 0},
+    {"index": 2, "name": "NVIDIA GeForce RTX 4080 SUPER", "memory_used_mib": 1, "utilization_percent": 0},
+    {"index": 3, "name": "NVIDIA GeForce RTX 4080 SUPER", "memory_used_mib": 1, "utilization_percent": 0}
+  ],
+  "compute_processes": 0,
+  "hc_cv22_output_directories": 0,
+  "reason": "HC-CV18-B proved that the same-scale boundary can be removed exactly, while the exact dual representation was slower; no supported exact integer SiLU region existed. QAT could not address the measured runtime/store cost, so the preregistered three-condition training trigger was false.",
+  "resource_policy": "All four GPUs would have been used concurrently if HC-CV22 had triggered; leaving them idle is the recorded conditional decision, not a missing experiment."
+}

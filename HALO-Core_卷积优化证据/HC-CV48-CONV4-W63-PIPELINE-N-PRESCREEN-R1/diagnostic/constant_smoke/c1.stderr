@@ -1,0 +1,1 @@
+HC_CV46_CONV4_F63 tile_n=92 M=8 N=729 K=16 B=64 TILE_M=8 TILE_N=92 TILE_K=16 nn_M=1 nn_N=8 nn_K=1 input_tasks=8 output_tasks=8 input_ns=569160 gemm_output_ns=100160

@@ -1,0 +1,6 @@
+block,order,temp_before_c,temp_after_c
+1,t0u-t0b-t92u-t92b,48.000,50.000
+2,t92b-t92u-t0b-t0u,49.000,50.000
+3,t0b-t92b-t0u-t92u,50.000,51.000
+4,t92u-t0u-t92b-t0b,50.000,51.000
+5,t0u-t92u-t0b-t92b,50.000,51.000

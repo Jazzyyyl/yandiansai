@@ -1,0 +1,27 @@
+CMake Warning at CMakeLists.txt:280 (message):
+  The compiler does not support armv8.4 bf16.  NCNN_ARM86BF16 will be OFF.
+
+
+CMake Warning at CMakeLists.txt:287 (message):
+  The compiler does not support armv8.4 i8mm.  NCNN_ARM84I8MM will be OFF.
+
+
+CMake Warning at CMakeLists.txt:322 (message):
+  The compiler does not support armv8.6 sve.  NCNN_ARM86SVE will be OFF.
+
+
+In file included from /home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/cpu.cpp:131:
+/home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/ruapu.h: In function ‘int ruapu_detect_isa(ruapu_some_inst)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_mask’ [-Wmissing-field-initializers]
+  117 |     struct sigaction sa = { 0 };
+      |                               ^
+/home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_flags’ [-Wmissing-field-initializers]
+/home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_restorer’ [-Wmissing-field-initializers]
+/home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/net.cpp: In member function ‘void ncnn::Extractor::set_num_threads(int)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/net.cpp:2477:37: warning: unused parameter ‘num_threads’ [-Wunused-parameter]
+ 2477 | void Extractor::set_num_threads(int num_threads)
+      |                                 ~~~~^~~~~~~~~~~
+/home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/layer/fold.cpp: In member function ‘virtual int ncnn::Fold::forward(const ncnn::Mat&, ncnn::Mat&, const ncnn::Option&) const’:
+/home/thtf/opt/halo_conv_20260729/HC-CV16-source-profile-r1/src/layer/fold.cpp:44:15: warning: unused variable ‘size’ [-Wunused-variable]
+   44 |     const int size = bottom_blob.w;
+      |               ^~~~

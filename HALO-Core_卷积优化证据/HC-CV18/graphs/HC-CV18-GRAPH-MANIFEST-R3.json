@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "source": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param",
+  "source_sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104",
+  "variants": {
+    "control": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/graphs/hc_cv18_control.ncnn.param",
+      "sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104",
+      "selected": [],
+      "rewrites": []
+    },
+    "conv11": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/graphs/hc_cv18_conv11.ncnn.param",
+      "sha256": "3d7c0d1b78ab6f3ed378815603248d61f2360276a961ee331f5da058d234b72c",
+      "selected": [
+        "conv11"
+      ],
+      "rewrites": [
+        {
+          "key": "conv11",
+          "conv": "conv_11",
+          "removed_swish": "silu_96",
+          "old_intermediate_blob": "35",
+          "new_output_blob": "36",
+          "activation_sentinel": "7"
+        }
+      ]
+    },
+    "conv12": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/graphs/hc_cv18_conv12.ncnn.param",
+      "sha256": "631b26d99e3ef3e5f31924600ebfa66dd0167beb8e8fcf6bd259155442c41f59",
+      "selected": [
+        "conv12"
+      ],
+      "rewrites": [
+        {
+          "key": "conv12",
+          "conv": "conv_12",
+          "removed_swish": "silu_97",
+          "old_intermediate_blob": "39",
+          "new_output_blob": "40",
+          "activation_sentinel": "7"
+        }
+      ]
+    },
+    "conv44": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/graphs/hc_cv18_conv44.ncnn.param",
+      "sha256": "48500f058699c05a6a57e06b7ed59a2820fe47724bad650bbeaac60853e8e2aa",
+      "selected": [
+        "conv44"
+      ],
+      "rewrites": [
+        {
+          "key": "conv44",
+          "conv": "conv_44",
+          "removed_swish": "silu_126",
+          "old_intermediate_blob": "177",
+          "new_output_blob": "178",
+          "activation_sentinel": "7"
+        }
+      ]
+    },
+    "all": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/graphs/hc_cv18_all.ncnn.param",
+      "sha256": "992c808587e11485c24ac85df2c3ba58b82abc01ff5ad71fc6190fd380b03952",
+      "selected": [
+        "conv11",
+        "conv12",
+        "conv44"
+      ],
+      "rewrites": [
+        {
+          "key": "conv11",
+          "conv": "conv_11",
+          "removed_swish": "silu_96",
+          "old_intermediate_blob": "35",
+          "new_output_blob": "36",
+          "activation_sentinel": "7"
+        },
+        {
+          "key": "conv12",
+          "conv": "conv_12",
+          "removed_swish": "silu_97",
+          "old_intermediate_blob": "39",
+          "new_output_blob": "40",
+          "activation_sentinel": "7"
+        },
+        {
+          "key": "conv44",
+          "conv": "conv_44",
+          "removed_swish": "silu_126",
+          "old_intermediate_blob": "177",
+          "new_output_blob": "178",
+          "activation_sentinel": "7"
+        }
+      ]
+    }
+  }
+}

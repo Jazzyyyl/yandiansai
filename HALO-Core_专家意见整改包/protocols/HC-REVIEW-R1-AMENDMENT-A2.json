@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-CROSS-FRAMEWORK",
+  "amendment_id": "A2",
+  "registered_at": "2026-07-30T00:40:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_FORMAL_TIMING",
+  "formal_samples_collected_before_amendment": 0,
+  "change": "Record the actual attempt number in PyTorch/ONNX Runtime JSON instead of the smoke placeholder 0, and add Amendment A1 to the launch-time hash check.",
+  "metric_or_design_change": false,
+  "unchanged": "All arms, orders, inputs, options, timing boundaries, admission rules and gates."
+}
+

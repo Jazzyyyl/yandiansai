@@ -1,0 +1,10 @@
+restart,block_attempt,order,min_temperature_c,max_temperature_c,delta_c,valid
+1,1,"p c0 f1",49.000,52.000,3.000,true
+2,1,"c0 f1 p",49.000,51.000,2.000,true
+3,1,"f1 p c0",49.000,51.000,2.000,true
+4,1,"p c0 f1",49.000,51.000,2.000,true
+5,1,"c0 f1 p",49.000,51.000,2.000,true
+6,1,"f1 p c0",49.000,51.000,2.000,true
+7,1,"p c0 f1",49.000,51.000,2.000,true
+8,1,"c0 f1 p",49.000,52.000,3.000,true
+9,1,"f1 p c0",49.000,51.000,2.000,true

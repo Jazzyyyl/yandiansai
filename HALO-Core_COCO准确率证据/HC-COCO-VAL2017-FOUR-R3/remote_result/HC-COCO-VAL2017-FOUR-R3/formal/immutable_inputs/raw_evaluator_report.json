@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R1",
+  "status": "FAIL",
+  "material_passport": {
+    "origin_skill": "academic-research-suite/experiment-agent",
+    "origin_mode": "run+validate",
+    "verification_status": "ANALYZED",
+    "version_label": "coco_accuracy_v1"
+  },
+  "scope": {
+    "formal_routes": [
+      "PyTorch 原始 YOLO11n",
+      "ONNX Runtime 原始 YOLO11n",
+      "初赛最终 NCNN",
+      "当前最终 HC-CV44"
+    ],
+    "stock_ncnn_included": false,
+    "policy": "three unchanged deterministic full-COCO route artifacts are identity-checked and reused; HC-CV44 final runtime is rerun directly"
+  },
+  "data": {
+    "dataset": "COCO val2017",
+    "images": 5000,
+    "image_ids_sha256": "650f780b44aa5a9b65c66ecb0a7ea5345919bb427ea4e6ef8dd42bd3083351b8",
+    "data_yaml": {
+      "path": "/home/thtf/phytium_vision_turbo/datasets/coco2017/val2017.yaml",
+      "bytes": 1356,
+      "sha256": "add6ad3c45ab82ee1507f3417414bf22df3f6237e8accad5dc0cdb81ae9eda73"
+    },
+    "annotations": {
+      "path": "/home/thtf/phytium_vision_turbo/datasets/coco2017/annotations/instances_val2017.json",
+      "bytes": 19987840,
+      "sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+    },
+    "tensor_stream": {
+      "path": "/home/thtf/phytium_vision_turbo/results/ablation/r4_cocofull_img640_tensors.bin",
+      "bytes": 24576000020,
+      "sha256": "def82992079ed2218668ad582b811853bfeaeed897d58f2af511cab0f37e9e22",
+      "first_preprocessed_input_sha256": "283aa059962794ce12f4ba803f31ee77823c43ce514b4837f2abc00bf8d2ae6c",
+      "shape": [
+        5000,
+        3,
+        640,
+        640
+      ]
+    },
+    "metadata": {
+      "path": "/home/thtf/phytium_vision_turbo/results/json/r4_cocofull_img640_tensors.json",
+      "bytes": 2366985,
+      "sha256": "7b20e1ba259941ec5dc95dc91e107b82b50ff060d70508750e6577c7dd49ad8e"
+    }
+  },
+  "protocol": {
+    "metric": "COCOeval bbox AP@[IoU=0.50:0.95]",
+    "imgsz": 640,
+    "confidence": 0.001,
+    "iou": 0.7,
+    "multi_label": true,
+    "class_aware_nms": true,
+    "streaming_topk": 30000,
+    "max_det": 300,
+    "current_final_decoder": "HALO exact heterogeneous DFL",
+    "protocol_artifact": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/formal/protocol.preregistered.json",
+      "bytes": 6773,
+      "sha256": "95fc5b27139313b6440ab0da35ef1ca2583a1aac62a0e20a615287493fb68d11"
+    }
+  },
+  "current_final_execution": {
+    "model": {
+      "param": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param",
+        "bytes": 18153,
+        "sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384"
+      },
+      "bin": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.bin",
+        "bytes": 9639920,
+        "sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+      }
+    },
+    "runner": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/build/halo_hc_cv44_coco_predict",
+      "bytes": 4227040,
+      "sha256": "178cd9580d5ac6ff5845d86c5bd8017d270373aa3f9a8f7f3404ffc332847091"
+    },
+    "runner_stats": {
+      "schema_version": 1,
+      "experiment_id": "HC-COCO-VAL2017-FOUR-R1",
+      "route": "current_final_hc_cv44",
+      "images": 5000,
+      "predictions": 879606,
+      "confidence_candidates": 4194489,
+      "retained_candidates": 4194489,
+      "mean_confidence_candidates_per_image": 838.8978,
+      "mean_predictions_per_image": 175.9212,
+      "threads": 8,
+      "packing": true,
+      "warmup": 10,
+      "confidence": 0.0010000000475,
+      "iou": 0.699999988079,
+      "topk": 30000,
+      "max_keep": 300,
+      "decoder": "HALO exact heterogeneous DFL; multi-label; class-aware NMS",
+      "elapsed_seconds": 169.948680919,
+      "timing": {
+        "inference": {
+          "samples": 5000,
+          "mean_ms": 25.5109237924,
+          "p50_ms": 24.558796,
+          "p95_ms": 28.37891895,
+          "min_ms": 23.955606,
+          "max_ms": 203.138257
+        },
+        "decode": {
+          "samples": 5000,
+          "mean_ms": 1.2268505102,
+          "p50_ms": 1.0280015,
+          "p95_ms": 2.42254305,
+          "min_ms": 0.557821,
+          "max_ms": 12.320273
+        },
+        "nms_scale_and_json": {
+          "samples": 5000,
+          "mean_ms": 1.1408827362,
+          "p50_ms": 0.812171,
+          "p95_ms": 3.047713,
+          "min_ms": 0.00128,
+          "max_ms": 14.479295
+        }
+      }
+    },
+    "predictions": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/formal/HC-COCO-VAL2017-FOUR-R2_predictions.json",
+      "bytes": 96878755,
+      "sha256": "803340f27b275678e97ae2248e8d6a758e0ec48847fb1c47d97f047e475cf972"
+    },
+    "prediction_count": 879606,
+    "coco_evaluator_stdout": "loading annotations into memory...\nDone (t=0.78s)\ncreating index...\nindex created!\nLoading and preparing results...\nDONE (t=2.98s)\ncreating index...\nindex created!\nRunning per image evaluation...\nEvaluate annotation type *bbox*\nDONE (t=61.82s).\nAccumulating evaluation results...\nDONE (t=13.65s).\n Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.377\n Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.535\n Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.410\n Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.205\n Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.413\n Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.551\n Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.319\n Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.529\n Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.586\n Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.375\n Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.649\n Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.770\n"
+  },
+  "current_final_metrics": {
+    "map50_95": 0.37743136079164386,
+    "map50": 0.5350963948851537,
+    "map75": 0.41036572658451653,
+    "map_small": 0.20541014606825608,
+    "map_medium": 0.4131766409706924,
+    "map_large": 0.550938481291747,
+    "ar100": 0.5855509320367465,
+    "coco_stats": [
+      0.37743136079164386,
+      0.5350963948851537,
+      0.41036572658451653,
+      0.20541014606825608,
+      0.4131766409706924,
+      0.550938481291747,
+      0.31883132667891295,
+      0.5291925048932732,
+      0.5855509320367465,
+      0.3754387142401706,
+      0.6490840354874873,
+      0.7700593750292782
+    ]
+  },
+  "reference_check": {
+    "reference_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-INT8-FULLVAL-R1.json",
+      "bytes": 5550,
+      "sha256": "9d91c0289697b9b7937fbe030bd45140912afdec33beeb1077ea5b8a830ddb8e"
+    },
+    "reference_map50_95": 0.3772110654284852,
+    "rerun_map50_95": 0.37743136079164386,
+    "delta_map50_95": 0.00022029536315865128,
+    "absolute_tolerance": 0.0002
+  },
+  "four_route_accuracy": [
+    {
+      "route": "PyTorch 原始 YOLO11n",
+      "map50_95": 0.39174198577055164,
+      "map50": 0.5481436397116815,
+      "map75": 0.42733139386242974,
+      "source_kind": "reused deterministic full-COCO artifact",
+      "source_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/json/val_coco_val2017_full_yolo11n_pt.json",
+        "bytes": 3000,
+        "sha256": "e9d10a3031885d12b827ada0b78ba1be9ee0128e0fbf41b96eb0b47c718f1d26"
+      }
+    },
+    {
+      "route": "ONNX Runtime 原始 YOLO11n",
+      "map50_95": 0.390590928616613,
+      "map50": 0.5471387406820905,
+      "map75": 0.42597944628062434,
+      "source_kind": "reused deterministic full-COCO artifact",
+      "source_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/json/val_coco_val2017_full_yolo11n_ort_fp32.json",
+        "bytes": 3007,
+        "sha256": "2fae777a7c9b563e119eff34cc835273bc6312dc9b2738de51de338d9a2fe463"
+      }
+    },
+    {
+      "route": "初赛最终 NCNN",
+      "map50_95": 0.39031526150323054,
+      "map50": 0.5464274369281921,
+      "map75": 0.4262353321256647,
+      "source_kind": "reused deterministic full-COCO artifact",
+      "source_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/json/val_coco_val2017_full_yolo11n_ncnn_fp32.json",
+        "bytes": 3011,
+        "sha256": "3368870227bc67b9c6c9e1e4634f1603e749f425b323210bcd509f0a38819798"
+      }
+    },
+    {
+      "route": "当前最终 HC-CV44",
+      "map50_95": 0.37743136079164386,
+      "map50": 0.5350963948851537,
+      "map75": 0.41036572658451653,
+      "source_kind": "new direct HC-CV44 final-runtime full-COCO run",
+      "source_report": null
+    }
+  ],
+  "gates": {
+    "exactly_5000_images": true,
+    "image_ids_sha256_exact": true,
+    "all_predictions_finite": true,
+    "map50_95_min": true,
+    "reference_delta_within_atol": false,
+    "exactly_four_routes_no_stock": true
+  },
+  "environment": {
+    "hostname": "thtf-pc",
+    "machine": "aarch64",
+    "python": "3.8.10"
+  },
+  "boundary_notes": [
+    "Accuracy comparison shares the exact 5000-image COCO set and COCO AP definition.",
+    "The first three routes are the original YOLO11n graph; HC-CV44 is the accepted HALO mixed-precision model, so its accuracy delta includes model and precision changes, not runtime convolution kernels alone.",
+    "HC-CV24 through HC-CV44 registered outputs were already byte-identical; this run directly closes the final-binary accuracy loop.",
+    "Timing fields from accuracy runs are operational diagnostics and are not used as the formal speed comparison."
+  ]
+}

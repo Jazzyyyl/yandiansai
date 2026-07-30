@@ -1,0 +1,6 @@
+{
+  "wall_ms_including_warmup_and_encoder_finalize": 85250.328103,
+  "frames": 1353,
+  "fps_wall": 15.870906659330348,
+  "output_video": "/home/thtf/phytium_vision_turbo/videos/output/halo_conv/HC-CV24-FORMAL-VIDEO-R1/slovenska_street_final_rep1.mp4"
+}

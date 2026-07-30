@@ -1,0 +1,144 @@
+diff --git a/src/layer/arm/convolution_arm_asimdhp.cpp b/src/layer/arm/convolution_arm_asimdhp.cpp
+index b1a98ea..f14a6f2 100644
+--- a/src/layer/arm/convolution_arm_asimdhp.cpp
++++ b/src/layer/arm/convolution_arm_asimdhp.cpp
+@@ -82,6 +82,56 @@ static void convolution_transform_kernel_packed_fp16s_neon(const Mat& weight_dat
+     }
+ }
+ 
++
++// PHYT_1X1_MICROKERNEL_CANDIDATE: shape-specific pack8 fp16 1x1 direct kernel.
++// It bypasses the SGEMM BT input tile for selected pointwise shapes only.
++static void phyt_conv1x1s1_pack8_fp16sa_neon(const Mat& bottom_blob, Mat& top_blob, const Mat& weight_data_tm, const Mat& bias_data, const Option& opt)
++{
++    const int pixels = bottom_blob.w * bottom_blob.h;
++    const int in_pack = bottom_blob.c;
++    const int out_pack = top_blob.c;
++    const int blocks = (pixels + 3) / 4;
++
++    const __fp16* input = (const __fp16*)bottom_blob;
++    const __fp16* weights = (const __fp16*)weight_data_tm;
++    const __fp16* bias = bias_data.empty() ? 0 : (const __fp16*)bias_data;
++    __fp16* output = (__fp16*)top_blob;
++
++    #pragma omp parallel for collapse(2) num_threads(opt.num_threads) schedule(static)
++    for (int op = 0; op < out_pack; op++)
++    {
++        for (int b = 0; b < blocks; b++)
++        {
++            const int n0 = b * 4;
++            const int remain = pixels - n0 >= 4 ? 4 : pixels - n0;
++            float16x8_t acc0 = bias ? vld1q_f16(bias + op * 8) : vdupq_n_f16((__fp16)0.f);
++            float16x8_t acc1 = acc0;
++            float16x8_t acc2 = acc0;
++            float16x8_t acc3 = acc0;
++
++            for (int ip = 0; ip < in_pack; ip++)
++            {
++                const __fp16* in0 = input + ((size_t)ip * pixels + n0) * 8;
++                const __fp16* wbase = weights + ((size_t)op * in_pack + ip) * 64;
++                for (int lane = 0; lane < 8; lane++)
++                {
++                    const float16x8_t wv = vld1q_f16(wbase + lane * 8);
++                    acc0 = vfmaq_f16(acc0, wv, vdupq_n_f16(in0[lane]));
++                    if (remain > 1) acc1 = vfmaq_f16(acc1, wv, vdupq_n_f16(in0[8 + lane]));
++                    if (remain > 2) acc2 = vfmaq_f16(acc2, wv, vdupq_n_f16(in0[16 + lane]));
++                    if (remain > 3) acc3 = vfmaq_f16(acc3, wv, vdupq_n_f16(in0[24 + lane]));
++                }
++            }
++
++            __fp16* out0 = output + ((size_t)op * pixels + n0) * 8;
++            vst1q_f16(out0, acc0);
++            if (remain > 1) vst1q_f16(out0 + 8, acc1);
++            if (remain > 2) vst1q_f16(out0 + 16, acc2);
++            if (remain > 3) vst1q_f16(out0 + 24, acc3);
++        }
++    }
++}
++
+ int Convolution_arm::create_pipeline_fp16s(const Option& opt)
+ {
+     const int maxk = kernel_w * kernel_h;
+@@ -184,9 +234,24 @@ int Convolution_arm::create_pipeline_fp16s(const Option& opt)
+     }
+ #endif // NCNN_GNU_INLINE_ASM
+ 
++    // PHYT_1X1_MICROKERNEL_PIPELINE: keep SGEMM weights and also prepare
++    // direct packed weights for layers that may use the custom microkernel.
++    const bool phyt_1x1_microkernel_layer =
++        kernel_w == 1 && kernel_h == 1 &&
++        dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 1 && stride_h == 1 &&
++        elempack == 8 && out_elempack == 8 &&
++        ((num_input == 32 && num_output == 32) ||
++         (num_input == 80 && num_output == 80) ||
++         (num_input == 96 && num_output == 128));
++
+     if (opt.use_fp16_arithmetic && ((opt.use_sgemm_convolution && prefer_sgemm) || (kernel_w == 1 && kernel_h == 1)))
+     {
+         convolution_im2col_gemm_transform_kernel_fp16sa(weight_data, weight_sgemm_data, num_input, num_output, kernel_w, kernel_h, opt);
++        if (phyt_1x1_microkernel_layer)
++        {
++            convolution_transform_kernel_packed_fp16s_neon(weight_data, weight_data_tm, num_input, num_output, kernel_w, kernel_h, elempack, out_elempack);
++        }
+ 
+         ncnn::cast_float32_to_float16(bias_data, bias_data_fp16, opt);
+ 
+@@ -461,6 +526,23 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+     }
+ #endif // NCNN_GNU_INLINE_ASM
+ 
++    // PHYT_1X1_MICROKERNEL_FORWARD: only use the custom kernel on promoted exact shapes.
++    const bool phyt_1x1_microkernel_candidate =
++        kernel_w == 1 && kernel_h == 1 &&
++        dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 1 && stride_h == 1 &&
++        elempack == 8 && out_elempack == 8 &&
++        activation_type == 0 &&
++        !weight_data_tm.empty() &&
++        ((bottom_blob_bordered.w == 160 && bottom_blob_bordered.h == 160 && num_input == 32 && num_output == 32) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 80 && num_output == 80) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 96 && num_output == 128));
++    if (phyt_1x1_microkernel_candidate)
++    {
++        phyt_conv1x1s1_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++        return 0;
++    }
++
+     if ((opt.use_sgemm_convolution && prefer_sgemm) || (kernel_w == 1 && kernel_h == 1))
+     {
+         int _nT = nT ? nT : opt.num_threads;
+diff --git a/src/layer/arm/neon_mathfun_fp16s.h b/src/layer/arm/neon_mathfun_fp16s.h
+index 2f4864c..34c6332 100644
+--- a/src/layer/arm/neon_mathfun_fp16s.h
++++ b/src/layer/arm/neon_mathfun_fp16s.h
+@@ -208,13 +208,7 @@ static inline float16x4_t exp_ps_f16(float16x4_t x)
+ #endif
+ 
+     /* perform a floorf */
+-    tmp = vcvt_f16_s16(vcvt_s16_f16(fx));
+-
+-    /* if greater, substract 1 */
+-    uint16x4_t mask = vcgt_f16(tmp, fx);
+-    mask = vand_u16(mask, (uint16x4_t)(one));
+-
+-    fx = vsub_f16(tmp, (float16x4_t)(mask));
++    fx = vrndm_f16(fx);
+ 
+ #if _MSC_VER
+     tmp = vmul_f16(fx, vcvt_f16_f32(vdupq_n_f32(c_cephes_exp_C1)));
+@@ -266,13 +260,7 @@ static inline float16x8_t exp_ps_f16(float16x8_t x)
+ #endif
+ 
+     /* perform a floorf */
+-    tmp = vcvtq_f16_s16(vcvtq_s16_f16(fx));
+-
+-    /* if greater, substract 1 */
+-    uint16x8_t mask = vcgtq_f16(tmp, fx);
+-    mask = vandq_u16(mask, vreinterpretq_u16_f16(one));
+-
+-    fx = vsubq_f16(tmp, vreinterpretq_f16_u16(mask));
++    fx = vrndmq_f16(fx);
+ 
+ #if _MSC_VER
+     float16x4_t _c_cephes_exp_C1 = vcvt_f16_f32(vdupq_n_f32(c_cephes_exp_C1));

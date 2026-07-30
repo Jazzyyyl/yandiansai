@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV12-QAT-CPU-COMPOSITE-GATE-R2",
+  "timestamp": "2026-07-28T21:53:02+0800",
+  "status": "PASS",
+  "decision": "KEEP",
+  "graph_only_change": "exactly three audited HC-CV12 hotspot convolutions use NCNN INT8 DOTPROD islands; every remaining graph node and postprocess path is unchanged",
+  "erratum": {
+    "supersedes_text_only": "HC-CV12-QAT-CPU-COMPOSITE-GATE-R1",
+    "original_report_sha256": "f656217dde3fada2edfad5c9d84065da0359d60a98a2d8b84e567d0deb1ccaaf",
+    "reason": "R1 graph-only-change wording did not explicitly separate the full-COCO accuracy precisions. Structured metrics, gates and KEEP decision were already correct."
+  },
+  "environment": {
+    "hostname": "thtf-pc",
+    "machine": "aarch64",
+    "python": "3.8.10"
+  },
+  "source_artifacts": {
+    "network_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-NETWORK-GATE-R1.json",
+      "bytes": 15789,
+      "sha256": "593038f951ba283209cc3301731c65cd94e8753ad3e2ed76de04825a27574dd9"
+    },
+    "gpu_reference": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/staging/HC-CV12-QAT-GPU-REFERENCE-R1.json",
+      "bytes": 857,
+      "sha256": "2e041aaaf23cbb50d332bd210c5b52a621a1e0abcbf2129f70158ea37c577a66"
+    },
+    "fp32_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-FP32-FULLVAL-R1.json",
+      "bytes": 5536,
+      "sha256": "4a0ad24396d16f5e88ceabe2ae64894c8e68ef519a30db3f114821f96a71ab7e"
+    },
+    "int8_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-INT8-FULLVAL-R1.json",
+      "bytes": 5550,
+      "sha256": "9d91c0289697b9b7937fbe030bd45140912afdec33beeb1077ea5b8a830ddb8e"
+    }
+  },
+  "speed_gate": {
+    "passed": true,
+    "details": {
+      "default": {
+        "baseline_mean_ms": 30.94884,
+        "candidate_mean_ms": 29.950484,
+        "mean_save_ms": 0.9983560000000011,
+        "paired_median_speedup": 1.0322074187958472,
+        "wins": 3,
+        "decision": "KEEP"
+      },
+      "fp32": {
+        "baseline_mean_ms": 82.83478166666667,
+        "candidate_mean_ms": 77.62803000000001,
+        "mean_save_ms": 5.206751666666662,
+        "paired_median_speedup": 1.066896818640716,
+        "wins": 3,
+        "decision": "KEEP"
+      }
+    }
+  },
+  "timing_eligibility": {
+    "attributable_speed_source": "paired 100-tensor network gate only",
+    "paired_precision_rule": "baseline and candidate use identical precision in both default/default and fp32/fp32 lanes",
+    "full_coco_timing_eligible_for_speed_claim": false,
+    "full_coco_reason": "FP32 reference validation uses strict-fp32 while the final mixed-INT8 validation uses production-default; their timing fields are retained only as operational diagnostics."
+  },
+  "accuracy_gate": {
+    "source_statuses_passed": true,
+    "passed": true,
+    "comparisons": {
+      "fp32_ncnn_vs_gpu_materialized": {
+        "reference": {
+          "map50_95": 0.3786043541862824,
+          "map50": 0.5334816093730769
+        },
+        "candidate": {
+          "map50_95": 0.379838604351121,
+          "map50": 0.5389403184270143
+        },
+        "delta_map50_95": 0.0012342501648385795,
+        "delta_map50": 0.005458709053937416,
+        "max_allowed_map50_95_drop": 0.003,
+        "max_allowed_map50_drop": 0.005,
+        "map50_95_passed": true,
+        "map50_passed": true,
+        "passed": true
+      },
+      "mixed_int8_vs_fp32_ncnn": {
+        "reference": {
+          "map50_95": 0.379838604351121,
+          "map50": 0.5389403184270143
+        },
+        "candidate": {
+          "map50_95": 0.3772110654284852,
+          "map50": 0.5354681758403617
+        },
+        "delta_map50_95": -0.002627538922635786,
+        "delta_map50": -0.0034721425866526268,
+        "max_allowed_map50_95_drop": 0.003,
+        "max_allowed_map50_drop": 0.005,
+        "map50_95_passed": true,
+        "map50_passed": true,
+        "passed": true
+      },
+      "mixed_int8_vs_gpu_materialized": {
+        "reference": {
+          "map50_95": 0.3786043541862824,
+          "map50": 0.5334816093730769
+        },
+        "candidate": {
+          "map50_95": 0.3772110654284852,
+          "map50": 0.5354681758403617
+        },
+        "delta_map50_95": -0.0013932887577972064,
+        "delta_map50": 0.0019865664672847894,
+        "max_allowed_map50_95_drop": 0.003,
+        "max_allowed_map50_drop": 0.005,
+        "map50_95_passed": true,
+        "map50_passed": true,
+        "passed": true
+      }
+    }
+  },
+  "promotion_rule": "KEEP only when the paired tensor-network speed gate passes in default and fp32 modes and both mAP50-95/mAP50 full-COCO gates pass across GPU-to-NCNN and FP32-to-mixed-INT8 boundaries"
+}

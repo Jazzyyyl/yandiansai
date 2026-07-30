@@ -1,0 +1,1191 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 9104181..5ea1d5c 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -3,6 +3,8 @@
+ 
+ configure_file(platform.h.in ${CMAKE_CURRENT_BINARY_DIR}/platform.h)
+ 
++add_definitions(-DNCNN_PHYT_PROFILE=1)
++
+ # Add source file to list, and add to special visual folder
+ function(ncnn_src_group ncnn_src_string folder)
+     string(REPLACE " " ";" _ncnn_src_list ${ncnn_src_string})
+@@ -17,6 +19,7 @@ endfunction()
+ set(ncnn_SRCS
+     allocator.cpp
+     benchmark.cpp
++    phyt_profile.cpp
+     blob.cpp
+     c_api.cpp
+     command.cpp
+diff --git a/src/layer/arm/concat_arm.cpp b/src/layer/arm/concat_arm.cpp
+index 481bc13..5014b7c 100644
+--- a/src/layer/arm/concat_arm.cpp
++++ b/src/layer/arm/concat_arm.cpp
+@@ -15,6 +15,7 @@
+ #include "concat_arm.h"
+ 
+ #include "cpu.h"
++#include "phyt_profile.h"
+ 
+ namespace ncnn {
+ 
+@@ -34,6 +35,7 @@ Concat_arm::Concat_arm()
+ 
+ int Concat_arm::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top_blobs, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_VEC("Concat_arm::forward", bottom_blobs);
+     int elembits = bottom_blobs[0].elembits();
+ 
+ #if NCNN_ARM82
+@@ -426,6 +428,7 @@ int Concat_arm::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>&
+ 
+ int Concat_arm::forward_bf16s_fp16s(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top_blobs, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_VEC("Concat_arm::forward_bf16s_fp16s", bottom_blobs);
+     int dims = bottom_blobs[0].dims;
+     int positive_axis = axis < 0 ? dims + axis : axis;
+ 
+diff --git a/src/layer/arm/convolution_arm.cpp b/src/layer/arm/convolution_arm.cpp
+index 4198eee..697c3c6 100644
+--- a/src/layer/arm/convolution_arm.cpp
++++ b/src/layer/arm/convolution_arm.cpp
+@@ -17,6 +17,22 @@
+ #include "benchmark.h"
+ #include "cpu.h"
+ #include "layer_type.h"
++#include "phyt_profile.h"
++#include <string>
++
++#ifndef PHYT_CONV_EXACT_TAG_V2
++#define PHYT_CONV_EXACT_TAG_V2(base, mat) (std::string(base) \
++    + "|kw=" + std::to_string(kernel_w) \
++    + "|kh=" + std::to_string(kernel_h) \
++    + "|sw=" + std::to_string(stride_w) \
++    + "|sh=" + std::to_string(stride_h) \
++    + "|dw=" + std::to_string(dilation_w) \
++    + "|dh=" + std::to_string(dilation_h) \
++    + "|in=" + std::to_string((mat).c * (mat).elempack) \
++    + "|out=" + std::to_string(num_output) \
++    + "|act=" + std::to_string(activation_type))
++#endif
++
+ 
+ #if __ARM_NEON
+ #include <arm_neon.h>
+@@ -335,6 +351,7 @@ int Convolution_arm::destroy_pipeline(const Option& opt)
+ 
+ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("Convolution_arm::forward", bottom_blob);
+ #if NCNN_INT8
+     if (opt.use_int8_inference && int8_scale_term)
+     {
+@@ -388,15 +405,24 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+     if (support_fp16_storage && opt.use_fp16_storage && elembits == 16)
+     {
+         if (opt.use_fp16_arithmetic)
+-            return forward_fp16sa(bottom_blob, top_blob, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT("Convolution_arm::branch_fp16sa", bottom_blob);
++                return forward_fp16sa(bottom_blob, top_blob, opt);
++            }
+         else
+-            return forward_fp16s(bottom_blob, top_blob, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT("Convolution_arm::branch_fp16s", bottom_blob);
++                return forward_fp16s(bottom_blob, top_blob, opt);
++            }
+     }
+ #endif
+ 
+ #if NCNN_BF16
+     if (opt.use_bf16_storage && elembits == 16)
+-        return forward_bf16s(bottom_blob, top_blob, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT("Convolution_arm::branch_bf16s", bottom_blob);
++            return forward_bf16s(bottom_blob, top_blob, opt);
++        }
+ #endif
+ 
+     int w = bottom_blob.w;
+@@ -437,7 +463,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+     {
+         if (outw >= dilation_w && outh >= dilation_h)
+         {
+-            return forwardDilation_arm(bottom_blob_bordered, top_blob, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT("Convolution_arm::branch_dilation", bottom_blob_bordered);
++                return forwardDilation_arm(bottom_blob_bordered, top_blob, opt);
++            }
+         }
+     }
+ 
+@@ -490,15 +519,24 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+ 
+         if (prefer_winograd23)
+         {
+-            conv3x3s1_winograd23(bottom_blob_bordered, top_blob, weight_winograd23_data, bias_data, _nT, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_winograd23", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_winograd23(bottom_blob_bordered, top_blob, weight_winograd23_data, bias_data, _nT, opt);
++            }
+         }
+         else if (prefer_winograd43)
+         {
+-            conv3x3s1_winograd43(bottom_blob_bordered, top_blob, weight_winograd43_data, bias_data, _nT, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_winograd43", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_winograd43(bottom_blob_bordered, top_blob, weight_winograd43_data, bias_data, _nT, opt);
++            }
+         }
+         else if (prefer_winograd63)
+         {
+-            conv3x3s1_winograd63(bottom_blob_bordered, top_blob, weight_winograd63_data, bias_data, _nT, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_winograd63", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_winograd63(bottom_blob_bordered, top_blob, weight_winograd63_data, bias_data, _nT, opt);
++            }
+         }
+         else
+         {
+@@ -559,7 +597,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+             NCNN_LOGE("opt.num_threads %d changed, convolution gemm will use load-time value %d", opt.num_threads, nT);
+         }
+ 
+-        convolution_im2col_gemm(bottom_blob_bordered, top_blob, weight_sgemm_data, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, _nT, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_sgemm", bottom_blob_bordered), bottom_blob_bordered);
++            convolution_im2col_gemm(bottom_blob_bordered, top_blob, weight_sgemm_data, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, _nT, opt);
++        }
+ 
+         if (activation)
+         {
+@@ -574,7 +615,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+     {
+         if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv3x3s2_pack4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv3x3s2_pack4", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s2_pack4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -583,7 +627,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 5 && kernel_h == 5 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv5x5s1_pack4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv5x5s1_pack4", bottom_blob_bordered), bottom_blob_bordered);
++                conv5x5s1_pack4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -592,7 +639,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 5 && kernel_h == 5 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv5x5s2_pack4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv5x5s2_pack4", bottom_blob_bordered), bottom_blob_bordered);
++                conv5x5s2_pack4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -601,7 +651,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else
+         {
+-            convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+@@ -609,7 +662,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+     {
+         if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv3x3s1_pack1to4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv3x3s1_pack1to4", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_pack1to4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -618,7 +674,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv3x3s2_pack1to4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv3x3s2_pack1to4", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s2_pack1to4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -627,7 +686,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 7 && kernel_h == 7 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv7x7s2_pack1to4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv7x7s2_pack1to4", bottom_blob_bordered), bottom_blob_bordered);
++                conv7x7s2_pack1to4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -636,14 +698,20 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else
+         {
+-            convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+     if (elempack == 4 && out_elempack == 1)
+     {
+         {
+-            convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ #endif // __ARM_NEON
+@@ -652,7 +720,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+     {
+         if (kernel_w == 1 && kernel_h == 1 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv1x1s1_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv1x1s1", bottom_blob_bordered), bottom_blob_bordered);
++                conv1x1s1_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -661,7 +732,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 1 && kernel_h == 1 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv1x1s2_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv1x1s2", bottom_blob_bordered), bottom_blob_bordered);
++                conv1x1s2_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -670,7 +744,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv3x3s2_packed_neon(bottom_blob_bordered, top_blob, weight_3x3s2_data, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv3x3s2_pack1", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s2_packed_neon(bottom_blob_bordered, top_blob, weight_3x3s2_data, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -679,7 +756,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 4 && kernel_h == 4 && dilation_w == 1 && dilation_h == 1 && stride_w == 4 && stride_h == 4)
+         {
+-            conv4x4s4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv4x4s4", bottom_blob_bordered), bottom_blob_bordered);
++                conv4x4s4_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -688,7 +768,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 5 && kernel_h == 5 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv5x5s1_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv5x5s1", bottom_blob_bordered), bottom_blob_bordered);
++                conv5x5s1_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -697,7 +780,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 5 && kernel_h == 5 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv5x5s2_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv5x5s2", bottom_blob_bordered), bottom_blob_bordered);
++                conv5x5s2_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -706,7 +792,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 7 && kernel_h == 7 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv7x7s1_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv7x7s1", bottom_blob_bordered), bottom_blob_bordered);
++                conv7x7s1_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -715,7 +804,10 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else if (kernel_w == 7 && kernel_h == 7 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv7x7s2_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_conv7x7s2", bottom_blob_bordered), bottom_blob_bordered);
++                conv7x7s2_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -724,12 +816,18 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+         }
+         else
+         {
+-            convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ #else  // NCNN_GNU_INLINE_ASM
+     {
+-        convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++            convolution_packed(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        }
+     }
+ #endif // NCNN_GNU_INLINE_ASM
+ 
+@@ -738,6 +836,7 @@ int Convolution_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option
+ 
+ int Convolution_arm::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top_blobs, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_VEC("Convolution_arm::forward_vec", bottom_blobs);
+     const Mat& bottom_blob = bottom_blobs[0];
+     const Mat& _weight_data = bottom_blobs[1];
+     Mat& top_blob = top_blobs[0];
+@@ -835,7 +934,10 @@ int Convolution_arm::forward(const std::vector<Mat>& bottom_blobs, std::vector<M
+ 
+     op->create_pipeline(opt);
+ 
+-    op->forward(bottom_blob, top_blob, opt);
++    {
++        PHYT_PROFILE_SCOPE_MAT("Convolution_arm::branch_dynamic_forward", bottom_blob);
++        op->forward(bottom_blob, top_blob, opt);
++    }
+ 
+     op->destroy_pipeline(opt);
+ 
+@@ -985,6 +1087,7 @@ int Convolution_arm::create_pipeline_bf16s(const Option& opt)
+ 
+ int Convolution_arm::forward_bf16s(const Mat& bottom_blob, Mat& top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("Convolution_arm::forward_bf16s", bottom_blob);
+     int w = bottom_blob.w;
+     int h = bottom_blob.h;
+     int channels = bottom_blob.c;
+@@ -1299,6 +1402,7 @@ int Convolution_arm::create_pipeline_int8_arm(const Option& opt)
+ 
+ int Convolution_arm::forward_int8_arm(const Mat& bottom_blob, Mat& top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("Convolution_arm::forward_int8_arm", bottom_blob);
+     int elembits = bottom_blob.elembits();
+ 
+     Mat bottom_blob_int8 = bottom_blob;
+@@ -1306,13 +1410,19 @@ int Convolution_arm::forward_int8_arm(const Mat& bottom_blob, Mat& top_blob, con
+     {
+         Option opt_q = opt;
+         opt_q.blob_allocator = opt.workspace_allocator;
+-        quantize_to_int8(bottom_blob, bottom_blob_int8, bottom_blob_int8_scales, opt_q);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_input_quantize", bottom_blob), bottom_blob);
++            quantize_to_int8(bottom_blob, bottom_blob_int8, bottom_blob_int8_scales, opt_q);
++        }
+     }
+ 
+     //     NCNN_LOGE("Convolution_arm input %d x %d  ksize=%d %d  stride=%d %d", w, h, kernel_w, kernel_h, stride_w, stride_h);
+ 
+     Mat bottom_blob_bordered;
+-    make_padding(bottom_blob_int8, bottom_blob_bordered, opt);
++    {
++        PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_make_padding", bottom_blob), bottom_blob);
++        make_padding(bottom_blob_int8, bottom_blob_bordered, opt);
++    }
+     if (bottom_blob_bordered.empty())
+         return -100;
+ 
+@@ -1369,7 +1479,10 @@ int Convolution_arm::forward_int8_arm(const Mat& bottom_blob, Mat& top_blob, con
+ #endif // __ARM_NEON
+ 
+     Mat top_blob_int32;
+-    top_blob_int32.create(outw, outh, num_output / out_elempack_int32, (size_t)(4u * out_elempack_int32), out_elempack_int32, opt.workspace_allocator);
++    {
++        PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_alloc_accumulator", bottom_blob), bottom_blob);
++        top_blob_int32.create(outw, outh, num_output / out_elempack_int32, (size_t)(4u * out_elempack_int32), out_elempack_int32, opt.workspace_allocator);
++    }
+     if (top_blob_int32.empty())
+         return -100;
+ 
+@@ -1384,32 +1497,53 @@ int Convolution_arm::forward_int8_arm(const Mat& bottom_blob, Mat& top_blob, con
+     if (opt.use_winograd_convolution && prefer_winograd)
+     {
+         if (opt.use_winograd43_convolution && !weight_winograd43_data.empty())
+-            conv3x3s1_winograd43_int8(bottom_blob_bordered, top_blob_int32, weight_winograd43_data, _nT, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_core_winograd43", bottom_blob), bottom_blob);
++                conv3x3s1_winograd43_int8(bottom_blob_bordered, top_blob_int32, weight_winograd43_data, _nT, opt);
++            }
+         else
+-            conv3x3s1_winograd23_int8(bottom_blob_bordered, top_blob_int32, weight_winograd23_data, _nT, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_core_winograd23", bottom_blob), bottom_blob);
++                conv3x3s1_winograd23_int8(bottom_blob_bordered, top_blob_int32, weight_winograd23_data, _nT, opt);
++            }
+     }
+     else if (opt.use_sgemm_convolution)
+     {
+-        convolution_im2col_gemm_int8(bottom_blob_bordered, top_blob_int32, weight_sgemm_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, _nT, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_core_sgemm", bottom_blob), bottom_blob);
++            convolution_im2col_gemm_int8(bottom_blob_bordered, top_blob_int32, weight_sgemm_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, _nT, opt);
++        }
+     }
+     else
+     {
+-        convolution_packed_int8(bottom_blob_bordered, top_blob_int32, weight_data_tm, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_core_packed", bottom_blob), bottom_blob);
++            convolution_packed_int8(bottom_blob_bordered, top_blob_int32, weight_data_tm, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, opt);
++        }
+     }
+ 
+     bottom_blob_bordered.release();
+ 
+-    top_blob.create(outw, outh, num_output / out_elempack, out_elemsize, out_elempack, opt.blob_allocator);
++    {
++        PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_alloc_output", bottom_blob), bottom_blob);
++        top_blob.create(outw, outh, num_output / out_elempack, out_elemsize, out_elempack, opt.blob_allocator);
++    }
+     if (top_blob.empty())
+         return -100;
+ 
+     if (use_int8_requantize)
+     {
+-        requantize_from_int32_to_int8(top_blob_int32, top_blob, scale_in_data, top_blob_int8_scales, bias_data, activation_type, activation_params, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_output_requantize", bottom_blob), bottom_blob);
++            requantize_from_int32_to_int8(top_blob_int32, top_blob, scale_in_data, top_blob_int8_scales, bias_data, activation_type, activation_params, opt);
++        }
+     }
+     else
+     {
+-        dequantize_from_int32(top_blob_int32, top_blob, scale_in_data, bias_data, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::int8_output_dequantize", bottom_blob), bottom_blob);
++            dequantize_from_int32(top_blob_int32, top_blob, scale_in_data, bias_data, opt);
++        }
+ 
+         if (activation)
+         {
+@@ -1423,6 +1557,7 @@ int Convolution_arm::forward_int8_arm(const Mat& bottom_blob, Mat& top_blob, con
+ 
+ int Convolution_arm::forwardDilation_arm(const Mat& bottom_blob, Mat& top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("Convolution_arm::forwardDilation_arm", bottom_blob);
+     int w = bottom_blob.w;
+     int h = bottom_blob.h;
+     size_t elemsize = bottom_blob.elemsize;
+diff --git a/src/layer/arm/convolution_arm_asimdhp.cpp b/src/layer/arm/convolution_arm_asimdhp.cpp
+index b1a98ea..8f2f1eb 100644
+--- a/src/layer/arm/convolution_arm_asimdhp.cpp
++++ b/src/layer/arm/convolution_arm_asimdhp.cpp
+@@ -22,6 +22,22 @@
+ 
+ #include "arm_activation.h"
+ #include "arm_usability.h"
++#include "phyt_profile.h"
++#include <string>
++
++#ifndef PHYT_CONV_EXACT_TAG_V2
++#define PHYT_CONV_EXACT_TAG_V2(base, mat) (std::string(base) \
++    + "|kw=" + std::to_string(kernel_w) \
++    + "|kh=" + std::to_string(kernel_h) \
++    + "|sw=" + std::to_string(stride_w) \
++    + "|sh=" + std::to_string(stride_h) \
++    + "|dw=" + std::to_string(dilation_w) \
++    + "|dh=" + std::to_string(dilation_h) \
++    + "|in=" + std::to_string((mat).c * (mat).elempack) \
++    + "|out=" + std::to_string(num_output) \
++    + "|act=" + std::to_string(activation_type))
++#endif
++
+ 
+ namespace ncnn {
+ 
+@@ -82,6 +98,91 @@ static void convolution_transform_kernel_packed_fp16s_neon(const Mat& weight_dat
+     }
+ }
+ 
++
++// PHYT_1X1_MICROKERNEL_CANDIDATE: shape-specific pack8 fp16 1x1 direct kernel.
++// HC-CV03 adds two-output-pack input reuse.  HC-CV04/05 change only these
++// compile-time search constants, preserving the exact accumulation order.
++#define PHYT_RT7V2_SPATIAL_TILE 6
++#define PHYT_RT7V2_K_UNROLL 1
++static void phyt_conv1x1s1_pack8_fp16sa_neon(const Mat& bottom_blob, Mat& top_blob, const Mat& weight_data_tm, const Mat& bias_data, const Option& opt)
++{
++    const int pixels = bottom_blob.w * bottom_blob.h;
++    const int in_pack = bottom_blob.c;
++    const int out_pack = top_blob.c;
++    const int blocks = (pixels + PHYT_RT7V2_SPATIAL_TILE - 1) / PHYT_RT7V2_SPATIAL_TILE;
++    const int out_pairs = out_pack / 2;
++
++    const __fp16* input = (const __fp16*)bottom_blob;
++    const __fp16* weights = (const __fp16*)weight_data_tm;
++    const __fp16* bias = bias_data.empty() ? 0 : (const __fp16*)bias_data;
++    __fp16* output = (__fp16*)top_blob;
++
++    #pragma omp parallel for collapse(2) num_threads(opt.num_threads) schedule(static)
++    for (int pair = 0; pair < out_pairs; pair++)
++    {
++        for (int b = 0; b < blocks; b++)
++        {
++            const int op = pair * 2;
++            const int n0 = b * PHYT_RT7V2_SPATIAL_TILE;
++            const int remain = pixels - n0 >= PHYT_RT7V2_SPATIAL_TILE ? PHYT_RT7V2_SPATIAL_TILE : pixels - n0;
++            const float16x8_t bias0 = bias ? vld1q_f16(bias + op * 8) : vdupq_n_f16((__fp16)0.f);
++            const float16x8_t bias1 = bias ? vld1q_f16(bias + (op + 1) * 8) : vdupq_n_f16((__fp16)0.f);
++            float16x8_t acc0[PHYT_RT7V2_SPATIAL_TILE];
++            float16x8_t acc1[PHYT_RT7V2_SPATIAL_TILE];
++            #pragma GCC unroll 8
++            for (int n = 0; n < PHYT_RT7V2_SPATIAL_TILE; n++)
++            {
++                acc0[n] = bias0;
++                acc1[n] = bias1;
++            }
++
++            const auto accumulate_ip = [&](int ip)
++            {
++                const __fp16* in0 = input + ((size_t)ip * pixels + n0) * 8;
++                const __fp16* wbase0 = weights + ((size_t)op * in_pack + ip) * 64;
++                const __fp16* wbase1 = weights + ((size_t)(op + 1) * in_pack + ip) * 64;
++                #pragma GCC unroll 8
++                for (int lane = 0; lane < 8; lane++)
++                {
++                    const float16x8_t wv0 = vld1q_f16(wbase0 + lane * 8);
++                    const float16x8_t wv1 = vld1q_f16(wbase1 + lane * 8);
++                    #pragma GCC unroll 8
++                    for (int n = 0; n < PHYT_RT7V2_SPATIAL_TILE; n++)
++                    {
++                        if (n < remain)
++                        {
++                            const float16x8_t sx = vdupq_n_f16(in0[n * 8 + lane]);
++                            acc0[n] = vfmaq_f16(acc0[n], wv0, sx);
++                            acc1[n] = vfmaq_f16(acc1[n], wv1, sx);
++                        }
++                    }
++                }
++            };
++            int ip = 0;
++            for (; ip + PHYT_RT7V2_K_UNROLL <= in_pack; ip += PHYT_RT7V2_K_UNROLL)
++            {
++                accumulate_ip(ip);
++#if PHYT_RT7V2_K_UNROLL == 2
++                accumulate_ip(ip + 1);
++#endif
++            }
++            for (; ip < in_pack; ip++) accumulate_ip(ip);
++
++            __fp16* out0 = output + ((size_t)op * pixels + n0) * 8;
++            __fp16* out1 = output + ((size_t)(op + 1) * pixels + n0) * 8;
++            #pragma GCC unroll 8
++            for (int n = 0; n < PHYT_RT7V2_SPATIAL_TILE; n++)
++            {
++                if (n < remain)
++                {
++                    vst1q_f16(out0 + n * 8, acc0[n]);
++                    vst1q_f16(out1 + n * 8, acc1[n]);
++                }
++            }
++        }
++    }
++}
++
+ int Convolution_arm::create_pipeline_fp16s(const Option& opt)
+ {
+     const int maxk = kernel_w * kernel_h;
+@@ -184,9 +285,28 @@ int Convolution_arm::create_pipeline_fp16s(const Option& opt)
+     }
+ #endif // NCNN_GNU_INLINE_ASM
+ 
++    // PHYT_1X1_MICROKERNEL_PIPELINE: keep SGEMM weights and also prepare
++    // direct packed weights for layers that may use the custom microkernel.
++    const bool phyt_1x1_microkernel_layer =
++        kernel_w == 1 && kernel_h == 1 &&
++        dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 1 && stride_h == 1 &&
++        elempack == 8 && out_elempack == 8 &&
++        ((num_input == 32 && num_output == 32) ||
++         (num_input == 48 && num_output == 64) ||
++         (num_input == 64 && num_output == 64) ||
++         (num_input == 80 && num_output == 80) ||
++         (num_input == 96 && num_output == 128) ||
++         (num_input == 192 && num_output == 128) ||
++         (num_input == 256 && num_output == 64));
++
+     if (opt.use_fp16_arithmetic && ((opt.use_sgemm_convolution && prefer_sgemm) || (kernel_w == 1 && kernel_h == 1)))
+     {
+         convolution_im2col_gemm_transform_kernel_fp16sa(weight_data, weight_sgemm_data, num_input, num_output, kernel_w, kernel_h, opt);
++        if (phyt_1x1_microkernel_layer)
++        {
++            convolution_transform_kernel_packed_fp16s_neon(weight_data, weight_data_tm, num_input, num_output, kernel_w, kernel_h, elempack, out_elempack);
++        }
+ 
+         ncnn::cast_float32_to_float16(bias_data, bias_data_fp16, opt);
+ 
+@@ -264,22 +384,34 @@ int Convolution_arm::forward_fp16s(const Mat& bottom_blob, Mat& top_blob, const
+ 
+     if (elempack == 4 && out_elempack == 4)
+     {
+-        convolution_packed_fp16s(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16s_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++            convolution_packed_fp16s(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        }
+     }
+ 
+     if (elempack == 1 && out_elempack == 4)
+     {
+-        convolution_packed_fp16s(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16s_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++            convolution_packed_fp16s(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        }
+     }
+ 
+     if (elempack == 4 && out_elempack == 1)
+     {
+-        convolution_packed_fp16s(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16s_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++            convolution_packed_fp16s(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        }
+     }
+ 
+     if (elempack == 1 && out_elempack == 1)
+     {
+-        convolution_packed_fp16s(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16s_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++            convolution_packed_fp16s(bottom_blob_bordered, top_blob, weight_data_tm, bias_data, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        }
+     }
+ 
+     return 0;
+@@ -374,15 +506,24 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+ 
+         if (prefer_winograd23)
+         {
+-            conv3x3s1_winograd23_fp16sa(bottom_blob_bordered, top_blob, weight_winograd23_data, bias_data_fp16, _nT, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_winograd23", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_winograd23_fp16sa(bottom_blob_bordered, top_blob, weight_winograd23_data, bias_data_fp16, _nT, opt);
++            }
+         }
+         else if (prefer_winograd43)
+         {
+-            conv3x3s1_winograd43_fp16sa(bottom_blob_bordered, top_blob, weight_winograd43_data, bias_data_fp16, _nT, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_winograd43", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_winograd43_fp16sa(bottom_blob_bordered, top_blob, weight_winograd43_data, bias_data_fp16, _nT, opt);
++            }
+         }
+         else if (prefer_winograd63)
+         {
+-            conv3x3s1_winograd63_fp16sa(bottom_blob_bordered, top_blob, weight_winograd63_data, bias_data_fp16, _nT, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_winograd63", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_winograd63_fp16sa(bottom_blob_bordered, top_blob, weight_winograd63_data, bias_data_fp16, _nT, opt);
++            }
+         }
+         else
+         {
+@@ -461,6 +602,30 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+     }
+ #endif // NCNN_GNU_INLINE_ASM
+ 
++    // PHYT_1X1_MICROKERNEL_FORWARD: only use the custom kernel on promoted exact shapes.
++    const bool phyt_1x1_microkernel_candidate =
++        kernel_w == 1 && kernel_h == 1 &&
++        dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 1 && stride_h == 1 &&
++        elempack == 8 && out_elempack == 8 &&
++        activation_type == 0 &&
++        !weight_data_tm.empty() &&
++        ((bottom_blob_bordered.w == 160 && bottom_blob_bordered.h == 160 && num_input == 32 && num_output == 32) ||
++         (bottom_blob_bordered.w == 160 && bottom_blob_bordered.h == 160 && num_input == 48 && num_output == 64) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 64 && num_output == 64) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 80 && num_output == 80) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 96 && num_output == 128) ||
++         (bottom_blob_bordered.w == 40 && bottom_blob_bordered.h == 40 && num_input == 192 && num_output == 128) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 256 && num_output == 64));
++    if (phyt_1x1_microkernel_candidate)
++    {
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_phyt_1x1", bottom_blob_bordered), bottom_blob_bordered);
++            phyt_conv1x1s1_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++        }
++        return 0;
++    }
++
+     if ((opt.use_sgemm_convolution && prefer_sgemm) || (kernel_w == 1 && kernel_h == 1))
+     {
+         int _nT = nT ? nT : opt.num_threads;
+@@ -471,7 +636,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+             NCNN_LOGE("opt.num_threads %d changed, convolution gemm will use load-time value %d", opt.num_threads, nT);
+         }
+ 
+-        convolution_im2col_gemm_fp16sa(bottom_blob_bordered, top_blob, weight_sgemm_data, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, _nT, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_sgemm", bottom_blob_bordered), bottom_blob_bordered);
++            convolution_im2col_gemm_fp16sa(bottom_blob_bordered, top_blob, weight_sgemm_data, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, _nT, opt);
++        }
+ 
+         if (activation)
+         {
+@@ -485,7 +653,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+     {
+         if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv3x3s1_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_3x3s1_pack8", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -494,7 +665,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv3x3s2_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_3x3s2_pack8", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s2_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -503,7 +677,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else if (kernel_w == 5 && kernel_h == 5 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv5x5s1_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_5x5s1_pack8", bottom_blob_bordered), bottom_blob_bordered);
++                conv5x5s1_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -512,7 +689,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else if (kernel_w == 5 && kernel_h == 5 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv5x5s2_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_5x5s2_pack8", bottom_blob_bordered), bottom_blob_bordered);
++                conv5x5s2_pack8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -521,7 +701,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+@@ -529,7 +712,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+     {
+         if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv3x3s1_pack1to8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_3x3s1_pack1to8", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_pack1to8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -538,7 +724,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv3x3s2_pack1to8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_3x3s2_pack1to8", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s2_pack1to8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -547,7 +736,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else if (kernel_w == 7 && kernel_h == 7 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv7x7s2_pack1to8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_7x7s2_pack1to8", bottom_blob_bordered), bottom_blob_bordered);
++                conv7x7s2_pack1to8_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -556,28 +748,40 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+     if (elempack == 4 && out_elempack == 8)
+     {
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+     if (elempack == 8 && out_elempack == 1)
+     {
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+     if (elempack == 8 && out_elempack == 4)
+     {
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+@@ -585,7 +789,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+     {
+         if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv3x3s1_pack4_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_3x3s1_pack4", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_pack4_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -594,7 +801,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+@@ -602,7 +812,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+     {
+         if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
+         {
+-            conv3x3s1_pack1to4_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_3x3s1_pack1to4", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s1_pack1to4_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -611,7 +824,10 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
+         {
+-            conv3x3s2_pack1to4_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_3x3s2_pack1to4", bottom_blob_bordered), bottom_blob_bordered);
++                conv3x3s2_pack1to4_fp16sa_neon(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++            }
+ 
+             if (activation)
+             {
+@@ -620,26 +836,38 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+         }
+         else
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+     if (elempack == 4 && out_elempack == 1)
+     {
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ 
+     if (elempack == 1 && out_elempack == 1)
+     {
+         {
+-            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            {
++                PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++                convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++            }
+         }
+     }
+ #else  // NCNN_GNU_INLINE_ASM
+     {
+-        convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        {
++            PHYT_PROFILE_SCOPE_MAT(PHYT_CONV_EXACT_TAG_V2("Convolution_arm::branch_fp16sa_direct_packed_generic", bottom_blob_bordered), bottom_blob_bordered);
++            convolution_packed_fp16sa(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, kernel_w, kernel_h, dilation_w, dilation_h, stride_w, stride_h, activation_type, activation_params, opt);
++        }
+     }
+ #endif // NCNN_GNU_INLINE_ASM
+ 
+diff --git a/src/layer/arm/convolutiondepthwise_arm.cpp b/src/layer/arm/convolutiondepthwise_arm.cpp
+index 4bf61c5..cdd16db 100644
+--- a/src/layer/arm/convolutiondepthwise_arm.cpp
++++ b/src/layer/arm/convolutiondepthwise_arm.cpp
+@@ -16,6 +16,7 @@
+ 
+ #include "cpu.h"
+ #include "layer_type.h"
++#include "phyt_profile.h"
+ 
+ #if __ARM_NEON
+ #include <arm_neon.h>
+@@ -295,6 +296,7 @@ int ConvolutionDepthWise_arm::destroy_pipeline(const Option& opt)
+ 
+ int ConvolutionDepthWise_arm::forward(const Mat& bottom_blob, Mat& top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("ConvolutionDepthWise_arm::forward", bottom_blob);
+ #if NCNN_INT8
+     if (opt.use_int8_inference && int8_scale_term)
+     {
+@@ -578,6 +580,7 @@ int ConvolutionDepthWise_arm::forward(const Mat& bottom_blob, Mat& top_blob, con
+ 
+ int ConvolutionDepthWise_arm::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top_blobs, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_VEC("ConvolutionDepthWise_arm::forward_vec", bottom_blobs);
+     const Mat& bottom_blob = bottom_blobs[0];
+     const Mat& _weight_data = bottom_blobs[1];
+     Mat& top_blob = top_blobs[0];
+@@ -688,6 +691,7 @@ int ConvolutionDepthWise_arm::forward(const std::vector<Mat>& bottom_blobs, std:
+ #if NCNN_BF16
+ int ConvolutionDepthWise_arm::forward_bf16s(const Mat& bottom_blob, Mat& top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("ConvolutionDepthWise_arm::forward_bf16s", bottom_blob);
+     int w = bottom_blob.w;
+     int h = bottom_blob.h;
+     int channels = bottom_blob.c;
+@@ -1042,6 +1046,7 @@ int ConvolutionDepthWise_arm::create_pipeline_int8_arm(const Option& opt)
+ 
+ int ConvolutionDepthWise_arm::forward_int8_arm(const Mat& bottom_blob, Mat& top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("ConvolutionDepthWise_arm::forward_int8_arm", bottom_blob);
+     int w = bottom_blob.w;
+     int h = bottom_blob.h;
+     int channels = bottom_blob.c;
+diff --git a/src/layer/arm/neon_mathfun_fp16s.h b/src/layer/arm/neon_mathfun_fp16s.h
+index 2f4864c..34c6332 100644
+--- a/src/layer/arm/neon_mathfun_fp16s.h
++++ b/src/layer/arm/neon_mathfun_fp16s.h
+@@ -208,13 +208,7 @@ static inline float16x4_t exp_ps_f16(float16x4_t x)
+ #endif
+ 
+     /* perform a floorf */
+-    tmp = vcvt_f16_s16(vcvt_s16_f16(fx));
+-
+-    /* if greater, substract 1 */
+-    uint16x4_t mask = vcgt_f16(tmp, fx);
+-    mask = vand_u16(mask, (uint16x4_t)(one));
+-
+-    fx = vsub_f16(tmp, (float16x4_t)(mask));
++    fx = vrndm_f16(fx);
+ 
+ #if _MSC_VER
+     tmp = vmul_f16(fx, vcvt_f16_f32(vdupq_n_f32(c_cephes_exp_C1)));
+@@ -266,13 +260,7 @@ static inline float16x8_t exp_ps_f16(float16x8_t x)
+ #endif
+ 
+     /* perform a floorf */
+-    tmp = vcvtq_f16_s16(vcvtq_s16_f16(fx));
+-
+-    /* if greater, substract 1 */
+-    uint16x8_t mask = vcgtq_f16(tmp, fx);
+-    mask = vandq_u16(mask, vreinterpretq_u16_f16(one));
+-
+-    fx = vsubq_f16(tmp, vreinterpretq_f16_u16(mask));
++    fx = vrndmq_f16(fx);
+ 
+ #if _MSC_VER
+     float16x4_t _c_cephes_exp_C1 = vcvt_f16_f32(vdupq_n_f32(c_cephes_exp_C1));
+diff --git a/src/layer/arm/slice_arm.cpp b/src/layer/arm/slice_arm.cpp
+index a1c04e3..46cf279 100644
+--- a/src/layer/arm/slice_arm.cpp
++++ b/src/layer/arm/slice_arm.cpp
+@@ -15,6 +15,7 @@
+ #include "slice_arm.h"
+ 
+ #include "cpu.h"
++#include "phyt_profile.h"
+ 
+ namespace ncnn {
+ 
+@@ -34,6 +35,7 @@ Slice_arm::Slice_arm()
+ 
+ int Slice_arm::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top_blobs, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_VEC("Slice_arm::forward", bottom_blobs);
+     int elembits = bottom_blobs[0].elembits();
+ 
+ #if NCNN_ARM82
+@@ -575,6 +577,7 @@ int Slice_arm::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& t
+ 
+ int Slice_arm::forward_bf16s_fp16s(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top_blobs, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_VEC("Slice_arm::forward_bf16s_fp16s", bottom_blobs);
+     const Mat& bottom_blob = bottom_blobs[0];
+     int dims = bottom_blob.dims;
+     size_t elemsize = bottom_blob.elemsize;
+diff --git a/src/layer/arm/swish_arm.cpp b/src/layer/arm/swish_arm.cpp
+index d68e617..8fca9fc 100644
+--- a/src/layer/arm/swish_arm.cpp
++++ b/src/layer/arm/swish_arm.cpp
+@@ -13,6 +13,7 @@
+ // specific language governing permissions and limitations under the License.
+ 
+ #include "swish_arm.h"
++#include "phyt_profile.h"
+ 
+ #if __ARM_NEON
+ #include <arm_neon.h>
+@@ -40,6 +41,7 @@ Swish_arm::Swish_arm()
+ 
+ int Swish_arm::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("Swish_arm::forward_inplace", bottom_top_blob);
+     int elembits = bottom_top_blob.elembits();
+ 
+ #if NCNN_ARM82
+@@ -122,6 +124,7 @@ int Swish_arm::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
+ #if NCNN_BF16
+ int Swish_arm::forward_inplace_bf16s(Mat& bottom_top_blob, const Option& opt) const
+ {
++    PHYT_PROFILE_SCOPE_MAT("Swish_arm::forward_inplace_bf16s", bottom_top_blob);
+     int w = bottom_top_blob.w;
+     int h = bottom_top_blob.h;
+     int d = bottom_top_blob.d;
+diff --git a/src/layer/split.cpp b/src/layer/split.cpp
+index 996624d..78238f5 100644
+--- a/src/layer/split.cpp
++++ b/src/layer/split.cpp
+@@ -14,6 +14,7 @@
+ 
+ #include "split.h"
+ #include "cpu.h"
++#include "phyt_profile.h"
+ 
+ namespace ncnn {
+ 
+@@ -28,6 +29,7 @@ Split::Split()
+ 
+ int Split::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top_blobs, const Option& /*opt*/) const
+ {
++    PHYT_PROFILE_SCOPE_VEC("Split::forward", bottom_blobs);
+     const Mat& bottom_blob = bottom_blobs[0];
+     for (size_t i = 0; i < top_blobs.size(); i++)
+     {
+diff --git a/src/mat.cpp b/src/mat.cpp
+index bd75ec2..e7dfed6 100644
+--- a/src/mat.cpp
++++ b/src/mat.cpp
+@@ -16,6 +16,7 @@
+ 
+ #include "layer.h"
+ #include "layer_type.h"
++#include "phyt_profile.h"
+ 
+ #if NCNN_VULKAN
+ #if NCNN_PLATFORM_API
+@@ -1499,6 +1500,7 @@ void resize_bicubic(const Mat& src, Mat& dst, int w, int h, const Option& opt)
+ 
+ void convert_packing(const Mat& src, Mat& dst, int _elempack, const Option& opt)
+ {
++    PHYT_PROFILE_SCOPE_PACK("convert_packing", src, _elempack);
+     Layer* packing = create_layer(LayerType::Packing);
+ 
+     ParamDict pd;

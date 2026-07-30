@@ -1,0 +1,191 @@
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] preflight: verify clean stock base and registered source hashes
+/home/thtf/phytium_vision_turbo/videos/input/open_source/hanoi_traffic.ogv: 成功
+/home/thtf/phytium_vision_turbo/videos/input/open_source/north_beach_roundabout.ogv: 成功
+/home/thtf/phytium_vision_turbo/videos/input/open_source/slovenska_street.webm: 成功
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] formal: 3 scenes x 5 routes x 3 independent process restarts
+IDLE scene=hanoi_traffic route=pytorch_original rep=1 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=pytorch_original restart=1
+DONE frames=1223 infer=197.7707 model_post=198.9282 complete=203.3186 wall_fps=4.827
+IDLE scene=hanoi_traffic route=ort_original rep=1 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ort_original restart=1
+DONE frames=1223 infer=59.0710 model_post=61.2464 complete=69.0078 wall_fps=14.362
+IDLE scene=hanoi_traffic route=ncnn_stock_default rep=1 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ncnn_stock_default restart=1
+DONE frames=1223 infer=35.8506 model_post=36.7370 complete=43.3628 wall_fps=22.946
+IDLE scene=hanoi_traffic route=ncnn_preliminary_final rep=1 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ncnn_preliminary_final restart=1
+DONE frames=1223 infer=35.8917 model_post=36.8512 complete=43.4410 wall_fps=22.903
+IDLE scene=hanoi_traffic route=halo_hc_cv44_final rep=1 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=halo_hc_cv44_final restart=1
+DONE frames=1223 infer=25.7753 model_post=26.7100 complete=29.5923 wall_fps=33.552
+IDLE scene=hanoi_traffic route=ncnn_preliminary_final rep=2 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ncnn_preliminary_final restart=2
+DONE frames=1223 infer=35.7962 model_post=36.7525 complete=43.3731 wall_fps=22.941
+IDLE scene=hanoi_traffic route=halo_hc_cv44_final rep=2 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=halo_hc_cv44_final restart=2
+DONE frames=1223 infer=25.9430 model_post=26.8156 complete=29.7063 wall_fps=33.424
+IDLE scene=hanoi_traffic route=pytorch_original rep=2 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=pytorch_original restart=2
+DONE frames=1223 infer=194.3643 model_post=195.4904 complete=199.5025 wall_fps=4.919
+IDLE scene=hanoi_traffic route=ort_original rep=2 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ort_original restart=2
+DONE frames=1223 infer=59.1387 model_post=61.3048 complete=68.7412 wall_fps=14.420
+IDLE scene=hanoi_traffic route=ncnn_stock_default rep=2 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ncnn_stock_default restart=2
+DONE frames=1223 infer=35.8717 model_post=36.7552 complete=43.3838 wall_fps=22.936
+IDLE scene=hanoi_traffic route=ort_original rep=3 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ort_original restart=3
+DONE frames=1223 infer=59.0655 model_post=61.2227 complete=68.0215 wall_fps=14.570
+IDLE scene=hanoi_traffic route=ncnn_stock_default rep=3 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ncnn_stock_default restart=3
+DONE frames=1223 infer=35.7339 model_post=36.6850 complete=43.3187 wall_fps=22.970
+IDLE scene=hanoi_traffic route=ncnn_preliminary_final rep=3 attempt=1 busy=0.31%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=ncnn_preliminary_final restart=3
+DONE frames=1223 infer=36.0109 model_post=36.9689 complete=43.5914 wall_fps=22.825
+IDLE scene=hanoi_traffic route=halo_hc_cv44_final rep=3 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=halo_hc_cv44_final restart=3
+DONE frames=1223 infer=25.9306 model_post=26.7974 complete=29.7423 wall_fps=33.384
+IDLE scene=hanoi_traffic route=pytorch_original rep=3 attempt=1 busy=0.06%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=hanoi_traffic route=pytorch_original restart=3
+DONE frames=1223 infer=191.5383 model_post=192.6992 complete=196.1679 wall_fps=5.000
+IDLE scene=north_beach_roundabout route=pytorch_original rep=1 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=pytorch_original restart=1
+DONE frames=1723 infer=183.2305 model_post=184.2730 complete=203.0375 wall_fps=4.861
+IDLE scene=north_beach_roundabout route=ort_original rep=1 attempt=1 busy=1.50%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ort_original restart=1
+DONE frames=1723 infer=65.9393 model_post=68.0303 complete=85.6321 wall_fps=11.609
+IDLE scene=north_beach_roundabout route=ncnn_stock_default rep=1 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ncnn_stock_default restart=1
+DONE frames=1723 infer=40.6008 model_post=41.5558 complete=63.1299 wall_fps=15.795
+IDLE scene=north_beach_roundabout route=ncnn_preliminary_final rep=1 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ncnn_preliminary_final restart=1
+DONE frames=1723 infer=40.6788 model_post=41.4660 complete=63.0663 wall_fps=15.810
+IDLE scene=north_beach_roundabout route=halo_hc_cv44_final rep=1 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=halo_hc_cv44_final restart=1
+DONE frames=1723 infer=27.0031 model_post=27.8185 complete=52.3493 wall_fps=19.040
+IDLE scene=north_beach_roundabout route=ncnn_preliminary_final rep=2 attempt=1 busy=0.31%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ncnn_preliminary_final restart=2
+DONE frames=1723 infer=40.6048 model_post=41.3776 complete=62.8978 wall_fps=15.848
+IDLE scene=north_beach_roundabout route=halo_hc_cv44_final rep=2 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=halo_hc_cv44_final restart=2
+DONE frames=1723 infer=26.9952 model_post=27.8080 complete=52.4339 wall_fps=19.013
+IDLE scene=north_beach_roundabout route=pytorch_original rep=2 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=pytorch_original restart=2
+DONE frames=1723 infer=169.1510 model_post=170.1912 complete=188.8496 wall_fps=5.212
+IDLE scene=north_beach_roundabout route=ort_original rep=2 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ort_original restart=2
+DONE frames=1723 infer=65.5939 model_post=67.6669 complete=85.4432 wall_fps=11.634
+IDLE scene=north_beach_roundabout route=ncnn_stock_default rep=2 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ncnn_stock_default restart=2
+DONE frames=1723 infer=41.0996 model_post=41.9951 complete=63.4500 wall_fps=15.713
+IDLE scene=north_beach_roundabout route=ort_original rep=3 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ort_original restart=3
+DONE frames=1723 infer=65.5980 model_post=67.6986 complete=85.2863 wall_fps=11.657
+IDLE scene=north_beach_roundabout route=ncnn_stock_default rep=3 attempt=1 busy=0.31%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ncnn_stock_default restart=3
+DONE frames=1723 infer=40.8666 model_post=41.7388 complete=63.2785 wall_fps=15.757
+IDLE scene=north_beach_roundabout route=ncnn_preliminary_final rep=3 attempt=1 busy=0.31%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=ncnn_preliminary_final restart=3
+DONE frames=1723 infer=41.1248 model_post=41.9603 complete=63.5967 wall_fps=15.678
+IDLE scene=north_beach_roundabout route=halo_hc_cv44_final rep=3 attempt=1 busy=0.88%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=halo_hc_cv44_final restart=3
+DONE frames=1723 infer=27.0700 model_post=27.9020 complete=52.5432 wall_fps=18.972
+IDLE scene=north_beach_roundabout route=pytorch_original rep=3 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=north_beach_roundabout route=pytorch_original restart=3
+DONE frames=1723 infer=175.0443 model_post=176.0855 complete=194.3315 wall_fps=5.075
+IDLE scene=slovenska_street route=pytorch_original rep=1 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=pytorch_original restart=1
+DONE frames=1353 infer=178.3037 model_post=179.4008 complete=199.1356 wall_fps=4.936
+IDLE scene=slovenska_street route=ort_original rep=1 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ort_original restart=1
+DONE frames=1353 infer=70.0819 model_post=72.2444 complete=89.5929 wall_fps=11.086
+IDLE scene=slovenska_street route=ncnn_stock_default rep=1 attempt=1 busy=0.12%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ncnn_stock_default restart=1
+DONE frames=1353 infer=44.6851 model_post=45.5544 complete=67.6520 wall_fps=14.732
+IDLE scene=slovenska_street route=ncnn_preliminary_final rep=1 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ncnn_preliminary_final restart=1
+DONE frames=1353 infer=44.5983 model_post=45.4998 complete=67.7103 wall_fps=14.718
+IDLE scene=slovenska_street route=halo_hc_cv44_final rep=1 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=halo_hc_cv44_final restart=1
+DONE frames=1353 infer=26.7050 model_post=27.6968 complete=61.4042 wall_fps=16.230
+IDLE scene=slovenska_street route=ncnn_preliminary_final rep=2 attempt=1 busy=0.19%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ncnn_preliminary_final restart=2
+DONE frames=1353 infer=44.6938 model_post=45.6582 complete=67.9183 wall_fps=14.676
+IDLE scene=slovenska_street route=halo_hc_cv44_final rep=2 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=halo_hc_cv44_final restart=2
+DONE frames=1353 infer=26.7982 model_post=27.7628 complete=61.3837 wall_fps=16.235
+IDLE scene=slovenska_street route=pytorch_original rep=2 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=pytorch_original restart=2
+DONE frames=1353 infer=179.6196 model_post=180.7155 complete=200.4050 wall_fps=4.907
+IDLE scene=slovenska_street route=ort_original rep=2 attempt=1 busy=0.31%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ort_original restart=2
+DONE frames=1353 infer=69.7142 model_post=71.8898 complete=89.3484 wall_fps=11.117
+IDLE scene=slovenska_street route=ncnn_stock_default rep=2 attempt=1 busy=0.56%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ncnn_stock_default restart=2
+DONE frames=1353 infer=44.5925 model_post=45.5549 complete=67.7007 wall_fps=14.721
+IDLE scene=slovenska_street route=ort_original rep=3 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ort_original restart=3
+DONE frames=1353 infer=69.9808 model_post=72.1536 complete=89.4642 wall_fps=11.102
+IDLE scene=slovenska_street route=ncnn_stock_default rep=3 attempt=1 busy=0.25%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ncnn_stock_default restart=3
+DONE frames=1353 infer=44.6015 model_post=45.5706 complete=67.6714 wall_fps=14.727
+IDLE scene=slovenska_street route=ncnn_preliminary_final rep=3 attempt=1 busy=0.31%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=ncnn_preliminary_final restart=3
+DONE frames=1353 infer=44.6174 model_post=45.5079 complete=67.6329 wall_fps=14.737
+IDLE scene=slovenska_street route=halo_hc_cv44_final rep=3 attempt=1 busy=0.06%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=halo_hc_cv44_final restart=3
+DONE frames=1353 infer=27.1938 model_post=28.0660 complete=61.9220 wall_fps=16.094
+IDLE scene=slovenska_street route=pytorch_original rep=3 attempt=1 busy=0.13%
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] START scene=slovenska_street route=pytorch_original restart=3
+DONE frames=1353 infer=178.9666 model_post=180.0128 complete=199.9444 wall_fps=4.917
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] summarize and freeze evidence
+{
+  "status": "PASS",
+  "gates": {
+    "three_restarts_per_scene_route": true,
+    "all_source_and_output_frames_complete": true,
+    "inference_restart_cv_within_limit": true,
+    "model_post_restart_cv_within_limit": true,
+    "complete_restart_cv_within_limit": true
+  },
+  "summary_csv": "/home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-FIVE-ROUTE-UNIFIED-VIDEO-R1/summary.csv"
+}
+# 五路线统一输入/样本复测
+
+状态：**PASS**
+
+输入固定为 HC-CV44 最终路线的三段公开视频全帧：每条路线每次重启 4299 帧，三次独立进程。线程与绑核若属于路线本身的系统优化则保留，并已写入原始 JSON。
+
+## 统一结果
+
+| 路线 | 后端前向 ms | 前向+检测后处理 ms | 完整视频链路 ms | FPS | 相对 stock 前向 | 相对初赛前向 | 最大前向 CV | 完整性 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| PyTorch 原始 YOLO11n | 182.135 | 183.219 | 198.009 | 5.05 | 0.2230x | 0.2230x | 4.02% | PASS |
+| ONNX Runtime 原始 YOLO11n | 65.154 | 67.290 | 81.920 | 12.21 | 0.6233x | 0.6234x | 0.30% | PASS |
+| 原始 YOLO11n + stock NCNN 默认部署 | 40.609 | 41.525 | 58.997 | 16.95 | 1.0000x | 1.0001x | 0.61% | PASS |
+| 初赛最终 NCNN | 40.614 | 41.496 | 59.015 | 16.94 | 0.9999x | 1.0000x | 0.69% | PASS |
+| 当前最终 HC-CV44 | 26.660 | 27.539 | 48.839 | 20.48 | 1.5233x | 1.5234x | 0.96% | PASS |
+
+## 可合法归因的增量
+
+- stock NCNN → 初赛最终（同原始图/权重）：40.609 → 40.614 ms，0.9999x，降低 -0.012%。
+- 初赛最终 → 当前最终（复合升级）：40.614 → 26.660 ms，1.5234x，降低 34.359%。
+- stock NCNN → 当前最终（最终复合端点）：40.609 → 26.660 ms，1.5233x，降低 34.351%。
+- ORT → 当前最终（跨框架/模型背景）：65.154 → 26.660 ms，2.4439x，降低 59.082%。
+- PyTorch → 当前最终（整体部署背景）：182.135 → 26.660 ms，6.8319x，降低 85.363%。
+
+## 口径边界
+
+- 后端前向与历史 HC-CV44 的 26.6732 ms 属于同一概念边界，但本表只使用本轮新测值计算加速比。
+- 完整视频链路包含读取、路线原生预处理、模型、后处理、绘制和编码管道写入；不含启动、预热与编码器收尾。
+- stock→初赛是在同一模型上的运行库/部署增量；初赛→当前最终及 stock→当前最终均为复合收益，不能全部归因给卷积。
+- 精度不由此次速度实验替代；当前最终精度沿用已验证且已接受的 0.377211065 mAP50-95。
+
+## 质量门禁
+
+- three_restarts_per_scene_route: **PASS**
+- all_source_and_output_frames_complete: **PASS**
+- inference_restart_cv_within_limit: **PASS**
+- model_post_restart_cv_within_limit: **PASS**
+- complete_restart_cv_within_limit: **PASS**
+[HC-FIVE-ROUTE-UNIFIED-VIDEO-R1] COMPLETE

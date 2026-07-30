@@ -1,0 +1,10 @@
+{
+  "exact_shape_guard": true,
+  "direct_env_once": true,
+  "optional_bt_parameter": true,
+  "eight_constant_lane_stores": true,
+  "direct_call_passes_bt": true,
+  "control_transpose_retained": true,
+  "full_dummy_allocation_retained": true,
+  "arithmetic_expression_count_matches_parent": true
+}

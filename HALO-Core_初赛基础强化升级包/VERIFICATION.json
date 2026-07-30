@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-07-30",
+  "status": "PASS",
+  "scope": "preliminary-to-final self-developed route reinforcement layer",
+  "checks": {
+    "metric_csv_rows": 17,
+    "metric_csv_columns": 15,
+    "metric_csv_formula_rows_checked": 14,
+    "metric_csv_formula_errors": 0,
+    "metric_csv_missing_evidence_paths": 0,
+    "claim_registry_rows": 12,
+    "self_route_matrix_rows": 10,
+    "self_route_matrix_columns": 9,
+    "markdown_missing_local_links": 0,
+    "utf8_replacement_characters": 0,
+    "final_report_numeric_crosscheck": "PASS"
+  },
+  "frozen_primary_claims": {
+    "original_stock_detection_ms": 40.479020,
+    "final_stock_same_model_ms": 36.939331,
+    "final_halo_ms": 31.6991224,
+    "self_runtime_reduction_percent": 14.185986746755095,
+    "composite_endpoint_reduction_percent": 21.68999545937625,
+    "final_default_map50_95": 0.38925096039651835,
+    "cycles_per_input_change_percent": -8.018998715254256,
+    "ipc_change_percent": 27.863995950116117
+  },
+  "claim_boundary": {
+    "preliminary_5_51x": "historical framework/deployment composite only",
+    "final_21_690_percent": "model/training/exact-tail/runtime composite self-developed route endpoint",
+    "final_14_186_percent": "same-final-model self-developed runtime net contribution",
+    "historical_secondary_branches": "mechanism evidence only; zero direct credit in final primary total",
+    "invalid_or_failed_candidates": "zero credit"
+  },
+  "primary_sources": [
+    "../HALO-Core_专家意见整改包/results/formal_final_model_confirm/report.json",
+    "../HALO-Core_专家意见整改包/results/final_default_accuracy/HC-REVIEW-R1-FINAL-DEFAULT-ACC.json",
+    "../HALO-Core_专家意见整改包/results/platform_final_model/report.json",
+    "../HALO-Core_专家意见整改包/results/PER_OPTIMIZATION_ATTRIBUTION.csv"
+  ]
+}

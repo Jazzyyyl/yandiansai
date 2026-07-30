@@ -1,0 +1,171 @@
+{
+  "input": "C:\\Users\\Jazzyl\\Desktop\\\u4e03\u53f7\u7279\u5de5-\u9762\u5411\u98de\u817e CPU \u7684 YOLO11n \u9ad8\u6548\u63a8\u7406\u4f18\u5316\u7814\u7a76\\\u4e03\u53f7\u7279\u5de5-\u9762\u5411\u98de\u817e CPU \u7684 YOLO11n \u9ad8\u6548\u63a8\u7406\u4f18\u5316\u7814\u7a76\\04\u6280\u672f\u8bba\u6587\\\u8d5b\u9898\u4e09_\u6280\u672f\u8bba\u6587_YOLO11n\u98de\u817eCPU\u9ad8\u6548\u63a8\u7406.docx",
+  "fonts_by_char_count": {
+    "\u5b8b\u4f53": 19281,
+    "\u9ed1\u4f53": 670
+  },
+  "direct_run_formatting_runs": 383,
+  "direct_paragraph_formatting_paragraphs": 324,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 4,
+      "text": "\u7b2c\u4e8c\u5341\u4e00\u5c4a\u4e2d\u56fd\u7814\u7a76\u751f\u7535\u5b50\u8bbe\u8ba1\u7ade\u8d5b",
+      "style": "Normal"
+    },
+    {
+      "para_index": 5,
+      "text": "\u6280\u672f\u8bba\u6587",
+      "style": "Normal"
+    },
+    {
+      "para_index": 9,
+      "text": "\u9762\u5411\u98de\u817e CPU \u7684 YOLO11n \u7aef\u5230\u7aef\u9ad8\u6548\u63a8\u7406\u4e0e\u534f\u540c\u4f18\u5316",
+      "style": "Normal"
+    },
+    {
+      "para_index": 15,
+      "text": "\u53c2\u8d5b\u5355\u4f4d\uff1a\u5317\u4eac\u7535\u5b50\u79d1\u6280\u5b66\u9662",
+      "style": "Normal"
+    },
+    {
+      "para_index": 16,
+      "text": "\u961f\u4f0d\u540d\u79f0\uff1a\u4e03\u53f7\u7279\u5de5",
+      "style": "Normal"
+    },
+    {
+      "para_index": 17,
+      "text": "\u6307\u5bfc\u8001\u5e08\uff1a\u738b\u5fd7\u5f3a",
+      "style": "Normal"
+    },
+    {
+      "para_index": 18,
+      "text": "\u53c2\u8d5b\u961f\u5458\uff1a\u6768\u529b\u3001\u5434\u4eea\u6edf\u3001\u66f9\u8fbe\u950b",
+      "style": "Normal"
+    },
+    {
+      "para_index": 19,
+      "text": "\u5b8c\u6210\u65f6\u95f4\uff1a2026\u5e746\u6708",
+      "style": "Normal"
+    },
+    {
+      "para_index": 21,
+      "text": "\u6458  \u8981",
+      "style": "Normal"
+    },
+    {
+      "para_index": 24,
+      "text": "\u5173\u952e\u8bcd\uff1a\u98de\u817e CPU\uff1bYOLO11n\uff1bNCNN\uff1bDecode-Aware DFL\uff1b\u7aef\u5230\u7aef\u63a8\u7406\uff1b\u6a21\u578b-\u7b97\u5b50\u534f\u540c\u4f18\u5316\uff1bWinograd",
+      "style": "Normal"
+    },
+    {
+      "para_index": 26,
+      "text": "Abstract",
+      "style": "Normal"
+    },
+    {
+      "para_index": 31,
+      "text": "\u76ee  \u5f55",
+      "style": "Normal"
+    },
+    {
+      "para_index": 32,
+      "text": "1 \u80cc\u666f\u4e0e\u610f\u4e49\u5206\u6790\t1",
+      "style": "Normal"
+    },
+    {
+      "para_index": 35,
+      "text": "2 \u57fa\u7ebf\u7cfb\u7edf\u4e0e\u5b9e\u9a8c\u73af\u5883\t3",
+      "style": "Normal"
+    },
+    {
+      "para_index": 38,
+      "text": "3 \u9ad8\u6548\u63a8\u7406\u4f18\u5316\u6280\u672f\u65b9\u6848\u4e0e\u5b9e\u73b0\u7ec6\u8282\t4",
+      "style": "Normal"
+    },
+    {
+      "para_index": 46,
+      "text": "4 \u5b9e\u9a8c\u8bbe\u8ba1\u4e0e\u6027\u80fd\u5bf9\u6bd4\u5206\u6790\t10",
+      "style": "Normal"
+    },
+    {
+      "para_index": 53,
+      "text": "5 \u521b\u65b0\u70b9\u603b\u7ed3\t15",
+      "style": "Normal"
+    },
+    {
+      "para_index": 59,
+      "text": "6 \u5e94\u7528\u524d\u666f\u4e0e\u53ef\u590d\u73b0\u6027\t18",
+      "style": "Normal"
+    },
+    {
+      "para_index": 63,
+      "text": "7 \u7ed3\u8bba\t19",
+      "style": "Normal"
+    },
+    {
+      "para_index": 72,
+      "text": "\u88681-1  \u8d5b\u9898\u8bc4\u5206\u9879\u4e0e\u4f5c\u54c1\u81ea\u8bc4",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 4,
+        "text": "\u7b2c\u4e8c\u5341\u4e00\u5c4a\u4e2d\u56fd\u7814\u7a76\u751f\u7535\u5b50\u8bbe\u8ba1\u7ade\u8d5b",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "\u6280\u672f\u8bba\u6587",
+        "style": "Normal"
+      },
+      {
+        "para_index": 8,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 9,
+        "text": "\u9762\u5411\u98de\u817e CPU \u7684 YOLO11n \u7aef\u5230\u7aef\u9ad8\u6548\u63a8\u7406\u4e0e\u534f\u540c\u4f18\u5316",
+        "style": "Normal"
+      },
+      {
+        "para_index": 10,
+        "text": "End-to-End Efficient Inference and Collaborative Optimization of YOLO11n on Phytium CPU",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 4,
+        "run_text": "\u7b2c\u4e8c\u5341\u4e00\u5c4a\u4e2d\u56fd\u7814\u7a76\u751f\u7535\u5b50\u8bbe\u8ba1\u7ade\u8d5b",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "\u6280\u672f\u8bba\u6587",
+        "style": "Normal"
+      },
+      {
+        "para_index": 9,
+        "run_text": "\u9762\u5411\u98de\u817e CPU \u7684 YOLO11n \u7aef\u5230\u7aef\u9ad8\u6548\u63a8\u7406\u4e0e\u534f\u540c\u4f18\u5316",
+        "style": "Normal"
+      },
+      {
+        "para_index": 10,
+        "run_text": "End-to-End Efficient Inference and Collaborative Optimization of YOLO11n on Phyt",
+        "style": "Normal"
+      },
+      {
+        "para_index": 15,
+        "run_text": "\u53c2\u8d5b\u5355\u4f4d\uff1a",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

@@ -1,0 +1,15 @@
+experiment_id=HC-CV47-CONV4-W63-NPAR-T92-FORMAL-R1
+decision=DROP_CONV4_W63_NPAR_T92_FIXED100
+screen_decision=SELECT_T92_FOR_FORMAL
+candidate_binary_sha256=c63fa37cb9dc8f19e480ac2a629dfea474c6138b475a45a7a7abb3608ccf8593
+source_patch_sha256=9af07fbe553278cffa0dbd6c0272951d85ce783781ff39da71014999da19203e
+created_at=2026-07-29T20:58:21+08:00
+ae65c0f08abf0ac64accfeb8ced72652874887cce78888194fd779d05df788f2  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV47/formal_protocol_r1.json
+dd6534a163e9befc4456275fc5d9ed540bbec2fd3a4486ab7e7f1a619bbd0cb9  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV47/analyze_hc_cv47_formal_r1.py
+8f262c66df4500b2e7fbb6b719838ad87385da476478ae4e9e5b8ff1247bd326  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV47/HC-CV47-CONV4-W63-NPAR-T92-FORMAL-R1.sh
+0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param
+256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin
+c63fa37cb9dc8f19e480ac2a629dfea474c6138b475a45a7a7abb3608ccf8593  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV46-CONV4-W63-NPAR-DEV-R1/bin/ncnn_infer_bench_hc_cv46
+21a7543df8082633b7b865898b604391d9d906e4e96751fbcd87a53203ef184e  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV47-CONV4-W63-NPAR-T92-FORMAL-R1/HC-CV47-CONV4-W63-NPAR-T92-FIXED100-R1.json
+b015f032d75786ecc3e30f87b1df4f73367c327d390b7ae4db7b46ff3c751794  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV47-CONV4-W63-NPAR-T92-FORMAL-R1/README.md

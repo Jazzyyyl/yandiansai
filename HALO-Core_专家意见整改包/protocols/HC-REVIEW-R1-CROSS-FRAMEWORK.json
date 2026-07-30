@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-CROSS-FRAMEWORK",
+  "registered_at": "2026-07-30T00:18:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_FORMAL_TIMING",
+  "purpose": "Address expert review by separating framework, NCNN option, HALO graph/model, and HALO runtime-kernel gains on Phytium D3000.",
+  "host": {
+    "hostname": "thtf-pc",
+    "cpu": "Phytium D3000 EN8-C",
+    "architecture": "aarch64",
+    "physical_cores": 8,
+    "cpu_affinity": "0-7",
+    "governor_observed_at_registration": "performance"
+  },
+  "fixed_input": {
+    "path": "results/ablation/ncnn_video_input_tensors.bin",
+    "format": "little-endian uint32 magic,count,w,h,c followed by planar float32 CHW payload",
+    "magic_hex": "0x4E54454E",
+    "count": 100,
+    "shape_each": [1, 3, 640, 640],
+    "bytes": 491520020,
+    "sha256": "6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a"
+  },
+  "source_model_family": {
+    "checkpoint": {
+      "path": "models/raw/yolo11n.pt",
+      "bytes": 5613764,
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+    },
+    "torchscript": {
+      "path": "models/raw/yolo11n.torchscript",
+      "bytes": 10967839,
+      "sha256": "1722755487a561f9986496060ddceff314cce9e881b2c12326e0d3bc76f94209"
+    },
+    "onnx": {
+      "path": "models/onnx/yolo11n_640.onnx",
+      "bytes": 10701164,
+      "sha256": "7b0b2f3a6f2357dd9c623d0027d9bd3f3af4b1613f8c9ee25567a2dd4f8f2be2",
+      "opset": 12,
+      "input": "images:[1,3,640,640]",
+      "output": "output0:[1,84,8400]"
+    },
+    "ncnn": {
+      "param_path": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+      "param_sha256": "226e237180f495dfc2faaa75cfd5d3fb22732b3a9647537967780527b59e5252",
+      "bin_path": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+      "bin_sha256": "78a65d1b67d0197dd1b94f79527a96a6fe7e8f8768fa03725a2f93eae6f8bb4a"
+    }
+  },
+  "strict_fp32_matrix": {
+    "timing_boundary": "single model forward only; model/session load, warmup, output hashing, decode and NMS excluded",
+    "threads": 8,
+    "warmup_forwards": 10,
+    "measured_inputs_per_process": 100,
+    "independent_process_restarts": 5,
+    "arms": [
+      "pytorch_jit_cpu_fp32",
+      "onnxruntime_cpu_fp32",
+      "ncnn_stock_20240410_fp32",
+      "ncnn_hc44_runtime_original_model_fp32"
+    ],
+    "orders": [
+      ["pytorch", "ort", "halo", "ncnn_stock"],
+      ["ort", "ncnn_stock", "pytorch", "halo"],
+      ["ncnn_stock", "halo", "ort", "pytorch"],
+      ["halo", "pytorch", "ncnn_stock", "ort"],
+      ["pytorch", "halo", "ort", "ncnn_stock"]
+    ],
+    "ncnn_options": {
+      "packing": true,
+      "fp16_storage": false,
+      "fp16_arithmetic": false,
+      "bf16_storage": false
+    }
+  },
+  "deployment_layer_matrix": {
+    "timing_boundary": "NCNN model forward only on the same fixed100 inputs",
+    "arms": [
+      "original_model_on_stock_ncnn_explicit_fp32",
+      "original_model_on_stock_ncnn_production_options",
+      "halo_graph_on_stock_ncnn_production_options",
+      "halo_graph_on_hc44_runtime_flags_off",
+      "halo_graph_on_hc44_runtime_hc39_on_hc44_off",
+      "halo_graph_on_hc44_runtime_hc39_on_hc44_on"
+    ],
+    "interpretation": "Adjacent deltas only. Precision/model-changing deltas are composite and must carry their mAP; only same-graph runtime deltas may be claimed as runtime/kernel gains."
+  },
+  "admission": {
+    "cpu_0_7_busy_percent_max": 10.0,
+    "temperature_c_max": 75.0,
+    "temperature_drift_within_block_c_max": 5.0,
+    "omp_dynamic": false,
+    "omp_wait_policy": "PASSIVE",
+    "no_best_run_selection": true
+  },
+  "validity_gates": {
+    "all_fixed_hashes_match": true,
+    "all_100_inputs_complete": true,
+    "per_arm_restart_cv_percent_max": 2.0,
+    "no_output_nan_or_inf": true,
+    "raw_output_shape_matches_declared_contract": true,
+    "numeric_and_detection_consistency_report_required": true,
+    "invalid_block_policy": "Discard the complete contaminated order block, not an individual slow arm; retain raw files and reason."
+  },
+  "claim_policy": {
+    "framework_gain": "Only strict_fp32_matrix comparisons.",
+    "parameter_gain": "Only same NCNN binary/model comparisons differing in public options.",
+    "self_developed_gain": "Only isolated same-graph A/B or historical registered factorial/leave-one-out evidence.",
+    "cross_precision_gain": "Label composite; never call framework-only or kernel-only.",
+    "failed_or_unavailable_arm": "Report unavailable with cause; do not substitute a different host."
+  }
+}
+

@@ -1,0 +1,19 @@
+timestamp=2026-07-28T17:45:32+08:00
+hostname=thtf-pc
+parent_commit=56775de50990ab7f16627efdcf5529b49541206f
+source_status_begin
+ M src/layer/arm/convolution_arm_asimdhp.cpp
+ M src/layer/arm/neon_mathfun_fp16s.h
+source_status_end
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+governor=performance
+freq_khz=2500000
+4c0e3e80007d557956c5c5bb36182c9eb47da1cff6cce2b4487659421e6ed03c  /home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-RT7-1X1-R1/ncnn_1x1_aggressive.patch
+c6ea3cd6cda487038e8c62409c59b971c55a550c9db1df82fc8bed2f72f46ef9  /home/thtf/ncnn_pr6659_fp16_exp.patch
+c6692dd90ff6ae5956877096592804e1f6ea437fb8e9979d3c44b643369c9afe  /home/thtf/fp16_exp_microbench.cpp
+5fa3ae30060f040dec866a5df0e15f62edae3cdaec24c1b37d8757b18f202edc  /home/thtf/opt/halo_conv_20260728/HC-CV01-exp/src/layer/arm/convolution_arm_asimdhp.cpp
+ebe472f562581905aa07df7f82eb95cc1afa1017c30d4aecd8190a616372c7d9  /home/thtf/opt/halo_conv_20260728/HC-CV01-exp/src/layer/arm/neon_mathfun_fp16s.h
+9d8ed271fe1e7965a6df65082bd5bdf92590d5f4f6420ba64496a39cbbe7b079  /home/thtf/opt/halo_conv_20260728/HC-CV01-exp/build-cpu/src/libncnn.a
+ea8d16d7c283b5595ef395487f12a262c41cf0a49920933e1114c7ed144701c2  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV01/halo_tail_benchmark_rt7_exp
+81c118cec5b6ec7f4941a12c8218d72d92939f18919559e6ef363957f93e5564  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV01/fp16_exp_microbench_base
+beaa023124ace612d390a05f8da777a21688e5068b259d9439b6c407b545643a  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV01/fp16_exp_microbench_candidate

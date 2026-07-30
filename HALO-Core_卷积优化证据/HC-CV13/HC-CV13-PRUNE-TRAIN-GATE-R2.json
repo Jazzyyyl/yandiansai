@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV13-PRUNE-TRAIN-GATE-R2",
+  "parent_id": "HC-MAIN-R3",
+  "status": "DROP",
+  "decision": "DROP_ALL_PRUNING_VARIANTS",
+  "protocol": {
+    "dataset": "COCO train10000/val1000 fixed seed subset",
+    "epochs": 5,
+    "batch_per_gpu": 64,
+    "imgsz": 640,
+    "seed": 20260728,
+    "selection": "best epoch by mAP50-95",
+    "gate": {
+      "max_map50_drop": 0.005,
+      "max_map50_95_drop": 0.003
+    }
+  },
+  "runs": {
+    "control": {
+      "name": "HC-CV13-PRUNE-CONTROL-R3",
+      "variant": "control",
+      "spec": {},
+      "probe": {
+        "parameter_count_before": 2555048,
+        "parameter_count_after": 2555048,
+        "parameter_reduction": 0,
+        "parameter_reduction_percent": 0.0,
+        "output_shape": [
+          1,
+          84,
+          8400
+        ],
+        "finite": true
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "precision": 0.60884,
+          "recall": 0.48898,
+          "map50": 0.52399,
+          "map50_95": 0.37973,
+          "elapsed_seconds": 68.2642
+        },
+        {
+          "epoch": 2,
+          "precision": 0.64671,
+          "recall": 0.47734,
+          "map50": 0.52894,
+          "map50_95": 0.38216,
+          "elapsed_seconds": 134.938
+        },
+        {
+          "epoch": 3,
+          "precision": 0.62865,
+          "recall": 0.4888,
+          "map50": 0.52942,
+          "map50_95": 0.38328,
+          "elapsed_seconds": 191.077
+        },
+        {
+          "epoch": 4,
+          "precision": 0.60917,
+          "recall": 0.50647,
+          "map50": 0.53592,
+          "map50_95": 0.38817,
+          "elapsed_seconds": 252.486
+        },
+        {
+          "epoch": 5,
+          "precision": 0.62869,
+          "recall": 0.49746,
+          "map50": 0.53623,
+          "map50_95": 0.38788,
+          "elapsed_seconds": 302.686
+        }
+      ],
+      "best": {
+        "epoch": 4,
+        "precision": 0.60917,
+        "recall": 0.50647,
+        "map50": 0.53592,
+        "map50_95": 0.38817,
+        "elapsed_seconds": 252.486
+      },
+      "final": {
+        "epoch": 5,
+        "precision": 0.62869,
+        "recall": 0.49746,
+        "map50": 0.53623,
+        "map50_95": 0.38788,
+        "elapsed_seconds": 302.686
+      },
+      "results_sha256": "88e2fcb13beb56d3b3f78aff9b600d9de24057ef962383338898d51e0056f24c",
+      "manifest_sha256": "b18ed8d98711caab0d0308febe14aa19451a74185d5c7451c784cc1d72772a7b",
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-CONTROL-R3/results.csv",
+          "bytes": 712,
+          "sha256": "88e2fcb13beb56d3b3f78aff9b600d9de24057ef962383338898d51e0056f24c"
+        },
+        "best": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-CONTROL-R3/weights/best.pt",
+          "bytes": 5383311,
+          "sha256": "7cc466e0ae7ca38c83b534642854cc25ffafe84276b4a5d813e7b08b86986e3f"
+        },
+        "last": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-CONTROL-R3/weights/last.pt",
+          "bytes": 5383311,
+          "sha256": "c03ad79b03655429659423fa8327c6c856d7cd630191c822cf523e33ec915599"
+        }
+      },
+      "delta_vs_control_best": {
+        "map50": 0.0,
+        "map50_95": 0.0
+      },
+      "subset_accuracy_gate": true
+    },
+    "light": {
+      "name": "HC-CV13-PRUNE-LIGHT-R2",
+      "variant": "light",
+      "spec": {
+        "model4_c": 24,
+        "model4_mid": 16,
+        "model16_c": 24,
+        "model16_mid": 16,
+        "reg_width": 32,
+        "cls_width": 72
+      },
+      "probe": {
+        "parameter_count_before": 2555048,
+        "parameter_count_after": 2527376,
+        "parameter_reduction": 27672,
+        "parameter_reduction_percent": 1.083032490974729,
+        "output_shape": [
+          1,
+          84,
+          8400
+        ],
+        "finite": true
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "precision": 0.60855,
+          "recall": 0.44374,
+          "map50": 0.49005,
+          "map50_95": 0.35137,
+          "elapsed_seconds": 59.9604
+        },
+        {
+          "epoch": 2,
+          "precision": 0.58249,
+          "recall": 0.46838,
+          "map50": 0.49817,
+          "map50_95": 0.35589,
+          "elapsed_seconds": 111.277
+        },
+        {
+          "epoch": 3,
+          "precision": 0.59858,
+          "recall": 0.4681,
+          "map50": 0.5014,
+          "map50_95": 0.35994,
+          "elapsed_seconds": 162.586
+        },
+        {
+          "epoch": 4,
+          "precision": 0.64896,
+          "recall": 0.46206,
+          "map50": 0.50932,
+          "map50_95": 0.3655,
+          "elapsed_seconds": 212.415
+        },
+        {
+          "epoch": 5,
+          "precision": 0.62714,
+          "recall": 0.46777,
+          "map50": 0.50873,
+          "map50_95": 0.36658,
+          "elapsed_seconds": 263.054
+        }
+      ],
+      "best": {
+        "epoch": 5,
+        "precision": 0.62714,
+        "recall": 0.46777,
+        "map50": 0.50873,
+        "map50_95": 0.36658,
+        "elapsed_seconds": 263.054
+      },
+      "final": {
+        "epoch": 5,
+        "precision": 0.62714,
+        "recall": 0.46777,
+        "map50": 0.50873,
+        "map50_95": 0.36658,
+        "elapsed_seconds": 263.054
+      },
+      "results_sha256": "e32d39bb6c4f722ffb69880c9d0a007f323c51faf5522ffe8aa0639ec7db38ac",
+      "manifest_sha256": "0036bc5097ebb352191dd3381357911d647b1584524331200bbb4b5c4488a3bd",
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-LIGHT-R2/results.csv",
+          "bytes": 710,
+          "sha256": "e32d39bb6c4f722ffb69880c9d0a007f323c51faf5522ffe8aa0639ec7db38ac"
+        },
+        "best": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-LIGHT-R2/weights/best.pt",
+          "bytes": 5329487,
+          "sha256": "a541888b53701072f2d00b592d19171eab07609df579d340f0c4cbf4d1ab02be"
+        },
+        "last": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-LIGHT-R2/weights/last.pt",
+          "bytes": 5329487,
+          "sha256": "9f6d28d2db978505f59908c08ae2eec3dd9919e8f24845101501587fe6a0e69b"
+        }
+      },
+      "delta_vs_control_best": {
+        "map50": -0.027189999999999936,
+        "map50_95": -0.021589999999999998
+      },
+      "subset_accuracy_gate": false
+    },
+    "medium": {
+      "name": "HC-CV13-PRUNE-MEDIUM-R2",
+      "variant": "medium",
+      "spec": {
+        "model4_c": 16,
+        "model4_mid": 8,
+        "model16_c": 16,
+        "model16_mid": 8,
+        "reg_width": 32,
+        "cls_width": 64
+      },
+      "probe": {
+        "parameter_count_before": 2555048,
+        "parameter_count_after": 2505944,
+        "parameter_reduction": 49104,
+        "parameter_reduction_percent": 1.9218425642101438,
+        "output_shape": [
+          1,
+          84,
+          8400
+        ],
+        "finite": true
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "precision": 0.55849,
+          "recall": 0.38974,
+          "map50": 0.42411,
+          "map50_95": 0.29204,
+          "elapsed_seconds": 58.7083
+        },
+        {
+          "epoch": 2,
+          "precision": 0.60709,
+          "recall": 0.40207,
+          "map50": 0.44742,
+          "map50_95": 0.31225,
+          "elapsed_seconds": 108.597
+        },
+        {
+          "epoch": 3,
+          "precision": 0.61751,
+          "recall": 0.41724,
+          "map50": 0.45618,
+          "map50_95": 0.3208,
+          "elapsed_seconds": 158.182
+        },
+        {
+          "epoch": 4,
+          "precision": 0.60342,
+          "recall": 0.42422,
+          "map50": 0.4672,
+          "map50_95": 0.33148,
+          "elapsed_seconds": 207.283
+        },
+        {
+          "epoch": 5,
+          "precision": 0.55552,
+          "recall": 0.45319,
+          "map50": 0.47365,
+          "map50_95": 0.33502,
+          "elapsed_seconds": 256.487
+        }
+      ],
+      "best": {
+        "epoch": 5,
+        "precision": 0.55552,
+        "recall": 0.45319,
+        "map50": 0.47365,
+        "map50_95": 0.33502,
+        "elapsed_seconds": 256.487
+      },
+      "final": {
+        "epoch": 5,
+        "precision": 0.55552,
+        "recall": 0.45319,
+        "map50": 0.47365,
+        "map50_95": 0.33502,
+        "elapsed_seconds": 256.487
+      },
+      "results_sha256": "0a8c2336c8a28c87960b980014644bd46894e4d49114cbf76cb81b504513ee0d",
+      "manifest_sha256": "4c67e348b9e57ed5ec3b6d0190be081c4dcc670f7f36f81c35d1628479a8b114",
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-MEDIUM-R2/results.csv",
+          "bytes": 711,
+          "sha256": "0a8c2336c8a28c87960b980014644bd46894e4d49114cbf76cb81b504513ee0d"
+        },
+        "best": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-MEDIUM-R2/weights/best.pt",
+          "bytes": 5285647,
+          "sha256": "8f3862e4143b42a278a08a1d224cc0163b2345efd68d51a68ff72c09485c7ec5"
+        },
+        "last": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-MEDIUM-R2/weights/last.pt",
+          "bytes": 5285647,
+          "sha256": "c536134663b6f5056c59fee3c71e1bb1c7f3dd12d613a6e6392519e33ab618fa"
+        }
+      },
+      "delta_vs_control_best": {
+        "map50": -0.062269999999999937,
+        "map50_95": -0.05315000000000003
+      },
+      "subset_accuracy_gate": false
+    },
+    "targeted": {
+      "name": "HC-CV13-PRUNE-TARGETED-R2",
+      "variant": "targeted",
+      "spec": {
+        "model16_c": 24,
+        "model16_mid": 16,
+        "reg_width": 32,
+        "cls_width": 64
+      },
+      "probe": {
+        "parameter_count_before": 2555048,
+        "parameter_count_after": 2531464,
+        "parameter_reduction": 23584,
+        "parameter_reduction_percent": 0.9230354967891014,
+        "output_shape": [
+          1,
+          84,
+          8400
+        ],
+        "finite": true
+      },
+      "epochs": [
+        {
+          "epoch": 1,
+          "precision": 0.6192,
+          "recall": 0.47302,
+          "map50": 0.50982,
+          "map50_95": 0.36829,
+          "elapsed_seconds": 58.3259
+        },
+        {
+          "epoch": 2,
+          "precision": 0.59547,
+          "recall": 0.49291,
+          "map50": 0.51131,
+          "map50_95": 0.36989,
+          "elapsed_seconds": 108.279
+        },
+        {
+          "epoch": 3,
+          "precision": 0.60399,
+          "recall": 0.48216,
+          "map50": 0.50785,
+          "map50_95": 0.36905,
+          "elapsed_seconds": 158.341
+        },
+        {
+          "epoch": 4,
+          "precision": 0.62295,
+          "recall": 0.48569,
+          "map50": 0.51998,
+          "map50_95": 0.37775,
+          "elapsed_seconds": 207.544
+        },
+        {
+          "epoch": 5,
+          "precision": 0.61974,
+          "recall": 0.49312,
+          "map50": 0.51853,
+          "map50_95": 0.37746,
+          "elapsed_seconds": 256.839
+        }
+      ],
+      "best": {
+        "epoch": 4,
+        "precision": 0.62295,
+        "recall": 0.48569,
+        "map50": 0.51998,
+        "map50_95": 0.37775,
+        "elapsed_seconds": 207.544
+      },
+      "final": {
+        "epoch": 5,
+        "precision": 0.61974,
+        "recall": 0.49312,
+        "map50": 0.51853,
+        "map50_95": 0.37746,
+        "elapsed_seconds": 256.839
+      },
+      "results_sha256": "6465d7ab34c01ada58848de6cd6696f9ab1e81739e3af3d2cbc4adf5951cf1be",
+      "manifest_sha256": "ae87354fbb40f6045623f7e9695fd508cc38a6156da3c538cd5811cf26da003b",
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-TARGETED-R2/results.csv",
+          "bytes": 710,
+          "sha256": "6465d7ab34c01ada58848de6cd6696f9ab1e81739e3af3d2cbc4adf5951cf1be"
+        },
+        "best": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-TARGETED-R2/weights/best.pt",
+          "bytes": 5336527,
+          "sha256": "861b4d4cf49fbf9c257163d634b61d07e61de8b3b4f05d1739147fb52cde343d"
+        },
+        "last": {
+          "path": "outputs/halo_core/pruning/HC-CV13-PRUNE-TARGETED-R2/weights/last.pt",
+          "bytes": 5336527,
+          "sha256": "7ff8ff509d5e60ebd6a66b41041d826c09fb5692b4c3484aa41e4f0e97bd29bf"
+        }
+      },
+      "delta_vs_control_best": {
+        "map50": -0.015939999999999954,
+        "map50_95": -0.01042000000000004
+      },
+      "subset_accuracy_gate": false
+    }
+  },
+  "gpu_monitor": {
+    "path": "experiments/pruning/HC-CV13-PRUNE-GPU-MONITOR-R2.csv",
+    "sha256": "ef095e2365d0e81f42b6f0958e2a2eae6000fd01997ed4a0eafa8131f0976412",
+    "summary": {
+      "0": {
+        "samples": 131,
+        "mean_utilization_percent": 46.229007633587784,
+        "max_memory_mib": 13834.0
+      },
+      "1": {
+        "samples": 131,
+        "mean_utilization_percent": 62.68702290076336,
+        "max_memory_mib": 13384.0
+      },
+      "2": {
+        "samples": 131,
+        "mean_utilization_percent": 58.98473282442748,
+        "max_memory_mib": 12944.0
+      },
+      "3": {
+        "samples": 131,
+        "mean_utilization_percent": 61.74045801526717,
+        "max_memory_mib": 13380.0
+      }
+    }
+  },
+  "invalid_attempt_audit": [
+    {
+      "name": "HC-CV13-PRUNE-CONTROL-R1",
+      "reason": "trainer lifecycle: pruning records read before deferred model construction",
+      "exit_code": 1,
+      "manifest_sha256": "3b65e6aa74530a756cb1a0d505a0f30c20c440707ca2d7f5e991c6429ffa4003",
+      "manifest_status": "FAIL"
+    },
+    {
+      "name": "HC-CV13-PRUNE-LIGHT-R1",
+      "reason": "trainer lifecycle: pruning records read before deferred model construction",
+      "exit_code": 1,
+      "manifest_sha256": "68373b8bc6695f75e2f1122db170a246d46b46138b47558f6d542d4b65bfa6b0",
+      "manifest_status": "FAIL"
+    },
+    {
+      "name": "HC-CV13-PRUNE-MEDIUM-R1",
+      "reason": "trainer lifecycle: pruning records read before deferred model construction",
+      "exit_code": 1,
+      "manifest_sha256": "3e40f014c2f8ce3cc09ee8a6a7a8fc6c91c43ec5612674ddfb1fef08d44bfe2b",
+      "manifest_status": "FAIL"
+    },
+    {
+      "name": "HC-CV13-PRUNE-TARGETED-R1",
+      "reason": "trainer lifecycle: pruning records read before deferred model construction",
+      "exit_code": 1,
+      "manifest_sha256": "78cf030037012ab2edb399967e09baa98af2bb580019ff5140ceb4b58277ed30",
+      "manifest_status": "FAIL"
+    },
+    {
+      "name": "HC-CV13-PRUNE-CONTROL-R2",
+      "reason": "four-process COCO val cache creation race; R3 rerun after cache was atomically complete",
+      "exit_code": 1,
+      "manifest_sha256": "0b199842606ee55f6dee0bc164a6dff5ab08c0114305b3935b6b76dbb1869497",
+      "manifest_status": "FAIL"
+    }
+  ],
+  "sources": {
+    "trainer": {
+      "path": "src/halo_core/prune_train.py",
+      "sha256": "a4d59b0a8c6b8f1a4eb0eeed673c31c85305eb3c06cb7c6c10d081fa25aff986"
+    },
+    "matrix_r2": {
+      "path": "experiments/scripts/HC-CV13-PRUNE-MATRIX-R2.sh",
+      "sha256": "2e558f693db160b9e732d5422c5207c4727803eadd0606de04c1c01ceea3aa65"
+    },
+    "control_r3": {
+      "path": "experiments/scripts/HC-CV13-PRUNE-CONTROL-R3.sh",
+      "sha256": "f620e03ff55d278f1ccf610ac34d4c471b1b238e24563018d3279c43ae63b1cf"
+    }
+  },
+  "erratum": {
+    "supersedes_text_only": "HC-CV13-PRUNE-TRAIN-GATE-R1",
+    "original_report_sha256": "b7c523f03fa0487f15e378f74b6327299010f1b1e024af0eacbd196d7273527f",
+    "reason": "R1 conclusion hard-coded 5.286 points from an earlier final-epoch calculation; all structured R1 metrics and the DROP decision were already correct."
+  },
+  "conclusion": "The medium variant passed the static D3000 speed trigger but lost 5.315 mAP50-95 points on val1000 using the preregistered best-epoch comparison; no pruning variant is eligible for full-COCO or deployment timing."
+}

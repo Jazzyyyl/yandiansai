@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV26-CONV1-SILU86-R1",
+  "plan_version": "HC-CV26-PLAN-R1",
+  "registered_at": "2026-07-29T12:19:41+08:00",
+  "status": "REGISTERED_UNEXECUTED",
+  "verification_status": "UNVERIFIED",
+  "parent": {
+    "experiment_id": "HC-CV24-FORMAL-VIDEO-R1",
+    "variant": "a0_b1_c1",
+    "base_commit": "56775de50990ab7f16627efdcf5529b49541206f",
+    "runtime_patch_sha256": "ea4c0f2833a6765f08519b6216957a56f299305c740716385c7d3159733261ce",
+    "param_sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+    "bin_sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+  },
+  "diagnostic_basis": {
+    "experiment_id": "HC-CV25-CURRENT-FINAL-PROFILE-R1",
+    "release_control_mean_ms": 27.258033333333334,
+    "release_control_cv_percent": 0.0510916,
+    "profile_network_mean_ms": 29.0518,
+    "profile_coverage_percent": 90.7744098472,
+    "conv_1_ms": 2.0609,
+    "silu_86_ms": 0.7810333333,
+    "block_ms": 2.8419333333
+  },
+  "research_question": "Can an exact FP16 SiLU epilogue in the final-input-channel store of conv_1 save at least 0.30 ms/frame on Phytium D3000 while preserving blob 2 and out0 byte-for-byte?",
+  "only_change": "Fuse only conv_1 -> silu_86 at the q==inch-1 four-pixel store epilogue; remove only silu_86 from the candidate graph.",
+  "frozen": {
+    "model_weights": true,
+    "hc_cv24_factors_B_and_C": true,
+    "hc_cv24_factor_A_off": true,
+    "convolution_accumulation_order": true,
+    "padding_and_copy_make_border": true,
+    "thread_partitioning": true,
+    "compiler_flags": true,
+    "quantization_scales": true,
+    "all_other_swish_layers": true,
+    "input_tensors_sha256": "6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a"
+  },
+  "variants": {
+    "P": "frozen HC-CV24 binary plus frozen a0_b1_c1 graph",
+    "C0": "HC-CV26 binary plus unchanged a0_b1_c1 graph",
+    "F1": "the same HC-CV26 binary plus conv_1 -> silu_86 fused graph"
+  },
+  "graph_contract": {
+    "control_layers": 252,
+    "control_blobs": 302,
+    "candidate_layers": 251,
+    "candidate_blobs": 301,
+    "removed_layers": [
+      "silu_86"
+    ],
+    "rewritten_producer": "conv_1",
+    "old_producer_blob": "1",
+    "new_producer_blob": "2",
+    "new_activation_type": 7,
+    "model_bin_unchanged": true
+  },
+  "shape_guard": {
+    "kernel": [3, 3],
+    "stride": [2, 2],
+    "dilation": [1, 1],
+    "bordered_input": [642, 642, 3],
+    "output": [320, 320, 16],
+    "input_elempack": 1,
+    "output_elempack": 8,
+    "outw_mod_4": 0,
+    "fp16_storage_required": true,
+    "fp16_arithmetic_required": true
+  },
+  "correctness_gates": {
+    "frozen_vs_new_control_out0_byte_identical": true,
+    "control_vs_fused_blob2_fixed100_byte_identical": true,
+    "control_vs_fused_out0_fixed100_byte_identical": true,
+    "synthetic_fill_values": [
+      -1.0,
+      -0.25,
+      -0.0,
+      0.0,
+      0.01337,
+      0.25,
+      1.0
+    ],
+    "any_byte_difference_decision": "DROP_CORRECTNESS"
+  },
+  "fixed100_protocol": {
+    "samples": 100,
+    "input_size": 640,
+    "threads": 8,
+    "affinity": "0-7",
+    "packing": 1,
+    "precision": "default",
+    "warmup": 10,
+    "measurement_runs_per_process": 1,
+    "independent_restarts": 9,
+    "orders": [
+      ["P", "C0", "F1"],
+      ["C0", "F1", "P"],
+      ["F1", "P", "C0"],
+      ["P", "C0", "F1"],
+      ["C0", "F1", "P"],
+      ["F1", "P", "C0"],
+      ["P", "C0", "F1"],
+      ["C0", "F1", "P"],
+      ["F1", "P", "C0"]
+    ],
+    "initial_cooldown_seconds": 20,
+    "inter_process_delay_seconds": 2,
+    "pre_run_cpu_busy_window_seconds": 2,
+    "pre_run_cpu_busy_percent_max": 20.0,
+    "quiet_check_attempts_max": 12,
+    "cpu_governor": "performance",
+    "temperature_c_max_exclusive": 75.0,
+    "within_block_temperature_delta_c_max": 5.0
+  },
+  "fixed100_keep_gates": {
+    "c0_minus_f1_paired_median_ms_min": 0.3,
+    "c0_minus_f1_trimmed_mean_ms_min": 0.3,
+    "trimmed_mean_definition": "sort 9 paired differences, drop one minimum and one maximum, average the middle 7",
+    "f1_pair_wins_min": 8,
+    "pair_count": 9,
+    "c0_restart_cv_percent_max": 1.5,
+    "f1_restart_cv_percent_max": 1.5,
+    "paired_median_p95_save_ms_min": 0.0,
+    "c0_vs_p_median_regression_ms_max": 0.1,
+    "p_minus_f1_paired_median_ms_min": 0.2,
+    "p_minus_f1_trimmed_mean_ms_min": 0.2
+  },
+  "video_protocol": {
+    "run_only_if_fixed100_keep": true,
+    "scenes": [
+      "hanoi_traffic",
+      "north_beach_roundabout",
+      "slovenska_street"
+    ],
+    "full_video": true,
+    "restarts": 3,
+    "orders": [
+      ["P", "F1"],
+      ["F1", "P"],
+      ["P", "F1"]
+    ],
+    "weighted_inference_save_ms_min": 0.15,
+    "each_scene_inference_save_positive": true,
+    "each_scene_pair_wins": 3,
+    "each_scene_inference_p95_non_regress": true,
+    "each_scene_complete_mean_non_regress": true,
+    "each_scene_complete_p95_regression_percent_max": 0.5,
+    "restart_cv_percent_max": 2.0,
+    "all_frames_complete": true
+  },
+  "allowed_final_decisions": [
+    "KEEP_FINAL",
+    "DROP_CORRECTNESS",
+    "DROP_BELOW_THRESHOLD",
+    "DROP_PROFILE_REGRESSION",
+    "DROP_STABILITY",
+    "DROP_DEPLOYMENT",
+    "DROP_IMPLEMENTATION"
+  ],
+  "planned_paths": {
+    "remote_source": "/home/thtf/opt/halo_conv_20260729/HC-CV26-conv1-silu86-r1",
+    "remote_script": "/home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV26/HC-CV26-CONV1-SILU86-R1.sh",
+    "remote_output": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R1",
+    "local_plan": "HALO-Core_HC-CV26_conv1-SiLU精确融合执行计划.md",
+    "local_evidence": "HALO-Core_卷积优化证据/HC-CV26-CONV1-SILU86-R1"
+  },
+  "estimated_duration_hours": [6, 8],
+  "fallback_if_exact_but_below_threshold": "Register a separate HC-CV27-SILU86-SPATIAL experiment; do not add spatial parallelism to HC-CV26."
+}

@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T00:41:56+0800",
+  "experiment_id": "HC-CV15-POST-AUDIT-R2",
+  "status": "PASS",
+  "integrity_passed": true,
+  "scientific_decisions": {
+    "r1": "DROP",
+    "r2_recovered_cells": "DROP",
+    "composite": "DROP",
+    "accuracy": "KEEP"
+  },
+  "counts": {
+    "r2_cases": 2,
+    "r2_video_runs": 20,
+    "r2_measured_frames": 29460,
+    "composite_video_runs": 65,
+    "composite_measured_frames": 93945
+  },
+  "recomputed_r2_cases": {
+    "hanoi_traffic/HC-CV01_exp": {
+      "comparison": {
+        "paired_saves_ms": [
+          0.708400000000001,
+          0.8775000000000013,
+          20.4749,
+          0.6283999999999992,
+          0.7679000000000009
+        ],
+        "paired_speedups": [
+          1.024266756188297,
+          1.0300997149531268,
+          1.6979873321924581,
+          1.0215928692676155,
+          1.0264586908133662
+        ],
+        "mean_inference_save_ms": 4.691420000000001,
+        "paired_median_speedup": 1.0264586908133662,
+        "wins": 5
+      },
+      "gates": {
+        "paired_wins_ge_4_of_5": true,
+        "mean_inference_save_ms_ge_0p05": true,
+        "paired_median_speedup_ge_1p001": true,
+        "final_inference_cv_le_2_percent": true,
+        "removed_inference_cv_le_2_percent": false,
+        "final_total_cv_le_2_percent": true,
+        "removed_total_cv_le_2_percent": false,
+        "all_frames_and_status_complete": true
+      },
+      "passed": false,
+      "routes": {
+        "final": {
+          "inference": {
+            "restart_values": [
+              29.1922,
+              29.1531,
+              29.3342,
+              29.1022,
+              29.0226
+            ],
+            "mean": 29.160860000000003,
+            "median": 29.1531,
+            "cv_percent": 0.35520846768206227
+          },
+          "total": {
+            "restart_values": [
+              32.9929,
+              32.9526,
+              33.0729,
+              32.874,
+              32.8099
+            ],
+            "mean": 32.940459999999995,
+            "median": 32.9526,
+            "cv_percent": 0.27790419769720415
+          },
+          "all_complete": true
+        },
+        "loo_no_exp": {
+          "inference": {
+            "restart_values": [
+              29.9006,
+              30.0306,
+              49.8091,
+              29.7306,
+              29.7905
+            ],
+            "mean": 33.85228,
+            "median": 29.9006,
+            "cv_percent": 23.570245078484277
+          },
+          "total": {
+            "restart_values": [
+              33.6685,
+              33.7503,
+              53.6527,
+              33.5562,
+              33.5654
+            ],
+            "mean": 37.63862,
+            "median": 33.6685,
+            "cv_percent": 21.27431369032463
+          },
+          "all_complete": true
+        }
+      }
+    },
+    "north_beach_roundabout/HC-CV03_04_conv": {
+      "comparison": {
+        "paired_saves_ms": [
+          0.4330999999999996,
+          0.35800000000000054,
+          0.27649999999999864,
+          0.4460999999999977,
+          0.36049999999999827
+        ],
+        "paired_speedups": [
+          1.0143030759374112,
+          1.0118007324365217,
+          1.009116717058647,
+          1.014713351847332,
+          1.011950104584133
+        ],
+        "mean_inference_save_ms": 0.37483999999999895,
+        "paired_median_speedup": 1.011950104584133,
+        "wins": 5
+      },
+      "gates": {
+        "paired_wins_ge_4_of_5": true,
+        "mean_inference_save_ms_ge_0p05": true,
+        "paired_median_speedup_ge_1p001": true,
+        "final_inference_cv_le_2_percent": true,
+        "removed_inference_cv_le_2_percent": true,
+        "final_total_cv_le_2_percent": true,
+        "removed_total_cv_le_2_percent": true,
+        "all_frames_and_status_complete": true
+      },
+      "passed": true,
+      "routes": {
+        "final": {
+          "inference": {
+            "restart_values": [
+              30.2802,
+              30.3371,
+              30.3289,
+              30.3194,
+              30.1671
+            ],
+            "mean": 30.286540000000002,
+            "median": 30.3194,
+            "cv_percent": 0.20744415285018244
+          },
+          "total": {
+            "restart_values": [
+              55.6023,
+              55.7115,
+              55.6774,
+              55.6722,
+              55.5404
+            ],
+            "mean": 55.64076,
+            "median": 55.6722,
+            "cv_percent": 0.11045787249916257
+          },
+          "all_complete": true
+        },
+        "loo_no_conv": {
+          "inference": {
+            "restart_values": [
+              30.7133,
+              30.6951,
+              30.6054,
+              30.7655,
+              30.5276
+            ],
+            "mean": 30.661379999999998,
+            "median": 30.6951,
+            "cv_percent": 0.2756037166900105
+          },
+          "total": {
+            "restart_values": [
+              56.0893,
+              56.074,
+              55.9576,
+              56.1431,
+              55.9227
+            ],
+            "mean": 56.03733999999999,
+            "median": 56.074,
+            "cv_percent": 0.1487265322983697
+          },
+          "all_complete": true
+        }
+      }
+    }
+  },
+  "recomputed_formal_weighted_inference_contribution_ms": {
+    "HC-CV01_exp": 1.8126627262153991,
+    "HC-CV03_04_conv": 0.41078200046522456,
+    "HC-CV12_QAT_INT8": 0.4250830270605556
+  },
+  "checks": {
+    "r2_schema_and_identity": true,
+    "composite_schema_and_identity": true,
+    "protocol_registered_before_measurement": true,
+    "protocol_fixed_matrix": true,
+    "protocol_gate_thresholds": true,
+    "protocol_parent_hashes": true,
+    "case_schema": true,
+    "source_files_and_hashes": true,
+    "raw_reports_and_video_hashes": true,
+    "ffprobe_frames_and_geometry": true,
+    "video_hash_sidecars": true,
+    "route_summaries_recomputed": true,
+    "paired_comparisons_recomputed": true,
+    "r2_gates_recomputed": true,
+    "all_20_runs_complete": true,
+    "unique_20_output_videos": true,
+    "r2_measured_frame_count": true,
+    "quiet_gate_for_all_20_runs": true,
+    "r2_decision_matches_recomputed_gates": true,
+    "composite_nine_unique_cells": true,
+    "composite_cells_match_sources": true,
+    "formal_weighted_contributions_recomputed": true,
+    "composite_primary_gates_recomputed": true,
+    "composite_attribution_gates_recomputed": true,
+    "composite_final_gates_recomputed": true,
+    "composite_decision_matches_recomputed_gates": true,
+    "composite_measurement_counts": true,
+    "composite_artifact_hashes": true,
+    "r2_final_hash_manifest": true
+  },
+  "artifacts": {
+    "r2_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2.json",
+      "bytes": 25689,
+      "sha256": "d18620c03fa9bcd4bfe3a62f28eaf0484ab0110f4f78391c329c4be7fead9a78"
+    },
+    "composite": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-FORMAL-COMPOSITE-GATE-R2.json",
+      "bytes": 10281,
+      "sha256": "286052cf9f5c8371094239f9b6cbb97ac5bde1a8e88bb5cdc0843a9bb7c8bdd2"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+timestamp=2026-07-28T18:58:31+08:00
+experiment_id=HC-CV08-INTEGRATED
+parent_id=HC-CV05
+parent_commit=56775de50990ab7f16627efdcf5529b49541206f
+kleidiai_version=v1.23.0
+kleidiai_archive_sha256=8eb49ed06c653eedfc88e57ed23a60cb60ad92bd550caa522e0436ea4b800d58
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+4c0e3e80007d557956c5c5bb36182c9eb47da1cff6cce2b4487659421e6ed03c  /home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-RT7-1X1-R1/ncnn_1x1_aggressive.patch
+3695754c9048b60babe4f6fea0466fb7f6c5a2c047749b0406ce78609ebc473e  /home/thtf/hc_cv05_cumulative.patch
+35b7269e525d32b8e4323b385dcc4c4ace67b07da81ab8da9f7fa0af41e8dca2  /home/thtf/hc_cv08_integrate_patch.py
+0ac289086eb6bec3fa50a471cf72513a36ec0eb58d87bbbea9a5b18d6aa756ba  /home/thtf/hc_cv08_workspace_patch.py
+6e942eea4e020c8b4e0b5f699e8aacb5f6f0547f61d7ffeb4a0360344a0ef762  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/convolution_arm_asimdhp.cpp
+21a27471d9bf37de4490f02128c6081756aa47ac785ff1dd13aff9e22c280e6b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/cumulative.patch
+f8337b9fe7e8c948d0b3b5be28a3c48ed349528ddb6d12111afa7c7d4658ef43  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/libncnn.a
+0a48737f51eea2a8165f70a94dd242717ae0a70783590ebe130a2bf80b850e12  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/ncnn_1x1_benchmark
+18acf952910943778dd4a2fd117b24112858d9911b2bba257078c6f6f46af3d1  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/halo_tail_benchmark
+1550b8027f1a24998a85a119e1aad1a5e6196ab337e5517deb00dbd26e80d61d  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/objects/kai_6x16.o
+4e08b53a8d74cf7cee57737dff58683273c09bbdb77a6c701e631cb86360b623  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/objects/kai_pack16.o
+fea863b032be9d0d8608f5d0ad2df7f34c311fe0d883d72a509b5184b8ebd6b9  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/objects/kai_6x32.o
+021db9061e227d2a7f7c4d4e40a8876d6bfdf6870ef0e5e452d761e71cf45a27  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/objects/kai_6x32_asm.o
+2e72a492b633a435a0f2bf9f103c0a6a199c6e0b20dc13ada6521bbc299448bd  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/objects/kai_pack32.o
+873403fb8183a61809dffc17e3c2561e2f7a0f8c6a2711e62ab24898a4af1ea8  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV08/integrated/objects/kai_pack32_asm.o

@@ -1,0 +1,11 @@
+timestamp=2026-07-28T19:49:51+08:00
+experiment_id=HC-CV13
+parent_id=HC-CV05
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+governor=performance
+freq_khz=2500000
+529629e8366b66c36785e9e5112c444578837a6a3c9069a22705eecc08a5b36f  /home/thtf/aligned_pruning_oracle.cpp
+65de7f5e2ce2572ec03473de615ea33bbcb4e43dba414c625d487b9c8ea6fd3b  /home/thtf/hc_cv13_report.py
+d16e5d783e2e64c63a735b035f79acb65d1fd9df859833e34641f4403af28ace  /home/thtf/HC-CV13-model-conv-inventory.json
+6d8b3f01ffd4c983a7781aeb93445f3b42fa07ae69e91c65b693bba038833ad5  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV05/libncnn.a
+1ca3d1d514862771543d11b9b1034698baa79b07f8b1860f64d53cf453b80711  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV13/aligned_pruning_oracle

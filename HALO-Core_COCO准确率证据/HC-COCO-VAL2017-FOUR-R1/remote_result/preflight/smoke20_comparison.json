@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R1",
+  "scope": "first 20 frozen COCO val2017 images",
+  "status": "FAIL",
+  "candidate": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R1/preflight/smoke20_predictions.json",
+    "sha256": "4520d93d3528fe4325063cb0a0978d230b1a3b4714f9b3ad3a273a82ebd2486d",
+    "predictions": 3489
+  },
+  "reference": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-INT8-FULLVAL-R1_predictions.json.gz",
+    "sha256": "036f19d2c6861668a96e08f812705066259ab6551c939d0df59cd2ded2a087bc",
+    "predictions": 3488
+  },
+  "compared_predictions": 921,
+  "count_mismatches": [
+    {
+      "key": [
+        139,
+        1
+      ],
+      "candidate": 9,
+      "reference": 11
+    },
+    {
+      "key": [
+        139,
+        15
+      ],
+      "candidate": 1,
+      "reference": 0
+    },
+    {
+      "key": [
+        139,
+        67
+      ],
+      "candidate": 30,
+      "reference": 27
+    },
+    {
+      "key": [
+        139,
+        72
+      ],
+      "candidate": 15,
+      "reference": 16
+    },
+    {
+      "key": [
+        139,
+        76
+      ],
+      "candidate": 1,
+      "reference": 2
+    },
+    {
+      "key": [
+        139,
+        85
+      ],
+      "candidate": 2,
+      "reference": 3
+    },
+    {
+      "key": [
+        139,
+        86
+      ],
+      "candidate": 30,
+      "reference": 29
+    },
+    {
+      "key": [
+        632,
+        44
+      ],
+      "candidate": 2,
+      "reference": 1
+    },
+    {
+      "key": [
+        632,
+        64
+      ],
+      "candidate": 16,
+      "reference": 15
+    },
+    {
+      "key": [
+        632,
+        65
+      ],
+      "candidate": 1,
+      "reference": 2
+    },
+    {
+      "key": [
+        632,
+        84
+      ],
+      "candidate": 249,
+      "reference": 250
+    },
+    {
+      "key": [
+        724,
+        3
+      ],
+      "candidate": 44,
+      "reference": 41
+    },
+    {
+      "key": [
+        724,
+        10
+      ],
+      "candidate": 3,
+      "reference": 5
+    },
+    {
+      "key": [
+        724,
+        13
+      ],
+      "candidate": 7,
+      "reference": 5
+    },
+    {
+      "key": [
+        776,
+        32
+      ],
+      "candidate": 1,
+      "reference": 2
+    },
+    {
+      "key": [
+        776,
+        88
+      ],
+      "candidate": 25,
+      "reference": 26
+    },
+    {
+      "key": [
+        785,
+        27
+      ],
+      "candidate": 23,
+      "reference": 26
+    },
+    {
+      "key": [
+        785,
+        35
+      ],
+      "candidate": 71,
+      "reference": 72
+    },
+    {
+      "key": [
+        802,
+        81
+      ],
+      "candidate": 7,
+      "reference": 6
+    },
+    {
+      "key": [
+        802,
+        84
+      ],
+      "candidate": 0,
+      "reference": 1
+    },
+    {
+      "key": [
+        872,
+        1
+      ],
+      "candidate": 15,
+      "reference": 16
+    },
+    {
+      "key": [
+        872,
+        34
+      ],
+      "candidate": 1,
+      "reference": 2
+    },
+    {
+      "key": [
+        872,
+        37
+      ],
+      "candidate": 15,
+      "reference": 16
+    },
+    {
+      "key": [
+        872,
+        40
+      ],
+      "candidate": 32,
+      "reference": 36
+    },
+    {
+      "key": [
+        885,
+        1
+      ],
+      "candidate": 121,
+      "reference": 122
+    },
+    {
+      "key": [
+        885,
+        37
+      ],
+      "candidate": 12,
+      "reference": 10
+    },
+    {
+      "key": [
+        885,
+        43
+      ],
+      "candidate": 19,
+      "reference": 20
+    },
+    {
+      "key": [
+        885,
+        85
+      ],
+      "candidate": 2,
+      "reference": 1
+    },
+    {
+      "key": [
+        1000,
+        3
+      ],
+      "candidate": 3,
+      "reference": 2
+    },
+    {
+      "key": [
+        1000,
+        27
+      ],
+      "candidate": 19,
+      "reference": 20
+    },
+    {
+      "key": [
+        1000,
+        31
+      ],
+      "candidate": 7,
+      "reference": 8
+    },
+    {
+      "key": [
+        1000,
+        32
+      ],
+      "candidate": 14,
+      "reference": 15
+    },
+    {
+      "key": [
+        1000,
+        40
+      ],
+      "candidate": 3,
+      "reference": 4
+    },
+    {
+      "key": [
+        1000,
+        41
+      ],
+      "candidate": 2,
+      "reference": 1
+    },
+    {
+      "key": [
+        1000,
+        43
+      ],
+      "candidate": 177,
+      "reference": 175
+    },
+    {
+      "key": [
+        1268,
+        1
+      ],
+      "candidate": 44,
+      "reference": 41
+    },
+    {
+      "key": [
+        1268,
+        9
+      ],
+      "candidate": 109,
+      "reference": 111
+    },
+    {
+      "key": [
+        1268,
+        18
+      ],
+      "candidate": 2,
+      "reference": 3
+    },
+    {
+      "key": [
+        1268,
+        31
+      ],
+      "candidate": 52,
+      "reference": 54
+    },
+    {
+      "key": [
+        1268,
+        42
+      ],
+      "candidate": 4,
+      "reference": 5
+    },
+    {
+      "key": [
+        1268,
+        44
+      ],
+      "candidate": 9,
+      "reference": 8
+    },
+    {
+      "key": [
+        1268,
+        47
+      ],
+      "candidate": 6,
+      "reference": 5
+    },
+    {
+      "key": [
+        1268,
+        77
+      ],
+      "candidate": 26,
+      "reference": 25
+    },
+    {
+      "key": [
+        1296,
+        1
+      ],
+      "candidate": 142,
+      "reference": 146
+    },
+    {
+      "key": [
+        1296,
+        3
+      ],
+      "candidate": 1,
+      "reference": 2
+    },
+    {
+      "key": [
+        1296,
+        31
+      ],
+      "candidate": 5,
+      "reference": 3
+    },
+    {
+      "key": [
+        1296,
+        44
+      ],
+      "candidate": 7,
+      "reference": 8
+    },
+    {
+      "key": [
+        1296,
+        46
+      ],
+      "candidate": 1,
+      "reference": 0
+    },
+    {
+      "key": [
+        1296,
+        77
+      ],
+      "candidate": 52,
+      "reference": 46
+    },
+    {
+      "key": [
+        1296,
+        85
+      ],
+      "candidate": 8,
+      "reference": 7
+    }
+  ],
+  "max_score_abs": 0.06610477008200072,
+  "max_bbox_abs": 592.3976402282312,
+  "score_atol": 1e-05,
+  "bbox_atol": 0.001,
+  "finite": true
+}

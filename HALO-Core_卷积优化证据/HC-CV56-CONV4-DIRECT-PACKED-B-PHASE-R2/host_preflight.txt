@@ -1,0 +1,121 @@
+2026-07-29T23:14:03+08:00
+Linux thtf-pc 5.4.18-116-generic #105oemtff870t3m50u SMP Wed Nov 13 04:17:26 CET 2024 aarch64 aarch64 aarch64 GNU/Linux
+架构：                              aarch64
+CPU 运行模式：                      32-bit, 64-bit
+字节序：                            Little Endian
+CPU:                                8
+在线 CPU 列表：                     0-7
+每个核的线程数：                    1
+每个座的核数：                      8
+座：                                1
+NUMA 节点：                         1
+厂商 ID：                           0x70
+型号：                              0
+型号名称：                          Phytium D3000 EN8-C
+步进：                              0x0
+CPU 最大 MHz：                      2500.0000
+CPU 最小 MHz：                      625.0000
+BogoMIPS：                          100.00
+L1d 缓存：                          512 KiB
+L1i 缓存：                          512 KiB
+L2 缓存：                           4 MiB
+L3 缓存：                           8 MiB
+L4 缓存：                           8 MiB
+NUMA 节点0 CPU：                    0-7
+Vulnerability Gather data sampling: Not affected
+Vulnerability Itlb multihit:        Not affected
+Vulnerability L1tf:                 Not affected
+Vulnerability Mds:                  Not affected
+Vulnerability Meltdown:             Not affected
+Vulnerability Mmio stale data:      Not affected
+Vulnerability Retbleed:             Not affected
+Vulnerability Spec store bypass:    Vulnerable
+Vulnerability Spectre v1:           Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:           Not affected
+Vulnerability Srbds:                Not affected
+Vulnerability Tsx async abort:      Not affected
+标记：                              fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop sha3 sm3 sm4 asimddp sha512
+ 23:14:03 up 2 days,  5:40,  1 user,  load average: 0.08, 0.68, 1.26
+              总计         已用        空闲      共享    缓冲/缓存    可用
+内存：        15Gi       1.7Gi       5.0Gi        27Mi       8.7Gi        13Gi
+交换：        18Gi        12Mi        18Gi
+    PID PSR %CPU %MEM COMMAND         COMMAND
+   1491   5  0.9  0.7 ToDesk_Service  /opt/apps/todesk/bin/ToDesk_Service
+   5661   2  0.7  0.7 kylin-software- /usr/bin/kylin-software-center-plugin-synchrodata
+ 312353   0  0.5  0.1 sunloginclient  /usr/local/sunlogin/bin/sunloginclient -m service
+    277   4  0.2  0.0 scto_sm2_kthrea [scto_sm2_kthread]
+   1759   2  0.2  0.6 qaxsafed        /opt/qaxsafe/qaxsafed
+   1571   2  0.1  0.6 avserver        /usr/sbin/antivirus/avserver
+   2920   3  0.1  0.1 sogouImeService /opt/sogouimebs/files/bin/sogouImeService-watchdog
+      1   3  0.0  0.0 systemd         /sbin/init splash
+      2   1  0.0  0.0 kthreadd        [kthreadd]
+      3   0  0.0  0.0 rcu_gp          [rcu_gp]
+      4   0  0.0  0.0 rcu_par_gp      [rcu_par_gp]
+      6   0  0.0  0.0 kworker/0:0H-kb [kworker/0:0H-kblockd]
+      8   0  0.0  0.0 mm_percpu_wq    [mm_percpu_wq]
+      9   0  0.0  0.0 ksoftirqd/0     [ksoftirqd/0]
+     10   0  0.0  0.0 rcu_sched       [rcu_sched]
+     11   0  0.0  0.0 migration/0     [migration/0]
+     12   0  0.0  0.0 idle_inject/0   [idle_inject/0]
+     14   0  0.0  0.0 cpuhp/0         [cpuhp/0]
+     15   1  0.0  0.0 cpuhp/1         [cpuhp/1]
+     16   1  0.0  0.0 idle_inject/1   [idle_inject/1]
+     17   1  0.0  0.0 migration/1     [migration/1]
+     18   1  0.0  0.0 ksoftirqd/1     [ksoftirqd/1]
+     20   1  0.0  0.0 kworker/1:0H-ev [kworker/1:0H-events_highpri]
+     21   2  0.0  0.0 cpuhp/2         [cpuhp/2]
+     22   2  0.0  0.0 idle_inject/2   [idle_inject/2]
+     23   2  0.0  0.0 migration/2     [migration/2]
+     24   2  0.0  0.0 ksoftirqd/2     [ksoftirqd/2]
+     26   2  0.0  0.0 kworker/2:0H-ev [kworker/2:0H-events_highpri]
+     27   3  0.0  0.0 cpuhp/3         [cpuhp/3]
+     28   3  0.0  0.0 idle_inject/3   [idle_inject/3]
+     29   3  0.0  0.0 migration/3     [migration/3]
+     30   3  0.0  0.0 ksoftirqd/3     [ksoftirqd/3]
+     32   3  0.0  0.0 kworker/3:0H-kb [kworker/3:0H-kblockd]
+     33   4  0.0  0.0 cpuhp/4         [cpuhp/4]
+     34   4  0.0  0.0 idle_inject/4   [idle_inject/4]
+     35   4  0.0  0.0 migration/4     [migration/4]
+     36   4  0.0  0.0 ksoftirqd/4     [ksoftirqd/4]
+     38   4  0.0  0.0 kworker/4:0H-kb [kworker/4:0H-kblockd]
+     39   5  0.0  0.0 cpuhp/5         [cpuhp/5]
+     40   5  0.0  0.0 idle_inject/5   [idle_inject/5]
+     41   5  0.0  0.0 migration/5     [migration/5]
+     42   5  0.0  0.0 ksoftirqd/5     [ksoftirqd/5]
+     44   5  0.0  0.0 kworker/5:0H-ev [kworker/5:0H-events_highpri]
+     45   6  0.0  0.0 cpuhp/6         [cpuhp/6]
+     46   6  0.0  0.0 idle_inject/6   [idle_inject/6]
+     47   6  0.0  0.0 migration/6     [migration/6]
+     48   6  0.0  0.0 ksoftirqd/6     [ksoftirqd/6]
+     50   6  0.0  0.0 kworker/6:0H-kb [kworker/6:0H-kblockd]
+     51   7  0.0  0.0 cpuhp/7         [cpuhp/7]
+     52   7  0.0  0.0 idle_inject/7   [idle_inject/7]
+     53   7  0.0  0.0 migration/7     [migration/7]
+     54   7  0.0  0.0 ksoftirqd/7     [ksoftirqd/7]
+     56   7  0.0  0.0 kworker/7:0H-ev [kworker/7:0H-events_highpri]
+     57   1  0.0  0.0 kdevtmpfs       [kdevtmpfs]
+     58   2  0.0  0.0 netns           [netns]
+     59   7  0.0  0.0 kauditd         [kauditd]
+     60   1  0.0  0.0 khungtaskd      [khungtaskd]
+     61   1  0.0  0.0 oom_reaper      [oom_reaper]
+     62   1  0.0  0.0 writeback       [writeback]
+     63   7  0.0  0.0 kcompactd0      [kcompactd0]
+     64   1  0.0  0.0 ksmd            [ksmd]
+     65   6  0.0  0.0 khugepaged      [khugepaged]
+    155   1  0.0  0.0 kintegrityd     [kintegrityd]
+    156   1  0.0  0.0 kblockd         [kblockd]
+    157   1  0.0  0.0 blkcg_punt_bio  [blkcg_punt_bio]
+    159   0  0.0  0.0 tpm_dev_wq      [tpm_dev_wq]
+    160   0  0.0  0.0 ata_sff         [ata_sff]
+    161   0  0.0  0.0 md              [md]
+    162   0  0.0  0.0 edac-poller     [edac-poller]
+    163   0  0.0  0.0 devfreq_wq      [devfreq_wq]
+    164   0  0.0  0.0 watchdogd       [watchdogd]
+    166   0  0.0  0.0 kysec_auth      [kysec_auth]
+    167   0  0.0  0.0 rpciod          [rpciod]
+    168   0  0.0  0.0 kworker/u17:0   [kworker/u17:0]
+    169   0  0.0  0.0 xprtiod         [xprtiod]
+    170   7  0.0  0.0 kswapd0         [kswapd0]
+    171   0  0.0  0.0 ecryptfs-kthrea [ecryptfs-kthread]
+    172   0  0.0  0.0 nfsiod          [nfsiod]
+    175   0  0.0  0.0 kthrotld        [kthrotld]

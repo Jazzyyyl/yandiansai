@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R2",
+  "status": "VALID_MEASUREMENT_GATE_FAIL",
+  "formal_5000_image_inference_completed": true,
+  "coco_eval_completed": true,
+  "images": 5000,
+  "predictions": 879606,
+  "prediction_bytes": 96878755,
+  "prediction_sha256": "803340f27b275678e97ae2248e8d6a758e0ec48847fb1c47d97f047e475cf972",
+  "metrics": {
+    "map50_95": 0.37743136079164386,
+    "map50": 0.5350963948851537,
+    "map75": 0.41036572658451653,
+    "map_small": 0.20541014606825608,
+    "map_medium": 0.4131766409706924,
+    "map_large": 0.550938481291747,
+    "ar100": 0.5855509320367465
+  },
+  "reference": {
+    "map50_95": 0.3772110654284852,
+    "delta_map50_95": 0.00022029536315865128,
+    "direction": "improvement"
+  },
+  "gates": {
+    "exactly_5000_images": true,
+    "image_ids_sha256_exact": true,
+    "all_predictions_finite": true,
+    "map50_95_min": true,
+    "reference_absolute_delta_le_0_0002": false,
+    "exactly_four_routes_no_stock": true
+  },
+  "failure_reason": "The preregistered symmetric reproducibility gate penalized an accuracy improvement because +0.000220295 exceeded the absolute tolerance 0.0002 by 0.000020295.",
+  "decision": "Preserve R2 unchanged. Use a separately registered zero-inference R3 semantic gate repair with one-sided non-regression criteria; do not rerun inference or COCOeval."
+}

@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T14:26:55+0800",
+  "experiment_id": "HC-UNIFIED-R4-RECOVERY",
+  "status": "VALID",
+  "protocol": {
+    "schema_version": 1,
+    "timestamp": "2026-07-28T14:09:51+0800",
+    "experiment_id": "HC-UNIFIED-R4-RECOVERY",
+    "status": "PREREGISTERED",
+    "source_experiment": "HC-UNIFIED-R3",
+    "trigger": {
+      "route": "halo640_rt7",
+      "scene": "slovenska_street",
+      "restart": 3,
+      "observed_total_mean_ms": 86.593,
+      "reason": "single route-specific latency excursion caused the source experiment CV gate to fail"
+    },
+    "replacement_policy": "Retain the source experiment unchanged. Re-run the complete affected scene block for prelim_r7d2_640, halo640_base and halo640_rt7 with three fresh paired restarts. In the consolidated report replace all three source-experiment restarts for these routes, not only the anomalous sample; never select individual best runs.",
+    "fixed_protocol": {
+      "scene": "slovenska_street",
+      "full_source_video": true,
+      "input_size": 640,
+      "threads": 8,
+      "preprocess_threads": 8,
+      "omp_num_threads": 2,
+      "cpu_affinity": "0-7",
+      "packing": true,
+      "precision": "default production runtime",
+      "warmup": 5,
+      "confidence": 0.25,
+      "nms_iou": 0.7,
+      "streaming_topk": 1000,
+      "max_keep": 300,
+      "draw": true,
+      "video_reader": "ffmpeg_linked_yuv420p",
+      "preprocess": "yuv420p_direct_nearest_uv_omp",
+      "encoder": "ffmpeg mpeg4 q=4 yuv420p",
+      "independent_restarts": 3,
+      "latin_orders": [
+        [
+          "prelim_r7d2_640",
+          "halo640_base",
+          "halo640_rt7"
+        ],
+        [
+          "halo640_base",
+          "halo640_rt7",
+          "prelim_r7d2_640"
+        ],
+        [
+          "halo640_rt7",
+          "prelim_r7d2_640",
+          "halo640_base"
+        ]
+      ],
+      "settle_seconds_before_each_run": 15,
+      "cpu_0_7_busy_percent_max_before_start": 10.0
+    },
+    "artifacts": {
+      "base_runner": {
+        "path": "results/halo_core_deploy/HC-VIDEO-R2/bin/halo_video_e2e_base",
+        "bytes": 4407672,
+        "sha256": "05e2a06096ba26cc4dcf78dedc29b8dc69eb0deb2cf5632ec82d7fc8748e05ca"
+      },
+      "rt7_runner": {
+        "path": "results/halo_core_deploy/HC-VIDEO-R2/bin/halo_video_e2e_1x1",
+        "bytes": 4399024,
+        "sha256": "1e1112e0a3e55426dce189194dfed802363f1a52801cd89b1768c1324e1085d3"
+      },
+      "video": {
+        "path": "videos/input/open_source/slovenska_street.webm",
+        "bytes": 37289529,
+        "sha256": "ae8f684c170da8e0ac10f00b62705d51c121a80a05414008c6726491ecd63db5"
+      },
+      "r7_param": {
+        "path": "models/ncnn/d3/d3_perlevel_r7d2_full_dualteach_img640_ncnn_model/model.ncnn.param",
+        "bytes": 25859,
+        "sha256": "186062d83c1a5746095d3dce10f4efb0acc36fb04d1646a9b298a407bc9ddb74"
+      },
+      "r7_bin": {
+        "path": "models/ncnn/d3/d3_perlevel_r7d2_full_dualteach_img640_ncnn_model/model.ncnn.bin",
+        "bytes": 10092568,
+        "sha256": "c9e0de1c342d42e6be02d088342e48e109ef8dd5d3d1c8f25565b248f4a3ca7e"
+      },
+      "halo_param": {
+        "path": "results/halo_core_deploy/HC-FINAL-NC1-R1/halo_packed_raw.ncnn.param",
+        "bytes": 21596,
+        "sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb"
+      },
+      "halo_bin": {
+        "path": "results/halo_core_deploy/HC-FINAL-NC1-R1/halo_packed_raw.ncnn.bin",
+        "bytes": 10167012,
+        "sha256": "e8357bdfb16bd8561a4b3f274c9d8ac2838b3c96f2ebcaf9c0275b060fab38fa"
+      },
+      "source_report": {
+        "path": "results/halo_core_deploy/HC-UNIFIED-R3/report.json",
+        "bytes": 90263,
+        "sha256": "8e7993fa24b099d942a303f023ec0870ed1109c25176d7b5f1e0a71398a45082"
+      }
+    },
+    "quality_gates": {
+      "all_frames_and_outputs_complete": true,
+      "restart_cv_percent_max": 3.0
+    },
+    "claim_policy": "Evidence validity is independent of whether HALO is faster than R7D2."
+  },
+  "routes": {
+    "prelim_r7d2_640": {
+      "raw": [
+        {
+          "restart": 1,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_prelim_r7d2_640_rep1.json",
+          "sha256": "b7dd2e8062b6d229b923dcc5808e8b74abccb6953a997837c03c83d7e55cba91",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_prelim_r7d2_640_rep1.mp4",
+          "output_sha256": "fedc44de5836cd634c505e110e6da7d8bfd7051b27bc85dd8daebb13492a4ad7",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.4933,
+          "p50_ms": 68.601,
+          "p95_ms": 88.7205,
+          "read_ms": 19.1685,
+          "preprocess_ms": 0.894028,
+          "inference_ms": 33.2116,
+          "decode_ms": 0.714883,
+          "nms_ms": 0.00641041,
+          "draw_ms": 0.031985,
+          "encode_ms": 13.4659,
+          "complete": true
+        },
+        {
+          "restart": 2,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_prelim_r7d2_640_rep2.json",
+          "sha256": "1250f24d1266076729b25e1b36161c2b3509d8645d47d370a1300f0eee5b3744",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_prelim_r7d2_640_rep2.mp4",
+          "output_sha256": "fedc44de5836cd634c505e110e6da7d8bfd7051b27bc85dd8daebb13492a4ad7",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.0854,
+          "p50_ms": 68.1506,
+          "p95_ms": 88.5158,
+          "read_ms": 19.1001,
+          "preprocess_ms": 0.903058,
+          "inference_ms": 32.7561,
+          "decode_ms": 0.720166,
+          "nms_ms": 0.00641403,
+          "draw_ms": 0.031549,
+          "encode_ms": 13.5681,
+          "complete": true
+        },
+        {
+          "restart": 3,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_prelim_r7d2_640_rep3.json",
+          "sha256": "fbb31a21617801363ff59f77aa5921b2fb1f43e89e797af309e9d7dbef7037bc",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_prelim_r7d2_640_rep3.mp4",
+          "output_sha256": "fedc44de5836cd634c505e110e6da7d8bfd7051b27bc85dd8daebb13492a4ad7",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.2678,
+          "p50_ms": 68.3816,
+          "p95_ms": 88.8395,
+          "read_ms": 19.1176,
+          "preprocess_ms": 0.909476,
+          "inference_ms": 32.997,
+          "decode_ms": 0.714002,
+          "nms_ms": 0.00643885,
+          "draw_ms": 0.0335346,
+          "encode_ms": 13.4897,
+          "complete": true
+        }
+      ],
+      "total_mean_ms": 67.28216666666667,
+      "p50_ms": 68.37773333333332,
+      "p95_ms": 88.69193333333334,
+      "restart_cv_percent": 0.2479617768093435,
+      "all_complete": true,
+      "read_ms": 19.128733333333333,
+      "preprocess_ms": 0.9021873333333333,
+      "inference_ms": 32.98823333333333,
+      "decode_ms": 0.7163503333333333,
+      "nms_ms": 0.0064210966666666675,
+      "draw_ms": 0.0323562,
+      "encode_ms": 13.5079
+    },
+    "halo640_base": {
+      "raw": [
+        {
+          "restart": 1,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_halo640_base_rep1.json",
+          "sha256": "f33d11ea2e9849cff31ae1306798867a937355bad0ef2e5a6f883de3645f7bda",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_halo640_base_rep1.mp4",
+          "output_sha256": "edcaf7c658182908cc7222d78a2414836fb27bc31a7873e487ae11475dc19a76",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.2847,
+          "p50_ms": 68.4193,
+          "p95_ms": 89.0716,
+          "read_ms": 19.139,
+          "preprocess_ms": 0.909771,
+          "inference_ms": 32.7715,
+          "decode_ms": 0.959077,
+          "nms_ms": 0.00623165,
+          "draw_ms": 0.0347719,
+          "encode_ms": 13.4644,
+          "complete": true
+        },
+        {
+          "restart": 2,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_halo640_base_rep2.json",
+          "sha256": "4950a8d7003ca62bb7aae758fe83653924af5b14bd448b55e44d4d0b94aec2f1",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_halo640_base_rep2.mp4",
+          "output_sha256": "edcaf7c658182908cc7222d78a2414836fb27bc31a7873e487ae11475dc19a76",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.5159,
+          "p50_ms": 68.7298,
+          "p95_ms": 88.8617,
+          "read_ms": 19.1492,
+          "preprocess_ms": 0.901502,
+          "inference_ms": 33.1082,
+          "decode_ms": 0.840127,
+          "nms_ms": 0.00611541,
+          "draw_ms": 0.031428,
+          "encode_ms": 13.4793,
+          "complete": true
+        },
+        {
+          "restart": 3,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_halo640_base_rep3.json",
+          "sha256": "0a6dcdb7af3b9badc3ff9479ef3f87dafe9995371d0c0f7b7aa1e8eedb9982d2",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_halo640_base_rep3.mp4",
+          "output_sha256": "edcaf7c658182908cc7222d78a2414836fb27bc31a7873e487ae11475dc19a76",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.4239,
+          "p50_ms": 68.5242,
+          "p95_ms": 88.799,
+          "read_ms": 19.1521,
+          "preprocess_ms": 0.894453,
+          "inference_ms": 32.9524,
+          "decode_ms": 0.909405,
+          "nms_ms": 0.00627549,
+          "draw_ms": 0.0343369,
+          "encode_ms": 13.4749,
+          "complete": true
+        }
+      ],
+      "total_mean_ms": 67.40816666666667,
+      "p50_ms": 68.55776666666667,
+      "p95_ms": 88.91076666666667,
+      "restart_cv_percent": 0.1409923956916429,
+      "all_complete": true,
+      "read_ms": 19.146766666666668,
+      "preprocess_ms": 0.9019086666666668,
+      "inference_ms": 32.94403333333333,
+      "decode_ms": 0.9028696666666667,
+      "nms_ms": 0.006207516666666667,
+      "draw_ms": 0.033512266666666665,
+      "encode_ms": 13.472866666666667
+    },
+    "halo640_rt7": {
+      "raw": [
+        {
+          "restart": 1,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_halo640_rt7_rep1.json",
+          "sha256": "ff11fb203e76204d2fb2fa574a230abcedebf07feb6d05ae91fc11283e3c6cc9",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_halo640_rt7_rep1.mp4",
+          "output_sha256": "edcaf7c658182908cc7222d78a2414836fb27bc31a7873e487ae11475dc19a76",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.2269,
+          "p50_ms": 68.3881,
+          "p95_ms": 88.344,
+          "read_ms": 19.1658,
+          "preprocess_ms": 0.945289,
+          "inference_ms": 32.6467,
+          "decode_ms": 0.917075,
+          "nms_ms": 0.00626516,
+          "draw_ms": 0.0342068,
+          "encode_ms": 13.5116,
+          "complete": true
+        },
+        {
+          "restart": 2,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_halo640_rt7_rep2.json",
+          "sha256": "f32d4332837c586a1c986cb626ca8f60f5cc4654714d4690d901313fd8252bc1",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_halo640_rt7_rep2.mp4",
+          "output_sha256": "edcaf7c658182908cc7222d78a2414836fb27bc31a7873e487ae11475dc19a76",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.1675,
+          "p50_ms": 68.282,
+          "p95_ms": 88.4685,
+          "read_ms": 19.15,
+          "preprocess_ms": 0.887247,
+          "inference_ms": 32.7078,
+          "decode_ms": 0.89085,
+          "nms_ms": 0.00621531,
+          "draw_ms": 0.0324697,
+          "encode_ms": 13.4929,
+          "complete": true
+        },
+        {
+          "restart": 3,
+          "path": "results/halo_core_deploy/HC-UNIFIED-R4-RECOVERY/raw/slovenska_street_halo640_rt7_rep3.json",
+          "sha256": "98488662301fac97629b9ddce57c03d85b5e7b612fb057a7e360418debf82c77",
+          "frames": 1353,
+          "output_frames": 1353,
+          "output_video": "videos/output/halo_core_unified/HC-UNIFIED-R4-RECOVERY/slovenska_street_halo640_rt7_rep3.mp4",
+          "output_sha256": "edcaf7c658182908cc7222d78a2414836fb27bc31a7873e487ae11475dc19a76",
+          "reader_status": 0,
+          "writer_status": 0,
+          "total_mean_ms": 67.3863,
+          "p50_ms": 68.5548,
+          "p95_ms": 88.7113,
+          "read_ms": 19.2001,
+          "preprocess_ms": 0.900425,
+          "inference_ms": 32.8995,
+          "decode_ms": 0.813495,
+          "nms_ms": 0.00627095,
+          "draw_ms": 0.0320599,
+          "encode_ms": 13.5345,
+          "complete": true
+        }
+      ],
+      "total_mean_ms": 67.26023333333335,
+      "p50_ms": 68.4083,
+      "p95_ms": 88.50793333333333,
+      "restart_cv_percent": 0.13735033106528788,
+      "all_complete": true,
+      "read_ms": 19.171966666666666,
+      "preprocess_ms": 0.910987,
+      "inference_ms": 32.751333333333335,
+      "decode_ms": 0.8738066666666667,
+      "nms_ms": 0.006250473333333333,
+      "draw_ms": 0.032912133333333336,
+      "encode_ms": 13.513
+    }
+  },
+  "quality_gates": {
+    "all_recovery_outputs_complete": true,
+    "recovery_restart_cv_le_3_percent": true
+  },
+  "comparisons": {
+    "halo_rt7_vs_r7d2": 1.0003260965989313,
+    "rt7_vs_base": 1.0021994174864097
+  }
+}

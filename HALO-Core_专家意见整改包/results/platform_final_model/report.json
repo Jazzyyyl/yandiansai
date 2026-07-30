@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-FINAL-MODEL-PERF",
+  "status": "PASS",
+  "protocol": "perf stat -x, -r 5; fixed100; warmup10; CPU0-7; default precision; same final model",
+  "arms": {
+    "stock": {
+      "cycles": 43122615663.0,
+      "instructions": 55125109574.0,
+      "cache-references": 14700967767.0,
+      "cache-misses": 558744666.0,
+      "context-switches": 544192.0,
+      "cpu-migrations": 5598.0,
+      "page-faults": 61777.0,
+      "ipc": 1.2783340881916483,
+      "cache_miss_rate_percent": 3.8007339030716207,
+      "cycles_per_input": 431226156.63,
+      "instructions_per_input": 551251095.74
+    },
+    "flags00": {
+      "cycles": 40372617869.0,
+      "instructions": 64719905723.0,
+      "cache-references": 17623436059.0,
+      "cache-misses": 605974411.0,
+      "context-switches": 528396.0,
+      "cpu-migrations": 5333.0,
+      "page-faults": 62156.0,
+      "ipc": 1.603064382225632,
+      "cache_miss_rate_percent": 3.4384577954679774,
+      "cycles_per_input": 403726178.69,
+      "instructions_per_input": 647199057.23
+    },
+    "flags10": {
+      "cycles": 40039342794.0,
+      "instructions": 64777174112.0,
+      "cache-references": 17576585461.0,
+      "cache-misses": 608143714.0,
+      "context-switches": 528382.0,
+      "cpu-migrations": 5257.0,
+      "page-faults": 62189.0,
+      "ipc": 1.6178380960265668,
+      "cache_miss_rate_percent": 3.4599650503756054,
+      "cycles_per_input": 400393427.94,
+      "instructions_per_input": 647771741.12
+    },
+    "flags11": {
+      "cycles": 39664613667.0,
+      "instructions": 64832963167.0,
+      "cache-references": 17539555899.0,
+      "cache-misses": 608293915.0,
+      "context-switches": 527119.0,
+      "cpu-migrations": 5128.0,
+      "page-faults": 61930.0,
+      "ipc": 1.634529046754323,
+      "cache_miss_rate_percent": 3.468126094542002,
+      "cycles_per_input": 396646136.67,
+      "instructions_per_input": 648329631.67
+    }
+  },
+  "comparisons": {
+    "stock_to_cumulative_flags00": {
+      "cycles_change_percent": -6.377159065421788,
+      "instructions_change_percent": 17.405491296339168,
+      "ipc_change_percent": 25.402615562990455,
+      "cache-references_change_percent": 19.879427928277018,
+      "cache-misses_change_percent": 8.452831476336636,
+      "cache_miss_rate_percent_change_percent": -9.53174089117011,
+      "context-switches_change_percent": -2.9026520051746445,
+      "cpu-migrations_change_percent": -4.733833511968561,
+      "page-faults_change_percent": 0.6134969325153374
+    },
+    "flags00_to_hc39": {
+      "cycles_change_percent": -0.8254978066604503,
+      "instructions_change_percent": 0.0884865148677868,
+      "ipc_change_percent": 0.9215920436347965,
+      "cache-references_change_percent": -0.26584258508472963,
+      "cache-misses_change_percent": 0.35798590841816913,
+      "cache_miss_rate_percent_change_percent": 0.6254913157862652,
+      "context-switches_change_percent": -0.0026495280055110182,
+      "cpu-migrations_change_percent": -1.4250890680667543,
+      "page-faults_change_percent": 0.05309221957654933
+    },
+    "hc39_to_hc39_hc44": {
+      "cycles_change_percent": -0.9359022922228238,
+      "instructions_change_percent": 0.08612455817158757,
+      "ipc_change_percent": 1.031682389526454,
+      "cache-references_change_percent": -0.21067551534490842,
+      "cache-misses_change_percent": 0.024698273868863835,
+      "cache_miss_rate_percent_change_percent": 0.23587071104983218,
+      "context-switches_change_percent": -0.23903160970661377,
+      "cpu-migrations_change_percent": -2.4538710291040515,
+      "page-faults_change_percent": -0.41647236649568253
+    },
+    "stock_to_final": {
+      "cycles_change_percent": -8.018998715254256,
+      "instructions_change_percent": 17.610583757603543,
+      "ipc_change_percent": 27.863995950116117,
+      "cache-references_change_percent": 19.308852158508376,
+      "cache-misses_change_percent": 8.867959197663284,
+      "cache_miss_rate_percent_change_percent": -8.751146936669695,
+      "context-switches_change_percent": -3.1373118311184287,
+      "cpu-migrations_change_percent": -8.395855662736691,
+      "page-faults_change_percent": 0.24766498858798583
+    }
+  }
+}

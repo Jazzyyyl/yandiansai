@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV22-SCALE-CONTINUITY-QAT-CONDITIONAL-R1",
+  "status": "CONDITIONAL_NOT_TRIGGERED",
+  "decision_date": "2026-07-29",
+  "required_conditions": {
+    "hc_cv18_residual_boundary_save_ge_0_15_ms": {
+      "passed": true,
+      "evidence": {
+        "hc_cv18_r3_mean_save_ms": 0.156086,
+        "hc_cv18a_cat10_trimmed_mean_save_ms": 0.71046
+      }
+    },
+    "boundary_cannot_be_eliminated_by_same_scale_runtime_fusion": {
+      "passed": false,
+      "evidence": {
+        "hc_cv18b_direct_int8_mismatched_bytes": 0,
+        "hc_cv18b_direct_fp16_mismatched_bytes": 0,
+        "hc_cv18b_final_output_byte_identical": true,
+        "hc_cv18b_r3_mean_save_ms": -0.08228888888888895,
+        "hc_cv18b_r3_median_save_ms": -0.14429999999999765,
+        "hc_cv18b_r3_wins": "2/9",
+        "hc_cv18b_r3_decision": "DROP_SPEED"
+      },
+      "interpretation": "The exact boundary is removable without changing scale or retraining; its dual-output materialization is simply slower at network level."
+    },
+    "expanded_integer_region_uses_only_supported_fast_exact_ops": {
+      "passed": false,
+      "evidence": {
+        "intervening_op": "exact fp16 SiLU",
+        "skip_requirement": "conv11 must retain an fp16 skip while conv12 consumes int8",
+        "unsupported_requirement": "an exact integer-domain SiLU matching the existing fp16 rounding boundary"
+      }
+    }
+  },
+  "gpu_action": "NO_TRAINING_SUBMITTED",
+  "four_gpu_policy": "If this condition had triggered, four isolated candidates would have run concurrently on GPU 0/1/2/3; because two mandatory conditions failed, allocating GPUs would not answer the bottleneck question.",
+  "decision": "Do not run HC-CV22 QAT; preserve the existing validated mixed-QAT model and spend the budget on runtime winners."
+}

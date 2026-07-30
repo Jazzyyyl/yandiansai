@@ -1,0 +1,12 @@
+# Local scratch space and recovered remote-access helpers
+/tmp/
+
+# Document/PDF visual-QA render caches
+**/rendered_docx_*/
+**/rendered_pdf_*/
+
+# Language and tool caches
+**/__pycache__/
+*.py[cod]
+*.tmp
+

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "source": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV19-R3/graphs/hc_cv19_highlow.ncnn.param",
+  "source_sha256": "63a9ff30183044b63653e92009f11b49e9055e22bd56ecbd118cee97826a0557",
+  "variants": {
+    "control": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV20/graphs/hc_cv20_control.ncnn.param",
+      "sha256": "63a9ff30183044b63653e92009f11b49e9055e22bd56ecbd118cee97826a0557",
+      "selected": [],
+      "rewrites": []
+    },
+    "highres": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV20/graphs/hc_cv20_highres.ncnn.param",
+      "sha256": "1432830e9445cf6a940479ca083a1fd0a8c19fe2c29692b45076fdd822181916",
+      "selected": [
+        "cat0"
+      ],
+      "rewrites": [
+        {
+          "key": "cat0",
+          "removed_concat": "cat_0",
+          "consumer": "conv_6",
+          "segment_count": 3,
+          "segment_blobs": [
+            "7",
+            "9",
+            "16"
+          ],
+          "removed_materialized_blob": "17",
+          "output_blob": "19",
+          "segmented_param": 20
+        }
+      ]
+    },
+    "lowres": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV20/graphs/hc_cv20_lowres.ncnn.param",
+      "sha256": "5240dc89f52d05c874f2a88696cfc244f98bc319babfb3eab020d3afa789949d",
+      "selected": [
+        "cat12",
+        "cat13",
+        "cat3",
+        "cat9"
+      ],
+      "rewrites": [
+        {
+          "key": "cat3",
+          "removed_concat": "cat_3",
+          "consumer": "conv_21",
+          "segment_count": 3,
+          "segment_blobs": [
+            "43",
+            "45",
+            "68"
+          ],
+          "removed_materialized_blob": "69",
+          "output_blob": "71",
+          "segmented_param": 20
+        },
+        {
+          "key": "cat9",
+          "removed_concat": "cat_9",
+          "consumer": "conv_43",
+          "segment_count": 3,
+          "segment_blobs": [
+            "160",
+            "162",
+            "169"
+          ],
+          "removed_materialized_blob": "170",
+          "output_blob": "172",
+          "segmented_param": 20
+        },
+        {
+          "key": "cat12",
+          "removed_concat": "cat_12",
+          "consumer": "conv_49",
+          "segment_count": 2,
+          "segment_blobs": [
+            "196",
+            "173"
+          ],
+          "removed_materialized_blob": "197",
+          "output_blob": "199",
+          "segmented_param": 20
+        },
+        {
+          "key": "cat13",
+          "removed_concat": "cat_13",
+          "consumer": "conv_52",
+          "segment_count": 3,
+          "segment_blobs": [
+            "200",
+            "202",
+            "209"
+          ],
+          "removed_materialized_blob": "210",
+          "output_blob": "212",
+          "segmented_param": 20
+        }
+      ]
+    },
+    "all": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV20/graphs/hc_cv20_all.ncnn.param",
+      "sha256": "e415dc5a8c3ded0fbd1a0c3c41a34a01971b8a84c7be270f5a0fe9dc175d7444",
+      "selected": [
+        "cat0",
+        "cat12",
+        "cat13",
+        "cat3",
+        "cat9"
+      ],
+      "rewrites": [
+        {
+          "key": "cat0",
+          "removed_concat": "cat_0",
+          "consumer": "conv_6",
+          "segment_count": 3,
+          "segment_blobs": [
+            "7",
+            "9",
+            "16"
+          ],
+          "removed_materialized_blob": "17",
+          "output_blob": "19",
+          "segmented_param": 20
+        },
+        {
+          "key": "cat3",
+          "removed_concat": "cat_3",
+          "consumer": "conv_21",
+          "segment_count": 3,
+          "segment_blobs": [
+            "43",
+            "45",
+            "68"
+          ],
+          "removed_materialized_blob": "69",
+          "output_blob": "71",
+          "segmented_param": 20
+        },
+        {
+          "key": "cat9",
+          "removed_concat": "cat_9",
+          "consumer": "conv_43",
+          "segment_count": 3,
+          "segment_blobs": [
+            "160",
+            "162",
+            "169"
+          ],
+          "removed_materialized_blob": "170",
+          "output_blob": "172",
+          "segmented_param": 20
+        },
+        {
+          "key": "cat12",
+          "removed_concat": "cat_12",
+          "consumer": "conv_49",
+          "segment_count": 2,
+          "segment_blobs": [
+            "196",
+            "173"
+          ],
+          "removed_materialized_blob": "197",
+          "output_blob": "199",
+          "segmented_param": 20
+        },
+        {
+          "key": "cat13",
+          "removed_concat": "cat_13",
+          "consumer": "conv_52",
+          "segment_count": 3,
+          "segment_blobs": [
+            "200",
+            "202",
+            "209"
+          ],
+          "removed_materialized_blob": "210",
+          "output_blob": "212",
+          "segmented_param": 20
+        }
+      ]
+    }
+  }
+}

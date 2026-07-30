@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T12:13:24+0800",
+  "report_id": "HC-FINAL-REPORT-R2",
+  "status": "PASS",
+  "supersedes": {
+    "report": "experiments/final/HC-FINAL-REPORT-R1.json",
+    "sha256": "76aecbe63b290cd56da526aa17f360bfd92543b438710be4515b10a333c1cdbb",
+    "policy": "R1 remains immutable; R2 adds the previously missing complete-video claim and its failed-then-passed evidence chain."
+  },
+  "claim_boundary": {
+    "training": "Four-GPU full-COCO HALO-Core training within the later 48-hour directive.",
+    "accuracy": "PyTorch and NCNN full-COCO validation.",
+    "model_tail_latency": "100 fixed real-video tensors; inference+decode+NMS; excludes video I/O and drawing.",
+    "complete_video_latency": "Three full public videos; read+preprocess+inference+decode+NMS+draw+encode-pipe write, plus full process-wall evidence."
+  },
+  "accuracy": {
+    "baseline_experiment_id": "HC-B0-20260727-235421",
+    "baseline_map50_95": 0.39031526150323054,
+    "final_validation_experiment_id": "HC-FINAL-VAL-R1",
+    "final_map50_95": 0.38857604728046324,
+    "delta": -0.0017392142227672935,
+    "retention": 0.9955440783533059,
+    "gate_minimum": 0.3873,
+    "gate_passed": true,
+    "deployment_validation_experiment_id": "HC-FINAL-CV-R1",
+    "deployment_map50_95": 0.38960724873740676,
+    "deployment_delta_vs_pytorch": 0.0010312014569435202,
+    "deployment_gate": {
+      "map50_95_min": 0.375,
+      "reference_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_core_staging/HC-FINAL-NC1-R1/HC-FINAL-VAL-R1.json",
+        "bytes": 4753,
+        "sha256": "d17451dfad3f64033a1b5aa72ed47a51f5a4e8b9a43a0bbec4d579b676e86654"
+      },
+      "reference_map50_95": 0.38857604728046324,
+      "delta_map50_95": 0.0010312014569435202,
+      "max_allowed_drop": 0.003,
+      "absolute_gate_passed": true,
+      "reference_gate_passed": true,
+      "passed": true
+    }
+  },
+  "training": {
+    "experiment_id": "HC-MAIN-R3",
+    "actual_epochs": 50,
+    "schedule_epochs": 125,
+    "world_size": 4,
+    "elapsed_hours": 4.1579999999999995,
+    "effective_train_images_per_second_including_validation": 395.11183261183265,
+    "minimum_gpu_active_sample_fraction": 0.9952136752136752,
+    "sync_passed": true,
+    "separate_scaling_hypothesis": {
+      "status": "FAIL",
+      "decision": "DROP",
+      "four_gpu_speedup_vs_one_gpu": 1.9719481832102974
+    }
+  },
+  "model_tail_latency": {
+    "default": {
+      "role": "primary_production_runtime",
+      "baseline_id": "HC-D0-MIX-R1",
+      "baseline_timestamp": "2026-07-28T02:30:18+0800",
+      "baseline_origin": "formal_current_campaign_measurement",
+      "baseline_protocol": {
+        "input_size": 640,
+        "input_tensors": 100,
+        "independent_restarts": 3,
+        "passes_per_tensor_per_restart": 1,
+        "warmup": 5,
+        "threads": 8,
+        "packing": true,
+        "affinity": "0-7",
+        "confidence": 0.25,
+        "nms_iou": 0.7,
+        "max_keep": 300
+      },
+      "baseline_ncnn_options": {
+        "use_fp16_packed": true,
+        "use_fp16_storage": true,
+        "use_fp16_arithmetic": true,
+        "use_bf16_storage": false
+      },
+      "baseline_restart_means_ms": [
+        35.582,
+        35.377,
+        35.8116
+      ],
+      "baseline_model_tail_ms": 35.5902,
+      "candidate_stage": "HC-D4",
+      "candidate_model_tail_ms": 32.15247766666666,
+      "delta_ms": -3.4377223333333404,
+      "speedup": 1.1069193599626481,
+      "candidate_fps": 31.1018021804499,
+      "candidate_restart_cv_percent": 0.07810228484385025,
+      "speedup_gate_minimum": 1.1,
+      "speedup_gate_passed": true
+    },
+    "fp32": {
+      "role": "strict_fp32_reproducibility_audit",
+      "baseline_id": "HC-D0-FP32-R1",
+      "baseline_timestamp": "2026-07-28T02:30:19+0800",
+      "baseline_origin": "formal_current_campaign_measurement",
+      "baseline_protocol": {
+        "input_size": 640,
+        "input_tensors": 100,
+        "independent_restarts": 3,
+        "passes_per_tensor_per_restart": 1,
+        "warmup": 5,
+        "threads": 8,
+        "packing": true,
+        "affinity": "0-7",
+        "confidence": 0.25,
+        "nms_iou": 0.7,
+        "max_keep": 300
+      },
+      "baseline_ncnn_options": {
+        "use_fp16_packed": false,
+        "use_fp16_storage": false,
+        "use_fp16_arithmetic": false,
+        "use_bf16_storage": false
+      },
+      "baseline_restart_means_ms": [
+        94.0926,
+        94.0619,
+        94.0065
+      ],
+      "baseline_model_tail_ms": 94.05366666666667,
+      "candidate_stage": "HC-D4",
+      "candidate_model_tail_ms": 82.369566,
+      "delta_ms": -11.684100666666666,
+      "speedup": 1.1418497296278902,
+      "candidate_fps": 12.140406324345571,
+      "candidate_restart_cv_percent": 0.18522285402114327,
+      "speedup_gate_minimum": 1.1,
+      "speedup_gate_passed": true
+    }
+  },
+  "complete_video": {
+    "selected_experiment_id": "HC-VIDEO-R2",
+    "overall": {
+      "source_frames_per_route_per_restart": 4299,
+      "measured_frames_all_runs": 25794,
+      "baseline_weighted_total_mean_ms": 58.479699286655816,
+      "candidate_weighted_total_mean_ms": 54.58835854849964,
+      "baseline_weighted_p95_ms": 71.26918281770953,
+      "candidate_weighted_p95_ms": 67.37244759246336,
+      "complete_video_speedup": 1.0712851758438362,
+      "p95_speedup": 1.0578387065409522,
+      "minimum_scene_speedup": 1.0546123981102737
+    },
+    "gates": {
+      "weighted_complete_video_speedup_ge_1p05": true,
+      "each_scene_speedup_gt_1p0": true,
+      "each_scene_p95_decreased": true,
+      "restart_cv_le_2_percent": true,
+      "all_full_source_and_output_frames": true
+    },
+    "scenes": [
+      {
+        "scene": "hanoi_traffic",
+        "source_frames": 1223,
+        "baseline": {
+          "total_mean_ms": 39.322066666666665,
+          "total_p50_ms": 38.73876666666666,
+          "total_p95_ms": 42.285599999999995,
+          "fps_frame_mean": 25.4318,
+          "fps_wall": 25.273669129636602,
+          "restart_cv_percent": 0.5523360183419308
+        },
+        "candidate": {
+          "total_mean_ms": 35.458133333333336,
+          "total_p50_ms": 34.9647,
+          "total_p95_ms": 38.22913333333333,
+          "fps_frame_mean": 28.202333333333332,
+          "fps_wall": 28.016211537012264,
+          "restart_cv_percent": 0.1448225150158214
+        },
+        "comparison": {
+          "complete_video_speedup": 1.1089717074784908,
+          "p50_speedup": 1.1079393407255507,
+          "p95_speedup": 1.106109302329637,
+          "wall_throughput_speedup": 1.1085138209774092,
+          "p95_decreased": true
+        }
+      },
+      {
+        "scene": "north_beach_roundabout",
+        "source_frames": 1723,
+        "baseline": {
+          "total_mean_ms": 62.2562,
+          "total_p50_ms": 60.9925,
+          "total_p95_ms": 75.27403333333334,
+          "fps_frame_mean": 16.062766666666665,
+          "fps_wall": 16.014315339386627,
+          "restart_cv_percent": 0.21153342564634117
+        },
+        "candidate": {
+          "total_mean_ms": 58.17633333333333,
+          "total_p50_ms": 56.990199999999994,
+          "total_p95_ms": 71.38673333333334,
+          "fps_frame_mean": 17.18926666666667,
+          "fps_wall": 17.135422212386434,
+          "restart_cv_percent": 0.283585145958206
+        },
+        "comparison": {
+          "complete_video_speedup": 1.0701293194827222,
+          "p50_speedup": 1.070227863737976,
+          "p95_speedup": 1.054454095578917,
+          "wall_throughput_speedup": 1.0700065440976103,
+          "p95_decreased": true
+        }
+      },
+      {
+        "scene": "slovenska_street",
+        "source_frames": 1353,
+        "baseline": {
+          "total_mean_ms": 70.98736666666666,
+          "total_p50_ms": 71.90433333333333,
+          "total_p95_ms": 92.3679,
+          "fps_frame_mean": 14.0871,
+          "fps_wall": 14.03962117733622,
+          "restart_cv_percent": 0.24384210477680518
+        },
+        "candidate": {
+          "total_mean_ms": 67.31133333333332,
+          "total_p50_ms": 68.30156666666666,
+          "total_p95_ms": 88.60353333333335,
+          "fps_frame_mean": 14.856466666666668,
+          "fps_wall": 14.806532575952495,
+          "restart_cv_percent": 0.2929457717573125
+        },
+        "comparison": {
+          "complete_video_speedup": 1.0546123981102737,
+          "p50_speedup": 1.0527479359917074,
+          "p95_speedup": 1.042485514121709,
+          "wall_throughput_speedup": 1.054624792857964,
+          "p95_decreased": true
+        }
+      }
+    ],
+    "accuracy_anchor": {
+      "pytorch_full_coco_map50_95": 0.38857604728046324,
+      "ncnn_full_coco_map50_95": 0.38960724873740676,
+      "note": "Video timing does not replace the independent full-COCO accuracy gates."
+    },
+    "failed_precursor": {
+      "experiment_id": "HC-VIDEO-R1",
+      "status": "FAIL",
+      "decision": "DROP",
+      "overall": {
+        "source_frames_per_route_per_restart": 4299,
+        "measured_frames_all_runs": 25794,
+        "baseline_weighted_total_mean_ms": 58.30695327595565,
+        "candidate_weighted_total_mean_ms": 56.5654662014422,
+        "baseline_weighted_p95_ms": 71.0913696130883,
+        "candidate_weighted_p95_ms": 88.91024292471117,
+        "complete_video_speedup": 1.0307871072486459,
+        "p95_speedup": 0.7995858213241885,
+        "minimum_scene_speedup": 0.977198378368995
+      },
+      "gates": {
+        "weighted_complete_video_speedup_ge_1p05": false,
+        "each_scene_speedup_gt_1p0": false,
+        "each_scene_p95_decreased": false,
+        "restart_cv_le_2_percent": false,
+        "all_full_source_and_output_frames": true
+      }
+    }
+  },
+  "ledger_gate": {
+    "rows": 109,
+    "unfinished_ids": [],
+    "passed": true
+  },
+  "completion_audit": {
+    "path": "experiments/final/HC-FINAL-COMPLETION-AUDIT-R1.json",
+    "sha256": "eafa810b139bb95a6277b3fab514519e0d30975f66d3739624948eaaca7c708d"
+  },
+  "contribution_csv": "experiments/final/HC-FINAL-CONTRIBUTIONS-R2.csv",
+  "evidence": {
+    "base_report": "experiments/final/HC-FINAL-REPORT-R1.json",
+    "video_r1": "experiments/deployment/HC-VIDEO-R1.json",
+    "video_r2": "experiments/deployment/HC-VIDEO-R2.json",
+    "video_binary_evidence": "outputs/halo_core/final/HC-FINAL-VIDEO-R2-evidence",
+    "ledger": "experiments/optimization_ledger.csv"
+  }
+}

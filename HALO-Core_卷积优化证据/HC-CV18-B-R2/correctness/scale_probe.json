@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "quantize_scale_fp32": 70.7340317,
+  "int8_mismatched_bytes": 0,
+  "fp16_mismatched_bytes": 0,
+  "reference_int8_fnv64": "82cce696834e93bf",
+  "dual_int8_fnv64": "82cce696834e93bf",
+  "reference_fp16_fnv64": "847760ed4df99483",
+  "dual_fp16_fnv64": "847760ed4df99483"
+}

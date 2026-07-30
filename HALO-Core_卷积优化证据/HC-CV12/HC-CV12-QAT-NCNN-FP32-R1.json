@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T21:18:36+0800",
+  "experiment_id": "HC-CV12-QAT-NCNN-FP32-R1",
+  "scope": "HC-CV12 mixed-QAT materialized FP32 reference graph",
+  "status": "PASS",
+  "environment": {
+    "hostname": "thtf-pc",
+    "machine": "aarch64",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "python": "3.8.10",
+    "governors": {
+      "0": "performance",
+      "1": "performance",
+      "2": "performance",
+      "3": "performance",
+      "4": "performance",
+      "5": "performance",
+      "6": "performance",
+      "7": "performance"
+    }
+  },
+  "protocol": {
+    "input_shape": [
+      1,
+      3,
+      640,
+      640
+    ],
+    "input_dtype": "float32",
+    "fill": 0.01,
+    "expected_elements": 1113600,
+    "precision": "fp32",
+    "packing": true,
+    "threads": 8,
+    "affinity": "0-7",
+    "max_abs_error": 0.001
+  },
+  "source_artifacts": {
+    "torchscript": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/staging/halo_packed_raw.torchscript",
+      "bytes": 10951805,
+      "sha256": "097b6e51cc9c7db1fe180a60be4a0817477c67bc145e23c5331bffaa97d9ceea"
+    },
+    "reference": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/staging/packed_constant_fp32_ref.bin",
+      "bytes": 4454400,
+      "sha256": "e3aa29333cd762cb9eec32aa273db0c2728803d7cf9a3fa8487aa387d5146eae"
+    },
+    "export_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/staging/HC-CV12-QAT-EXPORT-R2.json",
+      "bytes": 5668,
+      "sha256": "d13a120446ccc75f6bae555be40c32a9503741a2517813866028a746f1521a13"
+    },
+    "pnnx": {
+      "path": "/home/thtf/phytium_yolov8n/.venv/lib/python3.8/site-packages/ultralytics/pnnx",
+      "bytes": 74175992,
+      "sha256": "c13fd9f2768374cc20dca4f14195766ef5e3daaf21a326d442b4553001298866"
+    },
+    "dump_runner": {
+      "path": "/home/thtf/phytium_vision_turbo/build/ncnn_runner/ncnn_dump_output",
+      "bytes": 4241712,
+      "sha256": "91eff234eef70c0f83abee006da2b60ea8545c55eb047b127ac556bc5f6832b3"
+    }
+  },
+  "timestamp_completed": "2026-07-28T21:18:38+0800",
+  "pnnx": {
+    "exit_code": 0,
+    "elapsed_seconds": 1.7260246200021356,
+    "command": [
+      "/home/thtf/phytium_yolov8n/.venv/lib/python3.8/site-packages/ultralytics/pnnx",
+      "halo_packed_raw.torchscript",
+      "inputshape=[1,3,640,640]",
+      "fp16=0",
+      "optlevel=2",
+      "device=cpu"
+    ],
+    "graph_audit": {
+      "magic": "7767517",
+      "declared_counts": "259 309",
+      "layer_count_parsed": 259,
+      "unique_layer_types": [
+        "BinaryOp",
+        "Concat",
+        "Convolution",
+        "ConvolutionDepthWise",
+        "Flatten",
+        "Input",
+        "Interp",
+        "MatMul",
+        "Permute",
+        "Pooling",
+        "Reshape",
+        "Slice",
+        "Softmax",
+        "Split",
+        "Swish"
+      ],
+      "unsupported_custom_layers": [],
+      "passed": true
+    }
+  },
+  "ncnn_dump": {
+    "exit_code": 0,
+    "elapsed_seconds": 0.11688100999162998,
+    "command": [
+      "/usr/bin/taskset",
+      "-c",
+      "0-7",
+      "/home/thtf/phytium_vision_turbo/build/ncnn_runner/ncnn_dump_output",
+      "--param",
+      "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.param",
+      "--bin",
+      "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.bin",
+      "--out-bin",
+      "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/packed_constant_ncnn_fp32.bin",
+      "--out-json",
+      "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/packed_constant_ncnn_fp32.json",
+      "--output",
+      "out0",
+      "--input-size",
+      "640",
+      "--threads",
+      "8",
+      "--packing",
+      "1",
+      "--precision",
+      "fp32",
+      "--fill",
+      "0.01"
+    ],
+    "metadata": {
+      "param": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.param",
+      "bin": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.bin",
+      "input": "in0",
+      "output": "out0",
+      "input_size": 640,
+      "threads": 8,
+      "packing": true,
+      "precision": "fp32",
+      "ncnn_options": {
+        "use_fp16_packed": false,
+        "use_fp16_storage": false,
+        "use_fp16_arithmetic": false,
+        "use_bf16_storage": false
+      },
+      "fill": 0.01,
+      "count": 1113600,
+      "shape": [
+        1113600,
+        1,
+        1,
+        1
+      ]
+    },
+    "strict_fp32": true
+  },
+  "numerics": {
+    "expected_elements": 1113600,
+    "reference_elements": 1113600,
+    "candidate_elements": 1113600,
+    "count_passed": true,
+    "finite_passed": true,
+    "max_abs_error": 0.00060272216796875,
+    "mean_abs_error": 1.2555794296963573e-05,
+    "p99_99_abs_error": 0.0003814697265625,
+    "cosine_similarity": 0.9999999999991082,
+    "threshold": 0.001,
+    "passed": true
+  },
+  "artifacts": {
+    "torchscript_local": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.torchscript",
+      "bytes": 10951805,
+      "sha256": "097b6e51cc9c7db1fe180a60be4a0817477c67bc145e23c5331bffaa97d9ceea"
+    },
+    "ncnn_param": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.param",
+      "bytes": 21596,
+      "sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb"
+    },
+    "ncnn_bin": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.bin",
+      "bytes": 10167012,
+      "sha256": "e5cc085c46b54935ad8c968a64780f8e81c7fd9c28db884aebae28eb13e1b549"
+    },
+    "ncnn_constant_output": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/packed_constant_ncnn_fp32.bin",
+      "bytes": 4454400,
+      "sha256": "06ef1ae0849be45696bce0a3b8ce8ecbfa47f2de215c18c3b660dba1b18f18fa"
+    },
+    "ncnn_constant_metadata": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/packed_constant_ncnn_fp32.json",
+      "bytes": 545,
+      "sha256": "2af02c2a9d08e3dc47f8784a13ad3f590ecba9a710ed71c94009565087f1d434"
+    }
+  }
+}

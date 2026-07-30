@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-TENSOR-ABLATION-FOUR-R1",
+  "created_at": "2026-07-30T05:44:02.551003+08:00",
+  "purpose": "shared backend-neutral input for the four-route tensor benchmark and HALO ablations",
+  "route_scope": [
+    "pytorch_original_yolo11n",
+    "onnxruntime_original_yolo11n",
+    "preliminary_final_ncnn",
+    "halo_hc_cv44_final"
+  ],
+  "explicit_exclusion": "stock NCNN is not a formal route and is absent from all comparisons",
+  "binary_format": {
+    "name": "NTEN",
+    "header": "little-endian uint32 magic,count,width,height,channels",
+    "magic_hex": "0x4E54454E",
+    "payload": "count contiguous tensors, each little-endian float32 planar RGB [C,H,W]",
+    "header_bytes": 20
+  },
+  "preprocessing": {
+    "input_size": 640,
+    "resize": "OpenCV INTER_LINEAR",
+    "gain": "min(input_size/source_height, input_size/source_width)",
+    "canvas": "uint8 BGR filled with 114",
+    "placement": "centered; left/top=int(round(pad-0.1))",
+    "color": "BGR to RGB",
+    "normalization": "float32 / 255.0",
+    "layout": "planar contiguous CHW; batch dimension added by each backend runner"
+  },
+  "count": 6,
+  "per_source": 2,
+  "shape_per_tensor": [
+    3,
+    640,
+    640
+  ],
+  "dtype": "little-endian float32",
+  "tensor_file": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/smoke/shared_tensor_6.bin",
+    "bytes": 29491220,
+    "sha256": "f4b60495b6ab10146ea8989c0203f13f98c0b63cb797ede0069bbfb2c79dddd5"
+  },
+  "sources": [
+    {
+      "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/hanoi_traffic.ogv",
+      "sha256": "37c5cee5c687bbdf6d20cf754e1d1fbbc4e4f2368bd63fa321aae727e2996778",
+      "frame_count": 1225,
+      "width": 400,
+      "height": 300,
+      "fps": 29.97002997002997,
+      "label": "hanoi_traffic",
+      "sampling": {
+        "method": "uniform_stratified_midpoint",
+        "formula": "floor((i + 0.5) * frame_count / per_source)",
+        "indices_zero_based": [
+          306,
+          918
+        ]
+      }
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/north_beach_roundabout.ogv",
+      "sha256": "458b66db2cb188e58aa6bce12d446721a6467d30d5fc8c52c1891a2a877b7d6a",
+      "frame_count": 1723,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "label": "north_beach_roundabout",
+      "sampling": {
+        "method": "uniform_stratified_midpoint",
+        "formula": "floor((i + 0.5) * frame_count / per_source)",
+        "indices_zero_based": [
+          430,
+          1292
+        ]
+      }
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/slovenska_street.webm",
+      "sha256": "ae8f684c170da8e0ac10f00b62705d51c121a80a05414008c6726491ecd63db5",
+      "frame_count": 1355,
+      "width": 1920,
+      "height": 1080,
+      "fps": 25.0,
+      "label": "slovenska_street",
+      "sampling": {
+        "method": "uniform_stratified_midpoint",
+        "formula": "floor((i + 0.5) * frame_count / per_source)",
+        "indices_zero_based": [
+          338,
+          1016
+        ]
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 306,
+      "decoded_bgr_sha256": "332d80ece3bfeec0180824054cb5233838de62347beb01c94d98be6f7fe2e69a",
+      "tensor_sha256": "3bb88383a7e9b38dd6781cf667394ca0f6fb1fa08fe348033ae15d45a212c35c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.31972731478547073,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 918,
+      "decoded_bgr_sha256": "294de37c7bd60365ef95357d840a22fd3c2deafbb3187819a8544e5d1fb0899c",
+      "tensor_sha256": "c5d6b4c77d504de4ead0b79d09af1c60eef5afdf68e604e772c30e652ec6856c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3336588443569644,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 430,
+      "decoded_bgr_sha256": "b4502ae31ebd7621da9b2a0407d6702bae890a2036423c05be8ce9c4365eb3bb",
+      "tensor_sha256": "491ac4519a0e81bed8c6ebdaf45af07ac4a45fa593d2e8d3d5c428a676d33c94",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41343228761983974,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1292,
+      "decoded_bgr_sha256": "a490de55c6b38e7a681dc340a6b8163f08cb06c043d9d0c7b8a9bec564b3c4af",
+      "tensor_sha256": "42ee5de694d526eba751bd1e0f5861bbf2bd97ace22ee49fe59bc5a19df2b456",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4104631195274127,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 338,
+      "decoded_bgr_sha256": "93e7f9b449329efc0a4278449ce4f36c66315d67ecf914fd429497149951ddbf",
+      "tensor_sha256": "fb0ae57836f5af1717dc26812352fc95fbaff742abfba529784b4db1faae773c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.45255386896446304,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1016,
+      "decoded_bgr_sha256": "62b21c56f7538a644ad0774035c550e2f4d1eaa9d5656cb065c7a3d1d2e0bbeb",
+      "tensor_sha256": "dac947d1aa626c55dbbb5568dfd33fe01b58a05f66ea3fdfe0f7abac47a10988",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4497279181594725,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    }
+  ],
+  "generator": {
+    "path": "/home/thtf/phytium_vision_turbo/scripts/experiments/HC-TENSOR-ABLATION-FOUR-R1/make_stratified_tensor_set.py",
+    "sha256": "cfc99c62cc815ae43ea27a47afc5b022682d586e99a025fa9c9697d6f5c6df35",
+    "python": "3.8.10",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "machine": "aarch64",
+    "numpy": "1.24.4",
+    "opencv": "4.13.0",
+    "opencv_threads": 8
+  }
+}

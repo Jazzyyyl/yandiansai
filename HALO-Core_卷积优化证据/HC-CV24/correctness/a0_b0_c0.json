@@ -1,0 +1,14 @@
+{
+  "param": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a0_b0_c0.ncnn.param",
+  "bin": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin",
+  "input": "in0",
+  "output": "out0",
+  "input_size": 640,
+  "threads": 8,
+  "packing": true,
+  "precision": "default",
+  "ncnn_options": {"use_fp16_packed": true, "use_fp16_storage": true, "use_fp16_arithmetic": true, "use_bf16_storage": false},
+  "fill": 0.01337,
+  "count": 1113600,
+  "shape": [1113600, 1, 1, 1]
+}

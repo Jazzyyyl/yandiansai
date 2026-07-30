@@ -96,6 +96,7 @@ int main(int argc, char** argv) {
     const int winograd = int_after(argc, argv, "--winograd", -1);
     const int sgemm = int_after(argc, argv, "--sgemm", -1);
     const int bf16_storage = int_after(argc, argv, "--bf16-storage", -1);
+    const int fp16_packed = int_after(argc, argv, "--fp16-packed", -1);
     const int fp16_storage = int_after(argc, argv, "--fp16-storage", -1);
     const int fp16_arithmetic = int_after(argc, argv, "--fp16-arithmetic", -1);
     const char* input_bin = value_after(argc, argv, "--input-bin", "");
@@ -104,7 +105,8 @@ int main(int argc, char** argv) {
         std::cerr << "Usage: ncnn_infer_bench --param model.param --bin model.bin "
                   << "[--input-size 640 --threads 8 --warmup 3 --runs 20 --packing 0|1 "
                   << "--winograd -1|0|1 --sgemm -1|0|1 --bf16-storage -1|0|1 "
-                  << "--fp16-storage -1|0|1 --fp16-arithmetic -1|0|1 --input-bin tensors.bin]\n";
+                  << "--fp16-packed -1|0|1 --fp16-storage -1|0|1 "
+                  << "--fp16-arithmetic -1|0|1 --input-bin tensors.bin]\n";
         return 2;
     }
 
@@ -123,6 +125,9 @@ int main(int argc, char** argv) {
     }
     if (bf16_storage >= 0) {
         net.opt.use_bf16_storage = bf16_storage != 0;
+    }
+    if (fp16_packed >= 0) {
+        net.opt.use_fp16_packed = fp16_packed != 0;
     }
     if (fp16_storage >= 0) {
         net.opt.use_fp16_storage = fp16_storage != 0;
@@ -209,6 +214,7 @@ int main(int argc, char** argv) {
               << "  \"winograd\": " << option_json(winograd) << ",\n"
               << "  \"sgemm\": " << option_json(sgemm) << ",\n"
               << "  \"bf16_storage\": " << option_json(bf16_storage) << ",\n"
+              << "  \"fp16_packed\": " << option_json(fp16_packed) << ",\n"
               << "  \"fp16_storage\": " << option_json(fp16_storage) << ",\n"
               << "  \"fp16_arithmetic\": " << option_json(fp16_arithmetic) << ",\n"
               << "  \"warmup\": " << warmup << ",\n"

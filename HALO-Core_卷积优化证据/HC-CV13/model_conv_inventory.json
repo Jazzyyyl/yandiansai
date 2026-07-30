@@ -1,0 +1,3320 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV13-INVENTORY",
+  "checkpoint": "/root/autodl-tmp/halo-core/outputs/halo_core/main/HC-MAIN-R3/weights/best.pt",
+  "checkpoint_sha256": "2336cf54d3355af57299af1330f1061d4aec41f95f69fe22c43df1b1e5a5bc37",
+  "config": "/root/autodl-tmp/halo-core/configs/halo_core/hc_main.json",
+  "config_sha256": "c1edb55a835ee3ff2ed11849a3e3f9fa75539daf132ef953da48836a7a146f15",
+  "imgsz": 640,
+  "model_class": "HALODetectionModel",
+  "yaml": {
+    "nc": 80,
+    "scales": {
+      "n": [
+        0.5,
+        0.25,
+        1024
+      ],
+      "s": [
+        0.5,
+        0.5,
+        1024
+      ],
+      "m": [
+        0.5,
+        1.0,
+        512
+      ],
+      "l": [
+        1.0,
+        1.0,
+        512
+      ],
+      "x": [
+        1.0,
+        1.5,
+        512
+      ]
+    },
+    "backbone": [
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          64,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          128,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          256,
+          false,
+          0.25
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          256,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          512,
+          false,
+          0.25
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          512,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          512,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          1024,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          1024,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "SPPF",
+        [
+          1024,
+          5
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C2PSA",
+        [
+          1024
+        ]
+      ]
+    ],
+    "head": [
+      [
+        -1,
+        1,
+        "nn.Upsample",
+        [
+          "None",
+          2,
+          "nearest"
+        ]
+      ],
+      [
+        [
+          -1,
+          6
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          512,
+          false
+        ]
+      ],
+      [
+        -1,
+        1,
+        "nn.Upsample",
+        [
+          "None",
+          2,
+          "nearest"
+        ]
+      ],
+      [
+        [
+          -1,
+          4
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          256,
+          false
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          256,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          -1,
+          13
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          512,
+          false
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          512,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          -1,
+          10
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        2,
+        "C3k2",
+        [
+          1024,
+          true
+        ]
+      ],
+      [
+        [
+          16,
+          19,
+          22
+        ],
+        1,
+        "Detect",
+        [
+          "nc"
+        ]
+      ]
+    ],
+    "scale": "",
+    "yaml_file": "/root/ultralytics-8.3.27/ultralytics/cfg/models/11/yolo11.yaml",
+    "ch": 3
+  },
+  "layers": [
+    {
+      "index": 0,
+      "name": "model.0",
+      "type": "Conv",
+      "from": -1,
+      "parameters": 464
+    },
+    {
+      "index": 1,
+      "name": "model.1",
+      "type": "Conv",
+      "from": -1,
+      "parameters": 4672
+    },
+    {
+      "index": 2,
+      "name": "model.2",
+      "type": "C3k2",
+      "from": -1,
+      "parameters": 6640
+    },
+    {
+      "index": 3,
+      "name": "model.3",
+      "type": "Conv",
+      "from": -1,
+      "parameters": 36992
+    },
+    {
+      "index": 4,
+      "name": "model.4",
+      "type": "C3k2",
+      "from": -1,
+      "parameters": 26080
+    },
+    {
+      "index": 5,
+      "name": "model.5",
+      "type": "Conv",
+      "from": -1,
+      "parameters": 147712
+    },
+    {
+      "index": 6,
+      "name": "model.6",
+      "type": "C3k2",
+      "from": -1,
+      "parameters": 87040
+    },
+    {
+      "index": 7,
+      "name": "model.7",
+      "type": "Conv",
+      "from": -1,
+      "parameters": 295424
+    },
+    {
+      "index": 8,
+      "name": "model.8",
+      "type": "C3k2",
+      "from": -1,
+      "parameters": 346112
+    },
+    {
+      "index": 9,
+      "name": "model.9",
+      "type": "SPPF",
+      "from": -1,
+      "parameters": 164608
+    },
+    {
+      "index": 10,
+      "name": "model.10",
+      "type": "C2PSA",
+      "from": -1,
+      "parameters": 249728
+    },
+    {
+      "index": 11,
+      "name": "model.11",
+      "type": "Upsample",
+      "from": -1,
+      "parameters": 0
+    },
+    {
+      "index": 12,
+      "name": "model.12",
+      "type": "Concat",
+      "from": [
+        -1,
+        6
+      ],
+      "parameters": 0
+    },
+    {
+      "index": 13,
+      "name": "model.13",
+      "type": "C3k2",
+      "from": -1,
+      "parameters": 111296
+    },
+    {
+      "index": 14,
+      "name": "model.14",
+      "type": "Upsample",
+      "from": -1,
+      "parameters": 0
+    },
+    {
+      "index": 15,
+      "name": "model.15",
+      "type": "Concat",
+      "from": [
+        -1,
+        4
+      ],
+      "parameters": 0
+    },
+    {
+      "index": 16,
+      "name": "model.16",
+      "type": "C3k2",
+      "from": -1,
+      "parameters": 32096
+    },
+    {
+      "index": 17,
+      "name": "model.17",
+      "type": "Conv",
+      "from": -1,
+      "parameters": 36992
+    },
+    {
+      "index": 18,
+      "name": "model.18",
+      "type": "Concat",
+      "from": [
+        -1,
+        13
+      ],
+      "parameters": 0
+    },
+    {
+      "index": 19,
+      "name": "model.19",
+      "type": "C3k2",
+      "from": -1,
+      "parameters": 86720
+    },
+    {
+      "index": 20,
+      "name": "model.20",
+      "type": "Conv",
+      "from": -1,
+      "parameters": 147712
+    },
+    {
+      "index": 21,
+      "name": "model.21",
+      "type": "Concat",
+      "from": [
+        -1,
+        10
+      ],
+      "parameters": 0
+    },
+    {
+      "index": 22,
+      "name": "model.22",
+      "type": "C3k2",
+      "from": -1,
+      "parameters": 378880
+    },
+    {
+      "index": 23,
+      "name": "model.23",
+      "type": "Detect",
+      "from": [
+        16,
+        19,
+        22
+      ],
+      "parameters": 395880
+    }
+  ],
+  "conv_calls": [
+    {
+      "name": "model.0.conv",
+      "input_shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "output_shape": [
+        1,
+        16,
+        320,
+        320
+      ],
+      "in_channels": 3,
+      "out_channels": 16,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 432
+    },
+    {
+      "name": "model.1.conv",
+      "input_shape": [
+        1,
+        16,
+        320,
+        320
+      ],
+      "output_shape": [
+        1,
+        32,
+        160,
+        160
+      ],
+      "in_channels": 16,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 4608
+    },
+    {
+      "name": "model.2.cv1.conv",
+      "input_shape": [
+        1,
+        32,
+        160,
+        160
+      ],
+      "output_shape": [
+        1,
+        32,
+        160,
+        160
+      ],
+      "in_channels": 32,
+      "out_channels": 32,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 1024
+    },
+    {
+      "name": "model.2.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        16,
+        160,
+        160
+      ],
+      "output_shape": [
+        1,
+        8,
+        160,
+        160
+      ],
+      "in_channels": 16,
+      "out_channels": 8,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 1152
+    },
+    {
+      "name": "model.2.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        8,
+        160,
+        160
+      ],
+      "output_shape": [
+        1,
+        16,
+        160,
+        160
+      ],
+      "in_channels": 8,
+      "out_channels": 16,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 1152
+    },
+    {
+      "name": "model.2.cv2.conv",
+      "input_shape": [
+        1,
+        48,
+        160,
+        160
+      ],
+      "output_shape": [
+        1,
+        64,
+        160,
+        160
+      ],
+      "in_channels": 48,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 3072
+    },
+    {
+      "name": "model.3.conv",
+      "input_shape": [
+        1,
+        64,
+        160,
+        160
+      ],
+      "output_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.4.cv1.conv",
+      "input_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 4096
+    },
+    {
+      "name": "model.4.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "in_channels": 32,
+      "out_channels": 16,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 4608
+    },
+    {
+      "name": "model.4.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "in_channels": 16,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 4608
+    },
+    {
+      "name": "model.4.cv2.conv",
+      "input_shape": [
+        1,
+        96,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        128,
+        80,
+        80
+      ],
+      "in_channels": 96,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 12288
+    },
+    {
+      "name": "model.5.conv",
+      "input_shape": [
+        1,
+        128,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "in_channels": 128,
+      "out_channels": 128,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 147456
+    },
+    {
+      "name": "model.6.cv1.conv",
+      "input_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "in_channels": 128,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 16384
+    },
+    {
+      "name": "model.6.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "in_channels": 64,
+      "out_channels": 32,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 2048
+    },
+    {
+      "name": "model.6.m.0.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "in_channels": 32,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 9216
+    },
+    {
+      "name": "model.6.m.0.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "in_channels": 32,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 9216
+    },
+    {
+      "name": "model.6.m.0.m.1.cv1.conv",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "in_channels": 32,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 9216
+    },
+    {
+      "name": "model.6.m.0.m.1.cv2.conv",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "in_channels": 32,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 9216
+    },
+    {
+      "name": "model.6.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "in_channels": 64,
+      "out_channels": 32,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 2048
+    },
+    {
+      "name": "model.6.m.0.cv3.conv",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 4096
+    },
+    {
+      "name": "model.6.cv2.conv",
+      "input_shape": [
+        1,
+        192,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "in_channels": 192,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 24576
+    },
+    {
+      "name": "model.7.conv",
+      "input_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 256,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 294912
+    },
+    {
+      "name": "model.8.cv1.conv",
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 256,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 65536
+    },
+    {
+      "name": "model.8.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 8192
+    },
+    {
+      "name": "model.8.m.0.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.8.m.0.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.8.m.0.m.1.cv1.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.8.m.0.m.1.cv2.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.8.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 8192
+    },
+    {
+      "name": "model.8.m.0.cv3.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 16384
+    },
+    {
+      "name": "model.8.cv2.conv",
+      "input_shape": [
+        1,
+        384,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 384,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 98304
+    },
+    {
+      "name": "model.9.cv1.conv",
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "in_channels": 256,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 32768
+    },
+    {
+      "name": "model.9.cv2.conv",
+      "input_shape": [
+        1,
+        512,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 512,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 131072
+    },
+    {
+      "name": "model.10.cv1.conv",
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 256,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 65536
+    },
+    {
+      "name": "model.10.m.0.attn.qkv.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 32768
+    },
+    {
+      "name": "model.10.m.0.attn.pe.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 128,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 128,
+      "bias": false,
+      "parameters": 1152
+    },
+    {
+      "name": "model.10.m.0.attn.proj.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 16384
+    },
+    {
+      "name": "model.10.m.0.ffn.0.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 32768
+    },
+    {
+      "name": "model.10.m.0.ffn.1.conv",
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "in_channels": 256,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 32768
+    },
+    {
+      "name": "model.10.cv2.conv",
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 256,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 65536
+    },
+    {
+      "name": "model.13.cv1.conv",
+      "input_shape": [
+        1,
+        384,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "in_channels": 384,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 49152
+    },
+    {
+      "name": "model.13.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "in_channels": 64,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 18432
+    },
+    {
+      "name": "model.13.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "in_channels": 32,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 18432
+    },
+    {
+      "name": "model.13.cv2.conv",
+      "input_shape": [
+        1,
+        192,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "in_channels": 192,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 24576
+    },
+    {
+      "name": "model.16.cv1.conv",
+      "input_shape": [
+        1,
+        256,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "in_channels": 256,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 16384
+    },
+    {
+      "name": "model.16.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "in_channels": 32,
+      "out_channels": 16,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 4608
+    },
+    {
+      "name": "model.16.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        16,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        32,
+        80,
+        80
+      ],
+      "in_channels": 16,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 4608
+    },
+    {
+      "name": "model.16.cv2.conv",
+      "input_shape": [
+        1,
+        96,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "in_channels": 96,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 6144
+    },
+    {
+      "name": "model.17.conv",
+      "input_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.19.cv1.conv",
+      "input_shape": [
+        1,
+        192,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "in_channels": 192,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 24576
+    },
+    {
+      "name": "model.19.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "in_channels": 64,
+      "out_channels": 32,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 18432
+    },
+    {
+      "name": "model.19.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        32,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        64,
+        40,
+        40
+      ],
+      "in_channels": 32,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 18432
+    },
+    {
+      "name": "model.19.cv2.conv",
+      "input_shape": [
+        1,
+        192,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "in_channels": 192,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 24576
+    },
+    {
+      "name": "model.20.conv",
+      "input_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 128,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        2,
+        2
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 147456
+    },
+    {
+      "name": "model.22.cv1.conv",
+      "input_shape": [
+        1,
+        384,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 384,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 98304
+    },
+    {
+      "name": "model.22.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 8192
+    },
+    {
+      "name": "model.22.m.0.m.0.cv1.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.22.m.0.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.22.m.0.m.1.cv1.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.22.m.0.m.1.cv2.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.22.m.0.cv2.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 8192
+    },
+    {
+      "name": "model.22.m.0.cv3.conv",
+      "input_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        128,
+        20,
+        20
+      ],
+      "in_channels": 128,
+      "out_channels": 128,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 16384
+    },
+    {
+      "name": "model.22.cv2.conv",
+      "input_shape": [
+        1,
+        384,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 384,
+      "out_channels": 256,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 98304
+    },
+    {
+      "name": "model.23.cv2.0.block0.conv",
+      "input_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        40,
+        80,
+        80
+      ],
+      "in_channels": 64,
+      "out_channels": 40,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 23040
+    },
+    {
+      "name": "model.23.cv2.0.block1.conv",
+      "input_shape": [
+        1,
+        40,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        40,
+        80,
+        80
+      ],
+      "in_channels": 40,
+      "out_channels": 40,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 14400
+    },
+    {
+      "name": "model.23.cv2.0.distribution",
+      "input_shape": [
+        1,
+        40,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        48,
+        80,
+        80
+      ],
+      "in_channels": 40,
+      "out_channels": 48,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": true,
+      "parameters": 1968
+    },
+    {
+      "name": "model.23.cv2.0.residual",
+      "input_shape": [
+        1,
+        40,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        4,
+        80,
+        80
+      ],
+      "in_channels": 40,
+      "out_channels": 4,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": true,
+      "parameters": 164
+    },
+    {
+      "name": "model.23.cv3.0.0.0.conv",
+      "input_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 64,
+      "bias": false,
+      "parameters": 576
+    },
+    {
+      "name": "model.23.cv3.0.0.1.conv",
+      "input_shape": [
+        1,
+        64,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        80,
+        80,
+        80
+      ],
+      "in_channels": 64,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 5120
+    },
+    {
+      "name": "model.23.cv3.0.1.0.conv",
+      "input_shape": [
+        1,
+        80,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        80,
+        80,
+        80
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 80,
+      "bias": false,
+      "parameters": 720
+    },
+    {
+      "name": "model.23.cv3.0.1.1.conv",
+      "input_shape": [
+        1,
+        80,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        80,
+        80,
+        80
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 6400
+    },
+    {
+      "name": "model.23.cv3.0.2",
+      "input_shape": [
+        1,
+        80,
+        80,
+        80
+      ],
+      "output_shape": [
+        1,
+        80,
+        80,
+        80
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": true,
+      "parameters": 6480
+    },
+    {
+      "name": "model.23.cv2.1.block0.conv",
+      "input_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        48,
+        40,
+        40
+      ],
+      "in_channels": 128,
+      "out_channels": 48,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 55296
+    },
+    {
+      "name": "model.23.cv2.1.block1.conv",
+      "input_shape": [
+        1,
+        48,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        48,
+        40,
+        40
+      ],
+      "in_channels": 48,
+      "out_channels": 48,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 20736
+    },
+    {
+      "name": "model.23.cv2.1.distribution",
+      "input_shape": [
+        1,
+        48,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        48,
+        40,
+        40
+      ],
+      "in_channels": 48,
+      "out_channels": 48,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": true,
+      "parameters": 2352
+    },
+    {
+      "name": "model.23.cv2.1.residual",
+      "input_shape": [
+        1,
+        48,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        4,
+        40,
+        40
+      ],
+      "in_channels": 48,
+      "out_channels": 4,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": true,
+      "parameters": 196
+    },
+    {
+      "name": "model.23.cv3.1.0.0.conv",
+      "input_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "in_channels": 128,
+      "out_channels": 128,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 128,
+      "bias": false,
+      "parameters": 1152
+    },
+    {
+      "name": "model.23.cv3.1.0.1.conv",
+      "input_shape": [
+        1,
+        128,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "in_channels": 128,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 10240
+    },
+    {
+      "name": "model.23.cv3.1.1.0.conv",
+      "input_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 80,
+      "bias": false,
+      "parameters": 720
+    },
+    {
+      "name": "model.23.cv3.1.1.1.conv",
+      "input_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 6400
+    },
+    {
+      "name": "model.23.cv3.1.2",
+      "input_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "output_shape": [
+        1,
+        80,
+        40,
+        40
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": true,
+      "parameters": 6480
+    },
+    {
+      "name": "model.23.cv2.2.block0.conv",
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 256,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 147456
+    },
+    {
+      "name": "model.23.cv2.2.block1.conv",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 36864
+    },
+    {
+      "name": "model.23.cv2.2.distribution",
+      "input_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        64,
+        20,
+        20
+      ],
+      "in_channels": 64,
+      "out_channels": 64,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": true,
+      "parameters": 4160
+    },
+    {
+      "name": "model.23.cv3.2.0.0.conv",
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "in_channels": 256,
+      "out_channels": 256,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 256,
+      "bias": false,
+      "parameters": 2304
+    },
+    {
+      "name": "model.23.cv3.2.0.1.conv",
+      "input_shape": [
+        1,
+        256,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "in_channels": 256,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 20480
+    },
+    {
+      "name": "model.23.cv3.2.1.0.conv",
+      "input_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        3,
+        3
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        1,
+        1
+      ],
+      "groups": 80,
+      "bias": false,
+      "parameters": 720
+    },
+    {
+      "name": "model.23.cv3.2.1.1.conv",
+      "input_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": false,
+      "parameters": 6400
+    },
+    {
+      "name": "model.23.cv3.2.2",
+      "input_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "output_shape": [
+        1,
+        80,
+        20,
+        20
+      ],
+      "in_channels": 80,
+      "out_channels": 80,
+      "kernel": [
+        1,
+        1
+      ],
+      "stride": [
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0
+      ],
+      "groups": 1,
+      "bias": true,
+      "parameters": 6480
+    }
+  ]
+}

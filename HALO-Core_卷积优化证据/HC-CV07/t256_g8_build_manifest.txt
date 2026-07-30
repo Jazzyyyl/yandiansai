@@ -1,0 +1,12 @@
+timestamp=2026-07-28T18:37:47+08:00
+tile_n=256
+group=8
+parent_commit=56775de50990ab7f16627efdcf5529b49541206f
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+4c0e3e80007d557956c5c5bb36182c9eb47da1cff6cce2b4487659421e6ed03c  /home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-RT7-1X1-R1/ncnn_1x1_aggressive.patch
+d8ef3c5b3f5ed1c68cce63bfea380b5470d6cc7c76edb6ce1fea35fe12129b04  /home/thtf/hc_cv07_stream_patch.py
+019df08386292cf9bd9b8f91f976a095dec5853eb724957fbf2375ad63c8ad37  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV07/builds/t256_g8/convolution_im2col_gemm_fp16s.h
+23f3b739ca4292b3837e0d619acc025d7cefab85f50c96bc88d59f30140174c2  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV07/builds/t256_g8/libncnn.a
+bc2724c7d20532c0a1ffe40746835f21ac4632d8fa0f9c3d3460fa766de260de  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV07/builds/t256_g8/halo_tail_benchmark
+21e62ef4be4279fc43e544fb7905ff8cd88a30c469389abc6d84d9cca45d5a89  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV07/builds/t256_g8/ncnn_1x1_bypass_microbench
+84dcc8f15034e24d2724e7979b5bff105f3f7848c63a9deea4d4073b5f1a9a96  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV07/builds/t256_g8/cumulative.patch

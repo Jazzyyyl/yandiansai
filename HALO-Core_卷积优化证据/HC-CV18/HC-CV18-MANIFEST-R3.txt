@@ -1,0 +1,14 @@
+experiment_id=HC-CV18-INT8-DEQUANT-SILU-FUSION-R3
+created_at=2026-07-29T02:46:08+08:00
+r1=DROP_SPEED_SINGLE_VECTOR
+r2=INVALID_HOST_CONTENTION_CONTROL_CV_23.984873_PERCENT
+r3=four_vector_pipeline_seven_restarts_idle_host
+self_developed=true
+eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param
+256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin
+bb3afef9a927ecfe305128d742c6707dfaca74b4362d38cfd05a164bb2204a06  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV18/make_hc_cv18_params_r3.py
+aa39c1ff954498a617b0817505360fffaf71f8a66dc00f08b5126ff5a9db2159  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV18/summarize_hc_cv18_r3.py
+ca09b4d142bb4e55effbaa621803f44221b6bae11de351ec6d7e7153e97bb098  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/bin/ncnn_infer_bench_hc_cv18_r3
+a9b0561122862470a0d43e88f183dfb65ba000082ad51ae02e4e498d0734dd9f  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/HC-CV18-SUMMARY-R3.json
+0da7c1915ad16076ba4243375adda4ce9e74ac7fcc14ad1f24cd5ccf0eda3249  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/graphs/HC-CV18-GRAPH-MANIFEST-R3.json

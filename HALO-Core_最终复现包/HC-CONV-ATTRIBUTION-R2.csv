@@ -1,0 +1,10 @@
+scope,component,metric,baseline_value,candidate_value,save_or_contribution_ms,speedup,stability,decision,claim_level,evidence
+formal_video_primary,complete_route,inference_mean_ms,32.671073622,29.857731682,2.813341940,1.094224905,"three scenes all 3/3; all frames complete",KEEP,FORMAL,"HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-FORMAL-VIDEO-R1.report.json"
+formal_video_primary,complete_route,total_mean_ms,54.786044871,51.997185051,2.788859820,1.053634823,"three scenes faster",KEEP,FORMAL,"HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-FORMAL-VIDEO-R1.report.json"
+formal_video_primary,complete_route,total_p95_ms,67.307396984,64.450638823,2.856758161,1.044324745,"each scene p95 decreased",KEEP,FORMAL,"HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-FORMAL-VIDEO-R1.report.json"
+leave_one_out,HC-CV03_04_conv,weighted_inference_contribution_ms,,,0.410782000,,"all three scene cells pass; north recovery 5/5",KEEP,FORMAL,"HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-FORMAL-COMPOSITE-GATE-R2.json"
+leave_one_out,HC-CV12_QAT_INT8,weighted_inference_contribution_ms,,,0.425083027,,"all three scene cells pass",KEEP,FORMAL,"HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-FORMAL-COMPOSITE-GATE-R2.json"
+robust_descriptive,HC-CV01_exp,frame_weighted_scene_median_contribution_ms,,,0.699685124,,"direction positive in 14/14 pairs; hanoi removal CV 23.570245%",CAUTION,DESCRIPTIVE_ONLY,"HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-DEPLOYMENT-AND-ATTRIBUTION-DECISION-R2.json"
+descriptive_decomposition,stable_plus_robust_components,sum_ms,,,1.535550152,,,CAUTION,DESCRIPTIVE_ONLY,"HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-DEPLOYMENT-AND-ATTRIBUTION-DECISION-R2.json"
+descriptive_decomposition,residual_and_interaction,unallocated_ms,,,1.277791788,,,CAUTION,DO_NOT_ALLOCATE,"HALO-Core_卷积优化证据/HC-CV15/artifacts/HC-CV15-DEPLOYMENT-AND-ATTRIBUTION-DECISION-R2.json"
+accuracy,HC-CV12_QAT_INT8,coco_map50_95,0.379838604,0.377211065,-0.002627539,,"full COCO val2017 5000 images",KEEP,FORMAL,"HALO-Core_卷积优化证据/HC-CV12/HC-CV12-QAT-CPU-COMPOSITE-GATE-R2.json"

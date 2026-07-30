@@ -1,0 +1,8 @@
+{
+  "exact_shape_guard_retained": true,
+  "thread_env_once": true,
+  "allowed_threads_exact": true,
+  "physical_allocation_uses_nT": true,
+  "parallel_uses_dedicated_count": true,
+  "logical_tasks_unchanged": true
+}

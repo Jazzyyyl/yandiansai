@@ -1,0 +1,6 @@
+c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+bde67063984c88178492fea5c83cfd37f8a68ab0031927b8ce7808d5d7baed53  /home/thtf/phytium_vision_turbo/deploy/phytium/halo_tail_benchmark.cpp
+1815b1b736ff05f1105b03f21b700f8341f7f81b2852cb7f6bee832273b60067  /home/thtf/opt/ncnn_20240410_stock_review/build-cpu/src/libncnn.a
+7ff21a090db6d738b5425657e19eed82bce3f3ffe0a8b342c16532b15958847f  /home/thtf/opt/ncnn_20240410_hc44_review/build-cpu/src/libncnn.a
+dda7929147cc98ee54bca4ff6cf3a2c2dd9810f9e57e91c9be38d2cf4fbceeda  /home/thtf/phytium_vision_turbo/results/expert_review/HC-REVIEW-R1/build_final_tail/halo_tail_benchmark_stock
+8a84e36dd97d2e7562a0415799d39e845e4ce184fbe5d8121cd2dcc75631c16d  /home/thtf/phytium_vision_turbo/results/expert_review/HC-REVIEW-R1/build_final_tail/halo_tail_benchmark_hc44

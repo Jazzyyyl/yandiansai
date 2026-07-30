@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T00:41:18+0800",
+  "experiment_id": "HC-CV15-FORMAL-COMPOSITE-GATE-R2",
+  "status": "FAIL",
+  "decision": "DROP",
+  "interpretation": "R1 remains an immutable DROP for its over-strict global attribution gate. Its baseline-to-final deployment evidence passed. R2 independently remeasures only the two preregistered failed attribution cells with five AB/BA/AB/BA/AB restarts; the composite decision requires every untouched R1 cell, both R2 cells, primary deployment, integrity, and full-COCO accuracy gates.",
+  "primary_baseline_vs_final": {
+    "source_frames_per_route_per_restart": 4299,
+    "measured_frames_all_runs": 64485,
+    "baseline_weighted_total_mean_ms": 54.786044870900206,
+    "candidate_weighted_total_mean_ms": 51.997185050787,
+    "baseline_weighted_p95_ms": 67.30739698379467,
+    "candidate_weighted_p95_ms": 64.45063882298209,
+    "baseline_weighted_inference_mean_ms": 32.67107362177251,
+    "candidate_weighted_inference_mean_ms": 29.85773168178646,
+    "complete_video_speedup": 1.0536348230656958,
+    "p95_speedup": 1.0443247454638713,
+    "inference_save_ms": 2.8133419399860458,
+    "inference_speedup": 1.094224905293198,
+    "minimum_scene_speedup": 1.0446279638025,
+    "leave_one_out": {
+      "HC-CV01_exp": {
+        "removed_route": "loo_no_exp",
+        "removed_weighted_inference_mean_ms": 32.93420279910057,
+        "final_weighted_inference_mean_ms": 29.85773168178646,
+        "inference_contribution_ms": 3.0764711173141066,
+        "final_vs_removed_speedup": 1.1030376704467066
+      },
+      "HC-CV03_04_conv": {
+        "removed_route": "loo_no_conv",
+        "removed_weighted_inference_mean_ms": 30.195313235636196,
+        "final_weighted_inference_mean_ms": 29.85773168178646,
+        "inference_contribution_ms": 0.3375815538497342,
+        "final_vs_removed_speedup": 1.0113063362430732
+      },
+      "HC-CV12_QAT_INT8": {
+        "removed_route": "loo_no_qat",
+        "removed_weighted_inference_mean_ms": 30.282814708847017,
+        "final_weighted_inference_mean_ms": 29.85773168178646,
+        "inference_contribution_ms": 0.42508302706055545,
+        "final_vs_removed_speedup": 1.0142369497988308
+      }
+    }
+  },
+  "primary_scene_results": [
+    {
+      "scene": "hanoi_traffic",
+      "source_frames": 1223,
+      "comparison": {
+        "complete_video_speedup": 1.089177409335456,
+        "inference_speedup": 1.0958039922913168,
+        "inference_save_ms": 2.7871999999999986,
+        "inference_p95_speedup": 1.0973172117390417,
+        "p50_speedup": 1.0866683979680136,
+        "p95_speedup": 1.0903308707281232,
+        "wall_throughput_speedup": 1.0887967729467807,
+        "p95_decreased": true,
+        "p95_regression_percent": -8.28472101021961,
+        "paired_inference_wins": 3
+      },
+      "baseline": {
+        "total_mean_ms": 35.82656666666667,
+        "total_p95_ms": 37.8162,
+        "restart_cv_percent": 0.34595999547943557,
+        "inference_mean_ms": 31.87993333333333
+      },
+      "final": {
+        "total_mean_ms": 32.893233333333335,
+        "total_p95_ms": 34.683233333333334,
+        "restart_cv_percent": 0.18452455296809528,
+        "inference_mean_ms": 29.09273333333333
+      }
+    },
+    {
+      "scene": "north_beach_roundabout",
+      "source_frames": 1723,
+      "comparison": {
+        "complete_video_speedup": 1.0469249574024848,
+        "inference_speedup": 1.0888265293832977,
+        "inference_save_ms": 2.7043,
+        "inference_p95_speedup": 1.0758012174280396,
+        "p50_speedup": 1.0480612721131444,
+        "p95_speedup": 1.0387930784053605,
+        "wall_throughput_speedup": 1.0469090897623923,
+        "p95_decreased": true,
+        "p95_regression_percent": -3.7344375132833285,
+        "paired_inference_wins": 3
+      },
+      "baseline": {
+        "total_mean_ms": 58.51406666666666,
+        "total_p95_ms": 71.51813333333332,
+        "restart_cv_percent": 0.10946307876725725,
+        "inference_mean_ms": 33.149033333333335
+      },
+      "final": {
+        "total_mean_ms": 55.89136666666667,
+        "total_p95_ms": 68.84733333333334,
+        "restart_cv_percent": 0.12739704238216085,
+        "inference_mean_ms": 30.444733333333335
+      }
+    },
+    {
+      "scene": "slovenska_street",
+      "source_frames": 1353,
+      "comparison": {
+        "complete_video_speedup": 1.0446279638025,
+        "inference_speedup": 1.0998544825742602,
+        "inference_save_ms": 2.9758333333333304,
+        "inference_p95_speedup": 1.0883549933897334,
+        "p50_speedup": 1.0428569392104416,
+        "p95_speedup": 1.033161585624188,
+        "wall_throughput_speedup": 1.0445605265819944,
+        "p95_decreased": true,
+        "p95_regression_percent": -3.2097191848410977,
+        "paired_inference_wins": 3
+      },
+      "baseline": {
+        "total_mean_ms": 67.17633333333333,
+        "total_p95_ms": 88.60276666666665,
+        "restart_cv_percent": 0.09463978416192435,
+        "inference_mean_ms": 32.77753333333333
+      },
+      "final": {
+        "total_mean_ms": 64.30646666666667,
+        "total_p95_ms": 85.75886666666666,
+        "restart_cv_percent": 0.05005909329213684,
+        "inference_mean_ms": 29.8017
+      }
+    }
+  ],
+  "formal_leave_one_out_cells": [
+    {
+      "scene": "hanoi_traffic",
+      "optimization": "HC-CV01_exp",
+      "source": "R2_recovery_5_restarts",
+      "inference_contribution_ms": 4.691420000000001,
+      "wins": 5,
+      "restarts": 5,
+      "candidate_cv_percent": 0.35520846768206227,
+      "removed_cv_percent": 23.570245078484277,
+      "passed": false
+    },
+    {
+      "scene": "hanoi_traffic",
+      "optimization": "HC-CV03_04_conv",
+      "source": "R1_3_restarts",
+      "inference_contribution_ms": 0.45759999999999934,
+      "wins": 3,
+      "restarts": 3,
+      "candidate_cv_percent": 0.18452455296809528,
+      "removed_cv_percent": 0.27568389393441944,
+      "passed": true
+    },
+    {
+      "scene": "hanoi_traffic",
+      "optimization": "HC-CV12_QAT_INT8",
+      "source": "R1_3_restarts",
+      "inference_contribution_ms": 0.4895333333333376,
+      "wins": 3,
+      "restarts": 3,
+      "candidate_cv_percent": 0.18452455296809528,
+      "removed_cv_percent": 0.20779028766559363,
+      "passed": true
+    },
+    {
+      "scene": "north_beach_roundabout",
+      "optimization": "HC-CV01_exp",
+      "source": "R1_3_restarts",
+      "inference_contribution_ms": 0.6023999999999994,
+      "wins": 3,
+      "restarts": 3,
+      "candidate_cv_percent": 0.12739704238216085,
+      "removed_cv_percent": 0.06092046676807291,
+      "passed": true
+    },
+    {
+      "scene": "north_beach_roundabout",
+      "optimization": "HC-CV03_04_conv",
+      "source": "R2_recovery_5_restarts",
+      "inference_contribution_ms": 0.37483999999999895,
+      "wins": 5,
+      "restarts": 5,
+      "candidate_cv_percent": 0.20744415285018244,
+      "removed_cv_percent": 0.2756037166900105,
+      "passed": true
+    },
+    {
+      "scene": "north_beach_roundabout",
+      "optimization": "HC-CV12_QAT_INT8",
+      "source": "R1_3_restarts",
+      "inference_contribution_ms": 0.2455666666666616,
+      "wins": 3,
+      "restarts": 3,
+      "candidate_cv_percent": 0.12739704238216085,
+      "removed_cv_percent": 0.07121454953548155,
+      "passed": true
+    },
+    {
+      "scene": "slovenska_street",
+      "optimization": "HC-CV01_exp",
+      "source": "R1_3_restarts",
+      "inference_contribution_ms": 0.751733333333334,
+      "wins": 3,
+      "restarts": 3,
+      "candidate_cv_percent": 0.05005909329213684,
+      "removed_cv_percent": 0.16845973592115424,
+      "passed": true
+    },
+    {
+      "scene": "slovenska_street",
+      "optimization": "HC-CV03_04_conv",
+      "source": "R1_3_restarts",
+      "inference_contribution_ms": 0.41423333333333545,
+      "wins": 3,
+      "restarts": 3,
+      "candidate_cv_percent": 0.05005909329213684,
+      "removed_cv_percent": 0.37594099603857567,
+      "passed": true
+    },
+    {
+      "scene": "slovenska_street",
+      "optimization": "HC-CV12_QAT_INT8",
+      "source": "R1_3_restarts",
+      "inference_contribution_ms": 0.5954333333333324,
+      "wins": 3,
+      "restarts": 3,
+      "candidate_cv_percent": 0.05005909329213684,
+      "removed_cv_percent": 0.567935039642776,
+      "passed": true
+    }
+  ],
+  "formal_weighted_inference_contribution_ms": {
+    "HC-CV01_exp": 1.8126627262153991,
+    "HC-CV03_04_conv": 0.41078200046522456,
+    "HC-CV12_QAT_INT8": 0.4250830270605556
+  },
+  "primary_gates": {
+    "weighted_inference_save_ms_ge_0p15": true,
+    "each_scene_inference_decreased": true,
+    "all_three_paired_inference_restarts_win_per_scene": true,
+    "each_scene_complete_pipeline_p95_regression_le_0p5_percent": true,
+    "baseline_and_final_restart_cv_le_2_percent": true,
+    "baseline_and_final_all_frames_complete": true
+  },
+  "attribution_gates": {
+    "all_nine_scene_optimization_cells_pass": false,
+    "each_weighted_leave_one_out_contribution_ge_0p05_ms": true,
+    "r2_failed_cells_recovered": false
+  },
+  "composite_gates": {
+    "r1_integrity_audit_passed": true,
+    "primary_deployment_gate_passed": true,
+    "formal_leave_one_out_gate_passed": false,
+    "independent_full_coco_accuracy_gate_passed": true
+  },
+  "measurement_counts": {
+    "r1_frames": 64485,
+    "r2_frames": 29460,
+    "total_frames": 93945,
+    "r1_video_runs": 45,
+    "r2_video_runs": 20,
+    "total_video_runs": 65
+  },
+  "artifacts": {
+    "r1_report": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-FORMAL-VIDEO-R1/report.json",
+      "bytes": 83235,
+      "sha256": "a49b48f2ba31da5f5cdbb2b24c20b53d27cb6a7d53b9957e229622ad46beb95c"
+    },
+    "r1_audit": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-POST-AUDIT-R1.json",
+      "bytes": 2009,
+      "sha256": "da81dd33ed35020c526837ba3a135572c5e99a99c2808a3afbb3875b43f9a095"
+    },
+    "r2_report": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2.json",
+      "bytes": 25689,
+      "sha256": "d18620c03fa9bcd4bfe3a62f28eaf0484ab0110f4f78391c329c4be7fead9a78"
+    },
+    "accuracy_gate": {
+      "path": "results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-COMPOSITE-GATE-R2.json",
+      "bytes": 4814,
+      "sha256": "82f7f2c743dab4ebf717e4e1dd18655fa017f5c0962717046f789f62191755de"
+    }
+  }
+}

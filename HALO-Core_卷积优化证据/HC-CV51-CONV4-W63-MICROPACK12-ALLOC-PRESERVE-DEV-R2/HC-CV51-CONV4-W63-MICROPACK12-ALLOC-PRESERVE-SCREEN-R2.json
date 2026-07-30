@@ -1,0 +1,136 @@
+{
+  "experiment_id": "HC-CV51-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-DEV-R2",
+  "status": "PASS",
+  "decision": "SELECT_ALLOC_PRESERVED_MICROPACK12_FOR_FORMAL",
+  "valid_blocks": 5,
+  "route_summary": {
+    "parent": {
+      "mean_of_block_means_ms": 28.9513,
+      "median_of_block_means_ms": 28.8988,
+      "cv_percent": 0.3590728569451672
+    },
+    "c0": {
+      "mean_of_block_means_ms": 28.9533,
+      "median_of_block_means_ms": 28.9485,
+      "cv_percent": 0.5448998410125989
+    },
+    "c1": {
+      "mean_of_block_means_ms": 28.68352,
+      "median_of_block_means_ms": 28.6314,
+      "cv_percent": 0.3732288464709776
+    },
+    "c3": {
+      "mean_of_block_means_ms": 28.42154,
+      "median_of_block_means_ms": 28.3913,
+      "cv_percent": 0.4737552192513645
+    }
+  },
+  "comparisons": {
+    "parent_vs_c0": {
+      "definition": "parent minus c0; positive means c0 is faster",
+      "mean_savings_ms": [
+        0.06479999999999819,
+        -0.13319999999999865,
+        -0.04969999999999786,
+        -0.16310000000000002,
+        0.27120000000000033
+      ],
+      "mean_saving_median_ms": -0.04969999999999786,
+      "mean_saving_20pct_trimmed_ms": -0.039366666666666106,
+      "p50_saving_median_ms": -0.025800000000000267,
+      "p95_saving_median_ms": -0.19409999999999883,
+      "wins": 2
+    },
+    "c0_vs_c1": {
+      "definition": "c0 minus c1; positive means c1 is faster",
+      "mean_savings_ms": [
+        0.20810000000000173,
+        0.42689999999999984,
+        0.3819999999999979,
+        0.3686000000000007,
+        -0.03669999999999973
+      ],
+      "mean_saving_median_ms": 0.3686000000000007,
+      "mean_saving_20pct_trimmed_ms": 0.3195666666666668,
+      "p50_saving_median_ms": 0.32409999999999783,
+      "p95_saving_median_ms": 0.6205999999999996,
+      "wins": 4
+    },
+    "c1_vs_c3": {
+      "definition": "c1 minus c3; positive means c3 is faster",
+      "mean_savings_ms": [
+        0.2049999999999983,
+        0.46280000000000143,
+        -0.11599999999999966,
+        0.32479999999999976,
+        0.43329999999999913
+      ],
+      "mean_saving_median_ms": 0.32479999999999976,
+      "mean_saving_20pct_trimmed_ms": 0.3210333333333324,
+      "p50_saving_median_ms": 0.31429999999999936,
+      "p95_saving_median_ms": 0.35409999999999897,
+      "wins": 4
+    },
+    "parent_vs_c3": {
+      "definition": "parent minus c3; positive means c3 is faster",
+      "mean_savings_ms": [
+        0.4778999999999982,
+        0.7565000000000026,
+        0.21630000000000038,
+        0.5303000000000004,
+        0.6677999999999997
+      ],
+      "mean_saving_median_ms": 0.5303000000000004,
+      "mean_saving_20pct_trimmed_ms": 0.5586666666666661,
+      "p50_saving_median_ms": 0.5031999999999996,
+      "p95_saving_median_ms": 1.4861000000000004,
+      "wins": 5
+    }
+  },
+  "phase": {
+    "c1": {
+      "samples": 100,
+      "input_median_ms": 0.32261,
+      "gemm_output_median_ms": 0.11483,
+      "total_median_ms": 0.43509
+    },
+    "c3": {
+      "samples": 100,
+      "input_median_ms": 0.20603,
+      "gemm_output_median_ms": 0.08966,
+      "total_median_ms": 0.29554
+    },
+    "input_median_saving_ms": 0.11658000000000002,
+    "gemm_output_median_delta_ms": 0.025169999999999998
+  },
+  "workspace_model": {
+    "c1_and_c3_allocated_scratch_per_worker_bytes": 188416,
+    "c1_actively_touched_scratch_per_worker_bytes": 188416,
+    "c3_actively_touched_scratch_per_worker_bytes": 24576,
+    "active_scratch_reduction_bytes_per_worker": 163840,
+    "active_scratch_reduction_percent": 86.95652173913044,
+    "allocation_size_and_lifetime_preserved": true
+  },
+  "gates": {
+    "correctness_pass": true,
+    "parent_vs_c0_abs_median_delta_le_0p15": true,
+    "c3_vs_c1_median_saving_ge_0p05": true,
+    "c3_vs_c1_trimmed_saving_ge_0p05": true,
+    "c3_vs_c1_wins_ge_4_of_5": true,
+    "c3_vs_c1_p95_median_nonnegative": true,
+    "c3_vs_parent_median_saving_ge_0p15": true,
+    "c3_vs_parent_trimmed_saving_ge_0p15": true,
+    "c3_vs_parent_wins_ge_4_of_5": true,
+    "c3_vs_parent_p95_median_nonnegative": true,
+    "all_route_cv_le_1p5": true,
+    "phase_input_median_saving_ge_0p03": true
+  },
+  "claim_policy": "development-only; SELECT requires a separate formal gate",
+  "reanalysis": {
+    "type": "zero_rerun_analyzer_repair",
+    "source_experiment": "HC-CV51-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-DEV-R1",
+    "new_inference_runs": 0,
+    "new_timing_samples": 0,
+    "only_change": "Python boolean true -> True"
+  }
+}

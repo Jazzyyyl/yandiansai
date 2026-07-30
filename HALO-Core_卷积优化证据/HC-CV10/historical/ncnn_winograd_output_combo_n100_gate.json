@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-06-17 11:06:44",
+  "decision": "positive_below_gate_hold",
+  "gates": {
+    "speedup": 1.02,
+    "mean_abs": 0.001,
+    "max_abs": 0.05,
+    "cosine": 0.99999
+  },
+  "row": {
+    "baseline_mean_ms": 36.1283,
+    "candidate_mean_ms": 35.5715,
+    "speedup": 1.0156529806165049,
+    "baseline_p50_ms": 35.3316,
+    "candidate_p50_ms": 34.8245,
+    "baseline_p95_ms": 41.0191,
+    "candidate_p95_ms": 40.347,
+    "diff_mean_abs": 0.0,
+    "diff_max_abs": 0.0,
+    "diff_cosine": 1.0,
+    "threads": 8,
+    "runs": 10,
+    "input_samples": 100,
+    "decision": "positive_below_gate_hold"
+  },
+  "output_diff": {
+    "count": 705600,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "cosine": 1.0
+  },
+  "baseline": {
+    "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+    "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+    "input": "in0",
+    "output": "out0",
+    "input_size": 640,
+    "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+    "input_samples": 100,
+    "threads": 8,
+    "packing": true,
+    "winograd": "default",
+    "sgemm": "default",
+    "bf16_storage": "default",
+    "fp16_storage": "default",
+    "fp16_arithmetic": "default",
+    "warmup": 3,
+    "runs": 10,
+    "mean_ms": 36.1283,
+    "p50_ms": 35.3316,
+    "p95_ms": 41.0191,
+    "min_ms": 34.4283,
+    "max_ms": 47.853,
+    "fps_mean": 27.6791,
+    "output_shape": [
+      8400,
+      84,
+      1,
+      2
+    ]
+  },
+  "candidate": {
+    "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+    "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+    "input": "in0",
+    "output": "out0",
+    "input_size": 640,
+    "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+    "input_samples": 100,
+    "threads": 8,
+    "packing": true,
+    "winograd": "default",
+    "sgemm": "default",
+    "bf16_storage": "default",
+    "fp16_storage": "default",
+    "fp16_arithmetic": "default",
+    "warmup": 3,
+    "runs": 10,
+    "mean_ms": 35.5715,
+    "p50_ms": 34.8245,
+    "p95_ms": 40.347,
+    "min_ms": 34.0407,
+    "max_ms": 44.5901,
+    "fps_mean": 28.1124,
+    "output_shape": [
+      8400,
+      84,
+      1,
+      2
+    ]
+  },
+  "artifact_paths": {
+    "baseline_json": "results/json/ncnn_winograd_output_combo_n100_baseline.json",
+    "candidate_json": "results/json/ncnn_winograd_output_combo_n100_candidate.json",
+    "baseline_bin": "results/ablation/ncnn_winograd_output_combo_n100_baseline_out0.bin",
+    "candidate_bin": "results/ablation/ncnn_winograd_output_combo_n100_candidate_out0.bin",
+    "json": "results/json/ncnn_winograd_output_combo_n100_gate.json",
+    "csv": "results/raw_csv/ncnn_winograd_output_combo_n100_gate.csv",
+    "md": "docs/report/ncnn_winograd_output_combo_n100_gate.md"
+  }
+}

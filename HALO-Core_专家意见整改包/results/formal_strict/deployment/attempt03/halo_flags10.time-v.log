@@ -1,0 +1,23 @@
+	Command being timed: "env OMP_DYNAMIC=FALSE OMP_NUM_THREADS=8 OMP_WAIT_POLICY=PASSIVE HC_CV39_CONV7_SPARSE_PAD=1 HC_CV44_CONV2_OUTLINED=0 taskset -c 0-7 /home/thtf/phytium_vision_turbo/build/expert_review_ncnn_hc44/ncnn_infer_bench --param /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param --bin /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.bin --input-size 640 --threads 8 --warmup 10 --runs 1 --input-bin /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin --packing 1"
+	User time (seconds): 13.74
+	System time (seconds): 1.34
+	Percent of CPU this job got: 424%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.55
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 537056
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 61963
+	Voluntary context switches: 528287
+	Involuntary context switches: 2883
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

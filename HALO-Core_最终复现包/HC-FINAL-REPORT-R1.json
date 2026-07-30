@@ -1,0 +1,2022 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T10:37:00+0800",
+  "report_id": "HC-FINAL-REPORT-R1",
+  "status": "PASS",
+  "claim_boundary": {
+    "architecture_ablations": "Early-convergence contribution estimates only; fixed 10k/1k/3-epoch protocol.",
+    "accuracy": "Full COCO2017 val5000 at imgsz640 from the independently validated selected checkpoint.",
+    "deployment_accuracy": "The final packed NCNN graph is independently evaluated on the same full COCO val5000 under strict FP32 and standard class-aware multi-label NMS; production classification-first latency is reported separately.",
+    "latency": "Model-plus-tail tensor chain only; preprocessing and video I/O are excluded.",
+    "precision": "NCNN default runtime is the production latency headline; strict FP32 is a conservative reproducibility audit. Both are measured and gated independently and are never mixed.",
+    "baseline_provenance": "HC-D0 default and strict-FP32 baselines are current-campaign formal measurements; legacy 36.9476 ms and 42.9375 ms records are historical context only.",
+    "training_recovery": "The failed full-backbone transition is retained as a negative contribution; only the separately preregistered stable recovery run is eligible for final claims.",
+    "training_speed": "The main run reports effective train images per second from cumulative wall time including every per-epoch full-COCO validation. A separate optional fixed-10k 1/2/4-GPU sweep measures hardware scaling with validation disabled and is never mixed into accuracy or inference claims.",
+    "runtime_exploration": "Every runtime transfer hypothesis is reported, including regressions; only a preregistered PASS/KEEP route whose runner hash matches the formal deployment may enter the final latency claim."
+  },
+  "basic_status_gates": {
+    "baseline": true,
+    "d0_default": true,
+    "d0_fp32": true,
+    "ablation_gate": true,
+    "main": true,
+    "validation": true,
+    "export": true,
+    "ncnn": true,
+    "ncnn_coco_validation": true,
+    "deployment": true,
+    "runtime_exploration": true
+  },
+  "artifact_chain": {
+    "main_best_equals_validated": true,
+    "validated_equals_exported": true,
+    "export_report_equals_ncnn_source": true,
+    "ncnn_param_equals_deployment": true,
+    "ncnn_bin_equals_deployment": true,
+    "ncnn_param_equals_coco_validation": true,
+    "ncnn_bin_equals_coco_validation": true,
+    "validation_report_equals_coco_reference": true,
+    "deployment_accuracy_uses_strict_fp32": true,
+    "deployment_accuracy_uses_class_aware_nms": true,
+    "deployment_accuracy_matches_standard_multilabel_nms": true,
+    "deployment_accuracy_uses_full_coco_val": true,
+    "validation_config_matches_checkpoint": true,
+    "export_config_matches_checkpoint": true,
+    "main_resolved_config_audit_passed": true,
+    "recovery_predecessor_is_immutable_drop": true,
+    "recovery_source_checkpoint_equals_main_init": true,
+    "recovery_successor_id_equals_selected_main": true,
+    "baseline_provenance_audit_passed": true,
+    "production_baseline_provenance_matches_d0": true,
+    "strict_fp32_baseline_provenance_matches_d0": true,
+    "baseline_precision_never_mixed": true,
+    "runtime_selected_runner_equals_deployment": true,
+    "training_scale_is_terminal": true,
+    "training_scale_uses_final_checkpoint": true,
+    "training_scale_fixed_global_batch_and_validation_policy": true
+  },
+  "ledger_gate": {
+    "required_ids": [
+      "HC-MAIN-R3",
+      "HC-FINAL-VAL-R1",
+      "HC-FINAL-E2",
+      "HC-FINAL-NC1-R1",
+      "HC-FINAL-CV-R1",
+      "HC-FINAL-D1-R1",
+      "HC-FINAL-D2-R1",
+      "HC-FINAL-D3-R1",
+      "HC-FINAL-D4-R1",
+      "HC-FINAL-D5-R1",
+      "HC-RT1-OMP8-R1",
+      "HC-RT2-POOL-R1",
+      "HC-RT3-SEPARATE-R1",
+      "HC-RT4-N88-R1",
+      "HC-RT5-N64-S1",
+      "HC-RT5-N84-S1",
+      "HC-RT5-N96-S1",
+      "HC-RT5-N108-S1",
+      "HC-RT5-N100B-S1",
+      "HC-RT5-N100O-S1",
+      "HC-RT6-N108-R1",
+      "HC-RT7-1X1-R1",
+      "HC-RT8-GOMP-AFFINITY-R1",
+      "HC-TRAIN-SCALE-R1"
+    ],
+    "missing_ids": [],
+    "unfinished_ids": [],
+    "passed": true
+  },
+  "accuracy": {
+    "baseline_experiment_id": "HC-B0-20260727-235421",
+    "baseline_map50_95": 0.39031526150323054,
+    "final_validation_experiment_id": "HC-FINAL-VAL-R1",
+    "final_map50_95": 0.38857604728046324,
+    "delta": -0.0017392142227672935,
+    "retention": 0.9955440783533059,
+    "gate_minimum": 0.3873,
+    "gate_passed": true,
+    "deployment_validation_experiment_id": "HC-FINAL-CV-R1",
+    "deployment_map50_95": 0.38960724873740676,
+    "deployment_delta_vs_pytorch": 0.0010312014569435202,
+    "deployment_gate": {
+      "map50_95_min": 0.375,
+      "reference_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_core_staging/HC-FINAL-NC1-R1/HC-FINAL-VAL-R1.json",
+        "bytes": 4753,
+        "sha256": "d17451dfad3f64033a1b5aa72ed47a51f5a4e8b9a43a0bbec4d579b676e86654"
+      },
+      "reference_map50_95": 0.38857604728046324,
+      "delta_map50_95": 0.0010312014569435202,
+      "max_allowed_drop": 0.003,
+      "absolute_gate_passed": true,
+      "reference_gate_passed": true,
+      "passed": true
+    }
+  },
+  "latency": {
+    "default": {
+      "role": "primary_production_runtime",
+      "baseline_id": "HC-D0-MIX-R1",
+      "baseline_timestamp": "2026-07-28T02:30:18+0800",
+      "baseline_origin": "formal_current_campaign_measurement",
+      "baseline_protocol": {
+        "input_size": 640,
+        "input_tensors": 100,
+        "independent_restarts": 3,
+        "passes_per_tensor_per_restart": 1,
+        "warmup": 5,
+        "threads": 8,
+        "packing": true,
+        "affinity": "0-7",
+        "confidence": 0.25,
+        "nms_iou": 0.7,
+        "max_keep": 300
+      },
+      "baseline_ncnn_options": {
+        "use_fp16_packed": true,
+        "use_fp16_storage": true,
+        "use_fp16_arithmetic": true,
+        "use_bf16_storage": false
+      },
+      "baseline_restart_means_ms": [
+        35.582,
+        35.377,
+        35.8116
+      ],
+      "baseline_model_tail_ms": 35.5902,
+      "candidate_stage": "HC-D4",
+      "candidate_model_tail_ms": 32.15247766666666,
+      "delta_ms": -3.4377223333333404,
+      "speedup": 1.1069193599626481,
+      "candidate_fps": 31.1018021804499,
+      "candidate_restart_cv_percent": 0.07810228484385025,
+      "speedup_gate_minimum": 1.1,
+      "speedup_gate_passed": true
+    },
+    "fp32": {
+      "role": "strict_fp32_reproducibility_audit",
+      "baseline_id": "HC-D0-FP32-R1",
+      "baseline_timestamp": "2026-07-28T02:30:19+0800",
+      "baseline_origin": "formal_current_campaign_measurement",
+      "baseline_protocol": {
+        "input_size": 640,
+        "input_tensors": 100,
+        "independent_restarts": 3,
+        "passes_per_tensor_per_restart": 1,
+        "warmup": 5,
+        "threads": 8,
+        "packing": true,
+        "affinity": "0-7",
+        "confidence": 0.25,
+        "nms_iou": 0.7,
+        "max_keep": 300
+      },
+      "baseline_ncnn_options": {
+        "use_fp16_packed": false,
+        "use_fp16_storage": false,
+        "use_fp16_arithmetic": false,
+        "use_bf16_storage": false
+      },
+      "baseline_restart_means_ms": [
+        94.0926,
+        94.0619,
+        94.0065
+      ],
+      "baseline_model_tail_ms": 94.05366666666667,
+      "candidate_stage": "HC-D4",
+      "candidate_model_tail_ms": 82.369566,
+      "delta_ms": -11.684100666666666,
+      "speedup": 1.1418497296278902,
+      "candidate_fps": 12.140406324345571,
+      "candidate_restart_cv_percent": 0.18522285402114327,
+      "speedup_gate_minimum": 1.1,
+      "speedup_gate_passed": true
+    }
+  },
+  "baseline_provenance": {
+    "schema_version": 1,
+    "timestamp": "2026-07-28T06:26:58+0800",
+    "audit_id": "HC-D0-PROVENANCE-R1",
+    "status": "PASS",
+    "question_answer": {
+      "was_94_054_ms_previously_reported": false,
+      "strict_fp32_baseline_origin": "New formal measurement in the current HALO-Core campaign.",
+      "previously_reported_native_metric_ms": 36.9476,
+      "previously_reported_wrapper_metric_ms": 42.93750766053563,
+      "production_baseline_for_halo_core_ms": 35.5902,
+      "strict_fp32_audit_baseline_for_halo_core_ms": 94.05366666666667
+    },
+    "current_formal_protocol": {
+      "shared": {
+        "input_size": 640,
+        "input_tensors": 100,
+        "independent_restarts": 3,
+        "passes_per_tensor_per_restart": 1,
+        "warmup": 5,
+        "threads": 8,
+        "packing": true,
+        "affinity": "0-7",
+        "confidence": 0.25,
+        "nms_iou": 0.7,
+        "max_keep": 300
+      },
+      "production_default": {
+        "experiment_id": "HC-D0-MIX-R1",
+        "role": "primary_production_runtime",
+        "mean_ms": 35.5902,
+        "fps": 28.09762237919427,
+        "restart_means_ms": [
+          35.582,
+          35.377,
+          35.8116
+        ],
+        "cv_percent": 0.49878738014120305,
+        "ncnn_options": {
+          "use_fp16_packed": true,
+          "use_fp16_storage": true,
+          "use_fp16_arithmetic": true,
+          "use_bf16_storage": false
+        }
+      },
+      "strict_fp32": {
+        "experiment_id": "HC-D0-FP32-R1",
+        "role": "strict_fp32_reproducibility_audit",
+        "mean_ms": 94.05366666666667,
+        "fps": 10.632227699788418,
+        "restart_means_ms": [
+          94.0926,
+          94.0619,
+          94.0065
+        ],
+        "cv_percent": 0.0378816125324818,
+        "ncnn_options": {
+          "use_fp16_packed": false,
+          "use_fp16_storage": false,
+          "use_fp16_arithmetic": false,
+          "use_bf16_storage": false
+        }
+      }
+    },
+    "legacy_metrics": {
+      "native_tensor_e2e": {
+        "timestamp": "2026-06-11 11:01:42",
+        "mean_ms": 36.9476,
+        "fps": 27.0654,
+        "protocol": {
+          "input_size": 640,
+          "input_samples": 100,
+          "measurements": 300,
+          "threads": 8,
+          "packing": true,
+          "warmup": 2,
+          "runs": 3,
+          "confidence": 0.25,
+          "nms_iou": 0.45,
+          "max_keep": 300
+        },
+        "precision_interpretation": "NCNN default runtime; the command and evidence do not record an explicit strict-FP32 switch. The FP32 text in the model name is not a runtime-precision proof.",
+        "comparison_use": "Historical context only; do not use as the denominator for strict-FP32 or final HALO-Core speedup."
+      },
+      "python_wrapper": {
+        "mean_ms": 42.93750766053563,
+        "fps": 23.28966105592365,
+        "threads": 4,
+        "frames": 100,
+        "comparison_use": "Historical wrapper/harness measurement only; not comparable to the current pinned 8-core model-plus-tail protocol."
+      },
+      "current_preflight_b0": {
+        "experiment_id": "HC-B0-20260727-235421",
+        "mean_ms": 35.52636666666667,
+        "classification": "Current-campaign preflight before explicit precision instrumentation; retained for history, superseded by HC-D0-MIX-R1 and HC-D0-FP32-R1."
+      }
+    },
+    "descriptive_comparisons_not_optimization_claims": {
+      "legacy_36_9476_to_formal_default_speedup": 1.0381397126175183,
+      "preflight_b0_to_formal_default_ratio": 0.9982064351047947,
+      "strict_fp32_to_default_runtime_latency_ratio": 2.6426844093786115
+    },
+    "audit_checks": {
+      "same_model_param": true,
+      "same_model_bin": true,
+      "same_100_input_tensor_set": true,
+      "formal_default_runtime_options_explicit": true,
+      "formal_fp32_runtime_options_all_disabled": true,
+      "three_independent_restarts_each": true,
+      "one_hundred_inputs_each": true,
+      "legacy_precision_options_not_recorded": true
+    },
+    "policy": {
+      "speedup_denominator_default": "HC-D0-MIX-R1 for production-runtime claims",
+      "speedup_denominator_fp32": "HC-D0-FP32-R1 for strict-FP32 audit claims",
+      "never_mix_precisions": true,
+      "never_label_legacy_36_9476_as_strict_fp32": true
+    },
+    "evidence": {
+      "legacy": {
+        "path": "experiments/deployment/legacy/native_ncnn_tensor_e2e_yolo11n_100f_after_silu_patch.json",
+        "sha256": "c34c3a78a8e790b8f48835708f99a3338f7d1adc937bdadcc44b4d2207988919",
+        "bytes": 4885
+      },
+      "preflight_b0": {
+        "path": "experiments/baseline/HC-B0-20260727-235421.json",
+        "sha256": "66962403ffba456f8c5cbeae127038598efa0c0fe579b9507003a08f1a161557",
+        "bytes": 4083
+      },
+      "d0_default": {
+        "path": "experiments/deployment/HC-D0-MIX-R1.json",
+        "sha256": "d79df499759fb13b50b147485a9a24f5777d4ef95a079b51b69135fb59d969ba",
+        "bytes": 4985
+      },
+      "d0_fp32": {
+        "path": "experiments/deployment/HC-D0-FP32-R1.json",
+        "sha256": "9ad0fc5831f349163e9060ffd40fc48ff1e9f39abaed3541009f85e9df42c887",
+        "bytes": 5011
+      }
+    }
+  },
+  "training": {
+    "experiment_id": "HC-MAIN-R3",
+    "epochs": 50,
+    "schedule_epochs": 125,
+    "world_size": 4,
+    "global_batch": 64,
+    "local_batch": 16,
+    "workers_per_rank": 8,
+    "optimizer": "AdamW",
+    "lr0": 0.0002,
+    "lrf": 0.01,
+    "warmup_epochs": 0.0,
+    "warmup_bias_lr": 0.0002,
+    "training_elapsed_seconds": 14968.8,
+    "training_speed": {
+      "definition": "Effective training-pipeline throughput from cumulative results.csv wall time; the denominator includes per-epoch full-COCO validation overhead.",
+      "completed_epochs": 50,
+      "train_images_per_epoch": 118287,
+      "processed_train_images": 5914350,
+      "elapsed_hours": 4.1579999999999995,
+      "mean_seconds_per_epoch": 299.376,
+      "effective_train_images_per_second": 395.11183261183265,
+      "wall_budget_utilization_percent": 8.6625
+    },
+    "scaling_audit": {
+      "schema_version": 1,
+      "timestamp": "2026-07-28T10:23:38+0800",
+      "experiment_id": "HC-TRAIN-SCALE-R1",
+      "status": "FAIL",
+      "decision": "DROP",
+      "claim_boundary": "Fixed 10k subset, global batch 64 and validation disabled. Throughput uses the median of epoch-2 and epoch-3 wall intervals; it is a training-resource scaling audit, not an accuracy result or an inference-speed claim.",
+      "fixed_protocol": {
+        "epochs": 3,
+        "schedule_epochs": 125,
+        "global_batch": 64,
+        "workers_per_rank": 8,
+        "imgsz": 640,
+        "seed": 20260728,
+        "optimizer": "AdamW",
+        "lr0": 0.0002,
+        "lrf": 0.01,
+        "warmup_epochs": 0.0,
+        "warmup_bias_lr": 0.0002,
+        "validation": false
+      },
+      "runs": {
+        "1": {
+          "status": "PASS",
+          "world_size": 1,
+          "global_batch": 64,
+          "local_batch": 64,
+          "workers_per_rank": 8,
+          "logical_train_images_per_epoch": 10000,
+          "cumulative_seconds": [
+            53.259,
+            98.3058,
+            143.787
+          ],
+          "epoch_intervals_seconds": [
+            53.259,
+            45.046800000000005,
+            45.4812
+          ],
+          "steady_state_intervals_seconds": [
+            45.046800000000005,
+            45.4812
+          ],
+          "steady_state_median_seconds": 45.264,
+          "effective_logical_train_images_per_second": 220.9261223047013,
+          "losses_finite": true,
+          "sync_passed": true,
+          "gpu_passed": true,
+          "selected_gpu": {
+            "0": {
+              "samples": 149,
+              "mean_utilization_percent": 63.11409395973154,
+              "p50_utilization_percent": 76.0,
+              "max_utilization_percent": 100.0,
+              "active_sample_fraction": 0.8657718120805369,
+              "max_memory_mib": 13006.0
+            }
+          },
+          "artifacts": {
+            "results": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-1G-R1/results.csv",
+              "bytes": 399,
+              "sha256": "89a0f7c8aadd155c16004330e3e04afe129dbc8dce5417beddbffc469d30d299"
+            },
+            "exit": {
+              "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-1G-R1.exit",
+              "bytes": 2,
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            "sync": {
+              "path": "experiments/training/HC-MAIN-TRAIN-SCALE-1G-R1_sync.json",
+              "bytes": 3189,
+              "sha256": "a8b4dd4516d3119cd98946c2ef8daa3fab2fdf4d879d08b3d633854261f949c5"
+            },
+            "gpu": {
+              "path": "experiments/training/HC-MAIN-TRAIN-SCALE-1G-R1_gpu.csv",
+              "bytes": 24693,
+              "sha256": "77de46b3de2c7bc0d95c5bbdd328bf89134428d5b19cfe634faee955b69938f3"
+            },
+            "components": {
+              "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-1G-R1_components.jsonl",
+              "bytes": 6552,
+              "sha256": "c572cb00927cedcd0678b1da7a1e5892a9759aecf9c8844ef7ac1b4160ea0ec2"
+            },
+            "resolved_config": {
+              "path": "experiments/configs/HC-MAIN-TRAIN-SCALE-1G-R1_resolved.json",
+              "bytes": 1814,
+              "sha256": "ea20acddb929a0ce7f6622114b3454ae1c0cffc3e53d6d33ba1a1e20b475a36e"
+            },
+            "best_checkpoint": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-1G-R1/weights/best.pt",
+              "bytes": 5346511,
+              "sha256": "1bfe3abd20480fc419c2f66f48c1cbc8e149bec57e80d747c4b46dc4bc85ce62"
+            },
+            "last_checkpoint": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-1G-R1/weights/last.pt",
+              "bytes": 5346319,
+              "sha256": "9418185eeeda749edc935781fcc5d91cf72730c619ba218d6caeb152f7893e5d"
+            }
+          },
+          "speedup_vs_1gpu": 1.0,
+          "scaling_efficiency": 1.0
+        },
+        "2": {
+          "status": "PASS",
+          "world_size": 2,
+          "global_batch": 64,
+          "local_batch": 32,
+          "workers_per_rank": 8,
+          "logical_train_images_per_epoch": 10000,
+          "cumulative_seconds": [
+            35.4018,
+            63.2382,
+            90.5941
+          ],
+          "epoch_intervals_seconds": [
+            35.4018,
+            27.836399999999998,
+            27.3559
+          ],
+          "steady_state_intervals_seconds": [
+            27.836399999999998,
+            27.3559
+          ],
+          "steady_state_median_seconds": 27.596149999999998,
+          "effective_logical_train_images_per_second": 362.3693884835385,
+          "losses_finite": true,
+          "sync_passed": true,
+          "gpu_passed": true,
+          "selected_gpu": {
+            "0": {
+              "samples": 98,
+              "mean_utilization_percent": 46.8469387755102,
+              "p50_utilization_percent": 58.0,
+              "max_utilization_percent": 100.0,
+              "active_sample_fraction": 0.8367346938775511,
+              "max_memory_mib": 6842.0
+            },
+            "1": {
+              "samples": 98,
+              "mean_utilization_percent": 59.87755102040816,
+              "p50_utilization_percent": 67.5,
+              "max_utilization_percent": 100.0,
+              "active_sample_fraction": 0.826530612244898,
+              "max_memory_mib": 6686.0
+            }
+          },
+          "artifacts": {
+            "results": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-2G-R1/results.csv",
+              "bytes": 399,
+              "sha256": "ea72202ef6db200613602c6e86a3ca39e95306d64a01406f81635e55d79788e5"
+            },
+            "exit": {
+              "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-2G-R1.exit",
+              "bytes": 2,
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            "sync": {
+              "path": "experiments/training/HC-MAIN-TRAIN-SCALE-2G-R1_sync.json",
+              "bytes": 3548,
+              "sha256": "40c01e963b9800b0034be0e78eca084325a4cf1fd5058c8fb0893fe9533e1fbe"
+            },
+            "gpu": {
+              "path": "experiments/training/HC-MAIN-TRAIN-SCALE-2G-R1_gpu.csv",
+              "bytes": 16551,
+              "sha256": "729be0ba525eeda0fec04465d204dbade1818ba945b41827b49fbcfeba614d91"
+            },
+            "components": {
+              "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-2G-R1_components.jsonl",
+              "bytes": 6540,
+              "sha256": "8f76fb78930d886493efc249fe0057570009675a1bddc0e080e9d9f83e3a2d0c"
+            },
+            "resolved_config": {
+              "path": "experiments/configs/HC-MAIN-TRAIN-SCALE-2G-R1_resolved.json",
+              "bytes": 1816,
+              "sha256": "6bbead80beaa7110de3bbaa72ebef655190c92434f82a7f0b8f3cfaecef1b0c1"
+            },
+            "best_checkpoint": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-2G-R1/weights/best.pt",
+              "bytes": 5346511,
+              "sha256": "8a46ba40261b7d760178af8b3901f2d067f02be1a4077e0f81f481f7b41d9ae5"
+            },
+            "last_checkpoint": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-2G-R1/weights/last.pt",
+              "bytes": 5346319,
+              "sha256": "14a4c91c73aabadd04f44d1dd18f44c862896c8ea5a6767f59235d89a854c4a9"
+            }
+          },
+          "speedup_vs_1gpu": 1.6402288000318888,
+          "scaling_efficiency": 0.8201144000159444
+        },
+        "4": {
+          "status": "PASS",
+          "world_size": 4,
+          "global_batch": 64,
+          "local_batch": 16,
+          "workers_per_rank": 8,
+          "logical_train_images_per_epoch": 10000,
+          "cumulative_seconds": [
+            29.9756,
+            52.8627,
+            75.8835
+          ],
+          "epoch_intervals_seconds": [
+            29.9756,
+            22.887099999999997,
+            23.0208
+          ],
+          "steady_state_intervals_seconds": [
+            22.887099999999997,
+            23.0208
+          ],
+          "steady_state_median_seconds": 22.95395,
+          "effective_logical_train_images_per_second": 435.6548655024517,
+          "losses_finite": true,
+          "sync_passed": true,
+          "gpu_passed": true,
+          "selected_gpu": {
+            "0": {
+              "samples": 85,
+              "mean_utilization_percent": 27.58823529411765,
+              "p50_utilization_percent": 36.0,
+              "max_utilization_percent": 44.0,
+              "active_sample_fraction": 0.8117647058823529,
+              "max_memory_mib": 3568.0
+            },
+            "1": {
+              "samples": 85,
+              "mean_utilization_percent": 52.21176470588235,
+              "p50_utilization_percent": 59.0,
+              "max_utilization_percent": 100.0,
+              "active_sample_fraction": 0.788235294117647,
+              "max_memory_mib": 3510.0
+            },
+            "2": {
+              "samples": 85,
+              "mean_utilization_percent": 50.76470588235294,
+              "p50_utilization_percent": 56.0,
+              "max_utilization_percent": 100.0,
+              "active_sample_fraction": 0.788235294117647,
+              "max_memory_mib": 3520.0
+            },
+            "3": {
+              "samples": 85,
+              "mean_utilization_percent": 52.84705882352941,
+              "p50_utilization_percent": 58.0,
+              "max_utilization_percent": 100.0,
+              "active_sample_fraction": 0.788235294117647,
+              "max_memory_mib": 3506.0
+            }
+          },
+          "artifacts": {
+            "results": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-4G-R1/results.csv",
+              "bytes": 399,
+              "sha256": "0b3f117e13981b8ea5c7a5eb201b6eba90a0bc3fb1d3317adcb76baa6ce1b88c"
+            },
+            "exit": {
+              "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-4G-R1.exit",
+              "bytes": 2,
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+            },
+            "sync": {
+              "path": "experiments/training/HC-MAIN-TRAIN-SCALE-4G-R1_sync.json",
+              "bytes": 4204,
+              "sha256": "5b9f3c5c430a2562aa095643d586e224339d83226cf53ee0c3c0adfde714d9b7"
+            },
+            "gpu": {
+              "path": "experiments/training/HC-MAIN-TRAIN-SCALE-4G-R1_gpu.csv",
+              "bytes": 15011,
+              "sha256": "5b27677f59e1ec3ebf86196dd68dab575b636eaa94c3b6c14cc6e23f3d504b78"
+            },
+            "components": {
+              "path": "experiments/logs/HC-MAIN-TRAIN-SCALE-4G-R1_components.jsonl",
+              "bytes": 6532,
+              "sha256": "795cdc24d4fe09dab7b59eaec3d53980710cba152fb9bc6cbe1101437a95d710"
+            },
+            "resolved_config": {
+              "path": "experiments/configs/HC-MAIN-TRAIN-SCALE-4G-R1_resolved.json",
+              "bytes": 1820,
+              "sha256": "3712363fb19065c196bdd5a71e922d2e3a1490cc4e75d2ff247f57c8aca83e42"
+            },
+            "best_checkpoint": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-4G-R1/weights/best.pt",
+              "bytes": 5346511,
+              "sha256": "f9edd5ef65a62d502de19fe2ad572a4899930fb53c894ecde7fab958cc6af8d2"
+            },
+            "last_checkpoint": {
+              "path": "outputs/halo_core/training_scale/HC-MAIN-TRAIN-SCALE-4G-R1/weights/last.pt",
+              "bytes": 5346319,
+              "sha256": "2a8c7f58e829420f59de41ba062372e530882183996fa45af5012bd423189db9"
+            }
+          },
+          "speedup_vs_1gpu": 1.9719481832102974,
+          "scaling_efficiency": 0.49298704580257435
+        }
+      },
+      "four_gpu_speedup_vs_1gpu": 1.9719481832102974,
+      "four_gpu_scaling_efficiency": 0.49298704580257435,
+      "gates": {
+        "all_runs_passed": true,
+        "four_gpu_speedup_at_least_2_6": false,
+        "four_gpu_scaling_efficiency_at_least_0_65": false
+      },
+      "source_artifacts": {
+        "final_checkpoint": {
+          "path": "outputs/halo_core/main/HC-MAIN-R3/weights/best.pt",
+          "bytes": 5380751,
+          "sha256": "2336cf54d3355af57299af1330f1061d4aec41f95f69fe22c43df1b1e5a5bc37"
+        },
+        "dataset": {
+          "path": "experiments/subsets/coco_train10000_val1000_seed20260728.yaml",
+          "bytes": 1337,
+          "sha256": "3e6543dd282f0349655e68a3458bdeee520d9e9fa38d4e7a0c90e6007e380d23"
+        },
+        "config": {
+          "path": "configs/halo_core/hc_main.json",
+          "bytes": 719,
+          "sha256": "c1edb55a835ee3ff2ed11849a3e3f9fa75539daf132ef953da48836a7a146f15"
+        }
+      }
+    },
+    "wall_budget": {
+      "training_elapsed_seconds": 14968.8,
+      "maximum_seconds": 172800.0,
+      "passed": true
+    },
+    "four_gpu_gate_passed": true,
+    "resolved_config_audit": {
+      "passed": true,
+      "checks": {
+        "experiment_name": true,
+        "initial_checkpoint": true,
+        "epochs": true,
+        "schedule_epochs": true,
+        "global_batch": true,
+        "workers_per_rank": true,
+        "devices": true,
+        "imgsz": true,
+        "seed": true,
+        "deterministic": true,
+        "optimizer": true,
+        "lr0": true,
+        "lrf": true,
+        "warmup_epochs": true,
+        "warmup_bias_lr": true,
+        "amp": true,
+        "validation_enabled": true
+      },
+      "trainer": {
+        "model": "outputs/halo_core/snapshots/HC-MAIN-R2_epoch040_stable.pt",
+        "data": "configs/datasets/coco2017_halo.yaml",
+        "epochs": 50,
+        "batch": 64,
+        "workers": 8,
+        "device": "0,1,2,3",
+        "imgsz": 640,
+        "fraction": 1.0,
+        "project": "outputs/halo_core/main",
+        "name": "HC-MAIN-R3",
+        "exist_ok": false,
+        "seed": 20260728,
+        "deterministic": true,
+        "optimizer": "AdamW",
+        "lr0": 0.0002,
+        "lrf": 0.01,
+        "warmup_epochs": 0.0,
+        "warmup_bias_lr": 0.0002,
+        "amp": true,
+        "val": true,
+        "plots": false,
+        "save": true,
+        "save_period": 1,
+        "patience": 0,
+        "close_mosaic": 10,
+        "mosaic": 0.0,
+        "mixup": 0.0,
+        "multi_scale": false,
+        "cos_lr": true,
+        "time": 0.0
+      }
+    },
+    "sync_audit": {
+      "status": "PASS",
+      "schema_version": 2,
+      "schedule_epochs": 125,
+      "expected_schedule_epochs": 125,
+      "parameter_check_count": 50,
+      "freeze_check_count": 50,
+      "world_sizes": [
+        4
+      ],
+      "max_parameter_rank_spread": 0.0,
+      "max_frozen_signature_drift": 0.0,
+      "external_gradient_sync": {
+        "strategy": "explicit_all_reduce_mean_before_grad_scaler_unscale",
+        "parameter_pattern": ".feature_adapters.",
+        "required": true,
+        "world_size": 4,
+        "calls": 92450,
+        "parameter_tensors_per_call": 2,
+        "parameter_elements_per_call": 5632,
+        "zero_filled_gradients": 0,
+        "epochs": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49
+        ],
+        "passed": true
+      },
+      "passed": true
+    },
+    "gpu": {
+      "devices": {
+        "0": {
+          "samples": 2925,
+          "mean_utilization_percent": 34.87897435897436,
+          "p50_utilization_percent": 36.0,
+          "p95_utilization_percent": 41.0,
+          "max_utilization_percent": 60.0,
+          "active_sample_fraction": 0.9952136752136752,
+          "max_memory_mib": 4078.0,
+          "mean_power_w": 100.15465641025641,
+          "max_power_w": 124.55
+        },
+        "1": {
+          "samples": 2925,
+          "mean_utilization_percent": 67.44444444444444,
+          "p50_utilization_percent": 65.0,
+          "p95_utilization_percent": 100.0,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.9969230769230769,
+          "max_memory_mib": 4004.0,
+          "mean_power_w": 124.00499145299145,
+          "max_power_w": 133.69
+        },
+        "2": {
+          "samples": 2925,
+          "mean_utilization_percent": 65.91726495726496,
+          "p50_utilization_percent": 64.0,
+          "p95_utilization_percent": 100.0,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.9969230769230769,
+          "max_memory_mib": 3916.0,
+          "mean_power_w": 124.3339111111111,
+          "max_power_w": 133.07
+        },
+        "3": {
+          "samples": 2925,
+          "mean_utilization_percent": 68.06735042735043,
+          "p50_utilization_percent": 65.0,
+          "p95_utilization_percent": 100.0,
+          "max_utilization_percent": 100.0,
+          "active_sample_fraction": 0.9969230769230769,
+          "max_memory_mib": 3998.0,
+          "mean_power_w": 132.24813675213676,
+          "max_power_w": 140.74
+        }
+      },
+      "device_count": 4,
+      "mean_utilization_range_percent": 33.18837606837607,
+      "sampled_elapsed_seconds": 15000.441
+    }
+  },
+  "recovery_lineage": {
+    "failed_experiment_id": "HC-MAIN-R2",
+    "failure_class": "catastrophic accuracy collapse at full-network unfreeze",
+    "decision": "DROP",
+    "epoch40_map50_95": 0.38831,
+    "epoch41_map50_95": 0.3632,
+    "epoch42_map50_95": 0.26676,
+    "epoch42_delta_vs_epoch40": -0.12154999999999999,
+    "selected_recovery_experiment_id": "HC-MAIN-R3",
+    "recovery_source_checkpoint": {
+      "path": "outputs/halo_core/snapshots/HC-MAIN-R2_epoch040_stable.pt",
+      "exists": true,
+      "bytes": 9539997,
+      "sha256": "26602182faca6d5e93f300aa2cde2318da5e93ed134a0c7b65cb516d6162e90a"
+    }
+  },
+  "architecture_early_trend_contributions": [
+    {
+      "experiment_id": "HC-A1-R1",
+      "final_map50_95": 0.38197,
+      "incremental_map50_95": null,
+      "cumulative_vs_a1": 0.0,
+      "early_trend_decision": "BASELINE",
+      "best_checkpoint_sha256": "735735c791b9d3cb45e76e61f96948841567359140673c8b36ee94ae40183545",
+      "training_elapsed_seconds": 243.088,
+      "only_change": "standard YOLO11n regression head to K12/W40,K12/W48,K16/W64 compact head without residual or auxiliary distillation",
+      "hypothesis": "Compact heterogeneous regression towers retain a measurable early-epoch accuracy baseline after ordered slice initialization",
+      "ledger_decision": "KEEP"
+    },
+    {
+      "experiment_id": "HC-A2-R1",
+      "final_map50_95": 0.38255,
+      "incremental_map50_95": 0.0005800000000000249,
+      "cumulative_vs_a1": 0.0005800000000000249,
+      "early_trend_decision": "KEEP",
+      "best_checkpoint_sha256": "532cacaf88f9b1cba246dae62bc56ccee0b56fe89083817b43f30c1cc0cdc480",
+      "training_elapsed_seconds": 240.524,
+      "only_change": "initialization only: ordered slice to abs(BN gamma) times activation variance channel selection",
+      "hypothesis": "Importance-selected channels improve 3-epoch subset mAP over ordered prefix slicing",
+      "ledger_decision": "KEEP"
+    },
+    {
+      "experiment_id": "HC-A3-R1",
+      "final_map50_95": 0.38335,
+      "incremental_map50_95": 0.0008000000000000229,
+      "cumulative_vs_a1": 0.0013800000000000479,
+      "early_trend_decision": "KEEP",
+      "best_checkpoint_sha256": "4aea8755f400769d2648ca322d213e43dd63390f47f4fbf1d9ea2f78a13969e9",
+      "training_elapsed_seconds": 244.489,
+      "only_change": "add four bounded residual logits on P3 and P4; all other losses disabled",
+      "hypothesis": "Zero-initialized bounded residual heads improve 3-epoch subset mAP over importance-only compact DFL",
+      "ledger_decision": "KEEP"
+    },
+    {
+      "experiment_id": "HC-A4-R1",
+      "final_map50_95": 0.38309,
+      "incremental_map50_95": -0.000260000000000038,
+      "cumulative_vs_a1": 0.0011200000000000099,
+      "early_trend_decision": "KEEP",
+      "best_checkpoint_sha256": "c9410f1c985b319f6dbb9b19f2d350dc72a9fb55a5b1c53dd6a231d590e59370",
+      "training_elapsed_seconds": 251.436,
+      "only_change": "enable OLD with mass-conserving teacher CDF projection",
+      "hypothesis": "CDF-projected ordered localization distillation improves early subset mAP beyond bounded residual alone",
+      "ledger_decision": "KEEP"
+    },
+    {
+      "experiment_id": "HC-A5-R1",
+      "final_map50_95": 0.38226,
+      "incremental_map50_95": -0.0008299999999999974,
+      "cumulative_vs_a1": 0.00029000000000001247,
+      "early_trend_decision": "KEEP",
+      "best_checkpoint_sha256": "791a3d615b1297e35c7778f45974f30c9c2003c9a9e0bb4923f8ea041bac68dc",
+      "training_elapsed_seconds": 263.255,
+      "only_change": "enable localization distillation mask; OLD remains otherwise unchanged",
+      "hypothesis": "VLR and positive-anchor localization masking improves early subset mAP by removing background distillation noise",
+      "ledger_decision": "KEEP"
+    },
+    {
+      "experiment_id": "HC-A6-R1",
+      "final_map50_95": 0.38324,
+      "incremental_map50_95": 0.0009800000000000364,
+      "cumulative_vs_a1": 0.0012700000000000489,
+      "early_trend_decision": "KEEP",
+      "best_checkpoint_sha256": "c621ea0aa1fc22b1ae6de2ef7eaa8f7adafbe4d11fc848708c3f307f2c19f3bb",
+      "training_elapsed_seconds": 253.911,
+      "only_change": "enable scheduled teacher-mixed target assignment",
+      "hypothesis": "Teacher-to-mixed assignment improves early subset convergence beyond masked OLD",
+      "ledger_decision": "KEEP"
+    },
+    {
+      "experiment_id": "HC-A7-R1",
+      "final_map50_95": 0.38376,
+      "incremental_map50_95": 0.0005199999999999649,
+      "cumulative_vs_a1": 0.0017900000000000138,
+      "early_trend_decision": "KEEP",
+      "best_checkpoint_sha256": "1f787289c29ae9b2e206c3d3a7783f02dc38221f117e50bb973615e4327b6971",
+      "training_elapsed_seconds": 256.975,
+      "only_change": "enable teacher expected-distance SmoothL1 auxiliary loss",
+      "hypothesis": "Expected-distance auxiliary loss improves early subset localization over assignment plus OLD",
+      "ledger_decision": "KEEP"
+    },
+    {
+      "experiment_id": "HC-A8-R1",
+      "final_map50_95": 0.3828,
+      "incremental_map50_95": -0.0009600000000000164,
+      "cumulative_vs_a1": 0.0008299999999999974,
+      "early_trend_decision": "KEEP",
+      "best_checkpoint_sha256": "1a47f82312b6a18b16816aa9037c9d81d8f620c764ef87b77494fa065741dd7d",
+      "training_elapsed_seconds": 255.288,
+      "only_change": "enable P3/P4 feature adapters and teacher feature recovery loss",
+      "hypothesis": "Early feature recovery adapters improve 3-epoch subset mAP over all localization-only guidance",
+      "ledger_decision": "KEEP"
+    }
+  ],
+  "architecture_selection": {
+    "selected_experiment_id": "HC-A8-R1",
+    "maximum_experiment_value": 0.38376,
+    "tie_margin": 0.001,
+    "selection_rule": "Select the highest final subset mAP50-95; if multiple runs are within tie_margin, select the latest nested configuration. Mark an individual early contribution DROP when its delta is below keep_floor."
+  },
+  "deployment_strict_fp32_contributions": [
+    {
+      "stage": "HC-D1",
+      "experiment_id": "HC-FINAL-D1-R1",
+      "only_change": "YOLO11n D0 graph/tail to final HALO graph with scalar exact heterogeneous DFL; fixed selected runtime binary, tensors, affinity and protocol.",
+      "incremental": {
+        "baseline": "HC-D0",
+        "metric": "model_tail.mean_ms",
+        "baseline_ms": 94.05366666666667,
+        "candidate_ms": 87.54026466666666,
+        "delta_ms": -6.5134020000000135,
+        "speedup": 1.0744046413933241
+      },
+      "correctness": {
+        "all_restarts_passed": true,
+        "reference_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "candidate_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "matched_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "missing_max": 0,
+        "extra_max": 0,
+        "class_mismatches_max": 0,
+        "mean_iou_min_across_restarts": 1.0,
+        "minimum_iou_min_across_restarts": 1.0,
+        "max_abs_box_error_max": 0.0,
+        "max_abs_score_error_max": 0.0
+      },
+      "status": "PASS",
+      "decision": "KEEP"
+    },
+    {
+      "stage": "HC-D2",
+      "experiment_id": "HC-FINAL-D2-R1",
+      "only_change": "Decode all 8400 anchors to confidence-first filtering and top-k 1000 before exact DFL.",
+      "incremental": {
+        "baseline": "HC-D1",
+        "metric": "tail_only.mean_ms",
+        "baseline_ms": 6.253091,
+        "candidate_ms": 1.516814,
+        "delta_ms": -4.736277,
+        "speedup": 4.122516669809219
+      },
+      "correctness": {
+        "all_restarts_passed": true,
+        "reference_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "candidate_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "matched_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "missing_max": 0,
+        "extra_max": 0,
+        "class_mismatches_max": 0,
+        "mean_iou_min_across_restarts": 1.0,
+        "minimum_iou_min_across_restarts": 1.0,
+        "max_abs_box_error_max": 0.0,
+        "max_abs_score_error_max": 0.0
+      },
+      "status": "PASS",
+      "decision": "KEEP"
+    },
+    {
+      "stage": "HC-D3",
+      "experiment_id": "HC-FINAL-D3-R1",
+      "only_change": "Separate exact DFL operations to one fused exact scalar kernel.",
+      "incremental": {
+        "baseline": "HC-D2",
+        "metric": "tail_only.mean_ms",
+        "baseline_ms": 1.516814,
+        "candidate_ms": 1.5145856666666664,
+        "delta_ms": -0.0022283333333337207,
+        "speedup": 1.0014712494528208
+      },
+      "correctness": {
+        "all_restarts_passed": true,
+        "reference_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "candidate_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "matched_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "missing_max": 0,
+        "extra_max": 0,
+        "class_mismatches_max": 0,
+        "mean_iou_min_across_restarts": 0.999999849,
+        "minimum_iou_min_across_restarts": 0.999997139,
+        "max_abs_box_error_max": 6.1035e-05,
+        "max_abs_score_error_max": 0.0
+      },
+      "status": "HOLD",
+      "decision": "HOLD"
+    },
+    {
+      "stage": "HC-D4",
+      "experiment_id": "HC-FINAL-D4-R1",
+      "only_change": "Scalar exact fused DFL to AArch64 NEON four-anchor classification and exact DFL, using the independently selected RT7 1x1 runtime binary.",
+      "incremental": {
+        "baseline": "HC-D3",
+        "metric": "tail_only.mean_ms",
+        "baseline_ms": 1.5145856666666664,
+        "candidate_ms": 0.8614913333333334,
+        "delta_ms": -0.653094333333333,
+        "speedup": 1.7580973923514025
+      },
+      "correctness": {
+        "all_restarts_passed": true,
+        "reference_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "candidate_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "matched_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "missing_max": 0,
+        "extra_max": 0,
+        "class_mismatches_max": 0,
+        "mean_iou_min_across_restarts": 0.999999852,
+        "minimum_iou_min_across_restarts": 0.999997139,
+        "max_abs_box_error_max": 6.1035e-05,
+        "max_abs_score_error_max": 0.0
+      },
+      "status": "PASS",
+      "decision": "KEEP"
+    },
+    {
+      "stage": "HC-D5",
+      "experiment_id": "HC-FINAL-D5-R1",
+      "only_change": "Exact exponential in D4 to bit-level approximate exponential; model execution and all other tail operations fixed.",
+      "incremental": {
+        "baseline": "HC-D4",
+        "metric": "tail_only.mean_ms",
+        "baseline_ms": 0.8614913333333334,
+        "candidate_ms": 0.8571456666666667,
+        "delta_ms": -0.004345666666666692,
+        "speedup": 1.0050699278263477
+      },
+      "correctness": {
+        "all_restarts_passed": true,
+        "reference_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "candidate_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "matched_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "missing_max": 0,
+        "extra_max": 0,
+        "class_mismatches_max": 0,
+        "mean_iou_min_across_restarts": 0.993892695,
+        "minimum_iou_min_across_restarts": 0.984789729,
+        "max_abs_box_error_max": 0.846923828,
+        "max_abs_score_error_max": 0.0
+      },
+      "status": "HOLD",
+      "decision": "HOLD"
+    }
+  ],
+  "runtime_exploration": {
+    "schema_version": 1,
+    "timestamp": "2026-07-28T08:07:18+0800",
+    "experiment_group": "HC-RT-EXPLORATION-R2",
+    "status": "PASS",
+    "expected_ids": [
+      "HC-RT1-OMP8-R1",
+      "HC-RT2-POOL-R1",
+      "HC-RT3-SEPARATE-R1",
+      "HC-RT4-N88-R1",
+      "HC-RT5-N64-S1",
+      "HC-RT5-N84-S1",
+      "HC-RT5-N96-S1",
+      "HC-RT5-N108-S1",
+      "HC-RT5-N100B-S1",
+      "HC-RT5-N100O-S1",
+      "HC-RT6-N108-R1",
+      "HC-RT7-1X1-R1",
+      "HC-RT8-GOMP-AFFINITY-R1"
+    ],
+    "selected": {
+      "experiment_id": "HC-RT7-1X1-R1",
+      "runner": {
+        "path": "results/halo_core_deploy/HC-RT7-1X1-R1/halo_tail_benchmark_1x1",
+        "bytes": 4291544,
+        "sha256": "7a4f62c3166fef98a9da809ba0032100b1d144392eecec0807199d42a20830a0"
+      },
+      "source_patch": {
+        "path": "results/halo_core_deploy/HC-RT7-1X1-R1/ncnn_1x1_aggressive.patch",
+        "bytes": 4968,
+        "sha256": "4c0e3e80007d557956c5c5bb36182c9eb47da1cff6cce2b4487659421e6ed03c"
+      },
+      "selection_reason": "Only independently confirmed PASS/KEEP production-default runtime route; N108 and GOMP-affinity confirmations failed paired/stability or production-speed gates."
+    },
+    "eligible": [
+      {
+        "experiment_id": "HC-RT7-1X1-R1",
+        "primary_metric": {
+          "name": "production-default D4 model-plus-tail latency",
+          "baseline_value": 32.47582433333333,
+          "candidate_value": 32.027421333333336,
+          "delta": -0.4484029999999919,
+          "speedup": 1.0140005964055965,
+          "gate_minimum": 1.01,
+          "passed": true
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT7-1X1-R1/report.json",
+          "bytes": 9168,
+          "sha256": "779329c6cad4e77378aa30dabda5365e3ffdab66de166ac2b1c61b7d90ccd738"
+        },
+        "selected": true
+      }
+    ],
+    "retained_but_not_selected": [],
+    "rows": [
+      {
+        "experiment_id": "HC-RT1-OMP8-R1",
+        "status": "FAIL",
+        "decision": "DROP",
+        "hypothesis": "OMP_NUM_THREADS=8 improves default D4 model-plus-tail by at least 1% versus OMP_NUM_THREADS=2.",
+        "only_change": "OMP_NUM_THREADS 2 -> 8",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "D4 default model_tail candidate/control speedup",
+          "baseline_value": 32.47464633333333,
+          "candidate_value": 32.90540633333333,
+          "delta": 0.43075999999999937,
+          "speedup": 0.9869091420529387,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT1-OMP8-R1/report.json",
+          "bytes": 2655,
+          "sha256": "fdaea8c923e632a4732d2824c08e53ad4743261471d18f5eba68d774f5bbca3f"
+        }
+      },
+      {
+        "experiment_id": "HC-RT2-POOL-R1",
+        "status": "FAIL",
+        "decision": "DROP",
+        "hypothesis": "NCNN pool allocators improve default D4 model-plus-tail by at least 1%.",
+        "only_change": "pool_allocator false -> true",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "D4 default model_tail candidate/control speedup",
+          "baseline_value": 33.439698666666665,
+          "candidate_value": 33.410436,
+          "delta": -0.02926266666666777,
+          "speedup": 1.000875854079446,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT2-POOL-R1/report.json",
+          "bytes": 2911,
+          "sha256": "2134e02643799586f558eb8cd126baf45eee01c34177e140054710441e1db9b7"
+        }
+      },
+      {
+        "experiment_id": "HC-RT3-SEPARATE-R1",
+        "status": "FAIL",
+        "decision": "DROP",
+        "hypothesis": "Three native level outputs remove the packed graph copy and improve default D4 model-plus-tail by at least 1%.",
+        "only_change": "NCNN graph output contract packed concat -> native separate out0/out1/out2",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "D4 default model_tail candidate/control speedup",
+          "baseline_value": 32.555913,
+          "candidate_value": 33.55207933333333,
+          "delta": 0.9961663333333348,
+          "speedup": 0.9703098480592927,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT3-SEPARATE-R1/report.json",
+          "bytes": 5000,
+          "sha256": "7644306f3f4f3b81ca787125cd5c99cbfa02de6810452229a2ba3beb0044aef6"
+        }
+      },
+      {
+        "experiment_id": "HC-RT4-N88-R1",
+        "status": "FAIL",
+        "decision": "DROP",
+        "hypothesis": "NCNN Winograd N88 source candidate transfers at >=1% default D4 model+tail speedup without FP32 regression or correctness change.",
+        "only_change": "linked NCNN static library: base -> Winograd63 blocked input-pack + pack8 output fast path + TILE_N=88",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "production-default D4 model-plus-tail latency",
+          "baseline_value": 32.45054533333333,
+          "candidate_value": 32.224933666666665,
+          "delta": -0.22561166666666566,
+          "speedup": 1.00700115224442,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT4-N88-R1/report.json",
+          "bytes": 8996,
+          "sha256": "9f1ec0d5851e23000f4ead93c14f93866fb04ccb9a7f4391a7eaa9f418bd8022"
+        }
+      },
+      {
+        "experiment_id": "HC-RT5-N64-S1",
+        "status": "FAIL",
+        "decision": "DROP",
+        "hypothesis": "TILE_N=64 with blocked input-pack and pack8 output fast path transfers to HALO with >=0.5% screen speed and exact output; independent confirmation is mandatory.",
+        "only_change": "linked NCNN Winograd source variant only: TILE_N=64 with blocked input-pack and pack8 output fast path",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+          "baseline_value": 32.378721,
+          "candidate_value": 32.269958,
+          "delta": -0.10876299999999617,
+          "speedup": 1.0033704103364496,
+          "gate_minimum": 1.005,
+          "passed": false
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N64-S1.json",
+          "bytes": 4598,
+          "sha256": "808cb0bc70450fe3563e59c5988fea8a8d689cba768a64060dcd1d578080094a"
+        }
+      },
+      {
+        "experiment_id": "HC-RT5-N84-S1",
+        "status": "FAIL",
+        "decision": "DROP",
+        "hypothesis": "TILE_N=84 with blocked input-pack and pack8 output fast path transfers to HALO with >=0.5% screen speed and exact output; independent confirmation is mandatory.",
+        "only_change": "linked NCNN Winograd source variant only: TILE_N=84 with blocked input-pack and pack8 output fast path",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+          "baseline_value": 32.365337499999995,
+          "candidate_value": 33.986278,
+          "delta": 1.6209405000000032,
+          "speedup": 0.9523060306868554,
+          "gate_minimum": 1.005,
+          "passed": false
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N84-S1.json",
+          "bytes": 4605,
+          "sha256": "4545e632e50088d4b8f9a51acab5310796d9d20b68e164d603c277fe751de94e"
+        }
+      },
+      {
+        "experiment_id": "HC-RT5-N96-S1",
+        "status": "HOLD",
+        "decision": "HOLD",
+        "hypothesis": "TILE_N=96 with blocked input-pack and pack8 output fast path transfers to HALO with >=0.5% screen speed and exact output; independent confirmation is mandatory.",
+        "only_change": "linked NCNN Winograd source variant only: TILE_N=96 with blocked input-pack and pack8 output fast path",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+          "baseline_value": 33.1165935,
+          "candidate_value": 32.023246,
+          "delta": -1.0933475000000001,
+          "speedup": 1.0341423071227696,
+          "gate_minimum": 1.005,
+          "passed": true
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N96-S1.json",
+          "bytes": 4596,
+          "sha256": "c4bc77f2d2a64da37d81c8e04c494b5342a344b91dd41d7736d05225cc8f50d8"
+        }
+      },
+      {
+        "experiment_id": "HC-RT5-N108-S1",
+        "status": "HOLD",
+        "decision": "HOLD",
+        "hypothesis": "TILE_N=108 with blocked input-pack and pack8 output fast path transfers to HALO with >=0.5% screen speed and exact output; independent confirmation is mandatory.",
+        "only_change": "linked NCNN Winograd source variant only: TILE_N=108 with blocked input-pack and pack8 output fast path",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+          "baseline_value": 33.8721545,
+          "candidate_value": 32.274923,
+          "delta": -1.5972314999999995,
+          "speedup": 1.0494883132641402,
+          "gate_minimum": 1.005,
+          "passed": true
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N108-S1.json",
+          "bytes": 4610,
+          "sha256": "164749e72a3295938eca74c027d16947fcad857e9c72550bc1bf9c91efa6c347"
+        }
+      },
+      {
+        "experiment_id": "HC-RT5-N100B-S1",
+        "status": "HOLD",
+        "decision": "HOLD",
+        "hypothesis": "TILE_N=100 plus blocked input-pack, without pack8 output fast path transfers to HALO with >=0.5% screen speed and exact output; independent confirmation is mandatory.",
+        "only_change": "linked NCNN Winograd source variant only: TILE_N=100 plus blocked input-pack, without pack8 output fast path",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+          "baseline_value": 33.237393499999996,
+          "candidate_value": 31.993631,
+          "delta": -1.2437624999999954,
+          "speedup": 1.0388753155276436,
+          "gate_minimum": 1.005,
+          "passed": true
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N100B-S1.json",
+          "bytes": 4598,
+          "sha256": "9907525881751b6cf2ba556c4e7b8e845283ff3becd4f368492596084cd6d070"
+        }
+      },
+      {
+        "experiment_id": "HC-RT5-N100O-S1",
+        "status": "HOLD",
+        "decision": "HOLD",
+        "hypothesis": "TILE_N=100 with blocked input-pack and pack8 output fast path transfers to HALO with >=0.5% screen speed and exact output; independent confirmation is mandatory.",
+        "only_change": "linked NCNN Winograd source variant only: TILE_N=100 with blocked input-pack and pack8 output fast path",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+          "baseline_value": 32.45281,
+          "candidate_value": 32.189588,
+          "delta": -0.26322199999999896,
+          "speedup": 1.0081772404169944,
+          "gate_minimum": 1.005,
+          "passed": true
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N100O-S1.json",
+          "bytes": 4591,
+          "sha256": "e897ec48f1bded33aece3e0af622de486631f73a76c520acfa1b59885aa15ff7"
+        }
+      },
+      {
+        "experiment_id": "HC-RT6-N108-R1",
+        "status": "FAIL",
+        "decision": "DROP",
+        "hypothesis": "The independently screened N108 Winograd source variant delivers at least 1% production-default D4 model-plus-tail speedup with paired consistency, without strict-FP32 regression or detection changes.",
+        "only_change": "linked NCNN static library: base -> N108 Winograd source candidate",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "production-default D4 model-plus-tail latency",
+          "baseline_value": 32.80394533333333,
+          "candidate_value": 32.295531000000004,
+          "delta": -0.5084143333333273,
+          "speedup": 1.015742559963895,
+          "gate_minimum": 1.01,
+          "passed": true
+        },
+        "correctness_passed": false,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT6-N108-R1/report.json",
+          "bytes": 9490,
+          "sha256": "e48bb2368335575c723d3b9e3cf90fc6b405d071e296f11c60beb7f62157c58e"
+        }
+      },
+      {
+        "experiment_id": "HC-RT7-1X1-R1",
+        "status": "PASS",
+        "decision": "KEEP",
+        "hypothesis": "Aggressive exact pack8 FP16 1x1 microkernel transfers at >=1% default D4 model+tail speed without FP32 regression or correctness change.",
+        "only_change": "linked NCNN static library: base -> aggressive exact shape-selected pack8 FP16 1x1 microkernel",
+        "baseline_id": "HC-MID-D4-R2",
+        "primary_metric": {
+          "name": "production-default D4 model-plus-tail latency",
+          "baseline_value": 32.47582433333333,
+          "candidate_value": 32.027421333333336,
+          "delta": -0.4484029999999919,
+          "speedup": 1.0140005964055965,
+          "gate_minimum": 1.01,
+          "passed": true
+        },
+        "correctness_passed": true,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT7-1X1-R1/report.json",
+          "bytes": 9168,
+          "sha256": "779329c6cad4e77378aa30dabda5365e3ffdab66de166ac2b1c61b7d90ccd738"
+        }
+      },
+      {
+        "experiment_id": "HC-RT8-GOMP-AFFINITY-R1",
+        "status": "FAIL",
+        "decision": "DROP",
+        "hypothesis": "GOMP_CPU_AFFINITY=0-7 improves the selected RT7 runner by at least 1% in production-default precision without strict-FP32 regression or correctness change.",
+        "only_change": "GOMP_CPU_AFFINITY unset -> 0-7",
+        "baseline_id": "HC-RT7-1X1-R1",
+        "primary_metric": {
+          "name": "production-default D4 model-plus-tail latency",
+          "baseline_value": 32.267437,
+          "candidate_value": 32.667364,
+          "delta": 0.39992699999999815,
+          "speedup": 0.9877575980724983,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "correctness_passed": false,
+        "evidence": {
+          "path": "experiments/deployment/HC-RT8-GOMP-AFFINITY-R1/report.json",
+          "bytes": 7592,
+          "sha256": "ecb0a14058ef6aba9f50739b18e113867e63af0af9cfbe0128443fa482164bac"
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "experiment_id": "HC-RT1-OMP8-R1",
+        "only_change": "OMP_NUM_THREADS 2 -> 8",
+        "decision": "DROP",
+        "primary_metric": {
+          "name": "D4 default model_tail candidate/control speedup",
+          "baseline_value": 32.47464633333333,
+          "candidate_value": 32.90540633333333,
+          "delta": 0.43075999999999937,
+          "speedup": 0.9869091420529387,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT1-OMP8-R1/report.json",
+          "bytes": 2655,
+          "sha256": "fdaea8c923e632a4732d2824c08e53ad4743261471d18f5eba68d774f5bbca3f"
+        }
+      },
+      {
+        "experiment_id": "HC-RT2-POOL-R1",
+        "only_change": "pool_allocator false -> true",
+        "decision": "DROP",
+        "primary_metric": {
+          "name": "D4 default model_tail candidate/control speedup",
+          "baseline_value": 33.439698666666665,
+          "candidate_value": 33.410436,
+          "delta": -0.02926266666666777,
+          "speedup": 1.000875854079446,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT2-POOL-R1/report.json",
+          "bytes": 2911,
+          "sha256": "2134e02643799586f558eb8cd126baf45eee01c34177e140054710441e1db9b7"
+        }
+      },
+      {
+        "experiment_id": "HC-RT3-SEPARATE-R1",
+        "only_change": "NCNN graph output contract packed concat -> native separate out0/out1/out2",
+        "decision": "DROP",
+        "primary_metric": {
+          "name": "D4 default model_tail candidate/control speedup",
+          "baseline_value": 32.555913,
+          "candidate_value": 33.55207933333333,
+          "delta": 0.9961663333333348,
+          "speedup": 0.9703098480592927,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT3-SEPARATE-R1/report.json",
+          "bytes": 5000,
+          "sha256": "7644306f3f4f3b81ca787125cd5c99cbfa02de6810452229a2ba3beb0044aef6"
+        }
+      },
+      {
+        "experiment_id": "HC-RT4-N88-R1",
+        "only_change": "linked NCNN static library: base -> Winograd63 blocked input-pack + pack8 output fast path + TILE_N=88",
+        "decision": "DROP",
+        "primary_metric": {
+          "name": "production-default D4 model-plus-tail latency",
+          "baseline_value": 32.45054533333333,
+          "candidate_value": 32.224933666666665,
+          "delta": -0.22561166666666566,
+          "speedup": 1.00700115224442,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT4-N88-R1/report.json",
+          "bytes": 8996,
+          "sha256": "9f1ec0d5851e23000f4ead93c14f93866fb04ccb9a7f4391a7eaa9f418bd8022"
+        }
+      },
+      {
+        "experiment_id": "HC-RT5-N64-S1",
+        "only_change": "linked NCNN Winograd source variant only: TILE_N=64 with blocked input-pack and pack8 output fast path",
+        "decision": "DROP",
+        "primary_metric": {
+          "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+          "baseline_value": 32.378721,
+          "candidate_value": 32.269958,
+          "delta": -0.10876299999999617,
+          "speedup": 1.0033704103364496,
+          "gate_minimum": 1.005,
+          "passed": false
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N64-S1.json",
+          "bytes": 4598,
+          "sha256": "808cb0bc70450fe3563e59c5988fea8a8d689cba768a64060dcd1d578080094a"
+        }
+      },
+      {
+        "experiment_id": "HC-RT5-N84-S1",
+        "only_change": "linked NCNN Winograd source variant only: TILE_N=84 with blocked input-pack and pack8 output fast path",
+        "decision": "DROP",
+        "primary_metric": {
+          "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+          "baseline_value": 32.365337499999995,
+          "candidate_value": 33.986278,
+          "delta": 1.6209405000000032,
+          "speedup": 0.9523060306868554,
+          "gate_minimum": 1.005,
+          "passed": false
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N84-S1.json",
+          "bytes": 4605,
+          "sha256": "4545e632e50088d4b8f9a51acab5310796d9d20b68e164d603c277fe751de94e"
+        }
+      },
+      {
+        "experiment_id": "HC-RT6-N108-R1",
+        "only_change": "linked NCNN static library: base -> N108 Winograd source candidate",
+        "decision": "DROP",
+        "primary_metric": {
+          "name": "production-default D4 model-plus-tail latency",
+          "baseline_value": 32.80394533333333,
+          "candidate_value": 32.295531000000004,
+          "delta": -0.5084143333333273,
+          "speedup": 1.015742559963895,
+          "gate_minimum": 1.01,
+          "passed": true
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT6-N108-R1/report.json",
+          "bytes": 9490,
+          "sha256": "e48bb2368335575c723d3b9e3cf90fc6b405d071e296f11c60beb7f62157c58e"
+        }
+      },
+      {
+        "experiment_id": "HC-RT8-GOMP-AFFINITY-R1",
+        "only_change": "GOMP_CPU_AFFINITY unset -> 0-7",
+        "decision": "DROP",
+        "primary_metric": {
+          "name": "production-default D4 model-plus-tail latency",
+          "baseline_value": 32.267437,
+          "candidate_value": 32.667364,
+          "delta": 0.39992699999999815,
+          "speedup": 0.9877575980724983,
+          "gate_minimum": 1.01,
+          "passed": false
+        },
+        "evidence": {
+          "path": "experiments/deployment/HC-RT8-GOMP-AFFINITY-R1/report.json",
+          "bytes": 7592,
+          "sha256": "ecb0a14058ef6aba9f50739b18e113867e63af0af9cfbe0128443fa482164bac"
+        }
+      }
+    ],
+    "artifacts": {
+      "ledger": {
+        "path": "experiments/optimization_ledger.csv",
+        "bytes": 106099,
+        "sha256": "76d8f177c4312c702110739fcbdc29f7b1727bf2fb4a29291925b53beb44fcd6"
+      },
+      "reports": {
+        "HC-RT1-OMP8-R1": {
+          "path": "experiments/deployment/HC-RT1-OMP8-R1/report.json",
+          "bytes": 2655,
+          "sha256": "fdaea8c923e632a4732d2824c08e53ad4743261471d18f5eba68d774f5bbca3f"
+        },
+        "HC-RT2-POOL-R1": {
+          "path": "experiments/deployment/HC-RT2-POOL-R1/report.json",
+          "bytes": 2911,
+          "sha256": "2134e02643799586f558eb8cd126baf45eee01c34177e140054710441e1db9b7"
+        },
+        "HC-RT3-SEPARATE-R1": {
+          "path": "experiments/deployment/HC-RT3-SEPARATE-R1/report.json",
+          "bytes": 5000,
+          "sha256": "7644306f3f4f3b81ca787125cd5c99cbfa02de6810452229a2ba3beb0044aef6"
+        },
+        "HC-RT4-N88-R1": {
+          "path": "experiments/deployment/HC-RT4-N88-R1/report.json",
+          "bytes": 8996,
+          "sha256": "9f1ec0d5851e23000f4ead93c14f93866fb04ccb9a7f4391a7eaa9f418bd8022"
+        },
+        "HC-RT5-N64-S1": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N64-S1.json",
+          "bytes": 4598,
+          "sha256": "808cb0bc70450fe3563e59c5988fea8a8d689cba768a64060dcd1d578080094a"
+        },
+        "HC-RT5-N84-S1": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N84-S1.json",
+          "bytes": 4605,
+          "sha256": "4545e632e50088d4b8f9a51acab5310796d9d20b68e164d603c277fe751de94e"
+        },
+        "HC-RT5-N96-S1": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N96-S1.json",
+          "bytes": 4596,
+          "sha256": "c4bc77f2d2a64da37d81c8e04c494b5342a344b91dd41d7736d05225cc8f50d8"
+        },
+        "HC-RT5-N108-S1": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N108-S1.json",
+          "bytes": 4610,
+          "sha256": "164749e72a3295938eca74c027d16947fcad857e9c72550bc1bf9c91efa6c347"
+        },
+        "HC-RT5-N100B-S1": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N100B-S1.json",
+          "bytes": 4598,
+          "sha256": "9907525881751b6cf2ba556c4e7b8e845283ff3becd4f368492596084cd6d070"
+        },
+        "HC-RT5-N100O-S1": {
+          "path": "experiments/deployment/HC-RT5-WINO-SCREEN-R1/HC-RT5-N100O-S1.json",
+          "bytes": 4591,
+          "sha256": "e897ec48f1bded33aece3e0af622de486631f73a76c520acfa1b59885aa15ff7"
+        },
+        "HC-RT6-N108-R1": {
+          "path": "experiments/deployment/HC-RT6-N108-R1/report.json",
+          "bytes": 9490,
+          "sha256": "e48bb2368335575c723d3b9e3cf90fc6b405d071e296f11c60beb7f62157c58e"
+        },
+        "HC-RT7-1X1-R1": {
+          "path": "experiments/deployment/HC-RT7-1X1-R1/report.json",
+          "bytes": 9168,
+          "sha256": "779329c6cad4e77378aa30dabda5365e3ffdab66de166ac2b1c61b7d90ccd738"
+        },
+        "HC-RT8-GOMP-AFFINITY-R1": {
+          "path": "experiments/deployment/HC-RT8-GOMP-AFFINITY-R1/report.json",
+          "bytes": 7592,
+          "sha256": "ecb0a14058ef6aba9f50739b18e113867e63af0af9cfbe0128443fa482164bac"
+        }
+      }
+    }
+  },
+  "selected_deployment_stage": "HC-D4",
+  "rejected_routes": [
+    {
+      "route": "full-backbone unfreeze after the stable epoch-40 checkpoint",
+      "experiment_id": "HC-MAIN-R2",
+      "decision": "DROP",
+      "reason": "catastrophic accuracy collapse at full-network unfreeze",
+      "map50_95_delta": -0.12154999999999999
+    },
+    {
+      "route": "HC-D5 approximate bit-exp DFL",
+      "decision": "HOLD",
+      "reason": "approximate bit-exp path is never promoted over D4 by this preregistered rerun",
+      "correctness": {
+        "all_restarts_passed": true,
+        "reference_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "candidate_detections_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "matched_per_restart": [
+          201,
+          201,
+          201
+        ],
+        "missing_max": 0,
+        "extra_max": 0,
+        "class_mismatches_max": 0,
+        "mean_iou_min_across_restarts": 0.993892695,
+        "minimum_iou_min_across_restarts": 0.984789729,
+        "max_abs_box_error_max": 0.846923828,
+        "max_abs_score_error_max": 0.0
+      }
+    },
+    {
+      "route": "HC-D6-R1",
+      "decision": "DROP: decoded-in-graph is slower than packed raw plus D4 in both precision protocols; full detection-equivalence work is unnecessary.",
+      "status": "FAIL",
+      "default_slowdown_percent": 9.149525898274158,
+      "fp32_slowdown_percent": 7.338455566958824
+    },
+    {
+      "route": "OMP_NUM_THREADS 2 -> 8",
+      "experiment_id": "HC-RT1-OMP8-R1",
+      "decision": "DROP",
+      "primary_metric": {
+        "name": "D4 default model_tail candidate/control speedup",
+        "baseline_value": 32.47464633333333,
+        "candidate_value": 32.90540633333333,
+        "delta": 0.43075999999999937,
+        "speedup": 0.9869091420529387,
+        "gate_minimum": 1.01,
+        "passed": false
+      }
+    },
+    {
+      "route": "pool_allocator false -> true",
+      "experiment_id": "HC-RT2-POOL-R1",
+      "decision": "DROP",
+      "primary_metric": {
+        "name": "D4 default model_tail candidate/control speedup",
+        "baseline_value": 33.439698666666665,
+        "candidate_value": 33.410436,
+        "delta": -0.02926266666666777,
+        "speedup": 1.000875854079446,
+        "gate_minimum": 1.01,
+        "passed": false
+      }
+    },
+    {
+      "route": "NCNN graph output contract packed concat -> native separate out0/out1/out2",
+      "experiment_id": "HC-RT3-SEPARATE-R1",
+      "decision": "DROP",
+      "primary_metric": {
+        "name": "D4 default model_tail candidate/control speedup",
+        "baseline_value": 32.555913,
+        "candidate_value": 33.55207933333333,
+        "delta": 0.9961663333333348,
+        "speedup": 0.9703098480592927,
+        "gate_minimum": 1.01,
+        "passed": false
+      }
+    },
+    {
+      "route": "linked NCNN static library: base -> Winograd63 blocked input-pack + pack8 output fast path + TILE_N=88",
+      "experiment_id": "HC-RT4-N88-R1",
+      "decision": "DROP",
+      "primary_metric": {
+        "name": "production-default D4 model-plus-tail latency",
+        "baseline_value": 32.45054533333333,
+        "candidate_value": 32.224933666666665,
+        "delta": -0.22561166666666566,
+        "speedup": 1.00700115224442,
+        "gate_minimum": 1.01,
+        "passed": false
+      }
+    },
+    {
+      "route": "linked NCNN Winograd source variant only: TILE_N=64 with blocked input-pack and pack8 output fast path",
+      "experiment_id": "HC-RT5-N64-S1",
+      "decision": "DROP",
+      "primary_metric": {
+        "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+        "baseline_value": 32.378721,
+        "candidate_value": 32.269958,
+        "delta": -0.10876299999999617,
+        "speedup": 1.0033704103364496,
+        "gate_minimum": 1.005,
+        "passed": false
+      }
+    },
+    {
+      "route": "linked NCNN Winograd source variant only: TILE_N=84 with blocked input-pack and pack8 output fast path",
+      "experiment_id": "HC-RT5-N84-S1",
+      "decision": "DROP",
+      "primary_metric": {
+        "name": "single-run default D4 model_tail speedup versus adjacent-control mean (screening only)",
+        "baseline_value": 32.365337499999995,
+        "candidate_value": 33.986278,
+        "delta": 1.6209405000000032,
+        "speedup": 0.9523060306868554,
+        "gate_minimum": 1.005,
+        "passed": false
+      }
+    },
+    {
+      "route": "linked NCNN static library: base -> N108 Winograd source candidate",
+      "experiment_id": "HC-RT6-N108-R1",
+      "decision": "DROP",
+      "primary_metric": {
+        "name": "production-default D4 model-plus-tail latency",
+        "baseline_value": 32.80394533333333,
+        "candidate_value": 32.295531000000004,
+        "delta": -0.5084143333333273,
+        "speedup": 1.015742559963895,
+        "gate_minimum": 1.01,
+        "passed": true
+      }
+    },
+    {
+      "route": "GOMP_CPU_AFFINITY unset -> 0-7",
+      "experiment_id": "HC-RT8-GOMP-AFFINITY-R1",
+      "decision": "DROP",
+      "primary_metric": {
+        "name": "production-default D4 model-plus-tail latency",
+        "baseline_value": 32.267437,
+        "candidate_value": 32.667364,
+        "delta": 0.39992699999999815,
+        "speedup": 0.9877575980724983,
+        "gate_minimum": 1.01,
+        "passed": false
+      }
+    }
+  ],
+  "evidence": {
+    "baseline": {
+      "path": "experiments/baseline/HC-B0-20260727-235421.json",
+      "bytes": 4083,
+      "sha256": "66962403ffba456f8c5cbeae127038598efa0c0fe579b9507003a08f1a161557"
+    },
+    "d0_default": {
+      "path": "experiments/deployment/HC-D0-MIX-R1.json",
+      "bytes": 4985,
+      "sha256": "d79df499759fb13b50b147485a9a24f5777d4ef95a079b51b69135fb59d969ba"
+    },
+    "d0_fp32": {
+      "path": "experiments/deployment/HC-D0-FP32-R1.json",
+      "bytes": 5011,
+      "sha256": "9ad0fc5831f349163e9060ffd40fc48ff1e9f39abaed3541009f85e9df42c887"
+    },
+    "ablation_gate": {
+      "path": "experiments/ablations/HC-GATE1-A1-A8.json",
+      "bytes": 3544,
+      "sha256": "b38145f5cd598176ac933fab936dd8fa899bdceffc67934797965ebcab0bc545"
+    },
+    "main": {
+      "path": "experiments/main/HC-MAIN-R3.json",
+      "bytes": 34732,
+      "sha256": "87e291a5a6ef54a0b4ca4d8890836e5583d866e1f27a7911070d2e02aadfbcec"
+    },
+    "validation": {
+      "path": "experiments/validation/HC-FINAL-VAL-R1.json",
+      "bytes": 4753,
+      "sha256": "d17451dfad3f64033a1b5aa72ed47a51f5a4e8b9a43a0bbec4d579b676e86654"
+    },
+    "export": {
+      "path": "experiments/export/HC-FINAL-E2.json",
+      "bytes": 5505,
+      "sha256": "163e3adfe1a107078ed985ca878596596f9f4b1464997d0993eae54972a4f6be"
+    },
+    "ncnn": {
+      "path": "experiments/final/HC-FINAL-PHYTIUM-R1/results/halo_core_deploy/HC-FINAL-NC1-R1.json",
+      "bytes": 6342,
+      "sha256": "f72bb5ab3c476921b3fc012f03079e05024be6cc86166ca7a447bcb19e3b3f88"
+    },
+    "ncnn_coco_validation": {
+      "path": "experiments/final/HC-FINAL-PHYTIUM-R1/results/halo_core_deploy/HC-FINAL-CV-R1_report.json",
+      "bytes": 5467,
+      "sha256": "7b52f62b1afe946392cd9608dcee166ce655d4b261571735e4937c156367f758"
+    },
+    "deployment": {
+      "path": "experiments/final/HC-FINAL-PHYTIUM-R1/results/halo_core_deploy/final_d1_d5_r1/HC-FINAL-D1-D5-R1.json",
+      "bytes": 29272,
+      "sha256": "eda4470b470df533a1c6aa88a4df7ca41a16abdf2e649b96b0d7953c249a760b"
+    },
+    "ledger": {
+      "path": "experiments/optimization_ledger.csv",
+      "bytes": 121787,
+      "sha256": "d0a96cc686984939a094380717673da0cf10682225971410f5590464f7648bfd"
+    },
+    "decoded_report": {
+      "path": "experiments/deployment/HC-D6-R1.json",
+      "bytes": 4018,
+      "sha256": "ae03009b5fefb444eaafbee24f6cb76104f5a6a7437726035e6a14a26e458d08"
+    },
+    "baseline_provenance": {
+      "path": "experiments/deployment/HC-D0-PROVENANCE-R1.json",
+      "bytes": 4872,
+      "sha256": "e8fd95e085c0dbcedeb369b6c8640c275505758324499790212d65804ddc08fd"
+    },
+    "recovery_failure": {
+      "path": "experiments/failures/HC-MAIN-R2_failure_evidence.json",
+      "bytes": 6810,
+      "sha256": "7e9291838f49752842c406dba6ee7f2783c1d78d87988b2e4e9b08ffdbd6a973"
+    },
+    "runtime_exploration": {
+      "path": "experiments/deployment/HC-RT-EXPLORATION-R2.json",
+      "bytes": 23498,
+      "sha256": "6fc9b5955b11cbc6c9353fd53ddd60880899bcec4affe3e88e292ca2674ce5cd"
+    },
+    "training_scale": {
+      "path": "experiments/training/HC-TRAIN-SCALE-R1.json",
+      "bytes": 11576,
+      "sha256": "38b28bac44d482a664574a0d96337be30cec241883e8dc00674411a256c57042"
+    }
+  },
+  "contribution_csv": "experiments/final/HC-FINAL-CONTRIBUTIONS-R1.csv"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV12-QAT-PLAIN-FULLVAL-R1",
+  "checkpoint": "/root/autodl-tmp/halo-core/outputs/halo_core/qat_materialized/HC-CV12-QAT-MATERIALIZE-R2/best_materialized.pt",
+  "checkpoint_sha256": "3976ee3ee19ba230bf9b9be2d907fe79da2551d65b584a28ec78220c123c4f53",
+  "config": "/root/autodl-tmp/halo-core/configs/halo_core/hc_main.json",
+  "config_sha256": "c1edb55a835ee3ff2ed11849a3e3f9fa75539daf132ef953da48836a7a146f15",
+  "data": "/root/autodl-tmp/halo-core/experiments/subsets/coco_full_val2017.yaml",
+  "data_sha256": "e5b5b519d9a6f33f22faeb70c1775ad51728c31f9ad893a9fb8cf591182b789e",
+  "device": "1",
+  "batch": 128,
+  "imgsz": 640,
+  "half": false,
+  "fuse": false,
+  "qat_module_count_before": 0,
+  "qat_module_count_after": 0,
+  "observer_states": [],
+  "metrics": {
+    "metrics/precision(B)": 0.6373225379227596,
+    "metrics/recall(B)": 0.49558688688582864,
+    "metrics/mAP50(B)": 0.5334816093730769,
+    "metrics/mAP50-95(B)": 0.3786043541862824,
+    "fitness": 0.3940920797049619
+  },
+  "speed_ms_per_image": {
+    "preprocess": 0.06097469329833984,
+    "inference": 0.9494536399841309,
+    "loss": 8.521080017089843e-05,
+    "postprocess": 0.5255395412445067
+  },
+  "elapsed_seconds": 58.894017696380615
+}

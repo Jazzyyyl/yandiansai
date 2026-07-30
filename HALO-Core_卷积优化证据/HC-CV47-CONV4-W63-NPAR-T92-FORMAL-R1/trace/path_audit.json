@@ -1,0 +1,44 @@
+{
+  "layer": "conv_4",
+  "runtime_algorithm": "Winograd F(6x6,3x3)",
+  "proof": {
+    "pipeline": "num_input=16,num_output=8 creates only weight_winograd63_data",
+    "forward": "F43 preference falls back to non-empty F63 weights",
+    "HC45_negative_trace": "direct conv3x3s1_pack8 exact-shape hit count was zero"
+  },
+  "shape": {
+    "M": 8,
+    "N": 729,
+    "K": 16,
+    "B": 64,
+    "w_tiles": 27,
+    "h_tiles": 27
+  },
+  "stock_tiles": {
+    "TILE_M": 8,
+    "TILE_N": 732,
+    "TILE_K": 16,
+    "nn_M": 1,
+    "nn_N": 1,
+    "nn_K": 1
+  },
+  "stock_parallelism": {
+    "input_outer_tasks": 1,
+    "input_inner_channel_pack_tasks": 2,
+    "gemm_output_tasks": 1,
+    "eight_core_utilization_ceiling": "2/8 input; 1/8 GEMM+output"
+  },
+  "historic_hc_cv09_ms": {
+    "default_f63_median": 0.454395,
+    "explicit_f63_median": 0.453903,
+    "f43_median": 0.776951,
+    "sgemm_median": 0.806014
+  },
+  "candidate_working_set_bytes_per_task": {
+    "t32": 98304,
+    "t48": 147456,
+    "t64": 196608,
+    "t92": 282624
+  },
+  "l2_bytes_per_core": 524288
+}

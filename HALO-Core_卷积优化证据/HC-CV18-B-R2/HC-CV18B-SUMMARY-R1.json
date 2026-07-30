@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV18B-DUAL-SILU-INT8-R1",
+  "status": "PASS",
+  "protocol": {
+    "fixed_tensors": 100,
+    "independent_restarts": 9,
+    "alternating_orders": [
+      [
+        "control",
+        "dual"
+      ],
+      [
+        "dual",
+        "control"
+      ],
+      [
+        "control",
+        "dual"
+      ],
+      [
+        "dual",
+        "control"
+      ],
+      [
+        "control",
+        "dual"
+      ],
+      [
+        "dual",
+        "control"
+      ],
+      [
+        "control",
+        "dual"
+      ],
+      [
+        "dual",
+        "control"
+      ],
+      [
+        "control",
+        "dual"
+      ]
+    ],
+    "threads": 8,
+    "affinity": "0-7",
+    "warmup": 10,
+    "same_candidate_binary": true,
+    "preregistered_network_gate_ms": 0.05
+  },
+  "summaries": {
+    "control": {
+      "count": 9,
+      "mean_ms": 27.481144444444443,
+      "median_ms": 27.4668,
+      "min_ms": 27.1651,
+      "max_ms": 27.9176,
+      "stdev_ms": 0.22340559582721664,
+      "cv_percent": 0.8129413834232805
+    },
+    "dual": {
+      "count": 9,
+      "mean_ms": 11.952911111111112,
+      "median_ms": 11.9139,
+      "min_ms": 11.7872,
+      "max_ms": 12.228,
+      "stdev_ms": 0.1531866577047932,
+      "cv_percent": 1.2815845134361863
+    }
+  },
+  "comparison_vs_control": {
+    "pairs": [
+      {
+        "restart": 1,
+        "control_ms": 27.6781,
+        "dual_ms": 12.2125,
+        "save_ms": 15.4656,
+        "win": true
+      },
+      {
+        "restart": 2,
+        "control_ms": 27.9176,
+        "dual_ms": 12.228,
+        "save_ms": 15.6896,
+        "win": true
+      },
+      {
+        "restart": 3,
+        "control_ms": 27.4411,
+        "dual_ms": 11.8956,
+        "save_ms": 15.545499999999999,
+        "win": true
+      },
+      {
+        "restart": 4,
+        "control_ms": 27.1651,
+        "dual_ms": 11.9602,
+        "save_ms": 15.204899999999999,
+        "win": true
+      },
+      {
+        "restart": 5,
+        "control_ms": 27.4668,
+        "dual_ms": 11.7872,
+        "save_ms": 15.679599999999999,
+        "win": true
+      },
+      {
+        "restart": 6,
+        "control_ms": 27.57,
+        "dual_ms": 11.9139,
+        "save_ms": 15.6561,
+        "win": true
+      },
+      {
+        "restart": 7,
+        "control_ms": 27.2359,
+        "dual_ms": 11.8525,
+        "save_ms": 15.383400000000002,
+        "win": true
+      },
+      {
+        "restart": 8,
+        "control_ms": 27.577,
+        "dual_ms": 11.9325,
+        "save_ms": 15.644500000000003,
+        "win": true
+      },
+      {
+        "restart": 9,
+        "control_ms": 27.2787,
+        "dual_ms": 11.7938,
+        "save_ms": 15.484900000000001,
+        "win": true
+      }
+    ],
+    "wins": 9,
+    "mean_save_ms": 15.528233333333333,
+    "median_save_ms": 15.545499999999999,
+    "trimmed_mean_save_ms": 15.551371428571429
+  },
+  "correctness": {
+    "final_output_byte_identical": true,
+    "control_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+    "dual_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+    "direct_scale_probe": {
+      "status": "PASS",
+      "quantize_scale_fp32": 70.7340317,
+      "int8_mismatched_bytes": 0,
+      "fp16_mismatched_bytes": 0,
+      "reference_int8_fnv64": "82cce696834e93bf",
+      "dual_int8_fnv64": "82cce696834e93bf",
+      "reference_fp16_fnv64": "847760ed4df99483",
+      "dual_fp16_fnv64": "847760ed4df99483"
+    }
+  },
+  "checks": {
+    "final_output_byte_identical": true,
+    "direct_sibling_oracle_pass": true,
+    "control_cv_le_1_5_percent": true,
+    "dual_cv_le_1_5_percent": true,
+    "median_save_ge_0_05_ms": true,
+    "trimmed_mean_save_ge_0_05_ms": true,
+    "wins_ge_6_of_9": true
+  },
+  "decision": "KEEP_COMPONENT",
+  "rows": [
+    {
+      "restart": 1,
+      "sequence": 1,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "control",
+      "mean_ms": 27.6781,
+      "p50_ms": 27.1124,
+      "p95_ms": 30.6748,
+      "raw_sha256": "bfc33e5eba05a4bce79633e6b3ed5921b34a1d953edd8c429d90b8b9c8043543"
+    },
+    {
+      "restart": 1,
+      "sequence": 2,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "dual",
+      "mean_ms": 12.2125,
+      "p50_ms": 11.8958,
+      "p95_ms": 14.3291,
+      "raw_sha256": "ac4d00b0d607ae488a8c2e9d762cfdbf880d8151a101f24b67e3b7673fc79274"
+    },
+    {
+      "restart": 2,
+      "sequence": 1,
+      "order": [
+        "dual",
+        "control"
+      ],
+      "variant": "dual",
+      "mean_ms": 12.228,
+      "p50_ms": 11.8937,
+      "p95_ms": 14.7233,
+      "raw_sha256": "b2f49a5941177830dec9973742af26ef55df62df1890559cb6ea14b85a9b2c2d"
+    },
+    {
+      "restart": 2,
+      "sequence": 2,
+      "order": [
+        "dual",
+        "control"
+      ],
+      "variant": "control",
+      "mean_ms": 27.9176,
+      "p50_ms": 27.481,
+      "p95_ms": 30.0319,
+      "raw_sha256": "c16e0ffbf21873c934a56bfba00ed548d31789dd721f742601588d25dba0fa3a"
+    },
+    {
+      "restart": 3,
+      "sequence": 1,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "control",
+      "mean_ms": 27.4411,
+      "p50_ms": 27.0534,
+      "p95_ms": 29.4199,
+      "raw_sha256": "4e36ae89a887bbe0bfdf1f8c3e734a89ab0a9051b2e252778d9070b83c934a8a"
+    },
+    {
+      "restart": 3,
+      "sequence": 2,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "dual",
+      "mean_ms": 11.8956,
+      "p50_ms": 11.7955,
+      "p95_ms": 12.7885,
+      "raw_sha256": "9195b63e9a4ffe12869746306766373e8cdec7da59bf01edb1477e97a5417dd8"
+    },
+    {
+      "restart": 4,
+      "sequence": 1,
+      "order": [
+        "dual",
+        "control"
+      ],
+      "variant": "dual",
+      "mean_ms": 11.9602,
+      "p50_ms": 11.7641,
+      "p95_ms": 13.5171,
+      "raw_sha256": "5b2ce8666647d55605e07ff25e6a2cb51d183a90dca4e3e67a4b85e115573b25"
+    },
+    {
+      "restart": 4,
+      "sequence": 2,
+      "order": [
+        "dual",
+        "control"
+      ],
+      "variant": "control",
+      "mean_ms": 27.1651,
+      "p50_ms": 26.8655,
+      "p95_ms": 29.2895,
+      "raw_sha256": "41c4a161254c084e945b80d9b45a8abc80dd2e585cf33c14ea2a0b05ccc551f3"
+    },
+    {
+      "restart": 5,
+      "sequence": 1,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "control",
+      "mean_ms": 27.4668,
+      "p50_ms": 26.9856,
+      "p95_ms": 29.5525,
+      "raw_sha256": "dec3fcd4e83f48c1d788485a194dc5cfc8e5302a24cf9b5e0c69eb9c4f712ee1"
+    },
+    {
+      "restart": 5,
+      "sequence": 2,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "dual",
+      "mean_ms": 11.7872,
+      "p50_ms": 11.7044,
+      "p95_ms": 12.7706,
+      "raw_sha256": "3013d235bd680593899e6d5d36345ad687fe4031be2920161d9f5a04ea185604"
+    },
+    {
+      "restart": 6,
+      "sequence": 1,
+      "order": [
+        "dual",
+        "control"
+      ],
+      "variant": "dual",
+      "mean_ms": 11.9139,
+      "p50_ms": 11.7307,
+      "p95_ms": 13.1564,
+      "raw_sha256": "8b3fcf4de99b0ecac0812655f2581f2824f1a92df9426720700bcc724c7f751a"
+    },
+    {
+      "restart": 6,
+      "sequence": 2,
+      "order": [
+        "dual",
+        "control"
+      ],
+      "variant": "control",
+      "mean_ms": 27.57,
+      "p50_ms": 27.0568,
+      "p95_ms": 29.8686,
+      "raw_sha256": "30734f992b45fa9430a146fc9f718bd42b1e45a89c1c8b5880491c447d71c29b"
+    },
+    {
+      "restart": 7,
+      "sequence": 1,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "control",
+      "mean_ms": 27.2359,
+      "p50_ms": 26.9493,
+      "p95_ms": 29.2537,
+      "raw_sha256": "7ff23aec4414eb03ce9c38998e869b5f88d1044f6ece126b934d6f6d325496b3"
+    },
+    {
+      "restart": 7,
+      "sequence": 2,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "dual",
+      "mean_ms": 11.8525,
+      "p50_ms": 11.6531,
+      "p95_ms": 12.9207,
+      "raw_sha256": "05695b918131a92eb9981a1e1eda0cf0aed73eab10a1ba26df84889caa00da70"
+    },
+    {
+      "restart": 8,
+      "sequence": 1,
+      "order": [
+        "dual",
+        "control"
+      ],
+      "variant": "dual",
+      "mean_ms": 11.9325,
+      "p50_ms": 11.6883,
+      "p95_ms": 13.1546,
+      "raw_sha256": "678c627f7ad07a8b0133ccc7fc6ae94f90f65491bb64abe86014a5b7cc8b7aae"
+    },
+    {
+      "restart": 8,
+      "sequence": 2,
+      "order": [
+        "dual",
+        "control"
+      ],
+      "variant": "control",
+      "mean_ms": 27.577,
+      "p50_ms": 27.1968,
+      "p95_ms": 30.677,
+      "raw_sha256": "91795fc14a7337185ae13f86c37cca6e55be7b06c9ff9f3dff6d261d6bc57e41"
+    },
+    {
+      "restart": 9,
+      "sequence": 1,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "control",
+      "mean_ms": 27.2787,
+      "p50_ms": 27.0359,
+      "p95_ms": 29.6433,
+      "raw_sha256": "219734266d8ca224bf9c758dfc15cb5ff2940176c42681616cee49f9be8487f2"
+    },
+    {
+      "restart": 9,
+      "sequence": 2,
+      "order": [
+        "control",
+        "dual"
+      ],
+      "variant": "dual",
+      "mean_ms": 11.7938,
+      "p50_ms": 11.6645,
+      "p95_ms": 12.6261,
+      "raw_sha256": "3219290cc4d9450cdbbfcb8ae0511097c27d6636725c35b31f94a870bc417c6e"
+    }
+  ],
+  "attribution": "HALO-Core self-developed exact-SiLU dual-output boundary fusion"
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-AMENDMENT-A6",
+  "registered_at": "2026-07-30T01:18:24+08:00",
+  "status": "PRE_REGISTERED_BEFORE_FINAL_END_TO_END_TIMING",
+  "parent_amendment_sha256": "840291cbf91d7dd1fb4650a929a9e6635163e339495754d2a924548a2c737644",
+  "reason": "A final pre-run boundary audit found that A5's proposed original-model forward versus HALO packed-raw forward comparison would not share an output contract: the original graph emits decoded 84x8400 predictions, whereas HALO emits packed raw distributions requiring the D4 decoder. No A5 timing had started. The primary deployment matrix is therefore amended to detection-level total latency for both routes.",
+  "unchanged": [
+    "The strict original-graph PyTorch/ORT/stock-NCNN forward matrix remains valid.",
+    "The final model hashes, default-precision full-COCO accuracy gate and fixed100 byte-exact runtime transfer gate remain unchanged.",
+    "The five order blocks, admission thresholds and adjacent claim boundaries remain unchanged."
+  ],
+  "unified_detection_contract": {
+    "input": "the same 100 frozen 1x3x640x640 float32 preprocessed tensors",
+    "threads": 8,
+    "affinity": "0-7",
+    "precision": "NCNN default FP16 deployment options",
+    "confidence": 0.25,
+    "nms_iou": 0.7,
+    "class_agnostic_nms": false,
+    "max_keep": 300,
+    "warmup": 5,
+    "measurements_per_process": 100,
+    "independent_process_restarts": 5,
+    "original_route": "stock NCNN model inference + decoded-out0 thresholding + class-aware NMS; ncnn_tensor_e2e total metric",
+    "halo_route": "final HALO packed-raw model inference + selected exact HC-D4 heterogeneous DFL/NEON tail + class-aware NMS; halo_tail_benchmark HC-D4 model_tail metric",
+    "excluded": "model/session loading, file I/O, warmup and report serialization"
+  },
+  "frozen_runners": {
+    "original_stock_ncnn_tensor_e2e_sha256": "53737b9dc4cf2320c53816294390492def5679a01c89124ad34fea0cf5de084d",
+    "stock_final_halo_tail_sha256": "dda7929147cc98ee54bca4ff6cf3a2c2dd9810f9e57e91c9be38d2cf4fbceeda",
+    "patched_final_halo_tail_sha256": "8a84e36dd97d2e7562a0415799d39e845e4ce184fbe5d8121cd2dcc75631c16d",
+    "halo_tail_source_sha256": "bde67063984c88178492fea5c83cfd37f8a68ab0031927b8ce7808d5d7baed53",
+    "stock_ncnn_library_sha256": "1815b1b736ff05f1105b03f21b700f8341f7f81b2852cb7f6bee832273b60067",
+    "patched_ncnn_library_sha256": "7ff21a090db6d738b5425657e19eed82bce3f3ffe0a8b342c16532b15958847f"
+  },
+  "formal_arms": [
+    "ncnn_original_total",
+    "final_stock_total",
+    "final_flags00_total",
+    "final_flags10_total",
+    "final_flags11_total"
+  ],
+  "orders": [
+    ["ncnn_original_total", "final_stock_total", "final_flags00_total", "final_flags10_total", "final_flags11_total"],
+    ["final_stock_total", "final_flags00_total", "final_flags10_total", "final_flags11_total", "ncnn_original_total"],
+    ["final_flags00_total", "final_flags10_total", "final_flags11_total", "ncnn_original_total", "final_stock_total"],
+    ["final_flags10_total", "final_flags11_total", "ncnn_original_total", "final_stock_total", "final_flags00_total"],
+    ["final_flags11_total", "ncnn_original_total", "final_stock_total", "final_flags00_total", "final_flags10_total"]
+  ],
+  "metric_extraction": {
+    "ncnn_original_total": "JSON total.mean_ms/p50_ms/p95_ms",
+    "final_routes": "JSON stages.HC-D4.model_tail.mean_ms/median_ms/p95_ms",
+    "block_gate": "each route must contain exactly 100 model+tail measurements and all HALO D1-D4 correctness gates must pass"
+  },
+  "claim_policy": {
+    "endpoint_model_gain": "ncnn_original_total -> final_stock_total, paired with each model's COCO mAP; label architecture/training/tail composite.",
+    "self_runtime_gain": "Only final_stock_total -> final_flags00_total -> final_flags10_total -> final_flags11_total adjacent deltas; same final model, D4 tail and outputs.",
+    "framework_gain": "Never infer from this table; use the strict same-original-graph framework matrix.",
+    "packing_gain": "No positive claim."
+  }
+}

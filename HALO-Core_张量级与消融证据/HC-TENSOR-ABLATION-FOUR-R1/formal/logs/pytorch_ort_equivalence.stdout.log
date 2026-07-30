@@ -1,0 +1,2 @@
+YOLO11n summary (fused): 238 layers, 2,616,248 parameters, 0 gradients, 6.5 GFLOPs
+{"allclose_fraction": 1.0, "allclose_samples": 96, "cosine_similarity": 0.9999999999998822, "element_count": 67737600, "max_abs": 0.01519775390625, "mean_abs": 2.3203104970529784e-06, "rmse": 2.501875722734023e-05, "sample_count": 96}

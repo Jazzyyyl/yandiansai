@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "source": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-A/graphs/hc_cv18a_cat10.ncnn.param",
+  "source_sha256": "a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb",
+  "excluded_special_slice": "split_1",
+  "excluded_reason": "axis=1 and Permute/MatMul consumers",
+  "variants": {
+    "control": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/graphs/hc_cv21_control.ncnn.param",
+      "sha256": "a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb",
+      "selected": [],
+      "profile_budget_ms": 0,
+      "rewrites": []
+    },
+    "top2": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/graphs/hc_cv21_top2.ncnn.param",
+      "sha256": "e0fac3c142f6be85c3e34d2091632165a77589d97ec8755005e6feb60c344a9a",
+      "selected": [
+        "chunk_0",
+        "chunk_1"
+      ],
+      "profile_budget_ms": 0.32,
+      "rewrites": [
+        {
+          "slice": "chunk_0",
+          "hc_cv16_profile_ms": 0.19496666666666668,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_1",
+          "hc_cv16_profile_ms": 0.12503333333333333,
+          "view_param": 10,
+          "view_mode": 1
+        }
+      ]
+    },
+    "top5": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/graphs/hc_cv21_top5.ncnn.param",
+      "sha256": "32f3bd061883ed3cd09f55f1c60830804c074e5a55651a8b8579ee4d2bc05dd8",
+      "selected": [
+        "chunk_0",
+        "chunk_1",
+        "chunk_2",
+        "chunk_5",
+        "chunk_6"
+      ],
+      "profile_budget_ms": 0.5491666666666667,
+      "rewrites": [
+        {
+          "slice": "chunk_0",
+          "hc_cv16_profile_ms": 0.19496666666666668,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_1",
+          "hc_cv16_profile_ms": 0.12503333333333333,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_2",
+          "hc_cv16_profile_ms": 0.05959999999999999,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_5",
+          "hc_cv16_profile_ms": 0.10010000000000001,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_6",
+          "hc_cv16_profile_ms": 0.06946666666666668,
+          "view_param": 10,
+          "view_mode": 1
+        }
+      ]
+    },
+    "all9": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/graphs/hc_cv21_all9.ncnn.param",
+      "sha256": "960f314c79eb97ae278228e1654b9949f9f98719f6e741b76fd13b2300bef1b9",
+      "selected": [
+        "chunk_0",
+        "chunk_1",
+        "chunk_2",
+        "chunk_3",
+        "chunk_4",
+        "chunk_5",
+        "chunk_6",
+        "chunk_7",
+        "split_0"
+      ],
+      "profile_budget_ms": 0.637,
+      "rewrites": [
+        {
+          "slice": "chunk_0",
+          "hc_cv16_profile_ms": 0.19496666666666668,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_1",
+          "hc_cv16_profile_ms": 0.12503333333333333,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_2",
+          "hc_cv16_profile_ms": 0.05959999999999999,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_3",
+          "hc_cv16_profile_ms": 0.0228,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "split_0",
+          "hc_cv16_profile_ms": 0.010033333333333333,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_4",
+          "hc_cv16_profile_ms": 0.036800000000000006,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_5",
+          "hc_cv16_profile_ms": 0.10010000000000001,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_6",
+          "hc_cv16_profile_ms": 0.06946666666666668,
+          "view_param": 10,
+          "view_mode": 1
+        },
+        {
+          "slice": "chunk_7",
+          "hc_cv16_profile_ms": 0.0182,
+          "view_param": 10,
+          "view_mode": 1
+        }
+      ]
+    }
+  }
+}

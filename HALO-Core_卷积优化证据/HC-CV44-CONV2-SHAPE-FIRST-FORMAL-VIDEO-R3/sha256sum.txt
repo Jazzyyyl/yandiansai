@@ -1,0 +1,8 @@
+675530197cafdff8637a18834122ab703947be1da0a38da05a538c8d4a28208d  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/decision.txt
+2c691446b3c637231e77cbe255c73339e51cd5eaeff0b8185839dbcfc2933667  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3.csv
+721858f679ffed7802fe6856b02f2c14f6607407fca8b358c1a6d926c9f35701  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3.report.json
+3a6fbf40d77ff2fb5ad7c772a231259f1ea4ba86e1607f4bca1a39bc0b3505d7  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/pair_attempt_index.r1.csv
+baa1e8cab3cd0f7e1d99a12fa2d1bcda8737f43a9c21f53d8a5b23cbbc3d9f24  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/protocol.json
+a3e3f1a080c6cf76fb7e64a6886c6caac4a1d333d81356765d99322ff54bc499  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/README.md
+641f4cb9abe4682a2fb24a276794a52368f20efbeeab5c558fa3d557efe22a8e  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/reanalyze_hc_cv44_video_r3.py
+e3fbf5eb4118dbb0a06b960a6b249f01c344c7c58923064791009a7f1e76212a  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3/runner.sh

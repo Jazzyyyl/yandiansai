@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R1",
+  "route": "current_final_hc_cv44",
+  "images": 5000,
+  "predictions": 879606,
+  "confidence_candidates": 4194489,
+  "retained_candidates": 4194489,
+  "mean_confidence_candidates_per_image": 838.8978,
+  "mean_predictions_per_image": 175.9212,
+  "threads": 8,
+  "packing": true,
+  "warmup": 10,
+  "confidence": 0.0010000000475,
+  "iou": 0.699999988079,
+  "topk": 30000,
+  "max_keep": 300,
+  "decoder": "HALO exact heterogeneous DFL; multi-label; class-aware NMS",
+  "elapsed_seconds": 169.948680919,
+  "timing": {
+    "inference": {"samples": 5000, "mean_ms": 25.5109237924, "p50_ms": 24.558796, "p95_ms": 28.37891895, "min_ms": 23.955606, "max_ms": 203.138257},
+    "decode": {"samples": 5000, "mean_ms": 1.2268505102, "p50_ms": 1.0280015, "p95_ms": 2.42254305, "min_ms": 0.557821, "max_ms": 12.320273},
+    "nms_scale_and_json": {"samples": 5000, "mean_ms": 1.1408827362, "p50_ms": 0.812171, "p95_ms": 3.047713, "min_ms": 0.00128, "max_ms": 14.479295}
+  }
+}

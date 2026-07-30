@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R1",
+  "registered_at": "2026-07-30T07:45:00+08:00",
+  "status": "FROZEN_BEFORE_FINAL_RUNTIME_COCO_INFERENCE",
+  "objective": "Directly validate the accepted HC-CV44 final runtime and mixed-precision HALO model on the complete COCO val2017 set, then present accuracy for exactly the same four selected routes used by the strict tensor benchmark.",
+  "formal_route_scope": [
+    "pytorch_original_yolo11n",
+    "onnxruntime_original_yolo11n",
+    "preliminary_final_ncnn",
+    "halo_hc_cv44_final"
+  ],
+  "explicit_exclusion": {
+    "route": "stock NCNN",
+    "included": false,
+    "policy": "must not appear as a fifth row, denominator, ranking entry, or conclusion"
+  },
+  "execution_policy": {
+    "current_final": "new direct full-COCO run with the HC-CV44 final static runtime and accepted mixed INT8/FP16 model",
+    "unchanged_first_three_routes": "reuse identity-checked deterministic full-COCO artifacts already produced on the same host, dataset YAML, image set, image size, batch size, and COCO metric definition",
+    "reason_for_reuse": "the original PyTorch, ORT, and preliminary NCNN routes and artifacts have not changed; only the current HC-CV44 final-binary loop needs direct closure",
+    "timing_policy": "accuracy-run timing is diagnostic only and must not replace the strict tensor or weighted-video speed results"
+  },
+  "dataset": {
+    "name": "COCO val2017",
+    "images": 5000,
+    "imgsz": 640,
+    "data_yaml_sha256": "add6ad3c45ab82ee1507f3417414bf22df3f6237e8accad5dc0cdb81ae9eda73",
+    "annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+    "image_ids_sha256": "650f780b44aa5a9b65c66ecb0a7ea5345919bb427ea4e6ef8dd42bd3083351b8",
+    "tensor_stream": {
+      "path": "/home/thtf/phytium_vision_turbo/results/ablation/r4_cocofull_img640_tensors.bin",
+      "bytes": 24576000020,
+      "sha256": "def82992079ed2218668ad582b811853bfeaeed897d58f2af511cab0f37e9e22",
+      "format": "NTEN little-endian header plus 5000 contiguous 3x640x640 FP32 RGB CHW tensors",
+      "first_tensor_sha256": "283aa059962794ce12f4ba803f31ee77823c43ce514b4837f2abc00bf8d2ae6c"
+    },
+    "metadata_sha256": "7b20e1ba259941ec5dc95dc91e107b82b50ff060d70508750e6577c7dd49ad8e",
+    "preprocessing": "OpenCV INTER_LINEAR centered letterbox, fill 114, BGR to RGB, divide by 255, contiguous CHW"
+  },
+  "current_final_runtime": {
+    "source_commit": "56775de50990ab7f16627efdcf5529b49541206f",
+    "cumulative_patch_sha256": "cc47786d41ffa67e5a1cd9fe2c273ce5b09cc99016b50adec0a9e681b261ea5e",
+    "static_ncnn_sha256": "0907913c5171b123b7dbf102a6aae609bcac6563768a17a6a65d38ecb20e621e",
+    "param_sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+    "bin_sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b",
+    "runtime_environment": {
+      "affinity": "CPU0-7",
+      "ncnn_threads": 8,
+      "OMP_NUM_THREADS": 2,
+      "packing": true,
+      "HC_CV39_CONV7_SPARSE_PAD": 1,
+      "HC_CV44_CONV2_OUTLINED": 1
+    }
+  },
+  "postprocess": {
+    "confidence": 0.001,
+    "nms_iou": 0.7,
+    "multi_label": true,
+    "nms_class_agnostic": false,
+    "streaming_topk": 30000,
+    "max_det": 300,
+    "decoder": "HALO exact heterogeneous DFL",
+    "regmaxes": [12, 12, 16],
+    "residual_levels": [true, true, false],
+    "strides": [8, 16, 32],
+    "box_clipping": "after NMS while scaling to [0,width] and [0,height]"
+  },
+  "metric": {
+    "implementation": "pycocotools COCOeval bbox",
+    "primary": "AP@[IoU=0.50:0.95]",
+    "secondary": ["AP50", "AP75", "AP-small", "AP-medium", "AP-large", "AR100"]
+  },
+  "smoke_gate": {
+    "images": 20,
+    "reference_predictions_sha256": "036f19d2c6861668a96e08f812705066259ab6551c939d0df59cd2ded2a087bc",
+    "prediction_count_exact": true,
+    "score_atol": 0.00001,
+    "bbox_atol": 0.001,
+    "failure_policy": "preserve failure and stop before formal inference; do not retry under the same experiment ID"
+  },
+  "formal_gates": {
+    "images_exact": 5000,
+    "image_ids_sha256_exact": true,
+    "all_predictions_finite": true,
+    "map50_95_min": 0.374211065,
+    "reference_map50_95": 0.3772110654284852,
+    "reference_abs_delta_max": 0.0002,
+    "exactly_four_routes_no_stock": true
+  },
+  "boundary_notes": [
+    "The first three routes use the original YOLO11n graph; HC-CV44 uses the accepted HALO mixed-precision graph, so cross-model accuracy differences include graph and quantization changes.",
+    "HC-CV24 through HC-CV44 runtime changes are expected to preserve accuracy because all registered outputs were byte-identical on the frozen tensor audit.",
+    "No accuracy delta may be attributed to an individual convolution optimization unless its output-equivalence gate is also cited."
+  ],
+  "failure_and_retry_policy": {
+    "automatic_retry": false,
+    "formal_failure": "preserve every artifact, write status, stop, and require a new experiment ID for a corrected run",
+    "result_filtering": "forbidden",
+    "threshold_changes_after_observation": "forbidden"
+  },
+  "frozen_source_artifacts": {
+    "halo_hc_cv44_coco_predict_cpp": "60e2ad4b487ef30c04f80d7c534b4f6a9ea1c974b420b076079ef85d20c59ad9",
+    "make_meta_tsv_py": "4302d1f5757461b5db5dc6413385963bace9593118bcfc7c88612b68bfb9c81b",
+    "compare_prediction_sets_py": "d2652eb234fcea72281af6e2e0080ecffb8f4be82679ae05471170d9bd07a9d5",
+    "evaluate_accuracy_py": "4272cb0128b14fe484996f96e0d2f422bd772d0652a0fcfa8d9403b6a3017a26"
+  },
+  "reused_route_report_sha256": {
+    "pytorch_original_yolo11n": "e9d10a3031885d12b827ada0b78ba1be9ee0128e0fbf41b96eb0b47c718f1d26",
+    "onnxruntime_original_yolo11n": "2fae777a7c9b563e119eff34cc835273bc6312dc9b2738de51de338d9a2fe463",
+    "preliminary_final_ncnn": "3368870227bc67b9c6c9e1e4634f1603e749f425b323210bcd509f0a38819798",
+    "accepted_current_final_reference": "9d91c0289697b9b7937fbe030bd45140912afdec33beeb1077ea5b8a830ddb8e"
+  }
+}

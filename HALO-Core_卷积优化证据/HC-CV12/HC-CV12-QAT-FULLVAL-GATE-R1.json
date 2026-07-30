@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV12-QAT-FULLVAL-GATE-R1",
+  "parent_id": "HC-MAIN-R3",
+  "dataset": "COCO val2017, 5000 images",
+  "protocol": {
+    "imgsz": 640,
+    "batch": 128,
+    "precision": "FP32 fake-quant inference",
+    "conv_bn_fusion": false,
+    "workers": 0,
+    "gate": {
+      "max_map50_drop": 0.005,
+      "max_map50_95_drop": 0.003
+    }
+  },
+  "runs": {
+    "control": {
+      "name": "HC-CV12-QAT-CONTROL-FULLVAL-R1",
+      "metrics": {
+        "precision": 0.6226562085342117,
+        "recall": 0.4960879984731806,
+        "map50": 0.5331499754724692,
+        "map50_95": 0.3782819039596518
+      },
+      "speed_ms_per_image": {
+        "preprocess": 0.06093168258666992,
+        "inference": 0.9497941493988037,
+        "loss": 8.449554443359374e-05,
+        "postprocess": 0.5273654460906982
+      },
+      "elapsed_seconds": 58.51113438606262,
+      "checkpoint": "/root/autodl-tmp/halo-core/outputs/halo_core/qat/HC-CV12-QAT-CONTROL-R1/weights/best.pt",
+      "checkpoint_sha256": "fb57a43308561b6828c82b7a0bef5997b06e7c2337c99ec6d0458d35f0b0b3de",
+      "result_sha256": "740c569dfdd7cc8558a83dd48ec4db7555cc082e73673ee155bd520bab97f9a5",
+      "qat_module_count": 0,
+      "observer_states": [],
+      "delta_vs_control": {
+        "map50": 0.0,
+        "map50_95": 0.0
+      },
+      "accuracy_gate": true
+    },
+    "mixed_qat": {
+      "name": "HC-CV12-QAT-MIXED-FULLVAL-R2",
+      "metrics": {
+        "precision": 0.6373166682839907,
+        "recall": 0.49468031296117926,
+        "map50": 0.5334984934164398,
+        "map50_95": 0.3781825864184343
+      },
+      "speed_ms_per_image": {
+        "preprocess": 0.06111464500427246,
+        "inference": 1.0131357669830323,
+        "loss": 8.363723754882813e-05,
+        "postprocess": 0.5253193378448486
+      },
+      "elapsed_seconds": 54.81168007850647,
+      "checkpoint": "/root/autodl-tmp/halo-core/outputs/halo_core/qat/HC-CV12-QAT-MIXED-R5/weights/best.pt",
+      "checkpoint_sha256": "41f4f92c0a38ab73d78e99d81dc813fe444892ba89c0d23864e53649bd7a66aa",
+      "result_sha256": "f283e4f55f0c6fc32b7cc27bc89b31d79ff855d2346bf8b2ebd6b2226fd28f46",
+      "qat_module_count": 3,
+      "observer_states": [
+        {
+          "name": "model.4.cv2.conv",
+          "activation_observer_enabled": 0,
+          "weight_observer_enabled": 0
+        },
+        {
+          "name": "model.5.conv",
+          "activation_observer_enabled": 0,
+          "weight_observer_enabled": 0
+        },
+        {
+          "name": "model.16.cv1.conv",
+          "activation_observer_enabled": 0,
+          "weight_observer_enabled": 0
+        }
+      ],
+      "delta_vs_control": {
+        "map50": 0.00034851794397061653,
+        "map50_95": -9.931754121750291e-05
+      },
+      "accuracy_gate": true
+    },
+    "weight_qat": {
+      "name": "HC-CV12-QAT-WEIGHT-FULLVAL-R2",
+      "metrics": {
+        "precision": 0.6198824522322386,
+        "recall": 0.498161570248155,
+        "map50": 0.5339227986773414,
+        "map50_95": 0.37913450165339185
+      },
+      "speed_ms_per_image": {
+        "preprocess": 0.06196761131286621,
+        "inference": 0.977771520614624,
+        "loss": 8.707046508789064e-05,
+        "postprocess": 0.5332735538482667
+      },
+      "elapsed_seconds": 54.92377519607544,
+      "checkpoint": "/root/autodl-tmp/halo-core/outputs/halo_core/qat/HC-CV12-QAT-WEIGHT-R5/weights/best.pt",
+      "checkpoint_sha256": "075571f24fe1a29f75bb9adbcd9a3a781a1cf6609f5965855ce34c6cb997cc1f",
+      "result_sha256": "5877d281e9d37e852d34ea669f4da8cadc8c4fd63ab8f6dc60441dbcf618ff3d",
+      "qat_module_count": 3,
+      "observer_states": [
+        {
+          "name": "model.4.cv2.conv",
+          "activation_observer_enabled": 0,
+          "weight_observer_enabled": 0
+        },
+        {
+          "name": "model.5.conv",
+          "activation_observer_enabled": 0,
+          "weight_observer_enabled": 0
+        },
+        {
+          "name": "model.16.cv1.conv",
+          "activation_observer_enabled": 0,
+          "weight_observer_enabled": 0
+        }
+      ],
+      "delta_vs_control": {
+        "map50": 0.0007728232048721528,
+        "map50_95": 0.0008525976937400759
+      },
+      "accuracy_gate": true
+    }
+  },
+  "invalid_attempt_audit": [
+    {
+      "name": "HC-CV12-QAT-MIXED-FULLVAL-R1",
+      "exit_code": 1,
+      "reason": "checkpoint pickle recorded __main__.QATConv2d; R2 binds that exact class name before loading",
+      "log_sha256": "97ca98824a205a13f0058bd3efe66345b37b9a21079d1ca679078de5d4415d3b"
+    },
+    {
+      "name": "HC-CV12-QAT-WEIGHT-FULLVAL-R1",
+      "exit_code": 1,
+      "reason": "checkpoint pickle recorded __main__.QATConv2d; R2 binds that exact class name before loading",
+      "log_sha256": "97ca98824a205a13f0058bd3efe66345b37b9a21079d1ca679078de5d4415d3b"
+    }
+  ],
+  "sources": {
+    "validation_r2": {
+      "path": "experiments/scripts/HC-CV12-VALIDATE-NOFUSE-R2.py",
+      "sha256": "78091393fa6b826261fa71f7c7441a01b2192f0b446b98e8bb376ed47c14c6a0"
+    },
+    "launch_r1": {
+      "path": "experiments/scripts/HC-CV12-QAT-FULLVAL-R1.sh",
+      "sha256": "bbe018da99d6fef03f4eea882ec710e4077f3fa5a2cc0af1b81c024f06baa586"
+    },
+    "launch_r2": {
+      "path": "experiments/scripts/HC-CV12-QAT-FULLVAL-R2.sh",
+      "sha256": "9bb7d35eb9758f4f81c17a30cfc8d1f1df91f7e1941921269a0f414b7c689627"
+    },
+    "dataset_yaml": {
+      "path": "experiments/subsets/coco_full_val2017.yaml",
+      "sha256": "e5b5b519d9a6f33f22faeb70c1775ad51728c31f9ad893a9fb8cf591182b789e"
+    }
+  },
+  "decision": "PROMOTE_MIXED_TO_CPU_DEPLOYMENT",
+  "status": "PASS",
+  "limitations": [
+    "weight_qat is retained only as an accuracy diagnostic because activations remain floating point",
+    "validation speed is GPU fake-quant diagnostic speed and is not used as the Phytium CPU latency claim"
+  ]
+}

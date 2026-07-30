@@ -1,0 +1,88 @@
+record_type,route,scene,rep,item,ms,total_ms,frames,share_pct,notes
+formal_overall,prelim_yolo640,all,0,read_ms,10.649051096,58.662568210,4299,18.153059815,formal weighted mean across 3 scenes
+formal_overall,prelim_yolo640,all,0,preprocess_ms,0.877318786,58.662568210,4299,1.495534227,formal weighted mean across 3 scenes
+formal_overall,prelim_yolo640,all,0,inference_ms,36.365104226,58.662568210,4299,61.990303759,formal weighted mean across 3 scenes
+formal_overall,prelim_yolo640,all,0,decode_ms,0.832486742,58.662568210,4299,1.419110632,formal weighted mean across 3 scenes
+formal_overall,prelim_yolo640,all,0,nms_ms,0.005466592,58.662568210,4299,0.009318706,formal weighted mean across 3 scenes
+formal_overall,prelim_yolo640,all,0,draw_ms,0.020486101,58.662568210,4299,0.034921930,formal weighted mean across 3 scenes
+formal_overall,prelim_yolo640,all,0,encode_ms,9.912618775,58.662568210,4299,16.897689749,formal weighted mean across 3 scenes
+formal_overall,halo640_base,all,0,read_ms,10.606623487,54.907926921,4299,19.317107896,formal weighted mean across 3 scenes
+formal_overall,halo640_base,all,0,preprocess_ms,0.846333862,54.907926921,4299,1.541369179,formal weighted mean across 3 scenes
+formal_overall,halo640_base,all,0,inference_ms,32.777610250,54.907926921,4299,59.695588758,formal weighted mean across 3 scenes
+formal_overall,halo640_base,all,0,decode_ms,0.902317201,54.907926921,4299,1.643327753,formal weighted mean across 3 scenes
+formal_overall,halo640_base,all,0,nms_ms,0.005278685,54.907926921,4299,0.009613703,formal weighted mean across 3 scenes
+formal_overall,halo640_base,all,0,draw_ms,0.021557897,54.907926921,4299,0.039261904,formal weighted mean across 3 scenes
+formal_overall,halo640_base,all,0,encode_ms,9.748187495,54.907926921,4299,17.753697947,formal weighted mean across 3 scenes
+formal_overall,halo640_rt7,all,0,read_ms,10.598518616,54.672654586,4299,19.385410670,formal weighted mean across 3 scenes
+formal_overall,halo640_rt7,all,0,preprocess_ms,0.842301747,54.672654586,4299,1.540627126,formal weighted mean across 3 scenes
+formal_overall,halo640_rt7,all,0,inference_ms,32.544745282,54.672654586,4299,59.526550390,formal weighted mean across 3 scenes
+formal_overall,halo640_rt7,all,0,decode_ms,0.887699505,54.672654586,4299,1.623662711,formal weighted mean across 3 scenes
+formal_overall,halo640_rt7,all,0,nms_ms,0.005246479,54.672654586,4299,0.009596166,formal weighted mean across 3 scenes
+formal_overall,halo640_rt7,all,0,draw_ms,0.021194400,54.672654586,4299,0.038765999,formal weighted mean across 3 scenes
+formal_overall,halo640_rt7,all,0,encode_ms,9.772961226,54.672654586,4299,17.875410111,formal weighted mean across 3 scenes
+scene_component,halo640_rt7,hanoi_traffic,0,inference,31.632133333,35.535033333,1223,89.016754358,formal scene mean across 3 restarts
+scene_component,halo640_rt7,hanoi_traffic,0,io_read_encode,2.210213333,35.535033333,1223,6.219814999,read plus encode
+scene_component,halo640_rt7,hanoi_traffic,0,other,1.692686667,35.535033333,1223,4.763430643,preprocess plus decode plus nms plus draw and rounding residual
+scene_component,halo640_rt7,north_beach_roundabout,0,inference,33.030300000,58.372200000,1723,56.585669206,formal scene mean across 3 restarts
+scene_component,halo640_rt7,north_beach_roundabout,0,io_read_encode,23.593233333,58.372200000,1723,40.418612513,read plus encode
+scene_component,halo640_rt7,north_beach_roundabout,0,other,1.748666667,58.372200000,1723,2.995718281,preprocess plus decode plus nms plus draw and rounding residual
+scene_component,halo640_rt7,slovenska_street,0,inference,32.751333333,67.260233333,1353,48.693457798,formal scene mean across 3 restarts
+scene_component,halo640_rt7,slovenska_street,0,io_read_encode,32.684966667,67.260233333,1353,48.594786320,read plus encode
+scene_component,halo640_rt7,slovenska_street,0,other,1.823933333,67.260233333,1353,2.711755882,preprocess plus decode plus nms plus draw and rounding residual
+source_operator,halo640_base,tensor_profile,1,convolution,21.787405090,32.675200000,1002,66.678719915,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,1,depthwise_conv,0.237485220,32.675200000,1002,0.726805711,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,1,swish,4.284242216,32.675200000,1002,13.111602119,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,1,concat,2.168302495,32.675200000,1002,6.635927232,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,1,slice,0.627148204,32.675200000,1002,1.919340061,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,1,split,0.003199541,32.675200000,1002,0.009791955,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,1,convert_packing,0.002771119,32.675200000,1002,0.008480801,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,1,unprofiled_residual,3.564646117,32.675200000,1002,10.909332205,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,2,convolution,21.855739216,33.028700000,102,66.171963219,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,2,depthwise_conv,0.226097853,33.028700000,102,0.684549658,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,2,swish,4.329420000,33.028700000,102,13.108054510,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,2,concat,2.193144706,33.028700000,102,6.640118157,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,2,slice,0.643314510,33.028700000,102,1.947743961,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,2,split,0.003133922,33.028700000,102,0.009488480,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,2,convert_packing,0.003075098,33.028700000,102,0.009310382,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,2,unprofiled_residual,3.774774696,33.028700000,102,11.428771632,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,3,convolution,21.742979608,32.773600000,102,66.342969975,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,3,depthwise_conv,0.228299804,32.773600000,102,0.696596663,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,3,swish,4.369367451,32.773600000,102,13.331972841,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,3,concat,2.191393824,32.773600000,102,6.686460516,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,3,slice,0.665096961,32.773600000,102,2.029368030,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,3,split,0.003940980,32.773600000,102,0.012024863,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,3,convert_packing,0.003105686,32.773600000,102,0.009476183,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+source_operator,halo640_base,tensor_profile,3,unprofiled_residual,3.569415686,32.773600000,102,10.891130929,current HALO model; base NCNN source timers; 8 threads; cores 0-7
+conv_branch,halo640_base,tensor_profile,1,sgemm,11.892544711,21.787405090,1002,54.584623301,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,1,winograd63,4.674810279,21.787405090,1002,21.456494339,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,1,winograd43,0.199939122,21.787405090,1002,0.917681175,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,1,direct_3x3s2_pack1to8,0.998163673,21.787405090,1002,4.581392195,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,1,direct_3x3s2_pack8,2.233223553,21.787405090,1002,10.250111736,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,1,other_conv_overhead,1.788723752,21.787405090,1002,8.209697254,outer convolution time not covered by exclusive branch scopes
+conv_branch,halo640_base,tensor_profile,2,sgemm,11.996934804,21.855739216,102,54.891422102,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,2,winograd63,4.730860196,21.855739216,102,21.646263971,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,2,winograd43,0.200589216,21.855739216,102,0.917783722,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,2,direct_3x3s2_pack1to8,0.962654902,21.855739216,102,4.404586319,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,2,direct_3x3s2_pack8,2.189073529,21.855739216,102,10.016004121,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,2,other_conv_overhead,1.775626569,21.855739216,102,8.124939765,outer convolution time not covered by exclusive branch scopes
+conv_branch,halo640_base,tensor_profile,3,sgemm,11.893070588,21.742979608,102,54.699596817,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,3,winograd63,4.734341176,21.742979608,102,21.774005764,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,3,winograd43,0.190628431,21.742979608,102,0.876740165,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,3,direct_3x3s2_pack1to8,0.967557843,21.742979608,102,4.450001391,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,3,direct_3x3s2_pack8,2.213100000,21.742979608,102,10.178387887,exclusive convolution branch timer
+conv_branch,halo640_base,tensor_profile,3,other_conv_overhead,1.744281569,21.742979608,102,8.021267976,outer convolution time not covered by exclusive branch scopes
+conv_resolution,halo640_base,tensor_profile,0,80x80,7.866603043,21.795374638,1206,36.092993003,three-restart average; convolution outer timer grouped by input resolution
+conv_resolution,halo640_base,tensor_profile,0,160x160,4.588243787,21.795374638,1206,21.051456390,three-restart average; convolution outer timer grouped by input resolution
+conv_resolution,halo640_base,tensor_profile,0,40x40,4.043581245,21.795374638,1206,18.552474149,three-restart average; convolution outer timer grouped by input resolution
+conv_resolution,halo640_base,tensor_profile,0,20x20,2.634663149,21.795374638,1206,12.088175555,three-restart average; convolution outer timer grouped by input resolution
+conv_resolution,halo640_base,tensor_profile,0,640x640,1.434067101,21.795374638,1206,6.579685483,three-restart average; convolution outer timer grouped by input resolution
+conv_resolution,halo640_base,tensor_profile,0,320x320,1.228216312,21.795374638,1206,5.635215420,three-restart average; convolution outer timer grouped by input resolution
+rt7_hit,halo640_rt7,tensor_profile,1,160x160_32_32,0.478823314,31.546700000,102,1.517823779,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7
+rt7_hit,halo640_rt7,tensor_profile,1,80x80_80_80_x2,0.714335362,31.546700000,102,2.264374283,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7
+rt7_hit,halo640_rt7,tensor_profile,1,80x80_96_128,0.577584725,31.546700000,102,1.830887938,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7
+rt7_hit,halo640_rt7,tensor_profile,2,160x160_32_32,0.490940069,31.829100000,102,1.542425230,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7
+rt7_hit,halo640_rt7,tensor_profile,2,80x80_80_80_x2,0.703240156,31.829100000,102,2.209425199,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7
+rt7_hit,halo640_rt7,tensor_profile,2,80x80_96_128,0.622740265,31.829100000,102,1.956512327,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7
+rt7_hit,halo640_rt7,tensor_profile,3,160x160_32_32,0.501777569,31.834900000,102,1.576187043,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7
+rt7_hit,halo640_rt7,tensor_profile,3,80x80_80_80_x2,0.699832520,31.834900000,102,2.198318575,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7
+rt7_hit,halo640_rt7,tensor_profile,3,80x80_96_128,0.566440941,31.834900000,102,1.779308058,exact RT7 microkernel hit timer; current HALO model; 8 threads; cores 0-7

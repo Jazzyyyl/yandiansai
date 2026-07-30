@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV47-CONV4-W63-NPAR-T92-FORMAL-R1",
+  "status": "PRE_REGISTERED_BEFORE_FORMAL_TIMING",
+  "parent_id": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3",
+  "screen_parent": "HC-CV46-CONV4-W63-NPAR-DEV-R1 / SELECT_T92_FOR_FORMAL",
+  "implementation": "frozen HC-CV46 binary and cumulative source; no rebuild or source change",
+  "routes": {
+    "parent": "frozen HC-CV44 binary",
+    "c0": "frozen HC-CV46 binary with HC_CV46_CONV4_TILE_N=0",
+    "candidate": "same HC-CV46 binary with HC_CV46_CONV4_TILE_N=92"
+  },
+  "measurement": {
+    "valid_triplets": 9,
+    "maximum_attempts": 18,
+    "fixed_inputs_per_route": 100,
+    "warmup": 10,
+    "threads": 8,
+    "affinity": "CPU0-7",
+    "orders": [
+      "parent-c0-candidate",
+      "candidate-c0-parent",
+      "c0-parent-candidate",
+      "candidate-parent-c0",
+      "parent-candidate-c0",
+      "c0-candidate-parent"
+    ]
+  },
+  "whole_triplet_invalid_if": [
+    "temperature drift exceeds 5 C",
+    "mean/p50 exceeds 1.10 on any route",
+    "p50 or p95 exceeds 60 ms",
+    "CPU admission busy exceeds 20 percent after all retries"
+  ],
+  "correctness": {
+    "inherited": "HC-CV46 exhaustive constants, boundary patterns, three registered outputs, fixed100 byte hashes",
+    "fresh_formal": "rerun parent/c0/candidate stream hashes on outputs 11,12,out0 over fixed100",
+    "gate": "all byte-identical"
+  },
+  "gates": {
+    "screen_selected_t92": true,
+    "correctness_trace_source_audit": true,
+    "valid_restarts": 9,
+    "absolute_parent_to_c0_median_delta_ms_lte": 0.15,
+    "parent_to_candidate_median_mean_saving_ms_gte": 0.15,
+    "parent_to_candidate_20pct_trimmed_saving_ms_gte": 0.15,
+    "parent_to_candidate_wins_gte": "8/9",
+    "parent_to_candidate_median_p95_saving_ms_gte": 0.0,
+    "c0_to_candidate_median_mean_saving_ms_gte": 0.15,
+    "c0_to_candidate_20pct_trimmed_saving_ms_gte": 0.15,
+    "c0_to_candidate_wins_gte": "8/9",
+    "c0_to_candidate_median_p95_saving_ms_gte": 0.0,
+    "all_route_restart_cv_percent_lte": 1.5
+  },
+  "decision_if_all_pass": "KEEP_CONV4_W63_NPAR_T92_FIXED100",
+  "decision_otherwise": "DROP_CONV4_W63_NPAR_T92_FIXED100",
+  "next_if_keep": "complete three-scene 25,794-frame video gate using the unchanged formal binary",
+  "claim_boundary": "Formal fixed100 only; not deployment contribution until real-video gate passes."
+}

@@ -1,0 +1,5 @@
+experiment_id=HC-CV51-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-DEV-R2
+decision=SELECT_ALLOC_PRESERVED_MICROPACK12_FOR_FORMAL
+new_inference_runs=0
+new_timing_samples=0
+created_at=2026-07-29T21:41:19+08:00

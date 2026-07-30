@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV12-QAT-NETWORK-GATE-R1",
+  "status": "PASS",
+  "decision": "KEEP",
+  "only_change": "the three audited hotspot convolutions change from FP32/FP16 storage convolution to NCNN INT8 DOTPROD islands; model weights and every other graph node are identical",
+  "protocol": {
+    "fixed_tensors": 100,
+    "warmup": 10,
+    "independent_restarts": 3,
+    "paired_order": [
+      "AB",
+      "BA",
+      "AB"
+    ],
+    "threads": 8,
+    "affinity": "0-7",
+    "packing": true,
+    "precisions": [
+      "default",
+      "fp32"
+    ],
+    "gates": {
+      "candidate_cv_percent_max": 2.0,
+      "baseline_cv_percent_max": 2.5,
+      "required_wins": 3,
+      "mean_save_ms_min": 0.2,
+      "paired_median_speedup_min": 1.005
+    }
+  },
+  "environment": {
+    "hostname": "thtf-pc",
+    "machine": "aarch64",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "governors": {
+      "0": "performance",
+      "1": "performance",
+      "2": "performance",
+      "3": "performance",
+      "4": "performance",
+      "5": "performance",
+      "6": "performance",
+      "7": "performance"
+    },
+    "effective_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "artifacts": {
+    "runner": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV06/halo_tail_benchmark_rt7v2_final",
+      "bytes": 4203896,
+      "sha256": "bd260135acefe36610342520b59f417505173f809bda0fafb80e970ba3431371"
+    },
+    "baseline_param": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.param",
+      "bytes": 21596,
+      "sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb"
+    },
+    "baseline_bin": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.bin",
+      "bytes": 10167012,
+      "sha256": "e5cc085c46b54935ad8c968a64780f8e81c7fd9c28db884aebae28eb13e1b549"
+    },
+    "candidate_param": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param",
+      "bytes": 18732,
+      "sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104"
+    },
+    "candidate_bin": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin",
+      "bytes": 9639920,
+      "sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+    },
+    "inputs": {
+      "path": "/home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin",
+      "bytes": 491520020,
+      "sha256": "6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a"
+    }
+  },
+  "rows": [
+    {
+      "precision": "default",
+      "restart": 1,
+      "sequence": 1,
+      "order": "baseline/candidate",
+      "variant": "baseline",
+      "elapsed_seconds": 25.010214623995125,
+      "model_only_mean_ms": 31.10262,
+      "model_only_p95_ms": 33.57672,
+      "model_tail_mean_ms": 30.923804,
+      "model_tail_p95_ms": 33.188421,
+      "confidence_candidates": 15.16,
+      "retained_candidates": 15.16,
+      "kept": 2.65,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-default-rep1-1-baseline.json",
+        "bytes": 5666,
+        "sha256": "7139c9256f6db4cc51f5baee174998ad6ea040a90f827c20c847287437529092"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 1,
+      "sequence": 2,
+      "order": "baseline/candidate",
+      "variant": "candidate",
+      "elapsed_seconds": 24.61084502900485,
+      "model_only_mean_ms": 30.359599,
+      "model_only_p95_ms": 33.17066,
+      "model_tail_mean_ms": 29.958905,
+      "model_tail_p95_ms": 32.68138,
+      "confidence_candidates": 15.28,
+      "retained_candidates": 15.28,
+      "kept": 2.72,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-default-rep1-2-candidate.json",
+        "bytes": 5668,
+        "sha256": "51ac553af59f13cfc81d0ac72c764e9a485efa332ef3927ba065d3f0ffa5b5b4"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 2,
+      "sequence": 1,
+      "order": "candidate/baseline",
+      "variant": "candidate",
+      "elapsed_seconds": 24.50254419000703,
+      "model_only_mean_ms": 30.321567,
+      "model_only_p95_ms": 33.04434,
+      "model_tail_mean_ms": 30.074246,
+      "model_tail_p95_ms": 33.011481,
+      "confidence_candidates": 15.28,
+      "retained_candidates": 15.28,
+      "kept": 2.72,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-default-rep2-1-candidate.json",
+        "bytes": 5666,
+        "sha256": "02656325f569fb4a6c69bfaf8f2da8732dae6c420b932ae30a1e464b63f70791"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 2,
+      "sequence": 2,
+      "order": "candidate/baseline",
+      "variant": "baseline",
+      "elapsed_seconds": 25.072047301000566,
+      "model_only_mean_ms": 30.970604,
+      "model_only_p95_ms": 33.498001,
+      "model_tail_mean_ms": 30.925059,
+      "model_tail_p95_ms": 33.263961,
+      "confidence_candidates": 15.16,
+      "retained_candidates": 15.16,
+      "kept": 2.65,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-default-rep2-2-baseline.json",
+        "bytes": 5666,
+        "sha256": "a847472a6d2fa8e43e64e50da744dc63b29de1ccf704f85f0016ff995ea74acb"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 3,
+      "sequence": 1,
+      "order": "baseline/candidate",
+      "variant": "baseline",
+      "elapsed_seconds": 24.902267955985735,
+      "model_only_mean_ms": 30.827537,
+      "model_only_p95_ms": 33.393221,
+      "model_tail_mean_ms": 30.997657,
+      "model_tail_p95_ms": 32.817521,
+      "confidence_candidates": 15.16,
+      "retained_candidates": 15.16,
+      "kept": 2.65,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-default-rep3-1-baseline.json",
+        "bytes": 5666,
+        "sha256": "fc45989a75f1d6d8e88f00dcbe6190ae65954af50259572f8a8d178964a423e6"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 3,
+      "sequence": 2,
+      "order": "baseline/candidate",
+      "variant": "candidate",
+      "elapsed_seconds": 24.67053194399341,
+      "model_only_mean_ms": 30.173468,
+      "model_only_p95_ms": 32.496661,
+      "model_tail_mean_ms": 29.818301,
+      "model_tail_p95_ms": 31.768881,
+      "confidence_candidates": 15.28,
+      "retained_candidates": 15.28,
+      "kept": 2.72,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-default-rep3-2-candidate.json",
+        "bytes": 5668,
+        "sha256": "52ba90449514c0382bb436dd0753a7b52c15b0bce81ca22bbfe5098ed76fa9ff"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 1,
+      "sequence": 1,
+      "order": "baseline/candidate",
+      "variant": "baseline",
+      "elapsed_seconds": 57.00323277400457,
+      "model_only_mean_ms": 87.37622,
+      "model_only_p95_ms": 87.635782,
+      "model_tail_mean_ms": 82.348531,
+      "model_tail_p95_ms": 85.244683,
+      "confidence_candidates": 15.5,
+      "retained_candidates": 15.5,
+      "kept": 2.64,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-fp32-rep1-1-baseline.json",
+        "bytes": 5668,
+        "sha256": "7e06662aee23e69a23a02b16dae4a1ccfd66335a6f3abe3e69a132aadd80ae99"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 1,
+      "sequence": 2,
+      "order": "baseline/candidate",
+      "variant": "candidate",
+      "elapsed_seconds": 54.058330454994575,
+      "model_only_mean_ms": 77.526693,
+      "model_only_p95_ms": 80.764943,
+      "model_tail_mean_ms": 77.465891,
+      "model_tail_p95_ms": 80.327583,
+      "confidence_candidates": 15.34,
+      "retained_candidates": 15.34,
+      "kept": 2.65,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-fp32-rep1-2-candidate.json",
+        "bytes": 5666,
+        "sha256": "a85812bc8e7ccbeb96c1cc5c57ea1205f2aa49198822faa4c22867a2b57fdd70"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 2,
+      "sequence": 1,
+      "order": "candidate/baseline",
+      "variant": "candidate",
+      "elapsed_seconds": 53.72306966800534,
+      "model_only_mean_ms": 76.951459,
+      "model_only_p95_ms": 80.455883,
+      "model_tail_mean_ms": 78.304202,
+      "model_tail_p95_ms": 80.963423,
+      "confidence_candidates": 15.34,
+      "retained_candidates": 15.34,
+      "kept": 2.65,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-fp32-rep2-1-candidate.json",
+        "bytes": 5668,
+        "sha256": "87daee947c796fff0d860de5ea270631a1a402220e2f01cf3a4134744e1cab8f"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 2,
+      "sequence": 2,
+      "order": "candidate/baseline",
+      "variant": "baseline",
+      "elapsed_seconds": 58.249600074996124,
+      "model_only_mean_ms": 83.744198,
+      "model_only_p95_ms": 87.424964,
+      "model_tail_mean_ms": 83.542504,
+      "model_tail_p95_ms": 86.642184,
+      "confidence_candidates": 15.5,
+      "retained_candidates": 15.5,
+      "kept": 2.64,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-fp32-rep2-2-baseline.json",
+        "bytes": 5667,
+        "sha256": "7986db1d78c06b2247959f72b42dea0bbbbd9ce9e8f8455d3e255000d0e48b0c"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 3,
+      "sequence": 1,
+      "order": "baseline/candidate",
+      "variant": "baseline",
+      "elapsed_seconds": 56.92021181801101,
+      "model_only_mean_ms": 82.775477,
+      "model_only_p95_ms": 86.253664,
+      "model_tail_mean_ms": 82.61331,
+      "model_tail_p95_ms": 87.540944,
+      "confidence_candidates": 15.5,
+      "retained_candidates": 15.5,
+      "kept": 2.64,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-fp32-rep3-1-baseline.json",
+        "bytes": 5665,
+        "sha256": "c10e299687d492101bb68cdc1b6172cf99a16c1726e4060f3b336818b44833e3"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 3,
+      "sequence": 2,
+      "order": "baseline/candidate",
+      "variant": "candidate",
+      "elapsed_seconds": 53.62621457398927,
+      "model_only_mean_ms": 77.316474,
+      "model_only_p95_ms": 80.414845,
+      "model_tail_mean_ms": 77.113997,
+      "model_tail_p95_ms": 81.669144,
+      "confidence_candidates": 15.34,
+      "retained_candidates": 15.34,
+      "kept": 2.65,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/network_gate_r1/HC-CV12-NET-fp32-rep3-2-candidate.json",
+        "bytes": 5665,
+        "sha256": "88cef57c8871566267656a57573e69e1ab3374f9a0074e6dafb66f4b1fdaf8e3"
+      }
+    }
+  ],
+  "summaries": {
+    "default": {
+      "model_only": {
+        "baseline": {
+          "restart_means_ms": [
+            31.10262,
+            30.970604,
+            30.827537
+          ],
+          "mean_ms": 30.966920333333334,
+          "median_ms": 30.970604,
+          "min_ms": 30.827537,
+          "max_ms": 31.10262,
+          "cv_percent": 0.3627495616554674
+        },
+        "candidate": {
+          "restart_means_ms": [
+            30.359599,
+            30.321567,
+            30.173468
+          ],
+          "mean_ms": 30.284878000000003,
+          "median_ms": 30.321567,
+          "min_ms": 30.173468,
+          "max_ms": 30.359599,
+          "cv_percent": 0.2651298372188473
+        },
+        "paired_speedups": [
+          1.0244740057337385,
+          1.0214051272482059,
+          1.021676958048044
+        ],
+        "paired_saves_ms": [
+          0.7430210000000024,
+          0.6490369999999999,
+          0.6540689999999998
+        ],
+        "paired_median_speedup": 1.021676958048044,
+        "mean_save_ms": 0.6820423333333316,
+        "wins": 3
+      },
+      "model_tail": {
+        "baseline": {
+          "restart_means_ms": [
+            30.923804,
+            30.925059,
+            30.997657
+          ],
+          "mean_ms": 30.94884,
+          "median_ms": 30.925059,
+          "min_ms": 30.923804,
+          "max_ms": 30.997657,
+          "cv_percent": 0.11154742426697536
+        },
+        "candidate": {
+          "restart_means_ms": [
+            29.958905,
+            30.074246,
+            29.818301
+          ],
+          "mean_ms": 29.950484,
+          "median_ms": 29.958905,
+          "min_ms": 29.818301,
+          "max_ms": 30.074246,
+          "cv_percent": 0.34943888640015003
+        },
+        "paired_speedups": [
+          1.0322074187958472,
+          1.028290418320047,
+          1.0395514150856549
+        ],
+        "paired_saves_ms": [
+          0.9648989999999991,
+          0.8508130000000023,
+          1.1793559999999985
+        ],
+        "paired_median_speedup": 1.0322074187958472,
+        "mean_save_ms": 0.9983560000000011,
+        "wins": 3
+      }
+    },
+    "fp32": {
+      "model_only": {
+        "baseline": {
+          "restart_means_ms": [
+            87.37622,
+            83.744198,
+            82.775477
+          ],
+          "mean_ms": 84.631965,
+          "median_ms": 83.744198,
+          "min_ms": 82.775477,
+          "max_ms": 87.37622,
+          "cv_percent": 2.339980487629574
+        },
+        "candidate": {
+          "restart_means_ms": [
+            77.526693,
+            76.951459,
+            77.316474
+          ],
+          "mean_ms": 77.26487533333334,
+          "median_ms": 77.316474,
+          "min_ms": 76.951459,
+          "max_ms": 77.526693,
+          "cv_percent": 0.30758570439976035
+        },
+        "paired_speedups": [
+          1.127046912732367,
+          1.0882730371622973,
+          1.07060594873998
+        ],
+        "paired_saves_ms": [
+          9.849527000000009,
+          6.792738999999997,
+          5.459002999999996
+        ],
+        "paired_median_speedup": 1.0882730371622973,
+        "mean_save_ms": 7.367089666666658,
+        "wins": 3
+      },
+      "model_tail": {
+        "baseline": {
+          "restart_means_ms": [
+            82.348531,
+            83.542504,
+            82.61331
+          ],
+          "mean_ms": 82.83478166666667,
+          "median_ms": 82.61331,
+          "min_ms": 82.348531,
+          "max_ms": 83.542504,
+          "cv_percent": 0.6180696718532106
+        },
+        "candidate": {
+          "restart_means_ms": [
+            77.465891,
+            78.304202,
+            77.113997
+          ],
+          "mean_ms": 77.62803000000001,
+          "median_ms": 77.465891,
+          "min_ms": 77.113997,
+          "max_ms": 78.304202,
+          "cv_percent": 0.6431207172822948
+        },
+        "paired_speedups": [
+          1.0630295467717528,
+          1.066896818640716,
+          1.0713140702588662
+        ],
+        "paired_saves_ms": [
+          4.882639999999995,
+          5.23830199999999,
+          5.499313000000001
+        ],
+        "paired_median_speedup": 1.066896818640716,
+        "mean_save_ms": 5.206751666666662,
+        "wins": 3
+      }
+    }
+  },
+  "decisions": {
+    "default": {
+      "passed": true,
+      "decision": "KEEP"
+    },
+    "fp32": {
+      "passed": true,
+      "decision": "KEEP"
+    }
+  }
+}

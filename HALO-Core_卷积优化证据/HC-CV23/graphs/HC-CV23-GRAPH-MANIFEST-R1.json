@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV23-BOUNDED-TUNING-R1",
+  "source": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-B-R3/graphs/hc_cv18b_control.ncnn.param",
+  "source_sha256": "a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb",
+  "variants": {
+    "t2_u1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t2_u1.ncnn.param",
+      "sha256": "a17c1f159fce0f7c1a778978f12c459155b63199bd19bf23fe7e930ea39ef74f",
+      "tile": 2,
+      "pixel_unroll": 1,
+      "segmented_mode": 2,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t2_u2": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t2_u2.ncnn.param",
+      "sha256": "3d9cb0169e0ea6232cbe149b0ee2cab0ecb67036760333226df4b71f4c1ebb5b",
+      "tile": 2,
+      "pixel_unroll": 2,
+      "segmented_mode": 3,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t2_u4": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t2_u4.ncnn.param",
+      "sha256": "840f0326a6ba2aa857ce7e824ef2059a09f13445edd11a8317f19998d81fe9cc",
+      "tile": 2,
+      "pixel_unroll": 4,
+      "segmented_mode": 4,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t4_u1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t4_u1.ncnn.param",
+      "sha256": "dcc4eb394b597827a8312a959018fcd043c7396cfae7c7b1e49fd61fcdfaba0d",
+      "tile": 4,
+      "pixel_unroll": 1,
+      "segmented_mode": 2,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t4_u2": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t4_u2.ncnn.param",
+      "sha256": "3897504b3c001abda6ebac664b10fd77b6bde65c6e414112968c5dc8d38bf1bd",
+      "tile": 4,
+      "pixel_unroll": 2,
+      "segmented_mode": 3,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t4_u4": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t4_u4.ncnn.param",
+      "sha256": "b94653a9ce460cb6da2b3fd8c24b61f77e2e19284f89098c9e18f136ce62141a",
+      "tile": 4,
+      "pixel_unroll": 4,
+      "segmented_mode": 4,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t6_u1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t6_u1.ncnn.param",
+      "sha256": "3c110d421157e15ec93ab151ce864f74006b327bc6c037dc6fed64a2f6582d9d",
+      "tile": 6,
+      "pixel_unroll": 1,
+      "segmented_mode": 2,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t6_u2": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t6_u2.ncnn.param",
+      "sha256": "20f1029aef44f57d1c90589878d154d0809df7232cff8093ba011d145fa7f8b1",
+      "tile": 6,
+      "pixel_unroll": 2,
+      "segmented_mode": 3,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t6_u4": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t6_u4.ncnn.param",
+      "sha256": "2fbe09a2bd7f4ccbfcfaab0fc04d1f2d6cd1032fdad885bc72976af8dfeada26",
+      "tile": 6,
+      "pixel_unroll": 4,
+      "segmented_mode": 4,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t8_u1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t8_u1.ncnn.param",
+      "sha256": "8edf8fc2f14c47b33af01cc4f3d3dd052b62d86cdda89c96f41f223b4cdc3056",
+      "tile": 8,
+      "pixel_unroll": 1,
+      "segmented_mode": 2,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t8_u2": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t8_u2.ncnn.param",
+      "sha256": "2b68a3bf229002aa944c3d17ac3cb49a57d2d20b14b2df6df1e0fcde95a88e44",
+      "tile": 8,
+      "pixel_unroll": 2,
+      "segmented_mode": 3,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    },
+    "t8_u4": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/hc_cv23_t8_u4.ncnn.param",
+      "sha256": "f49cf649b3535b7cd0a3feb5415b2c9f64f6c9fae3ba19c6cc38cc7446e7ac55",
+      "tile": 8,
+      "pixel_unroll": 4,
+      "segmented_mode": 4,
+      "tile_targets": [
+        "conv_21",
+        "conv_3",
+        "conv_43",
+        "conv_49",
+        "conv_52",
+        "conv_6"
+      ],
+      "quant_target": "conv_44",
+      "numerical_contract": "same accumulation order and exact fp16 Quantize rounding/saturation"
+    }
+  }
+}

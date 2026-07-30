@@ -1,0 +1,226 @@
+{"processed": 500, "images": 5000, "predictions": 81987, "elapsed_seconds": 30.126562392979395}
+{"processed": 1000, "images": 5000, "predictions": 162453, "elapsed_seconds": 60.130450625991216}
+{"processed": 1500, "images": 5000, "predictions": 246247, "elapsed_seconds": 90.60918410398881}
+{"processed": 2000, "images": 5000, "predictions": 326998, "elapsed_seconds": 120.82849503398756}
+{"processed": 2500, "images": 5000, "predictions": 407488, "elapsed_seconds": 151.18013631299254}
+{"processed": 3000, "images": 5000, "predictions": 491110, "elapsed_seconds": 181.56307684100466}
+{"processed": 3500, "images": 5000, "predictions": 571502, "elapsed_seconds": 211.95027649999247}
+{"processed": 4000, "images": 5000, "predictions": 656901, "elapsed_seconds": 242.64149119498325}
+{"processed": 4500, "images": 5000, "predictions": 742046, "elapsed_seconds": 273.7589430429798}
+{"processed": 5000, "images": 5000, "predictions": 825422, "elapsed_seconds": 304.4180703400052}
+loading annotations into memory...
+Done (t=0.40s)
+creating index...
+index created!
+Loading and preparing results...
+DONE (t=2.40s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=60.37s).
+Accumulating evaluation results...
+DONE (t=12.82s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.389
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.550
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.423
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.205
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.427
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.565
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.320
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.536
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.592
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.377
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.656
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.782
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-30T01:17:53+0800",
+  "experiment_id": "HC-REVIEW-R1-FINAL-DEFAULT-ACC",
+  "scope": "final HC-MAIN-R3 model; default NCNN deployment precision accuracy",
+  "status": "PASS",
+  "source_commit": "",
+  "model": {
+    "param": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-FINAL-NC1-R1/halo_packed_raw.ncnn.param",
+      "bytes": 21596,
+      "sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb"
+    },
+    "bin": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-FINAL-NC1-R1/halo_packed_raw.ncnn.bin",
+      "bytes": 10167012,
+      "sha256": "e8357bdfb16bd8561a4b3f274c9d8ac2838b3c96f2ebcaf9c0275b060fab38fa"
+    }
+  },
+  "data": {
+    "yaml": {
+      "path": "/home/thtf/phytium_vision_turbo/datasets/coco2017/val2017.yaml",
+      "bytes": 1356,
+      "sha256": "add6ad3c45ab82ee1507f3417414bf22df3f6237e8accad5dc0cdb81ae9eda73"
+    },
+    "annotations": {
+      "path": "/home/thtf/phytium_vision_turbo/datasets/coco2017/annotations/instances_val2017.json",
+      "bytes": 19987840,
+      "sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+    },
+    "images": 5000,
+    "image_ids_sha256": "650f780b44aa5a9b65c66ecb0a7ea5345919bb427ea4e6ef8dd42bd3083351b8",
+    "first_preprocessed_input_sha256": "283aa059962794ce12f4ba803f31ee77823c43ce514b4837f2abc00bf8d2ae6c"
+  },
+  "protocol": {
+    "imgsz": 640,
+    "threads": 8,
+    "affinity": "0-7",
+    "packing": true,
+    "precision": "default",
+    "strict_fp32": false,
+    "decoder": "HALO exact heterogeneous DFL",
+    "box_clipping": "after NMS while scaling detections to the original image",
+    "regmaxes": [
+      12,
+      12,
+      16
+    ],
+    "residual_levels": [
+      true,
+      true,
+      false
+    ],
+    "strides": [
+      8,
+      16,
+      32
+    ],
+    "confidence": 0.001,
+    "nms_iou": 0.7,
+    "nms_class_agnostic": false,
+    "multi_label": true,
+    "candidate_semantics": "all classes above confidence per anchor",
+    "streaming_topk": 30000,
+    "max_det": 300,
+    "limit": 0
+  },
+  "metrics": {
+    "map50_95": 0.38925096039651835,
+    "map50": 0.5496245613241494,
+    "map75": 0.4229290428304007,
+    "map_small": 0.20460355378682568,
+    "map_medium": 0.4266604554754314,
+    "map_large": 0.5649522432434085,
+    "ar100": 0.5919350398995381,
+    "coco_stats": [
+      0.38925096039651835,
+      0.5496245613241494,
+      0.4229290428304007,
+      0.20460355378682568,
+      0.4266604554754314,
+      0.5649522432434085,
+      0.3197643830566947,
+      0.5359140756716237,
+      0.5919350398995381,
+      0.3771407221231696,
+      0.6558017559307171,
+      0.7816439843477687
+    ],
+    "predictions": 825422
+  },
+  "accuracy_gate": {
+    "map50_95_min": 0.375,
+    "reference_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-FINAL-CV-R1_report.json",
+      "bytes": 5467,
+      "sha256": "7b52f62b1afe946392cd9608dcee166ce655d4b261571735e4937c156367f758"
+    },
+    "reference_map50_95": 0.38960724873740676,
+    "delta_map50_95": -0.000356288340888411,
+    "max_allowed_drop": 0.003,
+    "absolute_gate_passed": true,
+    "reference_gate_passed": true,
+    "passed": true
+  },
+  "candidate_counts_per_image": {
+    "confidence_candidates": 770.6112,
+    "retained_candidates": 770.6112,
+    "dfl_decodes": 770.6112,
+    "kept": 165.0846
+  },
+  "timing": {
+    "read": {
+      "samples": 5000,
+      "mean_ms": 3.7867807605827695,
+      "median_ms": 3.6698670010082424,
+      "p95_ms": 5.652053988887928,
+      "min_ms": 0.3917609865311533,
+      "max_ms": 25.899892003508285
+    },
+    "preprocess": {
+      "samples": 5000,
+      "mean_ms": 2.3649135099258274,
+      "median_ms": 2.295554513693787,
+      "p95_ms": 2.825588958512526,
+      "min_ms": 1.9812839746009558,
+      "max_ms": 13.936848001321778
+    },
+    "inference": {
+      "samples": 5000,
+      "mean_ms": 36.83025496395421,
+      "median_ms": 36.526652504107915,
+      "p95_ms": 38.76626894198125,
+      "min_ms": 34.99414699035697,
+      "max_ms": 61.61967900698073
+    },
+    "postprocess": {
+      "samples": 5000,
+      "mean_ms": 17.891473506670444,
+      "median_ms": 12.601234499015845,
+      "p95_ms": 45.53756991226692,
+      "min_ms": 2.3652639938518405,
+      "max_ms": 309.8857839941047
+    },
+    "model_pipeline": {
+      "samples": 5000,
+      "mean_ms": 57.08664198055048,
+      "median_ms": 51.93983649951406,
+      "p95_ms": 84.53535513253883,
+      "min_ms": 40.6447580025997,
+      "max_ms": 351.21605900349095
+    }
+  },
+  "elapsed_seconds": 390.4106940240017,
+  "artifacts": {
+    "predictions": {
+      "path": "/home/thtf/phytium_vision_turbo/results/expert_review/HC-REVIEW-R1/final_default_accuracy/HC-REVIEW-R1-FINAL-DEFAULT-ACC_predictions.json.gz",
+      "bytes": 29496091,
+      "sha256": "b9358673d152bbd7277bf751388388d3d36635d301ded18c7ccfb187b79577f6"
+    }
+  },
+  "environment": {
+    "hostname": "thtf-pc",
+    "machine": "aarch64",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "python": "3.8.10",
+    "numpy": "1.24.4",
+    "opencv": "4.13.0",
+    "ncnn": "1.0.20260610",
+    "governors": {
+      "0": "performance",
+      "1": "performance",
+      "2": "performance",
+      "3": "performance",
+      "4": "performance",
+      "5": "performance",
+      "6": "performance",
+      "7": "performance"
+    },
+    "effective_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+}

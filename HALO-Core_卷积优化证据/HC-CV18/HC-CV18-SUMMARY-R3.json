@@ -1,0 +1,948 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV18-INT8-DEQUANT-SILU-FUSION-R3",
+  "status": "PASS",
+  "protocol": {
+    "same_candidate_binary_for_all_graph_variants": true,
+    "fixed_tensors": 100,
+    "independent_restarts": 7,
+    "balanced_orders": [
+      [
+        "control",
+        "conv11",
+        "conv12",
+        "conv44",
+        "all"
+      ],
+      [
+        "conv11",
+        "conv12",
+        "conv44",
+        "all",
+        "control"
+      ],
+      [
+        "conv12",
+        "conv44",
+        "all",
+        "control",
+        "conv11"
+      ],
+      [
+        "conv44",
+        "all",
+        "control",
+        "conv11",
+        "conv12"
+      ],
+      [
+        "all",
+        "control",
+        "conv11",
+        "conv12",
+        "conv44"
+      ],
+      [
+        "control",
+        "conv11",
+        "conv12",
+        "conv44",
+        "all"
+      ],
+      [
+        "conv11",
+        "conv12",
+        "conv44",
+        "all",
+        "control"
+      ]
+    ],
+    "threads": 8,
+    "affinity": "0-7",
+    "packing": true,
+    "warmup": 10,
+    "primary_metric": "uninstrumented ncnn_infer_bench mean_ms"
+  },
+  "summaries": {
+    "control": {
+      "count": 7,
+      "mean_ms": 28.77098571428571,
+      "median_ms": 28.7162,
+      "min_ms": 28.5429,
+      "max_ms": 29.0158,
+      "stdev_ms": 0.16891924891219787,
+      "cv_percent": 0.5871166549164288
+    },
+    "conv11": {
+      "count": 7,
+      "mean_ms": 28.748842857142854,
+      "median_ms": 28.6432,
+      "min_ms": 28.5582,
+      "max_ms": 29.0228,
+      "stdev_ms": 0.17679546582051797,
+      "cv_percent": 0.6149655020866062
+    },
+    "conv12": {
+      "count": 7,
+      "mean_ms": 29.1062,
+      "median_ms": 28.8253,
+      "min_ms": 28.636,
+      "max_ms": 30.4614,
+      "stdev_ms": 0.602573784456548,
+      "cv_percent": 2.070259204075241
+    },
+    "conv44": {
+      "count": 7,
+      "mean_ms": 28.854757142857142,
+      "median_ms": 28.8571,
+      "min_ms": 28.6094,
+      "max_ms": 29.043,
+      "stdev_ms": 0.14661586210368907,
+      "cv_percent": 0.5081167773404155
+    },
+    "all": {
+      "count": 7,
+      "mean_ms": 28.614900000000002,
+      "median_ms": 28.5818,
+      "min_ms": 28.4306,
+      "max_ms": 28.9044,
+      "stdev_ms": 0.16664003120498996,
+      "cv_percent": 0.5823540575189498
+    }
+  },
+  "comparisons_vs_control": {
+    "conv11": {
+      "pairs": [
+        {
+          "restart": 1,
+          "control_ms": 29.0158,
+          "candidate_ms": 29.0228,
+          "save_ms": -0.0070000000000014495,
+          "speedup": 0.9997588103146491,
+          "win": false
+        },
+        {
+          "restart": 2,
+          "control_ms": 28.8952,
+          "candidate_ms": 28.9235,
+          "save_ms": -0.028300000000001546,
+          "speedup": 0.9990215568655245,
+          "win": false
+        },
+        {
+          "restart": 3,
+          "control_ms": 28.7162,
+          "candidate_ms": 28.6432,
+          "save_ms": 0.0730000000000004,
+          "speedup": 1.00254859792202,
+          "win": true
+        },
+        {
+          "restart": 4,
+          "control_ms": 28.9421,
+          "candidate_ms": 28.8917,
+          "save_ms": 0.05039999999999978,
+          "speedup": 1.0017444456366362,
+          "win": true
+        },
+        {
+          "restart": 5,
+          "control_ms": 28.5429,
+          "candidate_ms": 28.5582,
+          "save_ms": -0.01529999999999987,
+          "speedup": 0.9994642519486522,
+          "win": false
+        },
+        {
+          "restart": 6,
+          "control_ms": 28.7014,
+          "candidate_ms": 28.6309,
+          "save_ms": 0.07049999999999912,
+          "speedup": 1.002462374567338,
+          "win": true
+        },
+        {
+          "restart": 7,
+          "control_ms": 28.5833,
+          "candidate_ms": 28.5716,
+          "save_ms": 0.011700000000001154,
+          "speedup": 1.000409497543015,
+          "win": true
+        }
+      ],
+      "wins": 4,
+      "mean_save_ms": 0.022142857142856798,
+      "median_save_ms": 0.011700000000001154,
+      "median_speedup": 1.000409497543015
+    },
+    "conv12": {
+      "pairs": [
+        {
+          "restart": 1,
+          "control_ms": 29.0158,
+          "candidate_ms": 29.4233,
+          "save_ms": -0.4075000000000024,
+          "speedup": 0.9861504318006477,
+          "win": false
+        },
+        {
+          "restart": 2,
+          "control_ms": 28.8952,
+          "candidate_ms": 28.707,
+          "save_ms": 0.18819999999999837,
+          "speedup": 1.0065558922910787,
+          "win": true
+        },
+        {
+          "restart": 3,
+          "control_ms": 28.7162,
+          "candidate_ms": 28.9121,
+          "save_ms": -0.1958999999999982,
+          "speedup": 0.9932242901760855,
+          "win": false
+        },
+        {
+          "restart": 4,
+          "control_ms": 28.9421,
+          "candidate_ms": 28.7783,
+          "save_ms": 0.1637999999999984,
+          "speedup": 1.0056917886046082,
+          "win": true
+        },
+        {
+          "restart": 5,
+          "control_ms": 28.5429,
+          "candidate_ms": 28.636,
+          "save_ms": -0.09309999999999974,
+          "speedup": 0.9967488476044141,
+          "win": false
+        },
+        {
+          "restart": 6,
+          "control_ms": 28.7014,
+          "candidate_ms": 28.8253,
+          "save_ms": -0.12389999999999901,
+          "speedup": 0.9957016926103112,
+          "win": false
+        },
+        {
+          "restart": 7,
+          "control_ms": 28.5833,
+          "candidate_ms": 30.4614,
+          "save_ms": -1.8780999999999999,
+          "speedup": 0.9383449217698464,
+          "win": false
+        }
+      ],
+      "wins": 2,
+      "mean_save_ms": -0.3352142857142861,
+      "median_save_ms": -0.12389999999999901,
+      "median_speedup": 0.9957016926103112
+    },
+    "conv44": {
+      "pairs": [
+        {
+          "restart": 1,
+          "control_ms": 29.0158,
+          "candidate_ms": 28.7142,
+          "save_ms": 0.301599999999997,
+          "speedup": 1.0105035139408376,
+          "win": true
+        },
+        {
+          "restart": 2,
+          "control_ms": 28.8952,
+          "candidate_ms": 29.043,
+          "save_ms": -0.14780000000000015,
+          "speedup": 0.9949109940433151,
+          "win": false
+        },
+        {
+          "restart": 3,
+          "control_ms": 28.7162,
+          "candidate_ms": 28.6094,
+          "save_ms": 0.10679999999999978,
+          "speedup": 1.0037330387914463,
+          "win": true
+        },
+        {
+          "restart": 4,
+          "control_ms": 28.9421,
+          "candidate_ms": 29.0368,
+          "save_ms": -0.09469999999999956,
+          "speedup": 0.9967386213356844,
+          "win": false
+        },
+        {
+          "restart": 5,
+          "control_ms": 28.5429,
+          "candidate_ms": 28.8918,
+          "save_ms": -0.34890000000000043,
+          "speedup": 0.9879239092060723,
+          "win": false
+        },
+        {
+          "restart": 6,
+          "control_ms": 28.7014,
+          "candidate_ms": 28.831,
+          "save_ms": -0.12959999999999994,
+          "speedup": 0.9955048385418473,
+          "win": false
+        },
+        {
+          "restart": 7,
+          "control_ms": 28.5833,
+          "candidate_ms": 28.8571,
+          "save_ms": -0.2737999999999978,
+          "speedup": 0.9905118670968324,
+          "win": false
+        }
+      ],
+      "wins": 2,
+      "mean_save_ms": -0.08377142857142873,
+      "median_save_ms": -0.12959999999999994,
+      "median_speedup": 0.9955048385418473
+    },
+    "all": {
+      "pairs": [
+        {
+          "restart": 1,
+          "control_ms": 29.0158,
+          "candidate_ms": 28.4756,
+          "save_ms": 0.5401999999999987,
+          "speedup": 1.0189706274845833,
+          "win": true
+        },
+        {
+          "restart": 2,
+          "control_ms": 28.8952,
+          "candidate_ms": 28.611,
+          "save_ms": 0.28419999999999845,
+          "speedup": 1.009933242459194,
+          "win": true
+        },
+        {
+          "restart": 3,
+          "control_ms": 28.7162,
+          "candidate_ms": 28.4306,
+          "save_ms": 0.2856000000000023,
+          "speedup": 1.0100455143401827,
+          "win": true
+        },
+        {
+          "restart": 4,
+          "control_ms": 28.9421,
+          "candidate_ms": 28.4868,
+          "save_ms": 0.45530000000000115,
+          "speedup": 1.015982841175562,
+          "win": true
+        },
+        {
+          "restart": 5,
+          "control_ms": 28.5429,
+          "candidate_ms": 28.8141,
+          "save_ms": -0.27120000000000033,
+          "speedup": 0.9905879413203952,
+          "win": false
+        },
+        {
+          "restart": 6,
+          "control_ms": 28.7014,
+          "candidate_ms": 28.5818,
+          "save_ms": 0.11959999999999837,
+          "speedup": 1.0041844810333849,
+          "win": true
+        },
+        {
+          "restart": 7,
+          "control_ms": 28.5833,
+          "candidate_ms": 28.9044,
+          "save_ms": -0.3210999999999977,
+          "speedup": 0.9888909646974164,
+          "win": false
+        }
+      ],
+      "wins": 5,
+      "mean_save_ms": 0.1560857142857144,
+      "median_save_ms": 0.28419999999999845,
+      "median_speedup": 1.009933242459194
+    }
+  },
+  "correctness": {
+    "conv11": {
+      "reference": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/control.bin",
+      "candidate": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/conv11.bin",
+      "reference_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "candidate_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "reference_bytes": 4454400,
+      "candidate_bytes": 4454400,
+      "byte_identical": true,
+      "comparable_float32": true,
+      "elements": 1113600,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 0.9999999999999998
+    },
+    "conv12": {
+      "reference": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/control.bin",
+      "candidate": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/conv12.bin",
+      "reference_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "candidate_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "reference_bytes": 4454400,
+      "candidate_bytes": 4454400,
+      "byte_identical": true,
+      "comparable_float32": true,
+      "elements": 1113600,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 0.9999999999999998
+    },
+    "conv44": {
+      "reference": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/control.bin",
+      "candidate": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/conv44.bin",
+      "reference_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "candidate_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "reference_bytes": 4454400,
+      "candidate_bytes": 4454400,
+      "byte_identical": true,
+      "comparable_float32": true,
+      "elements": 1113600,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 0.9999999999999998
+    },
+    "all": {
+      "reference": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/control.bin",
+      "candidate": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/all.bin",
+      "reference_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "candidate_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "reference_bytes": 4454400,
+      "candidate_bytes": 4454400,
+      "byte_identical": true,
+      "comparable_float32": true,
+      "elements": 1113600,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 0.9999999999999998
+    },
+    "runtime_control_vs_parent": {
+      "reference": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/parent.bin",
+      "candidate": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/correctness/control.bin",
+      "reference_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "candidate_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "reference_bytes": 4454400,
+      "candidate_bytes": 4454400,
+      "byte_identical": true,
+      "comparable_float32": true,
+      "elements": 1113600,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 0.9999999999999998
+    }
+  },
+  "decisions": {
+    "conv11": {
+      "decision": "KEEP_COMPONENT",
+      "checks": {
+        "byte_identical": true,
+        "control_cv_le_2_percent": true,
+        "mean_save_gate": true,
+        "median_save_gate": true,
+        "wins_gate": true,
+        "candidate_cv_gate": true
+      }
+    },
+    "conv12": {
+      "decision": "DROP_SPEED",
+      "checks": {
+        "byte_identical": true,
+        "control_cv_le_2_percent": true,
+        "mean_save_gate": false,
+        "median_save_gate": false,
+        "wins_gate": false,
+        "candidate_cv_gate": true
+      }
+    },
+    "conv44": {
+      "decision": "DROP_SPEED",
+      "checks": {
+        "byte_identical": true,
+        "control_cv_le_2_percent": true,
+        "mean_save_gate": false,
+        "median_save_gate": false,
+        "wins_gate": false,
+        "candidate_cv_gate": true
+      }
+    },
+    "all": {
+      "decision": "KEEP_COMBINED",
+      "checks": {
+        "byte_identical": true,
+        "control_cv_le_2_percent": true,
+        "mean_save_gate": true,
+        "median_save_gate": true,
+        "wins_gate": true,
+        "candidate_cv_gate": true
+      }
+    }
+  },
+  "selected_variant": "all",
+  "attribution": "HALO-Core self-developed exact INT8 dequantize-to-fp16-SiLU boundary fusion",
+  "rows": [
+    {
+      "restart": 1,
+      "sequence": 1,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "control",
+      "mean_ms": 29.0158,
+      "p50_ms": 28.5889,
+      "p95_ms": 31.7366,
+      "min_ms": 28.1017,
+      "max_ms": 37.7647,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep1_1_control.json",
+      "raw_sha256": "be9d662d839d2393d829e22c8419f0727b9f165a3ae9763bb33f690143abb4eb"
+    },
+    {
+      "restart": 1,
+      "sequence": 2,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "conv11",
+      "mean_ms": 29.0228,
+      "p50_ms": 28.6178,
+      "p95_ms": 31.7539,
+      "min_ms": 27.9638,
+      "max_ms": 38.4228,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep1_2_conv11.json",
+      "raw_sha256": "82282eb1f3fce90fa3e213d4db914614fbc003a00ad5d9e2dc12398f8c5c47b1"
+    },
+    {
+      "restart": 1,
+      "sequence": 3,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "conv12",
+      "mean_ms": 29.4233,
+      "p50_ms": 28.7161,
+      "p95_ms": 33.0032,
+      "min_ms": 28.0002,
+      "max_ms": 60.5781,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep1_3_conv12.json",
+      "raw_sha256": "b4edac89e842601151a993b94cfce9f48205a9fba071b636ff0e45fb14dbccaf"
+    },
+    {
+      "restart": 1,
+      "sequence": 4,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "conv44",
+      "mean_ms": 28.7142,
+      "p50_ms": 28.2831,
+      "p95_ms": 31.3662,
+      "min_ms": 27.8226,
+      "max_ms": 34.917,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep1_4_conv44.json",
+      "raw_sha256": "a5724bffd3b1ff3ddda1f49709ad4647d4f9d93496743811323758871ddfd47b"
+    },
+    {
+      "restart": 1,
+      "sequence": 5,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "all",
+      "mean_ms": 28.4756,
+      "p50_ms": 28.0591,
+      "p95_ms": 30.942,
+      "min_ms": 27.5819,
+      "max_ms": 37.3992,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep1_5_all.json",
+      "raw_sha256": "98594758b49a20918e54b4fb6ff939f27d1046c78f53664060e74da5dc08918e"
+    },
+    {
+      "restart": 2,
+      "sequence": 1,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "conv11",
+      "mean_ms": 28.9235,
+      "p50_ms": 28.3828,
+      "p95_ms": 32.1012,
+      "min_ms": 27.852,
+      "max_ms": 35.9692,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep2_1_conv11.json",
+      "raw_sha256": "1f4b1b41f1a8362cd57c04fc1a50f12663e478f431db875888ca713d413e9299"
+    },
+    {
+      "restart": 2,
+      "sequence": 2,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "conv12",
+      "mean_ms": 28.707,
+      "p50_ms": 28.4003,
+      "p95_ms": 31.4004,
+      "min_ms": 27.7291,
+      "max_ms": 34.5617,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep2_2_conv12.json",
+      "raw_sha256": "2789c9dc1947c8b5cfa8ac8cf0c0f992f9e88a5f17a4d5d6331042e022e74f5e"
+    },
+    {
+      "restart": 2,
+      "sequence": 3,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "conv44",
+      "mean_ms": 29.043,
+      "p50_ms": 28.6214,
+      "p95_ms": 31.7877,
+      "min_ms": 28.0312,
+      "max_ms": 35.685,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep2_3_conv44.json",
+      "raw_sha256": "3f51e5cb408d39ddb428160a8fce782d91790151aeac6d8f06b393f4c08b88b4"
+    },
+    {
+      "restart": 2,
+      "sequence": 4,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "all",
+      "mean_ms": 28.611,
+      "p50_ms": 28.2842,
+      "p95_ms": 31.1682,
+      "min_ms": 27.8383,
+      "max_ms": 34.0882,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep2_4_all.json",
+      "raw_sha256": "66a412a3528c3411919ab66a15940c94704d92821d27d6a4137f26e6762f3460"
+    },
+    {
+      "restart": 2,
+      "sequence": 5,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "control",
+      "mean_ms": 28.8952,
+      "p50_ms": 28.4708,
+      "p95_ms": 31.4177,
+      "min_ms": 28.0555,
+      "max_ms": 36.4004,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep2_5_control.json",
+      "raw_sha256": "877791043d8b87a4b968a90020d8d5b6925bc475bb5ab68af2dd19d4e21cb881"
+    },
+    {
+      "restart": 3,
+      "sequence": 1,
+      "order": "conv12;conv44;all;control;conv11",
+      "variant": "conv12",
+      "mean_ms": 28.9121,
+      "p50_ms": 28.3607,
+      "p95_ms": 31.5117,
+      "min_ms": 27.7588,
+      "max_ms": 36.6567,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep3_1_conv12.json",
+      "raw_sha256": "a0ee28bf153f2b70cf848ce8b5a411f463c7c2d23ca215513c5a098ef30e5359"
+    },
+    {
+      "restart": 3,
+      "sequence": 2,
+      "order": "conv12;conv44;all;control;conv11",
+      "variant": "conv44",
+      "mean_ms": 28.6094,
+      "p50_ms": 28.2163,
+      "p95_ms": 31.231,
+      "min_ms": 27.6672,
+      "max_ms": 38.0192,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep3_2_conv44.json",
+      "raw_sha256": "95e3961bef9d4c86bf62c82e18e4aa005964e30eeebe6b318963d258fa17a516"
+    },
+    {
+      "restart": 3,
+      "sequence": 3,
+      "order": "conv12;conv44;all;control;conv11",
+      "variant": "all",
+      "mean_ms": 28.4306,
+      "p50_ms": 28.0596,
+      "p95_ms": 31.4136,
+      "min_ms": 27.6619,
+      "max_ms": 32.9593,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep3_3_all.json",
+      "raw_sha256": "6d7eea4780987a385b58e75e97be3ef5cb8cd6873881e63396f29ec1e841d4ab"
+    },
+    {
+      "restart": 3,
+      "sequence": 4,
+      "order": "conv12;conv44;all;control;conv11",
+      "variant": "control",
+      "mean_ms": 28.7162,
+      "p50_ms": 28.2873,
+      "p95_ms": 31.6267,
+      "min_ms": 27.886,
+      "max_ms": 38.1962,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep3_4_control.json",
+      "raw_sha256": "95a76b13e6654d33e3fcf8e28fa849b91741b08ed17b488da48963f3a6790cb1"
+    },
+    {
+      "restart": 3,
+      "sequence": 5,
+      "order": "conv12;conv44;all;control;conv11",
+      "variant": "conv11",
+      "mean_ms": 28.6432,
+      "p50_ms": 28.2858,
+      "p95_ms": 31.2392,
+      "min_ms": 27.832,
+      "max_ms": 34.2303,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep3_5_conv11.json",
+      "raw_sha256": "258175c20e06bace8791efbda981f20705bc4b029369d24d61fd987bc899edff"
+    },
+    {
+      "restart": 4,
+      "sequence": 1,
+      "order": "conv44;all;control;conv11;conv12",
+      "variant": "conv44",
+      "mean_ms": 29.0368,
+      "p50_ms": 28.4289,
+      "p95_ms": 32.5613,
+      "min_ms": 28.0678,
+      "max_ms": 41.7906,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep4_1_conv44.json",
+      "raw_sha256": "f6c0d95832fe3ee799b4d15be5f220263f15bb46c190c0f1c8b7856dfbe25ebd"
+    },
+    {
+      "restart": 4,
+      "sequence": 2,
+      "order": "conv44;all;control;conv11;conv12",
+      "variant": "all",
+      "mean_ms": 28.4868,
+      "p50_ms": 28.2059,
+      "p95_ms": 31.3856,
+      "min_ms": 27.5089,
+      "max_ms": 34.4734,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep4_2_all.json",
+      "raw_sha256": "72d0c72dd5176efe6bb9f0396c212c78dfb3aad412f1675204ac75a35a21c3d8"
+    },
+    {
+      "restart": 4,
+      "sequence": 3,
+      "order": "conv44;all;control;conv11;conv12",
+      "variant": "control",
+      "mean_ms": 28.9421,
+      "p50_ms": 28.5575,
+      "p95_ms": 31.7281,
+      "min_ms": 28.0211,
+      "max_ms": 35.1404,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep4_3_control.json",
+      "raw_sha256": "eed01b29be767438296c624515e0fcda9e76dc43c69855a65c0f4d710d402472"
+    },
+    {
+      "restart": 4,
+      "sequence": 4,
+      "order": "conv44;all;control;conv11;conv12",
+      "variant": "conv11",
+      "mean_ms": 28.8917,
+      "p50_ms": 28.4813,
+      "p95_ms": 31.4516,
+      "min_ms": 27.9466,
+      "max_ms": 36.3353,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep4_4_conv11.json",
+      "raw_sha256": "0d8f579fdce8b848e367b7f2b962db11c35947946454cd8ca44f7135207eecf4"
+    },
+    {
+      "restart": 4,
+      "sequence": 5,
+      "order": "conv44;all;control;conv11;conv12",
+      "variant": "conv12",
+      "mean_ms": 28.7783,
+      "p50_ms": 28.4435,
+      "p95_ms": 31.2635,
+      "min_ms": 28.0531,
+      "max_ms": 33.5762,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep4_5_conv12.json",
+      "raw_sha256": "08ceac43944a09f386f6a867ad47cc9656a8ac91bbe079dd2c11cf759a485409"
+    },
+    {
+      "restart": 5,
+      "sequence": 1,
+      "order": "all;control;conv11;conv12;conv44",
+      "variant": "all",
+      "mean_ms": 28.8141,
+      "p50_ms": 28.2915,
+      "p95_ms": 32.2273,
+      "min_ms": 27.5731,
+      "max_ms": 35.7026,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep5_1_all.json",
+      "raw_sha256": "2e532db2de18e7122fce3765677d2a73f07376a19fc590bd3419006a2287e214"
+    },
+    {
+      "restart": 5,
+      "sequence": 2,
+      "order": "all;control;conv11;conv12;conv44",
+      "variant": "control",
+      "mean_ms": 28.5429,
+      "p50_ms": 28.2264,
+      "p95_ms": 30.6541,
+      "min_ms": 27.7612,
+      "max_ms": 34.5315,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep5_2_control.json",
+      "raw_sha256": "aceb1feadcce1926594fe36d9a1746c4eb31737abee77eb6c874ebc5d14df0a9"
+    },
+    {
+      "restart": 5,
+      "sequence": 3,
+      "order": "all;control;conv11;conv12;conv44",
+      "variant": "conv11",
+      "mean_ms": 28.5582,
+      "p50_ms": 28.1809,
+      "p95_ms": 31.3756,
+      "min_ms": 27.6897,
+      "max_ms": 34.5145,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep5_3_conv11.json",
+      "raw_sha256": "9c3ddba92cf656851ef4583206d33eb440d8e46dbcd47033cda2abb71f62aba5"
+    },
+    {
+      "restart": 5,
+      "sequence": 4,
+      "order": "all;control;conv11;conv12;conv44",
+      "variant": "conv12",
+      "mean_ms": 28.636,
+      "p50_ms": 28.241,
+      "p95_ms": 31.8284,
+      "min_ms": 27.64,
+      "max_ms": 34.0911,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep5_4_conv12.json",
+      "raw_sha256": "74cc87f0b05651c68e0d4d0ab5e8b0dc6069f84459a9ed566c0d5bd0f8a5114c"
+    },
+    {
+      "restart": 5,
+      "sequence": 5,
+      "order": "all;control;conv11;conv12;conv44",
+      "variant": "conv44",
+      "mean_ms": 28.8918,
+      "p50_ms": 28.4843,
+      "p95_ms": 31.6127,
+      "min_ms": 27.8213,
+      "max_ms": 34.6409,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep5_5_conv44.json",
+      "raw_sha256": "41705b30f85391e7e38ca66574e341a60246887b581a350f8ae380e5b561afe3"
+    },
+    {
+      "restart": 6,
+      "sequence": 1,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "control",
+      "mean_ms": 28.7014,
+      "p50_ms": 28.277,
+      "p95_ms": 30.9646,
+      "min_ms": 27.8014,
+      "max_ms": 36.5404,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep6_1_control.json",
+      "raw_sha256": "048228d8fb33aead004602b9239cd3050d2b473b9949a85b51c967db7624bc3f"
+    },
+    {
+      "restart": 6,
+      "sequence": 2,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "conv11",
+      "mean_ms": 28.6309,
+      "p50_ms": 28.3665,
+      "p95_ms": 30.1889,
+      "min_ms": 27.732,
+      "max_ms": 37.2525,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep6_2_conv11.json",
+      "raw_sha256": "79071508e35bfc5b745688ee6b79392e23431c7d6a0540f142f902589b9da0e3"
+    },
+    {
+      "restart": 6,
+      "sequence": 3,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "conv12",
+      "mean_ms": 28.8253,
+      "p50_ms": 28.4657,
+      "p95_ms": 31.695,
+      "min_ms": 27.9809,
+      "max_ms": 34.1669,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep6_3_conv12.json",
+      "raw_sha256": "14404d5f25fd495ca740077ed884d9ccbed2d4baeeb25f67146ca23d06706c3b"
+    },
+    {
+      "restart": 6,
+      "sequence": 4,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "conv44",
+      "mean_ms": 28.831,
+      "p50_ms": 28.3379,
+      "p95_ms": 31.8592,
+      "min_ms": 27.8099,
+      "max_ms": 34.3221,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep6_4_conv44.json",
+      "raw_sha256": "eed9c4f0c623b1d5b61a6424b813c373297e1fb9cc944d4d3c9dc184ba86ef86"
+    },
+    {
+      "restart": 6,
+      "sequence": 5,
+      "order": "control;conv11;conv12;conv44;all",
+      "variant": "all",
+      "mean_ms": 28.5818,
+      "p50_ms": 28.2171,
+      "p95_ms": 31.3747,
+      "min_ms": 27.6794,
+      "max_ms": 33.8779,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep6_5_all.json",
+      "raw_sha256": "b2baa6ffd96a615fcabf8cc99e8ca8463edcfb7e861018ea71e8a33e08a1e04d"
+    },
+    {
+      "restart": 7,
+      "sequence": 1,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "conv11",
+      "mean_ms": 28.5716,
+      "p50_ms": 28.2009,
+      "p95_ms": 31.4149,
+      "min_ms": 27.7372,
+      "max_ms": 33.9097,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep7_1_conv11.json",
+      "raw_sha256": "63aed5b62b6e36d0ad6fc2132dc73aa46f350cc1f5429cb118d5a28f63f3ab87"
+    },
+    {
+      "restart": 7,
+      "sequence": 2,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "conv12",
+      "mean_ms": 30.4614,
+      "p50_ms": 28.4082,
+      "p95_ms": 33.6258,
+      "min_ms": 27.7032,
+      "max_ms": 156.252,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep7_2_conv12.json",
+      "raw_sha256": "43fbd88b7c85da0217a15d67fbbc3865a1bc5da9151faffc84ded30c9f561a01"
+    },
+    {
+      "restart": 7,
+      "sequence": 3,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "conv44",
+      "mean_ms": 28.8571,
+      "p50_ms": 28.4623,
+      "p95_ms": 31.3134,
+      "min_ms": 27.9903,
+      "max_ms": 33.8145,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep7_3_conv44.json",
+      "raw_sha256": "e2f8a8ed9171d7d9a3bd3f79cb7e255ae47fedb5657111dafa3644518d2d1006"
+    },
+    {
+      "restart": 7,
+      "sequence": 4,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "all",
+      "mean_ms": 28.9044,
+      "p50_ms": 28.349,
+      "p95_ms": 31.853,
+      "min_ms": 27.8952,
+      "max_ms": 42.0389,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep7_4_all.json",
+      "raw_sha256": "396d935d9b7bbdd7fcde2275f5dfb2b94055c768509e9ac60390cfd4e73cc997"
+    },
+    {
+      "restart": 7,
+      "sequence": 5,
+      "order": "conv11;conv12;conv44;all;control",
+      "variant": "control",
+      "mean_ms": 28.5833,
+      "p50_ms": 28.2386,
+      "p95_ms": 31.0653,
+      "min_ms": 27.7012,
+      "max_ms": 36.3019,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-R3/raw/rep7_5_control.json",
+      "raw_sha256": "93fb9f156ef43601fd54446cd7ba6de4daa30352f495cf3530a1d7348564dbde"
+    }
+  ]
+}

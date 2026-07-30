@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T00:51:01+0800",
+  "experiment_id": "HC-CONV-FINAL-FREEZE-AUDIT-R2",
+  "status": "PASS",
+  "integrity_passed": true,
+  "freeze": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CONV-FINAL-R2",
+    "manifest_sha256": "4f2420b4f83daf6fd93bbcb76f0841ee29a7efd7438fe79fd1bf9b3af620d0ce",
+    "bytes": 66955027
+  },
+  "counts": {
+    "manifest_hashed_artifacts": 18,
+    "hash_manifests": {
+      "hc14": 320,
+      "hc15": 365,
+      "r1_video": 45,
+      "r2_video": 20
+    },
+    "archives": {
+      "hc14": {
+        "files": 326,
+        "uncompressed_file_bytes_read": 22717292
+      },
+      "hc15_metadata": {
+        "files": 378,
+        "uncompressed_file_bytes_read": 24555329
+      },
+      "repro": {
+        "files": 30,
+        "uncompressed_file_bytes_read": 525373564
+      }
+    }
+  },
+  "checks": {
+    "freeze_directory": true,
+    "manifest_and_sidecar_exist": true,
+    "manifest_sidecar_hash": true,
+    "all_manifest_artifact_hashes": true,
+    "split_decisions_and_counts_recorded": true,
+    "hc14_file_hashes": true,
+    "hc15_file_hashes": true,
+    "r1_video_file_hashes": true,
+    "r2_video_file_hashes": true,
+    "r1_45_video_hashes": true,
+    "r2_20_video_hashes": true,
+    "hc14_archive_readable_and_complete": true,
+    "hc15_metadata_archive_readable_and_complete": true,
+    "repro_archive_readable_and_complete": true,
+    "decision_claim_policy": true
+  }
+}

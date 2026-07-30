@@ -1,0 +1,1219 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV14-K2-LEAVE-ONE-OUT-R2",
+  "timestamp": "2026-07-28T22:46:19+0800",
+  "status": "PASS",
+  "decision": "KEEP",
+  "route_decision": {
+    "HC-CV05_K2": "DROP_IN_FINAL_COMBINATION",
+    "selected_runtime": "HC-CV01+HC-CV03+HC-CV04 (K2 excluded)",
+    "selected_model": "HC-CV12 three-island mixed-QAT INT8"
+  },
+  "protocol": {
+    "reason_for_r2": "R1 showed negative HC-CV05 K2 conditional contribution in all three default-precision restarts",
+    "fixed_tensors": 100,
+    "warmup": 10,
+    "independent_restarts": 3,
+    "balanced_orders": [
+      [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ]
+    ],
+    "precisions": [
+      "default",
+      "fp32"
+    ],
+    "threads": 8,
+    "affinity": "0-7",
+    "packing": true,
+    "primary_metric": "HC-D4 model_tail mean milliseconds",
+    "default_selection_gate": "no-K2 wins 3/3, saves >=0.05 ms, median speedup >=1.001, CV <=2% for both graphs",
+    "fp32_guardrail": "mean regression <=0.10 ms, median speedup >=0.997, CV <=2% for both graphs"
+  },
+  "environment": {
+    "hostname": "thtf-pc",
+    "machine": "aarch64",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "governors": {
+      "0": "performance",
+      "1": "performance",
+      "2": "performance",
+      "3": "performance",
+      "4": "performance",
+      "5": "performance",
+      "6": "performance",
+      "7": "performance"
+    },
+    "effective_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "variants": {
+    "base": {
+      "change": "clean HC-CV00 runtime plus materialized FP32 graph",
+      "runner": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV00/halo_tail_benchmark_rt7_clean",
+        "bytes": 4208440,
+        "sha256": "c5ff3f42e4e29b3d1911dffe8e18f0fa0095ab47ebbbe6450e12212ca7ff9fef"
+      },
+      "param": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.param",
+        "bytes": 21596,
+        "sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb"
+      },
+      "bin": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.bin",
+        "bytes": 10167012,
+        "sha256": "e5cc085c46b54935ad8c968a64780f8e81c7fd9c28db884aebae28eb13e1b549"
+      }
+    },
+    "k2_fp32graph": {
+      "change": "HC-CV01+03+04+05 runtime plus materialized FP32 graph",
+      "runner": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/combo_r1/halo_tail_benchmark_combo",
+        "bytes": 4191576,
+        "sha256": "a24a65ac0adb0237cb87aca58272058b1127567b8400a8694157bfd4e7406035"
+      },
+      "param": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.param",
+        "bytes": 21596,
+        "sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb"
+      },
+      "bin": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.bin",
+        "bytes": 10167012,
+        "sha256": "e5cc085c46b54935ad8c968a64780f8e81c7fd9c28db884aebae28eb13e1b549"
+      }
+    },
+    "nok2_fp32graph": {
+      "change": "HC-CV01+03+04 runtime excluding HC-CV05 K2 plus materialized FP32 graph",
+      "runner": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/combo_nok2_r2/halo_tail_benchmark_combo_nok2",
+        "bytes": 4191600,
+        "sha256": "ff8813dc23b080200ccb1d036cc78b4744c13ca5a942cf4495523081dc9b6c26"
+      },
+      "param": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.param",
+        "bytes": 21596,
+        "sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb"
+      },
+      "bin": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.bin",
+        "bytes": 10167012,
+        "sha256": "e5cc085c46b54935ad8c968a64780f8e81c7fd9c28db884aebae28eb13e1b549"
+      }
+    },
+    "k2_int8graph": {
+      "change": "HC-CV01+03+04+05 runtime plus three mixed-QAT INT8 islands",
+      "runner": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/combo_r1/halo_tail_benchmark_combo",
+        "bytes": 4191576,
+        "sha256": "a24a65ac0adb0237cb87aca58272058b1127567b8400a8694157bfd4e7406035"
+      },
+      "param": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param",
+        "bytes": 18732,
+        "sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104"
+      },
+      "bin": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin",
+        "bytes": 9639920,
+        "sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+      }
+    },
+    "nok2_int8graph": {
+      "change": "final HC-CV01+03+04 runtime excluding K2 plus three mixed-QAT INT8 islands",
+      "runner": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/combo_nok2_r2/halo_tail_benchmark_combo_nok2",
+        "bytes": 4191600,
+        "sha256": "ff8813dc23b080200ccb1d036cc78b4744c13ca5a942cf4495523081dc9b6c26"
+      },
+      "param": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param",
+        "bytes": 18732,
+        "sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104"
+      },
+      "bin": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin",
+        "bytes": 9639920,
+        "sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+      }
+    }
+  },
+  "inputs": {
+    "path": "/home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin",
+    "bytes": 491520020,
+    "sha256": "6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a"
+  },
+  "r1_attribution": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/HC-CV14-MULTI-VARIANT-ATTRIBUTION-R1.json",
+    "bytes": 63774,
+    "sha256": "4bc13cb6ddac74e591ff3d891a01866f42828d22fa3fec84d400bea842e7c31a"
+  },
+  "accuracy_composite_gate": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-COMPOSITE-GATE-R2.json",
+    "bytes": 4814,
+    "sha256": "82f7f2c743dab4ebf717e4e1dd18655fa017f5c0962717046f789f62191755de"
+  },
+  "rows": [
+    {
+      "precision": "default",
+      "restart": 1,
+      "sequence": 1,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "base",
+      "model_only_mean_ms": 32.637468,
+      "model_tail_mean_ms": 32.322707,
+      "model_tail_p95_ms": 33.808649,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep1-1-base.json",
+        "bytes": 5664,
+        "sha256": "00a7c8df8c176702132465cc3231fdeeff174e7c8e7380888f59b5650c0f74f9"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 1,
+      "sequence": 2,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "k2_fp32graph",
+      "model_only_mean_ms": 30.23793,
+      "model_tail_mean_ms": 30.398691,
+      "model_tail_p95_ms": 33.163188,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep1-2-k2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "3db5355f6cdd9a6115a31cdc963358ff22043062a984d03f36f171a832253a56"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 1,
+      "sequence": 3,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "nok2_fp32graph",
+      "model_only_mean_ms": 30.312338,
+      "model_tail_mean_ms": 30.195634,
+      "model_tail_p95_ms": 31.849965,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep1-3-nok2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "7f97b0b627d7a2213d77b6e55160804631c9f797757ab89427732548973cd113"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 1,
+      "sequence": 4,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "k2_int8graph",
+      "model_only_mean_ms": 29.699117,
+      "model_tail_mean_ms": 29.453396,
+      "model_tail_p95_ms": 31.824165,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep1-4-k2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "6edfec28aa605c5528d56bcb9fcfe6e1272c8a5df635dfb552ebd54bff8d809a"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 1,
+      "sequence": 5,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "nok2_int8graph",
+      "model_only_mean_ms": 29.551967,
+      "model_tail_mean_ms": 29.35411,
+      "model_tail_p95_ms": 30.892643,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep1-5-nok2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "1d6f1ba42d7040a054acc33cb903a48a3332ad2dc3eeae8ab3d8dbf959d08bb4"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 2,
+      "sequence": 1,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "nok2_int8graph",
+      "model_only_mean_ms": 29.538829,
+      "model_tail_mean_ms": 29.242742,
+      "model_tail_p95_ms": 30.812903,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep2-1-nok2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "1cd099129b04177b1d99a64c9fd436b345bcdcc307c6ce0199222c1c70ff2da3"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 2,
+      "sequence": 2,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "k2_int8graph",
+      "model_only_mean_ms": 29.51028,
+      "model_tail_mean_ms": 29.41729,
+      "model_tail_p95_ms": 30.934003,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep2-2-k2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "01b0c6013164f967b5d528858c07f6bc95fcce25a0aff98b6208ebfdee79a638"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 2,
+      "sequence": 3,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "nok2_fp32graph",
+      "model_only_mean_ms": 30.295104,
+      "model_tail_mean_ms": 30.179025,
+      "model_tail_p95_ms": 31.690462,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep2-3-nok2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "4336830c8e73f2c988447cde0e75ba10bd1903e775ae38395833edbe92a395bb"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 2,
+      "sequence": 4,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "k2_fp32graph",
+      "model_only_mean_ms": 30.245607,
+      "model_tail_mean_ms": 30.277418,
+      "model_tail_p95_ms": 32.016263,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep2-4-k2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "37bf7d4d0ea7a56507bb122a6eeb21a80b072ff96a5f7067eb83592ba623bfb7"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 2,
+      "sequence": 5,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "base",
+      "model_only_mean_ms": 32.623159,
+      "model_tail_mean_ms": 32.421162,
+      "model_tail_p95_ms": 33.827866,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep2-5-base.json",
+        "bytes": 5664,
+        "sha256": "58993b3682cefbec589fa291e076330fd604a30fc1109b303d63863afa611101"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 3,
+      "sequence": 1,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "k2_int8graph",
+      "model_only_mean_ms": 29.597229,
+      "model_tail_mean_ms": 29.607658,
+      "model_tail_p95_ms": 31.366602,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep3-1-k2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "ad27938a4424ceeab10199b55d85f9383493b3999795ec549a8b514c70f56ede"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 3,
+      "sequence": 2,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "base",
+      "model_only_mean_ms": 32.337167,
+      "model_tail_mean_ms": 32.325544,
+      "model_tail_p95_ms": 33.971824,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep3-2-base.json",
+        "bytes": 5664,
+        "sha256": "2f1053f0f109b081fb17b5f703e8eb90e151095035b3b5bc29a7af410b0b7950"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 3,
+      "sequence": 3,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "nok2_fp32graph",
+      "model_only_mean_ms": 30.310977,
+      "model_tail_mean_ms": 29.964433,
+      "model_tail_p95_ms": 31.594661,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep3-3-nok2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "38784cf83f4cd59c05b0ac5b2fdc704e80ebb9dbb1c01efe15c52bb71e5eef32"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 3,
+      "sequence": 4,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "nok2_int8graph",
+      "model_only_mean_ms": 29.685466,
+      "model_tail_mean_ms": 29.449637,
+      "model_tail_p95_ms": 31.00986,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep3-4-nok2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "3f0be384df1d0791d832062eaedf25d8d3cfae04e128b2913779cc1a61096b2d"
+      }
+    },
+    {
+      "precision": "default",
+      "restart": 3,
+      "sequence": 5,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "k2_fp32graph",
+      "model_only_mean_ms": 30.204092,
+      "model_tail_mean_ms": 30.207772,
+      "model_tail_p95_ms": 31.708821,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-default-rep3-5-k2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "d45823b694ba781797c9182f459dd60a56b3e3a0d431b1d86508ac2f455617b3"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 1,
+      "sequence": 1,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "base",
+      "model_only_mean_ms": 82.787633,
+      "model_tail_mean_ms": 82.560292,
+      "model_tail_p95_ms": 85.584129,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep1-1-base.json",
+        "bytes": 5665,
+        "sha256": "a672374c7fb0039e8b8d474a6ba9af9b73c1adf3cecc4fd2437db28c6491c69e"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 1,
+      "sequence": 2,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "k2_fp32graph",
+      "model_only_mean_ms": 83.010435,
+      "model_tail_mean_ms": 83.481358,
+      "model_tail_p95_ms": 89.144713,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep1-2-k2_fp32graph.json",
+        "bytes": 5668,
+        "sha256": "13f4b73f7cf50ec2f48771dd6ac444d569dbc48e36e01e8df83fbdf06af9cdfa"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 1,
+      "sequence": 3,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "nok2_fp32graph",
+      "model_only_mean_ms": 82.624697,
+      "model_tail_mean_ms": 82.204317,
+      "model_tail_p95_ms": 84.822964,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep1-3-nok2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "1177c87682ff630065af85bedead92192833d1df888ce20eba54281df557ea21"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 1,
+      "sequence": 4,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "k2_int8graph",
+      "model_only_mean_ms": 76.913137,
+      "model_tail_mean_ms": 76.899626,
+      "model_tail_p95_ms": 80.651667,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep1-4-k2_int8graph.json",
+        "bytes": 5665,
+        "sha256": "cfb89dc38bfcf87c7ebfa37d8647a3b2a8e9ce516fd5bb364f160331fa0f309b"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 1,
+      "sequence": 5,
+      "order": [
+        "base",
+        "k2_fp32graph",
+        "nok2_fp32graph",
+        "k2_int8graph",
+        "nok2_int8graph"
+      ],
+      "variant": "nok2_int8graph",
+      "model_only_mean_ms": 77.164987,
+      "model_tail_mean_ms": 76.933765,
+      "model_tail_p95_ms": 80.511137,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep1-5-nok2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "f324ea70a12745aa4f1a940073fa5477a91de9fa047bae1775b57eff679898bc"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 2,
+      "sequence": 1,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "nok2_int8graph",
+      "model_only_mean_ms": 76.990005,
+      "model_tail_mean_ms": 76.592031,
+      "model_tail_p95_ms": 78.811762,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep2-1-nok2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "54378789b8299e64defb57abef35d30251cc02d270e9172363d55d5fbc07d317"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 2,
+      "sequence": 2,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "k2_int8graph",
+      "model_only_mean_ms": 76.949341,
+      "model_tail_mean_ms": 76.913073,
+      "model_tail_p95_ms": 79.827643,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep2-2-k2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "dbec88e157b1d6fd6a655816136c3409cda43598ab669e7b09649ba6b8efbfda"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 2,
+      "sequence": 3,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "nok2_fp32graph",
+      "model_only_mean_ms": 82.819892,
+      "model_tail_mean_ms": 82.736815,
+      "model_tail_p95_ms": 85.159923,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep2-3-nok2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "9c5a8aea4c62223ad1744bb02543b70802a65397606fbfd5d7cadb9eef20e313"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 2,
+      "sequence": 4,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "k2_fp32graph",
+      "model_only_mean_ms": 82.593519,
+      "model_tail_mean_ms": 82.482991,
+      "model_tail_p95_ms": 86.057806,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep2-4-k2_fp32graph.json",
+        "bytes": 5664,
+        "sha256": "ed252132d8248b2b5236284dabc6b25ed9d9e45e0ea5364e5e6239f7fec02e18"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 2,
+      "sequence": 5,
+      "order": [
+        "nok2_int8graph",
+        "k2_int8graph",
+        "nok2_fp32graph",
+        "k2_fp32graph",
+        "base"
+      ],
+      "variant": "base",
+      "model_only_mean_ms": 82.665486,
+      "model_tail_mean_ms": 82.326985,
+      "model_tail_p95_ms": 85.717384,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep2-5-base.json",
+        "bytes": 5665,
+        "sha256": "881fa415770b93b5e5361daed095a7d93e580a8b37a6bbc7601b27affc49e6a4"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 3,
+      "sequence": 1,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "k2_int8graph",
+      "model_only_mean_ms": 77.259163,
+      "model_tail_mean_ms": 76.878251,
+      "model_tail_p95_ms": 80.28465,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep3-1-k2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "40137e1a827ed5d03f89c5399ffc0ebed716d4357a384627c32d1443c6568536"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 3,
+      "sequence": 2,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "base",
+      "model_only_mean_ms": 82.970766,
+      "model_tail_mean_ms": 82.739279,
+      "model_tail_p95_ms": 86.028055,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep3-2-base.json",
+        "bytes": 5665,
+        "sha256": "4f6571feca6808554ffbb2c37e9d1c6207d9168f505bcf77564b8def624a8cff"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 3,
+      "sequence": 3,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "nok2_fp32graph",
+      "model_only_mean_ms": 82.885055,
+      "model_tail_mean_ms": 82.512006,
+      "model_tail_p95_ms": 85.462459,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep3-3-nok2_fp32graph.json",
+        "bytes": 5665,
+        "sha256": "6a0048d5ce56ca1108a8d23de8b321c8d4104c066b4b81a79ff7a8e41e088b2d"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 3,
+      "sequence": 4,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "nok2_int8graph",
+      "model_only_mean_ms": 77.153751,
+      "model_tail_mean_ms": 76.61359,
+      "model_tail_p95_ms": 80.164971,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep3-4-nok2_int8graph.json",
+        "bytes": 5664,
+        "sha256": "c7f61acae2ed5d9423b5099221ac4df3c83b093250920bb211c409a569027ee8"
+      }
+    },
+    {
+      "precision": "fp32",
+      "restart": 3,
+      "sequence": 5,
+      "order": [
+        "k2_int8graph",
+        "base",
+        "nok2_fp32graph",
+        "nok2_int8graph",
+        "k2_fp32graph"
+      ],
+      "variant": "k2_fp32graph",
+      "model_only_mean_ms": 83.128338,
+      "model_tail_mean_ms": 82.566154,
+      "model_tail_p95_ms": 85.344636,
+      "raw_report": {
+        "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/k2_leave_one_out_r2/HC-CV14-R2-fp32-rep3-5-k2_fp32graph.json",
+        "bytes": 5666,
+        "sha256": "e33453ca3003457857d549e2fccd05650c3ffe8376caa04850b9af62114a8f49"
+      }
+    }
+  ],
+  "summaries": {
+    "default": {
+      "base": {
+        "restart_means_ms": [
+          32.322707,
+          32.421162,
+          32.325544
+        ],
+        "mean_ms": 32.356471,
+        "median_ms": 32.325544,
+        "min_ms": 32.322707,
+        "max_ms": 32.421162,
+        "cv_percent": 0.1414187132785987
+      },
+      "k2_fp32graph": {
+        "restart_means_ms": [
+          30.398691,
+          30.277418,
+          30.207772
+        ],
+        "mean_ms": 30.294627000000002,
+        "median_ms": 30.277418,
+        "min_ms": 30.207772,
+        "max_ms": 30.398691,
+        "cv_percent": 0.2603977802551435
+      },
+      "nok2_fp32graph": {
+        "restart_means_ms": [
+          30.195634,
+          30.179025,
+          29.964433
+        ],
+        "mean_ms": 30.113030666666663,
+        "median_ms": 30.179025,
+        "min_ms": 29.964433,
+        "max_ms": 30.195634,
+        "cv_percent": 0.34965916317549167
+      },
+      "k2_int8graph": {
+        "restart_means_ms": [
+          29.453396,
+          29.41729,
+          29.607658
+        ],
+        "mean_ms": 29.492781333333337,
+        "median_ms": 29.453396,
+        "min_ms": 29.41729,
+        "max_ms": 29.607658,
+        "cv_percent": 0.2799215002826871
+      },
+      "nok2_int8graph": {
+        "restart_means_ms": [
+          29.35411,
+          29.242742,
+          29.449637
+        ],
+        "mean_ms": 29.348829666666663,
+        "median_ms": 29.35411,
+        "min_ms": 29.242742,
+        "max_ms": 29.449637,
+        "cv_percent": 0.2880762751654314
+      }
+    },
+    "fp32": {
+      "base": {
+        "restart_means_ms": [
+          82.560292,
+          82.326985,
+          82.739279
+        ],
+        "mean_ms": 82.54218533333334,
+        "median_ms": 82.560292,
+        "min_ms": 82.326985,
+        "max_ms": 82.739279,
+        "cv_percent": 0.2045070275857047
+      },
+      "k2_fp32graph": {
+        "restart_means_ms": [
+          83.481358,
+          82.482991,
+          82.566154
+        ],
+        "mean_ms": 82.843501,
+        "median_ms": 82.566154,
+        "min_ms": 82.482991,
+        "max_ms": 83.481358,
+        "cv_percent": 0.5459800982991067
+      },
+      "nok2_fp32graph": {
+        "restart_means_ms": [
+          82.204317,
+          82.736815,
+          82.512006
+        ],
+        "mean_ms": 82.48437933333334,
+        "median_ms": 82.512006,
+        "min_ms": 82.204317,
+        "max_ms": 82.736815,
+        "cv_percent": 0.26461658850558695
+      },
+      "k2_int8graph": {
+        "restart_means_ms": [
+          76.899626,
+          76.913073,
+          76.878251
+        ],
+        "mean_ms": 76.89698333333332,
+        "median_ms": 76.899626,
+        "min_ms": 76.878251,
+        "max_ms": 76.913073,
+        "cv_percent": 0.018646127649595737
+      },
+      "nok2_int8graph": {
+        "restart_means_ms": [
+          76.933765,
+          76.592031,
+          76.61359
+        ],
+        "mean_ms": 76.71312866666666,
+        "median_ms": 76.61359,
+        "min_ms": 76.592031,
+        "max_ms": 76.933765,
+        "cv_percent": 0.203695921528766
+      }
+    }
+  },
+  "comparisons": {
+    "default": {
+      "k2_vs_nok2_fp32graph": {
+        "baseline": "k2_fp32graph",
+        "candidate": "nok2_fp32graph",
+        "baseline_summary": {
+          "restart_means_ms": [
+            30.398691,
+            30.277418,
+            30.207772
+          ],
+          "mean_ms": 30.294627000000002,
+          "median_ms": 30.277418,
+          "min_ms": 30.207772,
+          "max_ms": 30.398691,
+          "cv_percent": 0.2603977802551435
+        },
+        "candidate_summary": {
+          "restart_means_ms": [
+            30.195634,
+            30.179025,
+            29.964433
+          ],
+          "mean_ms": 30.113030666666663,
+          "median_ms": 30.179025,
+          "min_ms": 29.964433,
+          "max_ms": 30.195634,
+          "cv_percent": 0.34965916317549167
+        },
+        "paired_speedups": [
+          1.006724713910627,
+          1.0032603107621934,
+          1.0081209279014223
+        ],
+        "paired_saves_ms": [
+          0.20305700000000115,
+          0.09839300000000151,
+          0.24333899999999886
+        ],
+        "paired_median_speedup": 1.006724713910627,
+        "mean_save_ms": 0.18159633333333383,
+        "wins": 3
+      },
+      "k2_vs_nok2_int8graph": {
+        "baseline": "k2_int8graph",
+        "candidate": "nok2_int8graph",
+        "baseline_summary": {
+          "restart_means_ms": [
+            29.453396,
+            29.41729,
+            29.607658
+          ],
+          "mean_ms": 29.492781333333337,
+          "median_ms": 29.453396,
+          "min_ms": 29.41729,
+          "max_ms": 29.607658,
+          "cv_percent": 0.2799215002826871
+        },
+        "candidate_summary": {
+          "restart_means_ms": [
+            29.35411,
+            29.242742,
+            29.449637
+          ],
+          "mean_ms": 29.348829666666663,
+          "median_ms": 29.35411,
+          "min_ms": 29.242742,
+          "max_ms": 29.449637,
+          "cv_percent": 0.2880762751654314
+        },
+        "paired_speedups": [
+          1.003382354293828,
+          1.005968934103375,
+          1.005365804678679
+        ],
+        "paired_saves_ms": [
+          0.09928600000000287,
+          0.17454800000000148,
+          0.15802100000000152
+        ],
+        "paired_median_speedup": 1.005365804678679,
+        "mean_save_ms": 0.14395166666666862,
+        "wins": 3
+      },
+      "base_vs_final_nok2_int8graph": {
+        "baseline": "base",
+        "candidate": "nok2_int8graph",
+        "baseline_summary": {
+          "restart_means_ms": [
+            32.322707,
+            32.421162,
+            32.325544
+          ],
+          "mean_ms": 32.356471,
+          "median_ms": 32.325544,
+          "min_ms": 32.322707,
+          "max_ms": 32.421162,
+          "cv_percent": 0.1414187132785987
+        },
+        "candidate_summary": {
+          "restart_means_ms": [
+            29.35411,
+            29.242742,
+            29.449637
+          ],
+          "mean_ms": 29.348829666666663,
+          "median_ms": 29.35411,
+          "min_ms": 29.242742,
+          "max_ms": 29.449637,
+          "cv_percent": 0.2880762751654314
+        },
+        "paired_speedups": [
+          1.1011305401526397,
+          1.108690901831299,
+          1.097655091640009
+        ],
+        "paired_saves_ms": [
+          2.9685970000000026,
+          3.1784200000000027,
+          2.8759070000000015
+        ],
+        "paired_median_speedup": 1.1011305401526397,
+        "mean_save_ms": 3.0076413333333356,
+        "wins": 3
+      }
+    },
+    "fp32": {
+      "k2_vs_nok2_fp32graph": {
+        "baseline": "k2_fp32graph",
+        "candidate": "nok2_fp32graph",
+        "baseline_summary": {
+          "restart_means_ms": [
+            83.481358,
+            82.482991,
+            82.566154
+          ],
+          "mean_ms": 82.843501,
+          "median_ms": 82.566154,
+          "min_ms": 82.482991,
+          "max_ms": 83.481358,
+          "cv_percent": 0.5459800982991067
+        },
+        "candidate_summary": {
+          "restart_means_ms": [
+            82.204317,
+            82.736815,
+            82.512006
+          ],
+          "mean_ms": 82.48437933333334,
+          "median_ms": 82.512006,
+          "min_ms": 82.204317,
+          "max_ms": 82.736815,
+          "cv_percent": 0.26461658850558695
+        },
+        "paired_speedups": [
+          1.0155349627197803,
+          0.9969321516667036,
+          1.0006562438925555
+        ],
+        "paired_saves_ms": [
+          1.277040999999997,
+          -0.2538240000000087,
+          0.054147999999997865
+        ],
+        "paired_median_speedup": 1.0006562438925555,
+        "mean_save_ms": 0.35912166666666206,
+        "wins": 2
+      },
+      "k2_vs_nok2_int8graph": {
+        "baseline": "k2_int8graph",
+        "candidate": "nok2_int8graph",
+        "baseline_summary": {
+          "restart_means_ms": [
+            76.899626,
+            76.913073,
+            76.878251
+          ],
+          "mean_ms": 76.89698333333332,
+          "median_ms": 76.899626,
+          "min_ms": 76.878251,
+          "max_ms": 76.913073,
+          "cv_percent": 0.018646127649595737
+        },
+        "candidate_summary": {
+          "restart_means_ms": [
+            76.933765,
+            76.592031,
+            76.61359
+          ],
+          "mean_ms": 76.71312866666666,
+          "median_ms": 76.61359,
+          "min_ms": 76.592031,
+          "max_ms": 76.933765,
+          "cv_percent": 0.203695921528766
+        },
+        "paired_speedups": [
+          0.9995562546561968,
+          1.004191584892167,
+          1.0034544915595263
+        ],
+        "paired_saves_ms": [
+          -0.034138999999996145,
+          0.3210419999999914,
+          0.2646610000000038
+        ],
+        "paired_median_speedup": 1.0034544915595263,
+        "mean_save_ms": 0.18385466666666636,
+        "wins": 2
+      },
+      "base_vs_final_nok2_int8graph": {
+        "baseline": "base",
+        "candidate": "nok2_int8graph",
+        "baseline_summary": {
+          "restart_means_ms": [
+            82.560292,
+            82.326985,
+            82.739279
+          ],
+          "mean_ms": 82.54218533333334,
+          "median_ms": 82.560292,
+          "min_ms": 82.326985,
+          "max_ms": 82.739279,
+          "cv_percent": 0.2045070275857047
+        },
+        "candidate_summary": {
+          "restart_means_ms": [
+            76.933765,
+            76.592031,
+            76.61359
+          ],
+          "mean_ms": 76.71312866666666,
+          "median_ms": 76.61359,
+          "min_ms": 76.592031,
+          "max_ms": 76.933765,
+          "cv_percent": 0.203695921528766
+        },
+        "paired_speedups": [
+          1.0731346893005953,
+          1.0748766408870916,
+          1.0799556449449763
+        ],
+        "paired_saves_ms": [
+          5.62652700000001,
+          5.734953999999988,
+          6.125688999999994
+        ],
+        "paired_median_speedup": 1.0748766408870916,
+        "mean_save_ms": 5.829056666666664,
+        "wins": 3
+      }
+    }
+  },
+  "selection_gates": {
+    "default": {
+      "checks": {
+        "k2_vs_nok2_fp32graph": true,
+        "k2_vs_nok2_int8graph": true
+      },
+      "passed": true
+    },
+    "fp32": {
+      "checks": {
+        "k2_vs_nok2_fp32graph": true,
+        "k2_vs_nok2_int8graph": true
+      },
+      "passed": true
+    }
+  },
+  "final_gates": {
+    "default": {
+      "passed": true,
+      "decision": "KEEP"
+    },
+    "fp32": {
+      "passed": true,
+      "decision": "KEEP"
+    }
+  }
+}

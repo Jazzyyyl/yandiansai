@@ -1,0 +1,49 @@
+{
+  "experiment_id": "HC-CV48-CONV4-W63-PIPELINE-N-PRESCREEN-R1",
+  "status_class": "EXPLORATORY_PRESCREEN",
+  "registered_after": "one constant-input smoke and one unregistered fixed100 probe",
+  "claim_policy": "This experiment may only eliminate the pipeline candidate. It cannot establish a deployable speed claim.",
+  "frozen_parent": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3",
+  "comparison": {
+    "c1": "same HC-CV48 binary; conv4 Winograd63 TILE_N=92; pipeline disabled",
+    "c2": "same HC-CV48 binary; conv4 Winograd63 TILE_N=92; pipeline enabled"
+  },
+  "route_environment": {
+    "common": {
+      "HC_CV39_CONV7_SPARSE_PAD": "1",
+      "HC_CV44_CONV2_OUTLINED": "1",
+      "HC_CV46_CONV4_TILE_N": "92",
+      "OMP_DYNAMIC": "FALSE",
+      "OMP_NUM_THREADS": "8",
+      "OMP_WAIT_POLICY": "PASSIVE"
+    },
+    "c1": {"HC_CV48_CONV4_PIPELINE_N": "0"},
+    "c2": {"HC_CV48_CONV4_PIPELINE_N": "1"}
+  },
+  "correctness": {
+    "fixed100_outputs": ["11", "12", "out0"],
+    "requirement": "c1 and c2 byte-stream SHA-256 must match for every output"
+  },
+  "timing": {
+    "input": "the frozen 100 real video tensors",
+    "warmup": 10,
+    "runs": 1,
+    "threads": 8,
+    "valid_pairs": 5,
+    "orders": ["c1-c2", "c2-c1", "c1-c2", "c2-c1", "c1-c2"],
+    "cpu_affinity": "0-7"
+  },
+  "promotion_gates": {
+    "paired_median_saving_ms": 0.05,
+    "paired_20pct_trimmed_saving_ms": 0.05,
+    "wins_required": "4/5",
+    "paired_p95_median_saving_ms": 0.0,
+    "route_cv_max_percent": 1.5,
+    "gross_contamination_mean_over_p50_max": 1.10
+  },
+  "mandatory_interpretation": [
+    "A DROP is final for this exact per-N-tile transform-pack-GEMM-output pipeline implementation.",
+    "NCNN_BENCHMARK cross-run layer deltas are diagnostic only because routes are not interleaved within one process.",
+    "HC-CV47 remains DROP; HC-CV48 cannot promote TILE_N=92 without a new formal parent gate."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T01:03:56+08:00",
+  "experiment_id": "HC-CONV-FINAL-CONSISTENCY-AUDIT-R2",
+  "status": "PASS",
+  "errors": [],
+  "scope": {
+    "registry_rows": 16,
+    "json_files_parsed": 54,
+    "csv_files_parsed": 4,
+    "selected_markdown_links_checked": 36
+  },
+  "verified_decisions": {
+    "deployment": "KEEP",
+    "formal_leave_one_out_attribution": "DROP",
+    "overall_label": "KEEP_DEPLOYMENT_WITH_ATTRIBUTION_CAUTION"
+  },
+  "verified_primary_metrics": {
+    "inference_save_ms": 2.8133419399860458,
+    "inference_speedup": 1.094224905293198,
+    "complete_pipeline_speedup": 1.0536348230656958,
+    "p95_speedup": 1.0443247454638713
+  },
+  "verified_counts": {
+    "r1_video_runs": 45,
+    "r2_video_runs": 20,
+    "total_video_runs": 65,
+    "r1_frames": 64485,
+    "r2_frames": 29460,
+    "total_frames": 93945
+  },
+  "checks": {
+    "r1_r2_composite_and_accuracy_decisions_consistent": true,
+    "r2_and_freeze_integrity_audits_pass": true,
+    "primary_metrics_match_r1_and_derived_decision": true,
+    "formal_contributions_match_composite_and_csv": true,
+    "hc_cv01_formal_mean_claim_prohibited": true,
+    "registry_hc_cv00_to_hc_cv15_unique_and_complete": true,
+    "all_permanent_evidence_json_parse": true,
+    "all_checked_csv_have_consistent_width": true,
+    "selected_final_document_links_exist": true,
+    "local_freeze_transfer_hashes_match_remote_manifest": true,
+    "plan_and_evidence_status_updated_to_analyzed": true
+  },
+  "freeze_manifest_sha256": "4f2420b4f83daf6fd93bbcb76f0841ee29a7efd7438fe79fd1bf9b3af620d0ce"
+}

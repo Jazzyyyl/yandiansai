@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source": {
+    "path": "/home/thtf/phytium_vision_turbo/results/json/r4_cocofull_img640_tensors.json",
+    "bytes": 2366985,
+    "sha256": "7b20e1ba259941ec5dc95dc91e107b82b50ff060d70508750e6577c7dd49ad8e"
+  },
+  "output": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R1/preflight/coco_val2017_5000.tsv",
+    "bytes": 168274,
+    "sha256": "bfbf499f46f5a7fbf795d74bfb1095a8a9591d7177b5ad0e86a01449c4b84a36"
+  },
+  "rows": 5000,
+  "image_ids_sha256": "650f780b44aa5a9b65c66ecb0a7ea5345919bb427ea4e6ef8dd42bd3083351b8",
+  "first_image_id": 139,
+  "last_image_id": 581781
+}

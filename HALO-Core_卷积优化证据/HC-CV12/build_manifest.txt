@@ -1,0 +1,10 @@
+timestamp=2026-07-28T19:24:28+08:00
+experiment_id=HC-CV12
+parent_id=HC-CV05
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+cpu_features=Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop sha3 sm3 sm4 asimddp sha512
+dotprod_symbols_in_lib=18
+ea42beef35c32ef3caab232df45c285b9f364f9b58cf919992c20d899d2ae5eb  /home/thtf/dotprod_conversion_oracle.cpp
+d1c0277bca5beb425a84b081dbf6dd20600656274348470f682526c71a3624fc  /home/thtf/hc_cv12_report.py
+6d8b3f01ffd4c983a7781aeb93445f3b42fa07ae69e91c65b693bba038833ad5  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV05/libncnn.a
+9eb59af5130adc928d4c3689b7639b83dd313fe0e1f5b8a8e32b1323f57a5b15  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12/dotprod_conversion_oracle

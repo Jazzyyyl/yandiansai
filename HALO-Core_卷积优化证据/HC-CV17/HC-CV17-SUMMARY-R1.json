@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV17-UPSTREAM-DIFFERENTIAL-R1",
+  "status": "PASS",
+  "protocol": {
+    "fixed_tensors": 100,
+    "independent_restarts": 5,
+    "balanced_orders": [
+      [
+        "base",
+        "isolated",
+        "full"
+      ],
+      [
+        "isolated",
+        "full",
+        "base"
+      ],
+      [
+        "full",
+        "base",
+        "isolated"
+      ],
+      [
+        "base",
+        "full",
+        "isolated"
+      ],
+      [
+        "isolated",
+        "base",
+        "full"
+      ]
+    ],
+    "threads": 8,
+    "affinity": "0-7",
+    "packing": true,
+    "warmup": 10,
+    "primary_metric": "uninstrumented ncnn_infer_bench mean_ms"
+  },
+  "full_state": "REBASE_FAILED",
+  "full_detail": "error: 打补丁失败：src/layer/arm/neon_mathfun_fp16s.h:208 回落到三方合并... 应用补丁到 'src/layer/arm/neon_mathfun_fp16s.h' 存在冲突。 U src/layer/arm/neon_mathfun_fp16s.h ",
+  "summaries": {
+    "base": {
+      "count": 5,
+      "mean_ms": 29.5616,
+      "median_ms": 28.9119,
+      "min_ms": 28.8877,
+      "max_ms": 30.7038,
+      "stdev_ms": 0.8183984359711359,
+      "cv_percent": 2.7684510850939597
+    },
+    "isolated": {
+      "count": 5,
+      "mean_ms": 28.906,
+      "median_ms": 28.9249,
+      "min_ms": 28.7776,
+      "max_ms": 29.0163,
+      "stdev_ms": 0.08457115347445639,
+      "cv_percent": 0.29257300724574964
+    }
+  },
+  "comparisons": {
+    "isolated_vs_base": {
+      "pairs": [
+        {
+          "restart": 1,
+          "base_ms": 30.4111,
+          "candidate_ms": 29.0163,
+          "save_ms": 1.3948,
+          "speedup": 1.0480695333312655,
+          "win": true
+        },
+        {
+          "restart": 2,
+          "base_ms": 30.7038,
+          "candidate_ms": 28.9249,
+          "save_ms": 1.7789000000000001,
+          "speedup": 1.0615006447731885,
+          "win": true
+        },
+        {
+          "restart": 3,
+          "base_ms": 28.9119,
+          "candidate_ms": 28.9637,
+          "save_ms": -0.05180000000000007,
+          "speedup": 0.9982115544630003,
+          "win": false
+        },
+        {
+          "restart": 4,
+          "base_ms": 28.8877,
+          "candidate_ms": 28.7776,
+          "save_ms": 0.1100999999999992,
+          "speedup": 1.003825892360725,
+          "win": true
+        },
+        {
+          "restart": 5,
+          "base_ms": 28.8935,
+          "candidate_ms": 28.8475,
+          "save_ms": 0.045999999999999375,
+          "speedup": 1.0015945922523615,
+          "win": true
+        }
+      ],
+      "wins": 4,
+      "mean_save_ms": 0.6555999999999997,
+      "median_speedup": 1.003825892360725
+    }
+  },
+  "correctness": {
+    "isolated_vs_base": {
+      "base": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/correctness/base.bin",
+      "candidate": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/correctness/isolated.bin",
+      "base_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "candidate_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+      "base_bytes": 4454400,
+      "candidate_bytes": 4454400,
+      "byte_identical": true,
+      "comparable_float32": true,
+      "elements": 1113600,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cosine": 0.9999999999999998
+    }
+  },
+  "decisions": {
+    "isolated": {
+      "decision": "KEEP_UPSTREAM",
+      "checks": {
+        "byte_identical": true,
+        "mean_save_ge_0_05_ms": true,
+        "wins_ge_4_of_5": true,
+        "candidate_cv_le_2_percent": true
+      }
+    },
+    "full": {
+      "decision": "DROP_REBASE_OR_BUILD",
+      "checks": {},
+      "detail": "error: 打补丁失败：src/layer/arm/neon_mathfun_fp16s.h:208 回落到三方合并... 应用补丁到 'src/layer/arm/neon_mathfun_fp16s.h' 存在冲突。 U src/layer/arm/neon_mathfun_fp16s.h "
+    }
+  },
+  "attribution": {
+    "isolated": "upstream isolated patch; never counted as self-developed contribution",
+    "full": "upstream bundle and rebase; never counted as self-developed contribution"
+  },
+  "rows": [
+    {
+      "restart": 1,
+      "sequence": 1,
+      "order": "base;isolated",
+      "variant": "base",
+      "mean_ms": 30.4111,
+      "p50_ms": 28.6317,
+      "p95_ms": 32.8837,
+      "min_ms": 28.1392,
+      "max_ms": 141.949,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep1_1_base.json",
+      "raw_sha256": "0eac69a4d6ccc92f57d95ba390ce586cbaa11e686be2819e1ecf255327964c7c"
+    },
+    {
+      "restart": 1,
+      "sequence": 2,
+      "order": "base;isolated",
+      "variant": "isolated",
+      "mean_ms": 29.0163,
+      "p50_ms": 28.5533,
+      "p95_ms": 31.604,
+      "min_ms": 28.1659,
+      "max_ms": 35.5997,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep1_2_isolated.json",
+      "raw_sha256": "582e4790c71ad994f419846f5a858feae1a0b636171d2e338fa53856d3b4cd6e"
+    },
+    {
+      "restart": 2,
+      "sequence": 1,
+      "order": "isolated;base",
+      "variant": "isolated",
+      "mean_ms": 28.9249,
+      "p50_ms": 28.5081,
+      "p95_ms": 31.302,
+      "min_ms": 27.987,
+      "max_ms": 37.4347,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep2_1_isolated.json",
+      "raw_sha256": "2df2fa2102a09b61752ec9406fb884bc94d9b7c55c1b0100561dbd007fb9771a"
+    },
+    {
+      "restart": 2,
+      "sequence": 2,
+      "order": "isolated;base",
+      "variant": "base",
+      "mean_ms": 30.7038,
+      "p50_ms": 28.6564,
+      "p95_ms": 34.1079,
+      "min_ms": 28.213,
+      "max_ms": 140.122,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep2_2_base.json",
+      "raw_sha256": "518f091db1da1275b4ec4e355ff63ea4efdbfcc078978464f313d6ed98d2b0be"
+    },
+    {
+      "restart": 3,
+      "sequence": 1,
+      "order": "base;isolated",
+      "variant": "base",
+      "mean_ms": 28.9119,
+      "p50_ms": 28.5043,
+      "p95_ms": 31.7755,
+      "min_ms": 28.0178,
+      "max_ms": 34.2239,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep3_1_base.json",
+      "raw_sha256": "c48da197bf6b9b5ae6575a622cfefe6ace73fbb1cf952816ddd291d1a1ce088f"
+    },
+    {
+      "restart": 3,
+      "sequence": 2,
+      "order": "base;isolated",
+      "variant": "isolated",
+      "mean_ms": 28.9637,
+      "p50_ms": 28.5718,
+      "p95_ms": 31.0556,
+      "min_ms": 28.1255,
+      "max_ms": 37.0418,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep3_2_isolated.json",
+      "raw_sha256": "1a3b47e0e027cef49eaba8e398ddef008fd0b99291ccbb713ca36d16b9949c2c"
+    },
+    {
+      "restart": 4,
+      "sequence": 1,
+      "order": "base;isolated",
+      "variant": "base",
+      "mean_ms": 28.8877,
+      "p50_ms": 28.519,
+      "p95_ms": 31.5094,
+      "min_ms": 28.035,
+      "max_ms": 38.7146,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep4_1_base.json",
+      "raw_sha256": "6202b0ee3ace7cf12db478205c043645809f0cb68b7a1d9f3440eca170eb0a3b"
+    },
+    {
+      "restart": 4,
+      "sequence": 2,
+      "order": "base;isolated",
+      "variant": "isolated",
+      "mean_ms": 28.7776,
+      "p50_ms": 28.3837,
+      "p95_ms": 30.1174,
+      "min_ms": 27.9668,
+      "max_ms": 41.2439,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep4_2_isolated.json",
+      "raw_sha256": "f9ac02afaf9eb5b12da951068b6afbae3a8c76ec445375bc59fc27845663c1ce"
+    },
+    {
+      "restart": 5,
+      "sequence": 1,
+      "order": "isolated;base",
+      "variant": "isolated",
+      "mean_ms": 28.8475,
+      "p50_ms": 28.4769,
+      "p95_ms": 31.5675,
+      "min_ms": 27.8846,
+      "max_ms": 34.3608,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep5_1_isolated.json",
+      "raw_sha256": "9ee687e62c4c736d9c88d6ead19f6985e52849d8fa1aa98b801cd5adb080615c"
+    },
+    {
+      "restart": 5,
+      "sequence": 2,
+      "order": "isolated;base",
+      "variant": "base",
+      "mean_ms": 28.8935,
+      "p50_ms": 28.4538,
+      "p95_ms": 31.6081,
+      "min_ms": 27.9447,
+      "max_ms": 34.3591,
+      "raw_json": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep5_2_base.json",
+      "raw_sha256": "b3cd541e1956b7d7e66ba09bbc4e512b85bbaca6ae0308d72442f938bf5767c2"
+    }
+  ]
+}

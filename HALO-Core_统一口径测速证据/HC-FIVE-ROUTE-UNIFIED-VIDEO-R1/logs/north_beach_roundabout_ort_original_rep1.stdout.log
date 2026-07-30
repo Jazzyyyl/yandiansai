@@ -1,0 +1,1 @@
+{"frames": 1723, "inference_ms": 65.93931667125355, "model_post_ms": 68.03034552485421, "route": "ort_original", "total_ms": 85.63210435505366}

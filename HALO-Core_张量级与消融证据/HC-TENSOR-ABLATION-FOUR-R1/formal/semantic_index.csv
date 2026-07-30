@@ -1,0 +1,9 @@
+restart,sequence,route,inference_ms,decode_ms,nms_ms,semantic_core_ms,json_path
+1,1,preliminary_final_ncnn,35.2386,0.881607,0.00523771,36.1254,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/semantic/rep1_seq1_preliminary_final_ncnn.json
+1,2,halo_hc_cv44_final,25.3196,0.889135,0.00475708,26.2135,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/semantic/rep1_seq2_halo_hc_cv44_final.json
+2,1,halo_hc_cv44_final,25.0356,0.952899,0.00477229,25.9933,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/semantic/rep2_seq1_halo_hc_cv44_final.json
+2,2,preliminary_final_ncnn,35.4653,0.872024,0.00530229,36.3426,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/semantic/rep2_seq2_preliminary_final_ncnn.json
+3,1,preliminary_final_ncnn,35.7228,0.966561,0.00533437,36.6947,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/semantic/rep3_seq1_preliminary_final_ncnn.json
+3,2,halo_hc_cv44_final,25.3333,0.951422,0.00481333,26.2896,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/semantic/rep3_seq2_halo_hc_cv44_final.json
+4,1,halo_hc_cv44_final,25.4637,0.87803,0.00474521,26.3465,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/semantic/rep4_seq1_halo_hc_cv44_final.json
+4,2,preliminary_final_ncnn,35.2999,0.890571,0.00534104,36.1958,/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/raw/semantic/rep4_seq2_preliminary_final_ncnn.json

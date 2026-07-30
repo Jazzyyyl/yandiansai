@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T18:38:40+0800",
+  "machine": "aarch64",
+  "compiler": "c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0",
+  "runners": {
+    "parent": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV40-CONV7-SPARSE-PADDING-OUTLINED-FORMAL-VIDEO-R1/bin/halo_video_e2e_parent",
+      "bytes": 4350944,
+      "sha256": "e0083f20ebf0b42fb5b2f9bb3a45c456ddb9ce1f9e6a50acaa5ce3ec92c9f95f"
+    },
+    "final": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV40-CONV7-SPARSE-PADDING-OUTLINED-FORMAL-VIDEO-R1/bin/halo_video_e2e_final",
+      "bytes": 4334880,
+      "sha256": "a1f2beee86cbc08bda93cdb1fb1586d16c66f8bbb458dd8e4860a6520fd3dccd"
+    }
+  },
+  "libraries": {
+    "parent": {
+      "path": "/home/thtf/opt/halo_conv_20260729/HC-CV32-final-r1/build-release/src/libncnn.a",
+      "bytes": 6661766,
+      "sha256": "aff9e95533a53ab2cc185d2b250f3ccf076170cd1c27f53b7b2acdf9de0f8170"
+    },
+    "final": {
+      "path": "/home/thtf/opt/halo_conv_20260729/HC-CV40-conv7-sparse-outlined-r1/build-release/src/libncnn.a",
+      "bytes": 6668944,
+      "sha256": "a8dd2e3a0eff387352c91f145cfea970a61a42f5db740e60eaf3bad53b8b7585"
+    }
+  }
+}

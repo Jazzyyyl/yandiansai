@@ -1,0 +1,60 @@
+-- CMAKE_INSTALL_PREFIX = /home/thtf/opt/halo_conv_20260729/HC-CV26-conv1-silu86-r4/build-release/install
+-- NCNN_VERSION_STRING = 1.0.20260729
+-- The C compiler identification is GNU 9.3.0
+-- The CXX compiler identification is GNU 9.3.0
+-- Check for working C compiler: /usr/bin/cc
+-- Check for working C compiler: /usr/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test NCNN_COMPILER_SUPPORT_GNU_INLINE_ASM
+-- Performing Test NCNN_COMPILER_SUPPORT_GNU_INLINE_ASM - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM_VFPV4
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM_VFPV4 - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM82_FP16
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM82_FP16 - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM82_DOTPROD
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM82_DOTPROD - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM82_FP16FML
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM82_FP16FML - Success
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM84_BF16
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM84_BF16 - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM84_I8MM
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM84_I8MM - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVE
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVE - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVE2
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVE2 - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVEBF16
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVEBF16 - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVEI8MM
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVEI8MM - Failed
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVEF32MM
+-- Performing Test NCNN_COMPILER_SUPPORT_ARM86_SVEF32MM - Failed
+-- Target arch: arm 64bit
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- Found OpenMP_C: -fopenmp (found version "4.5") 
+-- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+-- Found OpenMP: TRUE (found version "4.5")  
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Check if compiler accepts -pthread
+-- Check if compiler accepts -pthread - yes
+-- Found Threads: TRUE  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/thtf/opt/halo_conv_20260729/HC-CV26-conv1-silu86-r4/build-release

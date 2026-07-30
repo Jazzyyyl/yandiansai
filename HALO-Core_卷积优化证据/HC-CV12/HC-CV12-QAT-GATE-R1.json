@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV12-QAT-GATE",
+  "parent_id": "HC-MAIN-R3",
+  "protocol": {
+    "dataset": "COCO train10000 / val1000 fixed seed subset",
+    "epochs": 5,
+    "batch_per_independent_gpu": 64,
+    "imgsz": 640,
+    "seed": 20260728,
+    "optimizer": "AdamW",
+    "lr0": 5e-05,
+    "selection": "best epoch by mAP50-95",
+    "provisional_gate": {
+      "max_map50_drop": 0.005,
+      "max_map50_95_drop": 0.003
+    }
+  },
+  "runs": {
+    "control": {
+      "name": "HC-CV12-QAT-CONTROL-R1",
+      "variant": "control",
+      "process_exit_code": 0,
+      "run_integrity": "PASS",
+      "promotion_eligible": true,
+      "qat_module_count": 0,
+      "epochs": [
+        {
+          "epoch": 1,
+          "precision": 0.63496,
+          "recall": 0.49097,
+          "map50": 0.53438,
+          "map50_95": 0.38656,
+          "train_box_loss": 1.15039,
+          "train_cls_loss": 1.13019,
+          "train_dfl_loss": 1.23706,
+          "elapsed_seconds": 61.1974
+        },
+        {
+          "epoch": 2,
+          "precision": 0.63171,
+          "recall": 0.49663,
+          "map50": 0.53386,
+          "map50_95": 0.38574,
+          "train_box_loss": 1.11601,
+          "train_cls_loss": 1.08822,
+          "train_dfl_loss": 1.21168,
+          "elapsed_seconds": 110.703
+        },
+        {
+          "epoch": 3,
+          "precision": 0.63109,
+          "recall": 0.49666,
+          "map50": 0.53541,
+          "map50_95": 0.38772,
+          "train_box_loss": 1.10049,
+          "train_cls_loss": 1.06045,
+          "train_dfl_loss": 1.17469,
+          "elapsed_seconds": 160.218
+        },
+        {
+          "epoch": 4,
+          "precision": 0.60832,
+          "recall": 0.51186,
+          "map50": 0.5391,
+          "map50_95": 0.39059,
+          "train_box_loss": 1.09226,
+          "train_cls_loss": 1.04208,
+          "train_dfl_loss": 1.14435,
+          "elapsed_seconds": 212.769
+        },
+        {
+          "epoch": 5,
+          "precision": 0.64759,
+          "recall": 0.49362,
+          "map50": 0.53812,
+          "map50_95": 0.38969,
+          "train_box_loss": 1.09221,
+          "train_cls_loss": 1.03204,
+          "train_dfl_loss": 1.11221,
+          "elapsed_seconds": 264.569
+        }
+      ],
+      "best": {
+        "epoch": 4,
+        "precision": 0.60832,
+        "recall": 0.51186,
+        "map50": 0.5391,
+        "map50_95": 0.39059,
+        "train_box_loss": 1.09226,
+        "train_cls_loss": 1.04208,
+        "train_dfl_loss": 1.14435,
+        "elapsed_seconds": 212.769
+      },
+      "final": {
+        "epoch": 5,
+        "precision": 0.64759,
+        "recall": 0.49362,
+        "map50": 0.53812,
+        "map50_95": 0.38969,
+        "train_box_loss": 1.09221,
+        "train_cls_loss": 1.03204,
+        "train_dfl_loss": 1.11221,
+        "elapsed_seconds": 264.569
+      },
+      "results_sha256": "20e49aaf2edf55f4b63c357fccf7f9fe3642666794c06f665321d4717b42f9f6",
+      "manifest_sha256": "01f815350f85aa9568844d4c2a25b3cfb1c92ebc6c904523e051c74d31fa33a2",
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-CONTROL-R1/results.csv",
+          "bytes": 713,
+          "sha256": "20e49aaf2edf55f4b63c357fccf7f9fe3642666794c06f665321d4717b42f9f6"
+        },
+        "best": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-CONTROL-R1/weights/best.pt",
+          "bytes": 5383887,
+          "sha256": "fb57a43308561b6828c82b7a0bef5997b06e7c2337c99ec6d0458d35f0b0b3de"
+        },
+        "last": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-CONTROL-R1/weights/last.pt",
+          "bytes": 5383887,
+          "sha256": "ac4109dea99742aea70d18a65de3e8166a357eefb1db8f0e3c92a24166c36b25"
+        }
+      },
+      "delta_vs_control_best": {
+        "map50": 0.0,
+        "map50_95": 0.0
+      },
+      "subset_accuracy_gate": true,
+      "subset_promotion_gate": true
+    },
+    "full_qat": {
+      "name": "HC-CV12-QAT-FULL-R5",
+      "variant": "full_qat",
+      "process_exit_code": 134,
+      "run_integrity": "PASS_WITH_POST_MANIFEST_TEARDOWN_ABORT",
+      "promotion_eligible": false,
+      "qat_module_count": 91,
+      "epochs": [
+        {
+          "epoch": 1,
+          "precision": 0.61457,
+          "recall": 0.47652,
+          "map50": 0.5174,
+          "map50_95": 0.36974,
+          "train_box_loss": 1.70361,
+          "train_cls_loss": 2.20758,
+          "train_dfl_loss": 1.91218,
+          "elapsed_seconds": 142.318
+        },
+        {
+          "epoch": 2,
+          "precision": 0.65347,
+          "recall": 0.47201,
+          "map50": 0.51928,
+          "map50_95": 0.36996,
+          "train_box_loss": 1.16708,
+          "train_cls_loss": 1.17449,
+          "train_dfl_loss": 1.27543,
+          "elapsed_seconds": 229.34
+        },
+        {
+          "epoch": 3,
+          "precision": 0.62278,
+          "recall": 0.49896,
+          "map50": 0.52819,
+          "map50_95": 0.37788,
+          "train_box_loss": 1.15328,
+          "train_cls_loss": 1.14624,
+          "train_dfl_loss": 1.22201,
+          "elapsed_seconds": 304.054
+        },
+        {
+          "epoch": 4,
+          "precision": 0.61522,
+          "recall": 0.49425,
+          "map50": 0.53088,
+          "map50_95": 0.37931,
+          "train_box_loss": 1.1417,
+          "train_cls_loss": 1.12859,
+          "train_dfl_loss": 1.17975,
+          "elapsed_seconds": 377.896
+        },
+        {
+          "epoch": 5,
+          "precision": 0.64348,
+          "recall": 0.48561,
+          "map50": 0.53451,
+          "map50_95": 0.38204,
+          "train_box_loss": 1.13895,
+          "train_cls_loss": 1.11892,
+          "train_dfl_loss": 1.13358,
+          "elapsed_seconds": 451.831
+        }
+      ],
+      "best": {
+        "epoch": 5,
+        "precision": 0.64348,
+        "recall": 0.48561,
+        "map50": 0.53451,
+        "map50_95": 0.38204,
+        "train_box_loss": 1.13895,
+        "train_cls_loss": 1.11892,
+        "train_dfl_loss": 1.13358,
+        "elapsed_seconds": 451.831
+      },
+      "final": {
+        "epoch": 5,
+        "precision": 0.64348,
+        "recall": 0.48561,
+        "map50": 0.53451,
+        "map50_95": 0.38204,
+        "train_box_loss": 1.13895,
+        "train_cls_loss": 1.11892,
+        "train_dfl_loss": 1.13358,
+        "elapsed_seconds": 451.831
+      },
+      "results_sha256": "6bab4d6dbf04c73407848da9a37974c5e8e0e10106af807eeb8ae40ad00660c5",
+      "manifest_sha256": "e096694136d58f0abb0e63b364d631e344bbc530eebc8f00b394f9570f520a4d",
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-FULL-R5/results.csv",
+          "bytes": 711,
+          "sha256": "6bab4d6dbf04c73407848da9a37974c5e8e0e10106af807eeb8ae40ad00660c5"
+        },
+        "best": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-FULL-R5/weights/best.pt",
+          "bytes": 5878331,
+          "sha256": "c331c5f245ee38fb6c92c976e03507b15467cc32a411c2b96d7e66448440849f"
+        },
+        "last": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-FULL-R5/weights/last.pt",
+          "bytes": 5878331,
+          "sha256": "d7b7afc59ffe6f4c6e9559fc251c7cb9aad4b123204c77e0ec9ff7d38a41810e"
+        }
+      },
+      "delta_vs_control_best": {
+        "map50": -0.004589999999999983,
+        "map50_95": -0.008550000000000002
+      },
+      "subset_accuracy_gate": false,
+      "subset_promotion_gate": false
+    },
+    "mixed_qat": {
+      "name": "HC-CV12-QAT-MIXED-R5",
+      "variant": "mixed_qat",
+      "process_exit_code": 0,
+      "run_integrity": "PASS",
+      "promotion_eligible": true,
+      "qat_module_count": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "precision": 0.65706,
+          "recall": 0.47876,
+          "map50": 0.53211,
+          "map50_95": 0.38547,
+          "train_box_loss": 1.15164,
+          "train_cls_loss": 1.13161,
+          "train_dfl_loss": 1.23885,
+          "elapsed_seconds": 65.8456
+        },
+        {
+          "epoch": 2,
+          "precision": 0.63278,
+          "recall": 0.49085,
+          "map50": 0.53067,
+          "map50_95": 0.38413,
+          "train_box_loss": 1.117,
+          "train_cls_loss": 1.08849,
+          "train_dfl_loss": 1.21311,
+          "elapsed_seconds": 118.71
+        },
+        {
+          "epoch": 3,
+          "precision": 0.64067,
+          "recall": 0.49982,
+          "map50": 0.53602,
+          "map50_95": 0.38799,
+          "train_box_loss": 1.10142,
+          "train_cls_loss": 1.06184,
+          "train_dfl_loss": 1.17629,
+          "elapsed_seconds": 171.655
+        },
+        {
+          "epoch": 4,
+          "precision": 0.62181,
+          "recall": 0.50827,
+          "map50": 0.54125,
+          "map50_95": 0.3921,
+          "train_box_loss": 1.09387,
+          "train_cls_loss": 1.04276,
+          "train_dfl_loss": 1.1462,
+          "elapsed_seconds": 224.749
+        },
+        {
+          "epoch": 5,
+          "precision": 0.62162,
+          "recall": 0.51175,
+          "map50": 0.53931,
+          "map50_95": 0.39085,
+          "train_box_loss": 1.0932,
+          "train_cls_loss": 1.03316,
+          "train_dfl_loss": 1.11265,
+          "elapsed_seconds": 277.227
+        }
+      ],
+      "best": {
+        "epoch": 4,
+        "precision": 0.62181,
+        "recall": 0.50827,
+        "map50": 0.54125,
+        "map50_95": 0.3921,
+        "train_box_loss": 1.09387,
+        "train_cls_loss": 1.04276,
+        "train_dfl_loss": 1.1462,
+        "elapsed_seconds": 224.749
+      },
+      "final": {
+        "epoch": 5,
+        "precision": 0.62162,
+        "recall": 0.51175,
+        "map50": 0.53931,
+        "map50_95": 0.39085,
+        "train_box_loss": 1.0932,
+        "train_cls_loss": 1.03316,
+        "train_dfl_loss": 1.11265,
+        "elapsed_seconds": 277.227
+      },
+      "results_sha256": "0266a9bf702fc8c26105ef532134e145419865e9d4d7939aae330391454729cc",
+      "manifest_sha256": "12cf813a34ee78990c049b63b22805020188ceaf60f9f9b2afffb874f8c76e2b",
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-MIXED-R5/results.csv",
+          "bytes": 708,
+          "sha256": "0266a9bf702fc8c26105ef532134e145419865e9d4d7939aae330391454729cc"
+        },
+        "best": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-MIXED-R5/weights/best.pt",
+          "bytes": 5400509,
+          "sha256": "41f4f92c0a38ab73d78e99d81dc813fe444892ba89c0d23864e53649bd7a66aa"
+        },
+        "last": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-MIXED-R5/weights/last.pt",
+          "bytes": 5400509,
+          "sha256": "92dde4bd875cadd9d3dab7948f9e8de49b8e028b1d8f8cdfe97667b97ab781a7"
+        }
+      },
+      "delta_vs_control_best": {
+        "map50": 0.0021499999999999853,
+        "map50_95": 0.0015100000000000113
+      },
+      "subset_accuracy_gate": true,
+      "subset_promotion_gate": true
+    },
+    "weight_qat": {
+      "name": "HC-CV12-QAT-WEIGHT-R5",
+      "variant": "weight_qat",
+      "process_exit_code": 0,
+      "run_integrity": "PASS",
+      "promotion_eligible": true,
+      "qat_module_count": 3,
+      "epochs": [
+        {
+          "epoch": 1,
+          "precision": 0.6414,
+          "recall": 0.48774,
+          "map50": 0.5331,
+          "map50_95": 0.38635,
+          "train_box_loss": 1.1506,
+          "train_cls_loss": 1.13064,
+          "train_dfl_loss": 1.23734,
+          "elapsed_seconds": 62.9619
+        },
+        {
+          "epoch": 2,
+          "precision": 0.65853,
+          "recall": 0.48309,
+          "map50": 0.53258,
+          "map50_95": 0.38541,
+          "train_box_loss": 1.11603,
+          "train_cls_loss": 1.08797,
+          "train_dfl_loss": 1.21181,
+          "elapsed_seconds": 113.886
+        },
+        {
+          "epoch": 3,
+          "precision": 0.63046,
+          "recall": 0.49356,
+          "map50": 0.53612,
+          "map50_95": 0.38739,
+          "train_box_loss": 1.10062,
+          "train_cls_loss": 1.05981,
+          "train_dfl_loss": 1.17506,
+          "elapsed_seconds": 164.495
+        },
+        {
+          "epoch": 4,
+          "precision": 0.65427,
+          "recall": 0.48702,
+          "map50": 0.54206,
+          "map50_95": 0.39232,
+          "train_box_loss": 1.09303,
+          "train_cls_loss": 1.04197,
+          "train_dfl_loss": 1.14494,
+          "elapsed_seconds": 215.109
+        },
+        {
+          "epoch": 5,
+          "precision": 0.64256,
+          "recall": 0.50109,
+          "map50": 0.54178,
+          "map50_95": 0.39163,
+          "train_box_loss": 1.09209,
+          "train_cls_loss": 1.03226,
+          "train_dfl_loss": 1.11193,
+          "elapsed_seconds": 265.976
+        }
+      ],
+      "best": {
+        "epoch": 4,
+        "precision": 0.65427,
+        "recall": 0.48702,
+        "map50": 0.54206,
+        "map50_95": 0.39232,
+        "train_box_loss": 1.09303,
+        "train_cls_loss": 1.04197,
+        "train_dfl_loss": 1.14494,
+        "elapsed_seconds": 215.109
+      },
+      "final": {
+        "epoch": 5,
+        "precision": 0.64256,
+        "recall": 0.50109,
+        "map50": 0.54178,
+        "map50_95": 0.39163,
+        "train_box_loss": 1.09209,
+        "train_cls_loss": 1.03226,
+        "train_dfl_loss": 1.11193,
+        "elapsed_seconds": 265.976
+      },
+      "results_sha256": "8ace6ef90d9f9db20b72819af3e75d4894124b3992dc9b2c3faa415c716735de",
+      "manifest_sha256": "4fe0f108b33864244b1614dd78412ebe28aaefdf4b67c83721063add47490921",
+      "artifacts": {
+        "results": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-WEIGHT-R5/results.csv",
+          "bytes": 711,
+          "sha256": "8ace6ef90d9f9db20b72819af3e75d4894124b3992dc9b2c3faa415c716735de"
+        },
+        "best": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-WEIGHT-R5/weights/best.pt",
+          "bytes": 5400509,
+          "sha256": "075571f24fe1a29f75bb9adbcd9a3a781a1cf6609f5965855ce34c6cb997cc1f"
+        },
+        "last": {
+          "path": "outputs/halo_core/qat/HC-CV12-QAT-WEIGHT-R5/weights/last.pt",
+          "bytes": 5400509,
+          "sha256": "66109788b441dc407aff0387ab3ed49b8e2e6cc94c1ef9a19a866be42ded49e0"
+        }
+      },
+      "delta_vs_control_best": {
+        "map50": 0.0029599999999999627,
+        "map50_95": 0.0017300000000000093
+      },
+      "subset_accuracy_gate": true,
+      "subset_promotion_gate": true
+    }
+  },
+  "gpu_monitor": {
+    "path": "experiments/qat/HC-CV12-QAT-GPU-MONITOR-R5.csv",
+    "sha256": "f620895560789125a08728673963429a51735d84f2f6dd7b57e021776461cf8d",
+    "summary": {
+      "0": {
+        "samples": 219,
+        "mean_utilization_percent": 53.63926940639269,
+        "p50_utilization_percent": 59.0,
+        "max_memory_mib": 19906.0
+      },
+      "1": {
+        "samples": 219,
+        "mean_utilization_percent": 39.63926940639269,
+        "p50_utilization_percent": 56.0,
+        "max_memory_mib": 18132.0
+      },
+      "2": {
+        "samples": 219,
+        "mean_utilization_percent": 37.17351598173516,
+        "p50_utilization_percent": 55.0,
+        "max_memory_mib": 13616.0
+      },
+      "3": {
+        "samples": 219,
+        "mean_utilization_percent": 0.0,
+        "p50_utilization_percent": 0.0,
+        "max_memory_mib": 1.0
+      }
+    }
+  },
+  "invalid_attempt_audit": [
+    {
+      "name": "HC-CV12-QAT-FULL-R1",
+      "status": "FAIL",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "d4a667668d84cdef3e475aed80cb5ac82d0f75dcd0e9a649c099bcfde0ecca40"
+    },
+    {
+      "name": "HC-CV12-QAT-FULL-R2",
+      "status": "RUNNING",
+      "error": null,
+      "exit_code": 143,
+      "invalid_reason": "INFRA_INVALID_DEVICE_COLLISION",
+      "manifest_sha256": "49075412f8855159d96bbe21474a941a4788c4f487beef0ec7e30e01519fcbea"
+    },
+    {
+      "name": "HC-CV12-QAT-FULL-R3",
+      "status": "FAIL",
+      "error": "RuntimeError('Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "2908e4f9b78bf1dfbba22fee23ab0fd95ad9b7c892b761fa460135c03ad5b342"
+    },
+    {
+      "name": "HC-CV12-QAT-FULL-R4",
+      "status": "FAIL",
+      "error": "RuntimeError('Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "eb3d9ddd1d69056cdd059134a8d955d285c45d9e62f42b142419590176604668"
+    },
+    {
+      "name": "HC-CV12-QAT-MIXED-R1",
+      "status": "FAIL",
+      "error": "FileNotFoundError(2, 'No such file or directory')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "979b71f5380d9507beca59fe9baacf283f421c995b27023b8da390f5a4de024d"
+    },
+    {
+      "name": "HC-CV12-QAT-MIXED-R2",
+      "status": "FAIL",
+      "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 200.00 MiB (GPU 0; 31.48 GiB total capacity; 7.50 GiB already allocated; 95.69 MiB free; 7.60 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "e57d01738fe5a749d857d0a265e3a27754949d5b82daed4ada7d9a49a60e4aff"
+    },
+    {
+      "name": "HC-CV12-QAT-MIXED-R3",
+      "status": "FAIL",
+      "error": "RuntimeError('Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "a944c1244f161aed687fe78d4725802568ea28b622a90fdb255cfca4b59d12be"
+    },
+    {
+      "name": "HC-CV12-QAT-MIXED-R4",
+      "status": "FAIL",
+      "error": "RuntimeError('Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "7de7bdcd6889cf3af925fc129f63ccb957755a718cd68362f37bf2ed85a9b734"
+    },
+    {
+      "name": "HC-CV12-QAT-SMOKE-R1",
+      "status": "PASS",
+      "error": null,
+      "exit_code": null,
+      "invalid_reason": null,
+      "manifest_sha256": "e0548b0a3d965295b35f4ea7a6a2a61ad188f701e03180c830964039aea52d09"
+    },
+    {
+      "name": "HC-CV12-QAT-WEIGHT-R1",
+      "status": "FAIL",
+      "error": "RuntimeError(\"output with shape [1] doesn't match the broadcast shape [128]\")",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "0904fa34fbcad9ca350aa0ead5ec88e927d09f00714239f5b0666ce80d00b626"
+    },
+    {
+      "name": "HC-CV12-QAT-WEIGHT-R2",
+      "status": "FAIL",
+      "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 330.00 MiB (GPU 0; 31.48 GiB total capacity; 9.35 GiB already allocated; 313.69 MiB free; 9.86 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "d30f671ccf53bcfcd88e7e22b930e1221d2c93612ea6f393715069a3364beba5"
+    },
+    {
+      "name": "HC-CV12-QAT-WEIGHT-R3",
+      "status": "FAIL",
+      "error": "RuntimeError('Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.')",
+      "exit_code": 1,
+      "invalid_reason": null,
+      "manifest_sha256": "e69b1834c88d875f91403c644e46cce58b534de0d85aae1d71b04eec87d94b64"
+    },
+    {
+      "name": "HC-CV12-QAT-WEIGHT-R4",
+      "status": "RUNNING",
+      "error": null,
+      "exit_code": 143,
+      "invalid_reason": "INFRA_INVALID_OLD_EMA_BUFFER_CODE",
+      "manifest_sha256": "5f81617f9a80fe17a5eab55b6601d2c89981c8e937629eed002d4029c49d8420"
+    }
+  ],
+  "source": {
+    "path": "src/halo_core/qat_train.py",
+    "sha256": "0c15d26e73b0e65d74026cf2a67b80eb16b111185125355ad9f3d3c3e374889e"
+  },
+  "launch": {
+    "path": "experiments/scripts/HC-CV12-QAT-R5.sh",
+    "sha256": "0e5f88272ff362cb82167b1fdfd41689f12aabc8834a5c4f5e5d60c9e03f8db9"
+  },
+  "decision": "PROMOTE_MIXED_TO_FULL_COCO_AND_DEPLOYMENT",
+  "status": "PASS_PROVISIONAL",
+  "limitations": [
+    "val1000 is only a provisional gate; final decision requires full COCO val2017",
+    "weight_qat is an accuracy diagnostic and cannot claim DOTPROD speed without activation quantization",
+    "CPU speed remains the conversion-inclusive HC-CV12 oracle until an exported mixed model passes real network timing",
+    "full_qat exited 134 only after complete artifacts and a PASS manifest; its metrics are retained for audit but the run is not promotion-eligible"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "experiment_id": "HC-CV51-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-DEV-R2",
+  "type": "ZERO_RERUN_ANALYZER_REPAIR",
+  "source_experiment": "HC-CV51-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-DEV-R1",
+  "source_status": "INVALID_ANALYZER_NAME_ERROR_AFTER_ALL_MEASUREMENTS",
+  "allowed_change": "Python JSON boolean literal true -> True in report construction",
+  "new_inference_runs": 0,
+  "new_timing_samples": 0,
+  "required_source_data": {
+    "valid_blocks": 5,
+    "routes_per_block": 4,
+    "phase_routes": ["c1", "c3"],
+    "phase_lines_per_route": 110,
+    "correctness_pass_file": true
+  },
+  "integrity": "Hash every copied R1 raw/phase/correctness non-binary input before analysis.",
+  "decision_policy": "Use the unchanged R1 gates. The repair cannot add, remove, or reorder samples."
+}

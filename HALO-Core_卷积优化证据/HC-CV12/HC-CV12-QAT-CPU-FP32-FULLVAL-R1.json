@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T21:43:50+0800",
+  "experiment_id": "HC-CV12-QAT-CPU-FP32-FULLVAL-R1",
+  "scope": "materialized mixed-QAT FP32 NCNN graph; full COCO val2017 cross-backend gate",
+  "status": "PASS",
+  "source_commit": "",
+  "model": {
+    "param": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.param",
+      "bytes": 21596,
+      "sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb"
+    },
+    "bin": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/fp32_ncnn_r1/halo_packed_raw.ncnn.bin",
+      "bytes": 10167012,
+      "sha256": "e5cc085c46b54935ad8c968a64780f8e81c7fd9c28db884aebae28eb13e1b549"
+    }
+  },
+  "data": {
+    "yaml": {
+      "path": "/home/thtf/phytium_vision_turbo/datasets/coco2017/val2017.yaml",
+      "bytes": 1356,
+      "sha256": "add6ad3c45ab82ee1507f3417414bf22df3f6237e8accad5dc0cdb81ae9eda73"
+    },
+    "annotations": {
+      "path": "/home/thtf/phytium_vision_turbo/datasets/coco2017/annotations/instances_val2017.json",
+      "bytes": 19987840,
+      "sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f"
+    },
+    "images": 5000,
+    "image_ids_sha256": "650f780b44aa5a9b65c66ecb0a7ea5345919bb427ea4e6ef8dd42bd3083351b8",
+    "first_preprocessed_input_sha256": "283aa059962794ce12f4ba803f31ee77823c43ce514b4837f2abc00bf8d2ae6c"
+  },
+  "protocol": {
+    "imgsz": 640,
+    "threads": 8,
+    "affinity": "0-7",
+    "packing": true,
+    "precision": "fp32",
+    "strict_fp32": true,
+    "decoder": "HALO exact heterogeneous DFL",
+    "box_clipping": "after NMS while scaling detections to the original image",
+    "regmaxes": [
+      12,
+      12,
+      16
+    ],
+    "residual_levels": [
+      true,
+      true,
+      false
+    ],
+    "strides": [
+      8,
+      16,
+      32
+    ],
+    "confidence": 0.001,
+    "nms_iou": 0.7,
+    "nms_class_agnostic": false,
+    "multi_label": true,
+    "candidate_semantics": "all classes above confidence per anchor",
+    "streaming_topk": 30000,
+    "max_det": 300,
+    "limit": 0
+  },
+  "metrics": {
+    "map50_95": 0.379838604351121,
+    "map50": 0.5389403184270143,
+    "map75": 0.411805645339542,
+    "map_small": 0.20338163334871184,
+    "map_medium": 0.41541803337647115,
+    "map_large": 0.5526563927241309,
+    "ar100": 0.5867588340038726,
+    "coco_stats": [
+      0.379838604351121,
+      0.5389403184270143,
+      0.411805645339542,
+      0.20338163334871184,
+      0.41541803337647115,
+      0.5526563927241309,
+      0.31923946918105583,
+      0.5291955186109613,
+      0.5867588340038726,
+      0.37083691214845493,
+      0.6524908019106996,
+      0.771504236401781
+    ],
+    "predictions": 878562
+  },
+  "accuracy_gate": {
+    "map50_95_min": 0.3756043541862824,
+    "reference_report": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/staging/HC-CV12-QAT-GPU-REFERENCE-R1.json",
+      "bytes": 857,
+      "sha256": "2e041aaaf23cbb50d332bd210c5b52a621a1e0abcbf2129f70158ea37c577a66"
+    },
+    "reference_map50_95": 0.3786043541862824,
+    "delta_map50_95": 0.0012342501648385795,
+    "max_allowed_drop": 0.003,
+    "absolute_gate_passed": true,
+    "reference_gate_passed": true,
+    "passed": true
+  },
+  "candidate_counts_per_image": {
+    "confidence_candidates": 833.666,
+    "retained_candidates": 833.666,
+    "dfl_decodes": 833.666,
+    "kept": 175.7146
+  },
+  "timing": {
+    "read": {
+      "samples": 5000,
+      "mean_ms": 3.7331316403317034,
+      "median_ms": 3.6054399970453233,
+      "p95_ms": 5.74810299804085,
+      "min_ms": 0.43185999675188214,
+      "max_ms": 12.783860001945868
+    },
+    "preprocess": {
+      "samples": 5000,
+      "mean_ms": 2.3109095172258094,
+      "median_ms": 2.2694399958709255,
+      "p95_ms": 2.6281329926860053,
+      "min_ms": 1.977360007003881,
+      "max_ms": 7.809140995959751
+    },
+    "inference": {
+      "samples": 5000,
+      "mean_ms": 85.74016902012809,
+      "median_ms": 80.287093995139,
+      "p95_ms": 86.65217304369435,
+      "min_ms": 78.08024500263855,
+      "max_ms": 293.2231970044086
+    },
+    "postprocess": {
+      "samples": 5000,
+      "mean_ms": 19.247282784734853,
+      "median_ms": 14.160950493533164,
+      "p95_ms": 47.428949044842746,
+      "min_ms": 2.4340599920833483,
+      "max_ms": 305.91596200247295
+    },
+    "model_pipeline": {
+      "samples": 5000,
+      "mean_ms": 107.29836132208875,
+      "median_ms": 98.20923651568592,
+      "p95_ms": 139.74047699521182,
+      "min_ms": 83.31424501375295,
+      "max_ms": 388.1945079920115
+    }
+  },
+  "elapsed_seconds": 644.2884821460029,
+  "artifacts": {
+    "predictions": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-FP32-FULLVAL-R1_predictions.json.gz",
+      "bytes": 32739517,
+      "sha256": "56b0b8e631ce0b7a4c052c8ae4f80684eadb9538c42091fd748923a78ccfc8b7"
+    }
+  },
+  "environment": {
+    "hostname": "thtf-pc",
+    "machine": "aarch64",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "python": "3.8.10",
+    "numpy": "1.24.4",
+    "opencv": "4.13.0",
+    "ncnn": "1.0.20260526",
+    "governors": {
+      "0": "performance",
+      "1": "performance",
+      "2": "performance",
+      "3": "performance",
+      "4": "performance",
+      "5": "performance",
+      "6": "performance",
+      "7": "performance"
+    },
+    "effective_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "route": "pytorch_original",
+  "engine": "pytorch",
+  "model": "/home/thtf/phytium_vision_turbo/models/raw/yolo11n.pt",
+  "video": "/home/thtf/phytium_vision_turbo/videos/input/open_source/slovenska_street.webm",
+  "output_video": "/home/thtf/phytium_vision_turbo/videos/output/halo_core_five_route/HC-FIVE-ROUTE-UNIFIED-VIDEO-R1/slovenska_street_pytorch_original_rep1.mp4",
+  "video_reader": "OpenCV VideoCapture",
+  "write_command": "ffmpeg -nostdin -hide_banner -loglevel error -y -f rawvideo -pix_fmt bgr24 -s:v 1920x1080 -r 25.000000000 -i - -an -c:v mpeg4 -q:v 4 -pix_fmt yuv420p /home/thtf/phytium_vision_turbo/videos/output/halo_core_five_route/HC-FIVE-ROUTE-UNIFIED-VIDEO-R1/slovenska_street_pytorch_original_rep1.mp4",
+  "input_size": 640,
+  "width": 1920,
+  "height": 1080,
+  "source_fps": 25.0,
+  "threads": 8,
+  "warmup": 5,
+  "max_frames": 0,
+  "frames": 1353,
+  "expected_frames": 1353,
+  "conf": 0.25,
+  "iou": 0.7,
+  "max_keep": 300,
+  "draw": true,
+  "reader_status": 0,
+  "writer_status": 0,
+  "encoder_finalize_ms": 19.722622993867844,
+  "process_wall_ms_including_model_load_warmup_finalize": 273285.39890798857,
+  "timing": {
+    "read": {
+      "mean_ms": 5.358926037469974,
+      "p50_ms": 4.37766601680778,
+      "p95_ms": 11.267657997086642,
+      "min_ms": 3.3496450050733984,
+      "max_ms": 19.47236599517055
+    },
+    "preprocess": {
+      "mean_ms": 6.692251098305758,
+      "p50_ms": 6.955385208129883,
+      "p95_ms": 8.407878875732422,
+      "min_ms": 2.8533935546875,
+      "max_ms": 11.289834976196289
+    },
+    "inference": {
+      "mean_ms": 178.3036946016863,
+      "p50_ms": 176.87106132507324,
+      "p95_ms": 195.1991081237793,
+      "min_ms": 156.70180320739746,
+      "max_ms": 286.27634048461914
+    },
+    "decode": {
+      "mean_ms": 1.0970616777052693,
+      "p50_ms": 1.0943969246000051,
+      "p95_ms": 1.1627341096755117,
+      "min_ms": 0.5848350992891937,
+      "max_ms": 2.6371329149696976
+    },
+    "nms": {
+      "mean_ms": 0.0,
+      "p50_ms": 0.0,
+      "p95_ms": 0.0,
+      "min_ms": 0.0,
+      "max_ms": 0.0
+    },
+    "postprocess": {
+      "mean_ms": 1.0970616777052693,
+      "p50_ms": 1.0943969246000051,
+      "p95_ms": 1.1627341096755117,
+      "min_ms": 0.5848350992891937,
+      "max_ms": 2.6371329149696976
+    },
+    "orchestration": {
+      "mean_ms": 1.2442689453823326,
+      "p50_ms": 1.376181491650641,
+      "p95_ms": 1.6467176843434572,
+      "min_ms": 0.4332996904850006,
+      "max_ms": 4.226325108902529
+    },
+    "model_post": {
+      "mean_ms": 179.40075627939154,
+      "p50_ms": 177.95579563244246,
+      "p95_ms": 196.30205373396166,
+      "min_ms": 157.75655509787612,
+      "max_ms": 287.3428476450499
+    },
+    "core": {
+      "mean_ms": 187.33727632307964,
+      "p50_ms": 186.03425796027295,
+      "p95_ms": 204.18986338190734,
+      "min_ms": 165.392194991,
+      "max_ms": 293.56628001551144
+    },
+    "draw": {
+      "mean_ms": 1.4046267838202176,
+      "p50_ms": 1.4107619936112314,
+      "p95_ms": 1.6084179980680346,
+      "min_ms": 0.9009010100271553,
+      "max_ms": 2.3369220143649727
+    },
+    "encode": {
+      "mean_ms": 5.034802233063253,
+      "p50_ms": 5.058126000221819,
+      "p95_ms": 5.759215611033142,
+      "min_ms": 3.5412250144872814,
+      "max_ms": 9.954352979548275
+    },
+    "total": {
+      "mean_ms": 199.1356313774331,
+      "p50_ms": 197.82028096960858,
+      "p95_ms": 216.058989969315,
+      "min_ms": 176.42851002165116,
+      "max_ms": 307.8897580271587
+    }
+  },
+  "mean_candidates": 9.534368070953438,
+  "p95_candidates": 15.0,
+  "mean_kept": 9.534368070953438,
+  "p95_kept": 15.0,
+  "fps_mean": 5.021703012579618,
+  "component_contract": {
+    "read": "one sequential source-frame decode/read",
+    "preprocess": "route-native letterbox/color/normalization",
+    "inference": "backend model forward only",
+    "postprocess": "decoded detections plus class-aware NMS and result materialization",
+    "model_post": "inference + postprocess; excludes video read and input preprocessing",
+    "core": "route call from input frame through materialized detections, including preprocessing",
+    "draw": "common rectangle/text rendering",
+    "encode": "blocking write of one BGR frame to the common ffmpeg encoder pipe",
+    "total": "read + route core + draw + encoder-pipe write; excludes startup, warm-up and encoder finalization"
+  },
+  "environment": {
+    "python": "3.8.10",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "machine": "aarch64",
+    "opencv": "4.13.0",
+    "opencv_threads": 8,
+    "numpy": "1.24.4",
+    "torch": "2.4.1",
+    "ultralytics": "8.3.0",
+    "torch_threads": 8,
+    "torch_interop_threads": 2
+  }
+}

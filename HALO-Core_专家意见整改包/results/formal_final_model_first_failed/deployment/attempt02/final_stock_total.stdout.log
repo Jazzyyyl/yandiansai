@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "protocol": {"input_size":640,"threads":8,"packing":true,"warmup":5,"pool_allocator":false,"input_tensors":100,"tail_repeats":5,"model_tail_repeats":1,"confidence":0.250000,"nms_iou":0.700000,"nms_class_agnostic":false,"streaming_topk":1000,"max_keep":300,"output_mode":"concat","concatenated_output":"out0","precision":"default","cpu_affinity_expected":"0-7"},
+  "ncnn_options": {"use_fp16_packed":true,"use_fp16_storage":true,"use_fp16_arithmetic":true,"use_bf16_storage":false},
+  "contracts": {"regmaxes":[12,12,16],"residual_levels":[true,true,false],"residual_alpha":0.5,"decoded_range":15.0,"box_clipping":"after_nms_during_source_rescale","output_names":["out0","out1","out2"]},
+  "model_only": {"samples":100,"mean_ms":36.835148,"median_ms":36.711973,"p95_ms":38.104828,"min_ms":35.657337,"max_ms":42.362251,"cv_percent":2.158328,"fps_from_mean":27.147984},
+  "gates": {"mean_iou_min":0.99,"class_mismatches_max":0,"missing_max":0,"extra_max":0},
+  "selection_policy": {"retained_stage":"HC-D4","reason":"exact DFL retained; approximate D5 is diagnostic only","d5_correctness_gate_passed":true},
+  "selected_stage": "HC-D4",
+  "stages": {
+    "HC-D1": {
+      "only_change": "K12/K12/K16 scalar reference with bounded residual",
+      "tail_only": {"samples":500,"mean_ms":6.251043,"median_ms":6.273836,"p95_ms":6.355634,"min_ms":6.039216,"max_ms":6.487854,"cv_percent":1.419450,"fps_from_mean":159.973293},
+      "model_tail": {"samples":100,"mean_ms":41.887711,"median_ms":41.491878,"p95_ms":44.003706,"min_ms":40.949599,"max_ms":46.495557,"cv_percent":2.496328,"fps_from_mean":23.873350},
+      "mean_confidence_candidates": 10.470000,
+      "mean_retained_candidates": 10.470000,
+      "mean_dfl_decodes": 8400.000000,
+      "mean_kept": 1.950000,
+      "correctness_vs_D1": {"reference_detections":195,"candidate_detections":195,"matched":195,"missing":0,"extra":0,"class_mismatches":0,"mean_iou":1.000000000,"minimum_iou":1.000000000,"max_abs_box_error":0.000000000,"max_abs_score_error":0.000000000,"passed":true}
+    },
+    "HC-D2": {
+      "only_change": "classification-first filtering and streaming top-k",
+      "tail_only": {"samples":500,"mean_ms":1.476544,"median_ms":1.535094,"p95_ms":1.587914,"min_ms":1.171875,"max_ms":1.634994,"cv_percent":8.875634,"fps_from_mean":677.257228},
+      "model_tail": {"samples":100,"mean_ms":37.226027,"median_ms":36.859337,"p95_ms":39.239807,"min_ms":36.094039,"max_ms":43.630129,"cv_percent":2.801049,"fps_from_mean":26.862926},
+      "mean_confidence_candidates": 10.470000,
+      "mean_retained_candidates": 10.470000,
+      "mean_dfl_decodes": 10.470000,
+      "mean_kept": 1.950000,
+      "correctness_vs_D1": {"reference_detections":195,"candidate_detections":195,"matched":195,"missing":0,"extra":0,"class_mismatches":0,"mean_iou":1.000000000,"minimum_iou":1.000000000,"max_abs_box_error":0.000000000,"max_abs_score_error":0.000000000,"passed":true}
+    },
+    "HC-D3": {
+      "only_change": "fused exact softmax, expectation, residual, and distance recovery",
+      "tail_only": {"samples":500,"mean_ms":1.474545,"median_ms":1.535394,"p95_ms":1.585874,"min_ms":1.170855,"max_ms":1.650454,"cv_percent":8.920162,"fps_from_mean":678.175449},
+      "model_tail": {"samples":100,"mean_ms":37.236117,"median_ms":36.952597,"p95_ms":39.117489,"min_ms":35.769481,"max_ms":47.300818,"cv_percent":3.527315,"fps_from_mean":26.855647},
+      "mean_confidence_candidates": 10.470000,
+      "mean_retained_candidates": 10.470000,
+      "mean_dfl_decodes": 10.470000,
+      "mean_kept": 1.950000,
+      "correctness_vs_D1": {"reference_detections":195,"candidate_detections":195,"matched":195,"missing":0,"extra":0,"class_mismatches":0,"mean_iou":0.999999818,"minimum_iou":0.999998093,"max_abs_box_error":0.000091553,"max_abs_score_error":0.000000000,"passed":true}
+    },
+    "HC-D4": {
+      "only_change": "AArch64 NEON four-anchor classification and exact DFL fusion",
+      "tail_only": {"samples":500,"mean_ms":0.884199,"median_ms":0.882457,"p95_ms":0.930817,"min_ms":0.846237,"max_ms":1.091236,"cv_percent":2.736514,"fps_from_mean":1130.967682},
+      "model_tail": {"samples":100,"mean_ms":36.672359,"median_ms":36.462320,"p95_ms":38.077175,"min_ms":35.483744,"max_ms":39.679449,"cv_percent":1.960061,"fps_from_mean":27.268494},
+      "mean_confidence_candidates": 10.470000,
+      "mean_retained_candidates": 10.470000,
+      "mean_dfl_decodes": 10.470000,
+      "mean_kept": 1.950000,
+      "correctness_vs_D1": {"reference_detections":195,"candidate_detections":195,"matched":195,"missing":0,"extra":0,"class_mismatches":0,"mean_iou":0.999999819,"minimum_iou":0.999998093,"max_abs_box_error":0.000061035,"max_abs_score_error":0.000000000,"passed":true}
+    },
+    "HC-D5": {
+      "only_change": "NEON bit-exp DFL approximation behind an IoU gate",
+      "tail_only": {"samples":500,"mean_ms":0.879887,"median_ms":0.877717,"p95_ms":0.927277,"min_ms":0.844677,"max_ms":1.027096,"cv_percent":2.565617,"fps_from_mean":1136.509350},
+      "model_tail": {"samples":100,"mean_ms":37.039481,"median_ms":36.603222,"p95_ms":38.592214,"min_ms":35.861504,"max_ms":57.438303,"cv_percent":5.926743,"fps_from_mean":26.998218},
+      "mean_confidence_candidates": 10.470000,
+      "mean_retained_candidates": 10.470000,
+      "mean_dfl_decodes": 10.470000,
+      "mean_kept": 1.950000,
+      "correctness_vs_D1": {"reference_detections":195,"candidate_detections":195,"matched":195,"missing":0,"extra":0,"class_mismatches":0,"mean_iou":0.993756364,"minimum_iou":0.984817207,"max_abs_box_error":0.797302246,"max_abs_score_error":0.000000000,"passed":true}
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T19:51:16+0800",
+  "machine": "aarch64",
+  "compiler": "c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0",
+  "runners": {
+    "parent": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R1/bin/halo_video_e2e_parent",
+      "bytes": 4334880,
+      "sha256": "a1f2beee86cbc08bda93cdb1fb1586d16c66f8bbb458dd8e4860a6520fd3dccd"
+    },
+    "final": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R1/bin/halo_video_e2e_final",
+      "bytes": 4347824,
+      "sha256": "6f958cc808ac3a23448a7c5c94c409c2d5c623376f5a8b362ded6f47c0903dc4"
+    }
+  },
+  "libraries": {
+    "parent": {
+      "path": "/home/thtf/opt/halo_conv_20260729/HC-CV40-conv7-sparse-outlined-r1/build-release/src/libncnn.a",
+      "bytes": 6668944,
+      "sha256": "a8dd2e3a0eff387352c91f145cfea970a61a42f5db740e60eaf3bad53b8b7585"
+    },
+    "final": {
+      "path": "/home/thtf/opt/halo_conv_20260729/HC-CV44-conv2-shape-first-r1/build-release-hc-cv44-dev-r1/src/libncnn.a",
+      "bytes": 6676152,
+      "sha256": "0907913c5171b123b7dbf102a6aae609bcac6563768a17a6a65d38ecb20e621e"
+    }
+  }
+}

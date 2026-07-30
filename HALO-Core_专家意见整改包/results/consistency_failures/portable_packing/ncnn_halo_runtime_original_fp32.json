@@ -1,0 +1,20 @@
+{
+  "param": "/home/thtf/phytium_vision_turbo/models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+  "bin": "/home/thtf/phytium_vision_turbo/models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+  "input": "in0",
+  "output": "out0",
+  "input_size": 640,
+  "input_bin": "/home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin",
+  "input_sample_count": 100,
+  "sample_index": 0,
+  "threads": 8,
+  "packing": true,
+  "precision": "fp32",
+  "ncnn_options": {"use_fp16_packed": false, "use_fp16_storage": false, "use_fp16_arithmetic": false, "use_bf16_storage": false},
+  "fill": 0.01,
+  "count": 705600,
+  "storage_elembits": 32,
+  "export_elembits": 32,
+  "elempack": 1,
+  "shape": [8400, 84, 1, 2]
+}

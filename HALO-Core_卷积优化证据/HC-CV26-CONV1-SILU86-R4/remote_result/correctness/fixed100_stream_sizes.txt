@@ -1,0 +1,5 @@
+/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R4/correctness/.streams/2_c0.stream 655363608 bytes
+/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R4/correctness/.streams/2_f1.stream 655363608 bytes
+/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R4/correctness/.streams/out0_c0.stream 445443608 bytes
+/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R4/correctness/.streams/out0_f1.stream 445443608 bytes
+/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-CONV1-SILU86-R4/correctness/.streams/out0_p.stream 445443608 bytes

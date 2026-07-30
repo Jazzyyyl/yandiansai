@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T00:11:22+0800",
+  "experiment_id": "HC-CV15-LOO-RECOVERY-R2",
+  "status": "REGISTERED",
+  "reason": "R1 primary baseline-to-final deployment gates all passed, but one hanoi loo_no_exp outlier caused 27.0568% route CV and north loo_no_conv won only 2/3 by one 0.0544 ms reversal. R2 retains R1 unchanged and independently repeats only these two failed attribution cells.",
+  "cases": [
+    {
+      "scene": "hanoi_traffic",
+      "optimization": "HC-CV01_exp",
+      "final": "candidate",
+      "removed": "loo_no_exp"
+    },
+    {
+      "scene": "north_beach_roundabout",
+      "optimization": "HC-CV03_04_conv",
+      "final": "candidate",
+      "removed": "loo_no_conv"
+    }
+  ],
+  "protocol": {
+    "full_source_video": true,
+    "restarts": 5,
+    "paired_order": [
+      "final,removed",
+      "removed,final",
+      "final,removed",
+      "removed,final",
+      "final,removed"
+    ],
+    "settle_seconds": 15,
+    "idle_busy_max_percent": 20.0,
+    "threads": 8,
+    "preprocess_threads": 8,
+    "omp_threads": 2,
+    "affinity": "0-7",
+    "packing": true,
+    "precision": "default",
+    "warmup": 5,
+    "draw": true,
+    "encoder": "ffmpeg mpeg4 q=4 yuv420p"
+  },
+  "gates": {
+    "paired_wins_min": 4,
+    "mean_inference_save_ms_min": 0.05,
+    "paired_median_speedup_min": 1.001,
+    "final_inference_restart_cv_percent_max": 2.0,
+    "removed_inference_restart_cv_percent_max": 2.0,
+    "final_total_restart_cv_percent_max": 2.0,
+    "removed_total_restart_cv_percent_max": 2.0,
+    "all_frames_and_status_complete": true
+  },
+  "parents": {
+    "r1": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-FORMAL-VIDEO-R1/report.json",
+      "bytes": 83235,
+      "sha256": "a49b48f2ba31da5f5cdbb2b24c20b53d27cb6a7d53b9957e229622ad46beb95c"
+    },
+    "r1_audit": {
+      "path": "results/halo_conv/HC-CV15/HC-CV15-POST-AUDIT-R1.json",
+      "bytes": 2009,
+      "sha256": "da81dd33ed35020c526837ba3a135572c5e99a99c2808a3afbb3875b43f9a095"
+    },
+    "accuracy": {
+      "path": "results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-COMPOSITE-GATE-R2.json",
+      "bytes": 4814,
+      "sha256": "82f7f2c743dab4ebf717e4e1dd18655fa017f5c0962717046f789f62191755de"
+    }
+  }
+}

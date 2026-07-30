@@ -1,0 +1,15 @@
+{
+  "param": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param",
+  "bin": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.bin",
+  "input": "in0",
+  "output": "12",
+  "input_size": 640,
+  "threads": 8,
+  "packing": true,
+  "precision": "default",
+  "ncnn_options": {"use_fp16_packed": true, "use_fp16_storage": true, "use_fp16_arithmetic": true, "use_bf16_storage": false},
+  "fill": 0.01,
+  "pattern": "corner_bl",
+  "count": 204800,
+  "shape": [160, 160, 8, 3]
+}

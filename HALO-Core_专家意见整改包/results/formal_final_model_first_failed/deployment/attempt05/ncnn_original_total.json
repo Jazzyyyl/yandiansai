@@ -1,0 +1,16 @@
+{
+  "kind": "original",
+  "input_samples": 100,
+  "runs": 1,
+  "mean_ms": 40.2555,
+  "p50_ms": 39.9789,
+  "p95_ms": 42.0984,
+  "min_ms": 39.1237,
+  "max_ms": 44.1741,
+  "validation": [
+    {
+      "all_finite": true
+    }
+  ],
+  "raw_report": "/home/thtf/phytium_vision_turbo/results/expert_review/HC-REVIEW-R1/formal_final_model/deployment/attempt05/ncnn_original_total.raw.json"
+}

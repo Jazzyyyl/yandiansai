@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T21:55:33+0800",
+  "machine": "aarch64",
+  "compiler": "c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0",
+  "runners": {
+    "parent": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV52-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-FORMAL-VIDEO-R1/bin/halo_video_e2e_parent",
+      "bytes": 4347824,
+      "sha256": "6f958cc808ac3a23448a7c5c94c409c2d5c623376f5a8b362ded6f47c0903dc4"
+    },
+    "final": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV52-CONV4-W63-MICROPACK12-ALLOC-PRESERVE-FORMAL-VIDEO-R1/bin/halo_video_e2e_final",
+      "bytes": 4348384,
+      "sha256": "3cf75cc147fdbbf12a2a8224f5eb854e0dbb0f2a5735967dcfd02b26e962a7f3"
+    }
+  },
+  "libraries": {
+    "parent": {
+      "path": "/home/thtf/opt/halo_conv_20260729/HC-CV44-conv2-shape-first-r1/build-release-hc-cv44-dev-r1/src/libncnn.a",
+      "bytes": 6676152,
+      "sha256": "0907913c5171b123b7dbf102a6aae609bcac6563768a17a6a65d38ecb20e621e"
+    },
+    "final": {
+      "path": "/home/thtf/opt/halo_conv_20260729/HC-CV51-conv4-w63-micropack12-alloc-r1/build-release-hc-cv51-r1/src/libncnn.a",
+      "bytes": 6682296,
+      "sha256": "b3bd1765dd250ea6667b8f0986c1cf34b1dfedb70cd029d97b5ae58474eea2c8"
+    }
+  }
+}

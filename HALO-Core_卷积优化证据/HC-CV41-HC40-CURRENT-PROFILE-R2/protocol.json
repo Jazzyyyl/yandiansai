@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV41-HC40-CURRENT-PROFILE-R2",
+  "registered_at": "2026-07-29T19:00:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_PROFILE",
+  "condition": "Run only if HC-CV40 formal complete-video returns KEEP_VIDEO_CONV7_SPARSE.",
+  "purpose": "Re-rank convolution hotspots after HC-CV40 before changing another kernel.",
+  "source": "exact HC-CV40 source tree and exact screened release runner",
+  "measurement": {
+    "release_restarts": 3,
+    "release_fixed_inputs": 100,
+    "release_warmup": 10,
+    "profile_frames": 300,
+    "profile_warmup": 0,
+    "threads": 8,
+    "affinity": "0-7",
+    "candidate_flag": "HC_CV39_CONV7_SPARSE_PAD=1",
+    "optional_perf_events": [
+      "cycles",
+      "instructions",
+      "branches",
+      "branch-misses",
+      "cache-references",
+      "cache-misses",
+      "task-clock",
+      "context-switches",
+      "cpu-migrations",
+      "page-faults"
+    ]
+  },
+  "valid_if": {
+    "profile_and_release_output_byte_identical": true,
+    "each_profiled_layer_calls": 300,
+    "unparsed_profile_lines": 0
+  },
+  "interpretation": [
+    "NCNN_BENCHMARK layer time is diagnostic and must not be subtracted from release latency.",
+    "perf counters are mechanism evidence only and unavailable events do not invalidate the layer profile.",
+    "the next implementation target is selected from this new profile plus existing failure/benefit evidence, not from the old HC-CV25 ranking alone"
+  ],
+  "decision": "PROFILE_ONLY_NO_SPEED_CLAIM"
+}

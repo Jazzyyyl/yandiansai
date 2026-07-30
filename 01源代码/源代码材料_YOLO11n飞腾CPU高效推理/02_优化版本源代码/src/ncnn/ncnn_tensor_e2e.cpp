@@ -1,4 +1,4 @@
-﻿#include "net.h"
+#include "net.h"
 #include "yolo_tail_decode.h"
 
 #include <algorithm>
@@ -434,6 +434,7 @@ int main(int argc, char** argv) {
     const std::string perlevel_rp_ranges_arg = arg_value(argc, argv, "--perlevel-rp-ranges", "");
     const std::string dfl_layout_arg = arg_value(argc, argv, "--dfl-layout", "coord_bin");
     const std::string dfl_centers_arg = arg_value(argc, argv, "--dfl-centers", "");
+    const std::string precision_arg = arg_value(argc, argv, "--precision", "default");
     const int input_size = int_arg(argc, argv, "--input-size", 640);
     const int threads = int_arg(argc, argv, "--threads", 8);
     const int warmup = int_arg(argc, argv, "--warmup", 2);
@@ -452,8 +453,13 @@ int main(int argc, char** argv) {
                   << "--perlevel-cls-outputs 301,327,353 --perlevel-strides 8,16,32 "
                   << "--perlevel-rp-ranges 0,15,15 "
                   << "--input-size 640 --threads 8 --packing 1 --warmup 2 --runs 3 "
+                  << "--precision default|fp32 "
                   << "--conf 0.25 --iou 0.45 --max-keep 300 --dfl-layout coord_bin "
                   << "--dfl-regmax 0 --dfl-rp-range 0 --dfl-centers \"\"]\n";
+        return 2;
+    }
+    if (precision_arg != "default" && precision_arg != "fp32") {
+        std::cerr << "--precision must be default or fp32\n";
         return 2;
     }
 
@@ -489,6 +495,12 @@ int main(int argc, char** argv) {
     net.opt.use_vulkan_compute = false;
     net.opt.num_threads = threads;
     net.opt.use_packing_layout = packing != 0;
+    if (precision_arg == "fp32") {
+        net.opt.use_fp16_packed = false;
+        net.opt.use_fp16_storage = false;
+        net.opt.use_fp16_arithmetic = false;
+        net.opt.use_bf16_storage = false;
+    }
 
     if (net.load_param(param_path.c_str()) != 0) {
         std::cerr << "failed to load param: " << param_path << "\n";
@@ -664,6 +676,12 @@ int main(int argc, char** argv) {
               << "  \"input_samples\": " << inputs.size() << ",\n"
               << "  \"threads\": " << threads << ",\n"
               << "  \"packing\": " << (packing != 0 ? "true" : "false") << ",\n"
+              << "  \"precision\": \"" << precision_arg << "\",\n"
+              << "  \"ncnn_options\": {"
+              << "\"use_fp16_packed\": " << (net.opt.use_fp16_packed ? "true" : "false") << ", "
+              << "\"use_fp16_storage\": " << (net.opt.use_fp16_storage ? "true" : "false") << ", "
+              << "\"use_fp16_arithmetic\": " << (net.opt.use_fp16_arithmetic ? "true" : "false") << ", "
+              << "\"use_bf16_storage\": " << (net.opt.use_bf16_storage ? "true" : "false") << "},\n"
               << "  \"warmup\": " << warmup << ",\n"
               << "  \"runs\": " << runs << ",\n"
               << "  \"measurements\": " << total_ms.size() << ",\n"
@@ -686,4 +704,3 @@ int main(int argc, char** argv) {
               << "}\n";
     return 0;
 }
-

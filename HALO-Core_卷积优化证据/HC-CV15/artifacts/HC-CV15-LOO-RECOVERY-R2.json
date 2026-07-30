@@ -1,0 +1,630 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T00:41:18+0800",
+  "experiment_id": "HC-CV15-LOO-RECOVERY-R2",
+  "status": "FAIL",
+  "decision": "DROP",
+  "protocol": {
+    "schema_version": 1,
+    "timestamp": "2026-07-29T00:11:22+0800",
+    "experiment_id": "HC-CV15-LOO-RECOVERY-R2",
+    "status": "REGISTERED",
+    "reason": "R1 primary baseline-to-final deployment gates all passed, but one hanoi loo_no_exp outlier caused 27.0568% route CV and north loo_no_conv won only 2/3 by one 0.0544 ms reversal. R2 retains R1 unchanged and independently repeats only these two failed attribution cells.",
+    "cases": [
+      {
+        "scene": "hanoi_traffic",
+        "optimization": "HC-CV01_exp",
+        "final": "candidate",
+        "removed": "loo_no_exp"
+      },
+      {
+        "scene": "north_beach_roundabout",
+        "optimization": "HC-CV03_04_conv",
+        "final": "candidate",
+        "removed": "loo_no_conv"
+      }
+    ],
+    "protocol": {
+      "full_source_video": true,
+      "restarts": 5,
+      "paired_order": [
+        "final,removed",
+        "removed,final",
+        "final,removed",
+        "removed,final",
+        "final,removed"
+      ],
+      "settle_seconds": 15,
+      "idle_busy_max_percent": 20.0,
+      "threads": 8,
+      "preprocess_threads": 8,
+      "omp_threads": 2,
+      "affinity": "0-7",
+      "packing": true,
+      "precision": "default",
+      "warmup": 5,
+      "draw": true,
+      "encoder": "ffmpeg mpeg4 q=4 yuv420p"
+    },
+    "gates": {
+      "paired_wins_min": 4,
+      "mean_inference_save_ms_min": 0.05,
+      "paired_median_speedup_min": 1.001,
+      "final_inference_restart_cv_percent_max": 2.0,
+      "removed_inference_restart_cv_percent_max": 2.0,
+      "final_total_restart_cv_percent_max": 2.0,
+      "removed_total_restart_cv_percent_max": 2.0,
+      "all_frames_and_status_complete": true
+    },
+    "parents": {
+      "r1": {
+        "path": "results/halo_conv/HC-CV15/HC-CV15-FORMAL-VIDEO-R1/report.json",
+        "bytes": 83235,
+        "sha256": "a49b48f2ba31da5f5cdbb2b24c20b53d27cb6a7d53b9957e229622ad46beb95c"
+      },
+      "r1_audit": {
+        "path": "results/halo_conv/HC-CV15/HC-CV15-POST-AUDIT-R1.json",
+        "bytes": 2009,
+        "sha256": "da81dd33ed35020c526837ba3a135572c5e99a99c2808a3afbb3875b43f9a095"
+      },
+      "accuracy": {
+        "path": "results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-COMPOSITE-GATE-R2.json",
+        "bytes": 4814,
+        "sha256": "82f7f2c743dab4ebf717e4e1dd18655fa017f5c0962717046f789f62191755de"
+      }
+    }
+  },
+  "cases": [
+    {
+      "scene": "hanoi_traffic",
+      "optimization": "HC-CV01_exp",
+      "removed_route": "loo_no_exp",
+      "source": {
+        "path": "videos/input/open_source/hanoi_traffic.ogv",
+        "bytes": 3273957,
+        "sha256": "37c5cee5c687bbdf6d20cf754e1d1fbbc4e4f2368bd63fa321aae727e2996778",
+        "width": 400,
+        "height": 300,
+        "fps": 29.97002997002997,
+        "source_frames": 1223,
+        "stream_duration": 40.807433
+      },
+      "routes": {
+        "final": {
+          "raw": [
+            {
+              "restart": 1,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_final_rep1.json",
+              "report_sha256": "ad62cdbe2f5dd0fd891f751482309420c77762399ab3ca27ac6801eebda15ca7",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_final_rep1.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 29.1922,
+              "inference_p95_ms": 32.0215,
+              "total_mean_ms": 32.9929,
+              "total_p95_ms": 35.757,
+              "wall_ms": 40621.871643,
+              "complete": true
+            },
+            {
+              "restart": 2,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_final_rep2.json",
+              "report_sha256": "9a8e888ae903de5d34d87e110ae5bbf2e9531d8fd1a446fcb28807f72fe1aa54",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_final_rep2.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 29.1531,
+              "inference_p95_ms": 31.9973,
+              "total_mean_ms": 32.9526,
+              "total_p95_ms": 35.8507,
+              "wall_ms": 40572.086376,
+              "complete": true
+            },
+            {
+              "restart": 3,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_final_rep3.json",
+              "report_sha256": "f19f8b9c3fc3fbb2f8df6f9efa9e91fac94e0988bb8a438c30ced3971ed4df2c",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_final_rep3.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 29.3342,
+              "inference_p95_ms": 32.0983,
+              "total_mean_ms": 33.0729,
+              "total_p95_ms": 35.8314,
+              "wall_ms": 40738.807052,
+              "complete": true
+            },
+            {
+              "restart": 4,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_final_rep4.json",
+              "report_sha256": "ca2f2cbf3e8108ba86bc2d57bb9eb4fb2954bda267ed5dcc1d1b484ac3827fd9",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_final_rep4.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 29.1022,
+              "inference_p95_ms": 31.8113,
+              "total_mean_ms": 32.874,
+              "total_p95_ms": 35.532,
+              "wall_ms": 40479.554723,
+              "complete": true
+            },
+            {
+              "restart": 5,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_final_rep5.json",
+              "report_sha256": "659775849b223b305f9a889ff98ae00e26af9e6deea24f0183893524eabffc03",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_final_rep5.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 29.0226,
+              "inference_p95_ms": 31.6558,
+              "total_mean_ms": 32.8099,
+              "total_p95_ms": 35.594,
+              "wall_ms": 40396.729608,
+              "complete": true
+            }
+          ],
+          "inference": {
+            "restart_values": [
+              29.1922,
+              29.1531,
+              29.3342,
+              29.1022,
+              29.0226
+            ],
+            "mean": 29.160860000000003,
+            "median": 29.1531,
+            "cv_percent": 0.35520846768206227
+          },
+          "total": {
+            "restart_values": [
+              32.9929,
+              32.9526,
+              33.0729,
+              32.874,
+              32.8099
+            ],
+            "mean": 32.940459999999995,
+            "median": 32.9526,
+            "cv_percent": 0.27790419769720415
+          },
+          "all_complete": true
+        },
+        "loo_no_exp": {
+          "raw": [
+            {
+              "restart": 1,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_loo_no_exp_rep1.json",
+              "report_sha256": "984b8dc407b15083f805fa3ef032b2ae6e7cb91e5f7726d6f09b25c1f35add02",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_loo_no_exp_rep1.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 29.9006,
+              "inference_p95_ms": 32.7107,
+              "total_mean_ms": 33.6685,
+              "total_p95_ms": 36.5045,
+              "wall_ms": 41453.385601,
+              "complete": true
+            },
+            {
+              "restart": 2,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_loo_no_exp_rep2.json",
+              "report_sha256": "2ff79bebbd313990413d8c246178b0d0962b9cbe4b04dd3769b567f28ee89812",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_loo_no_exp_rep2.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.0306,
+              "inference_p95_ms": 32.6452,
+              "total_mean_ms": 33.7503,
+              "total_p95_ms": 36.3825,
+              "wall_ms": 41555.832252,
+              "complete": true
+            },
+            {
+              "restart": 3,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_loo_no_exp_rep3.json",
+              "report_sha256": "0c015f8197ce7f3a6d920f6bdb39012ee899e570925ecacd5585f58746ece2cd",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_loo_no_exp_rep3.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 49.8091,
+              "inference_p95_ms": 205.844,
+              "total_mean_ms": 53.6527,
+              "total_p95_ms": 210.49,
+              "wall_ms": 65905.309127,
+              "complete": true
+            },
+            {
+              "restart": 4,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_loo_no_exp_rep4.json",
+              "report_sha256": "f5178ea978f63c744cf28b9cadf5273bdfd5c6b917b876ca3cadcb2aef910e42",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_loo_no_exp_rep4.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 29.7306,
+              "inference_p95_ms": 32.506,
+              "total_mean_ms": 33.5562,
+              "total_p95_ms": 36.3312,
+              "wall_ms": 41314.977937,
+              "complete": true
+            },
+            {
+              "restart": 5,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/hanoi_traffic_loo_no_exp_rep5.json",
+              "report_sha256": "b9507deac57cf2e83094613c531de0acfe70e8e81a2851f8b71b27f550d516ee",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/hanoi_traffic_loo_no_exp_rep5.mp4",
+              "output_video_sha256": "3a07ac089dcb9e7be0c3b7ef3f3afb183e491b6cb586948736d5de37cebd5361",
+              "frames": 1223,
+              "output_frames": 1223,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 29.7905,
+              "inference_p95_ms": 32.6384,
+              "total_mean_ms": 33.5654,
+              "total_p95_ms": 36.3783,
+              "wall_ms": 41326.511118,
+              "complete": true
+            }
+          ],
+          "inference": {
+            "restart_values": [
+              29.9006,
+              30.0306,
+              49.8091,
+              29.7306,
+              29.7905
+            ],
+            "mean": 33.85228,
+            "median": 29.9006,
+            "cv_percent": 23.570245078484277
+          },
+          "total": {
+            "restart_values": [
+              33.6685,
+              33.7503,
+              53.6527,
+              33.5562,
+              33.5654
+            ],
+            "mean": 37.63862,
+            "median": 33.6685,
+            "cv_percent": 21.27431369032463
+          },
+          "all_complete": true
+        }
+      },
+      "comparison": {
+        "paired_saves_ms": [
+          0.708400000000001,
+          0.8775000000000013,
+          20.4749,
+          0.6283999999999992,
+          0.7679000000000009
+        ],
+        "paired_speedups": [
+          1.024266756188297,
+          1.0300997149531268,
+          1.6979873321924581,
+          1.0215928692676155,
+          1.0264586908133662
+        ],
+        "mean_inference_save_ms": 4.691420000000001,
+        "paired_median_speedup": 1.0264586908133662,
+        "wins": 5
+      },
+      "gates": {
+        "paired_wins_ge_4_of_5": true,
+        "mean_inference_save_ms_ge_0p05": true,
+        "paired_median_speedup_ge_1p001": true,
+        "final_inference_cv_le_2_percent": true,
+        "removed_inference_cv_le_2_percent": false,
+        "final_total_cv_le_2_percent": true,
+        "removed_total_cv_le_2_percent": false,
+        "all_frames_and_status_complete": true
+      },
+      "passed": false
+    },
+    {
+      "scene": "north_beach_roundabout",
+      "optimization": "HC-CV03_04_conv",
+      "removed_route": "loo_no_conv",
+      "source": {
+        "path": "videos/input/open_source/north_beach_roundabout.ogv",
+        "bytes": 51381888,
+        "sha256": "458b66db2cb188e58aa6bce12d446721a6467d30d5fc8c52c1891a2a877b7d6a",
+        "width": 1920,
+        "height": 1080,
+        "fps": 29.97,
+        "source_frames": 1723,
+        "stream_duration": 57.490824
+      },
+      "routes": {
+        "final": {
+          "raw": [
+            {
+              "restart": 1,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_final_rep1.json",
+              "report_sha256": "6a079eeee5b6cac04e80e37b330e62396987c824728e60156e4102634a8dcdf2",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_final_rep1.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.2802,
+              "inference_p95_ms": 34.6614,
+              "total_mean_ms": 55.6023,
+              "total_p95_ms": 68.6283,
+              "wall_ms": 96099.03712,
+              "complete": true
+            },
+            {
+              "restart": 2,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_final_rep2.json",
+              "report_sha256": "65a0aa5141ea5f0369ba596df021d558b3002d2d03284a540cfc78ba42342506",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_final_rep2.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.3371,
+              "inference_p95_ms": 34.6859,
+              "total_mean_ms": 55.7115,
+              "total_p95_ms": 68.7531,
+              "wall_ms": 96288.077646,
+              "complete": true
+            },
+            {
+              "restart": 3,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_final_rep3.json",
+              "report_sha256": "f709ee30e312cd6260e56e9be3274488c20e7c6977b0e8a06437eedabec57d02",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_final_rep3.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.3289,
+              "inference_p95_ms": 34.5921,
+              "total_mean_ms": 55.6774,
+              "total_p95_ms": 68.7714,
+              "wall_ms": 96225.969583,
+              "complete": true
+            },
+            {
+              "restart": 4,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_final_rep4.json",
+              "report_sha256": "31a8d6b40c5862c403ca96cf70d0cb3c8eced2a8b182adb91a6995b95a6d9815",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_final_rep4.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.3194,
+              "inference_p95_ms": 34.6737,
+              "total_mean_ms": 55.6722,
+              "total_p95_ms": 68.6427,
+              "wall_ms": 96219.707328,
+              "complete": true
+            },
+            {
+              "restart": 5,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_final_rep5.json",
+              "report_sha256": "0f52783b0534d847c6551e6ce4aa8bf509dde6f20f1567c43bfb2a441d4b2d94",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_final_rep5.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.1671,
+              "inference_p95_ms": 34.5739,
+              "total_mean_ms": 55.5404,
+              "total_p95_ms": 68.7493,
+              "wall_ms": 95987.329533,
+              "complete": true
+            }
+          ],
+          "inference": {
+            "restart_values": [
+              30.2802,
+              30.3371,
+              30.3289,
+              30.3194,
+              30.1671
+            ],
+            "mean": 30.286540000000002,
+            "median": 30.3194,
+            "cv_percent": 0.20744415285018244
+          },
+          "total": {
+            "restart_values": [
+              55.6023,
+              55.7115,
+              55.6774,
+              55.6722,
+              55.5404
+            ],
+            "mean": 55.64076,
+            "median": 55.6722,
+            "cv_percent": 0.11045787249916257
+          },
+          "all_complete": true
+        },
+        "loo_no_conv": {
+          "raw": [
+            {
+              "restart": 1,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_loo_no_conv_rep1.json",
+              "report_sha256": "c1248266e97c8a0bbc685a84292bb007447b9626e01cce92dd03c6c1af3269c6",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_loo_no_conv_rep1.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.7133,
+              "inference_p95_ms": 35.2223,
+              "total_mean_ms": 56.0893,
+              "total_p95_ms": 69.1431,
+              "wall_ms": 96938.627931,
+              "complete": true
+            },
+            {
+              "restart": 2,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_loo_no_conv_rep2.json",
+              "report_sha256": "36fc4810fe973a1029e0886352ae605ffbf7501ea716ba6867c5a541b8540c3f",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_loo_no_conv_rep2.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.6951,
+              "inference_p95_ms": 35.0189,
+              "total_mean_ms": 56.074,
+              "total_p95_ms": 69.0359,
+              "wall_ms": 96909.792965,
+              "complete": true
+            },
+            {
+              "restart": 3,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_loo_no_conv_rep3.json",
+              "report_sha256": "b4af70a5ee4e685ee3e09c63c197437198ad7b47545f82ae9748061afad70220",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_loo_no_conv_rep3.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.6054,
+              "inference_p95_ms": 34.9041,
+              "total_mean_ms": 55.9576,
+              "total_p95_ms": 68.9973,
+              "wall_ms": 96708.702878,
+              "complete": true
+            },
+            {
+              "restart": 4,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_loo_no_conv_rep4.json",
+              "report_sha256": "bfb820f635a30491e5479716e2f603265f8c7ef0330be69eea4136bb8a0b7ac3",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_loo_no_conv_rep4.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.7655,
+              "inference_p95_ms": 35.2033,
+              "total_mean_ms": 56.1431,
+              "total_p95_ms": 69.3348,
+              "wall_ms": 97027.777174,
+              "complete": true
+            },
+            {
+              "restart": 5,
+              "report": "results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2/raw/north_beach_roundabout_loo_no_conv_rep5.json",
+              "report_sha256": "842dfcc67f059b4db712f2b7ec100027a08979bcecc910cfefaf0f767bfbeb3c",
+              "output_video": "videos/output/halo_conv/HC-CV15-LOO-RECOVERY-R2/north_beach_roundabout_loo_no_conv_rep5.mp4",
+              "output_video_sha256": "3d630da1e388a62510eee1595c1ca58f6967861f8d29fe73fb0a4e8cfbd08d37",
+              "frames": 1723,
+              "output_frames": 1723,
+              "reader_status": 0,
+              "writer_status": 0,
+              "inference_mean_ms": 30.5276,
+              "inference_p95_ms": 34.9551,
+              "total_mean_ms": 55.9227,
+              "total_p95_ms": 69.1102,
+              "wall_ms": 96650.286499,
+              "complete": true
+            }
+          ],
+          "inference": {
+            "restart_values": [
+              30.7133,
+              30.6951,
+              30.6054,
+              30.7655,
+              30.5276
+            ],
+            "mean": 30.661379999999998,
+            "median": 30.6951,
+            "cv_percent": 0.2756037166900105
+          },
+          "total": {
+            "restart_values": [
+              56.0893,
+              56.074,
+              55.9576,
+              56.1431,
+              55.9227
+            ],
+            "mean": 56.03733999999999,
+            "median": 56.074,
+            "cv_percent": 0.1487265322983697
+          },
+          "all_complete": true
+        }
+      },
+      "comparison": {
+        "paired_saves_ms": [
+          0.4330999999999996,
+          0.35800000000000054,
+          0.27649999999999864,
+          0.4460999999999977,
+          0.36049999999999827
+        ],
+        "paired_speedups": [
+          1.0143030759374112,
+          1.0118007324365217,
+          1.009116717058647,
+          1.014713351847332,
+          1.011950104584133
+        ],
+        "mean_inference_save_ms": 0.37483999999999895,
+        "paired_median_speedup": 1.011950104584133,
+        "wins": 5
+      },
+      "gates": {
+        "paired_wins_ge_4_of_5": true,
+        "mean_inference_save_ms_ge_0p05": true,
+        "paired_median_speedup_ge_1p001": true,
+        "final_inference_cv_le_2_percent": true,
+        "removed_inference_cv_le_2_percent": true,
+        "final_total_cv_le_2_percent": true,
+        "removed_total_cv_le_2_percent": true,
+        "all_frames_and_status_complete": true
+      },
+      "passed": true
+    }
+  ],
+  "measured_frames_all_runs": 29460
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-CROSS-FRAMEWORK",
+  "scope": "preformal_smoke_excluded_from_aggregation",
+  "artifact": {
+    "path": "models/raw/yolo11n.torchscript",
+    "bytes": 10967839,
+    "sha256": "1722755487a561f9986496060ddceff314cce9e881b2c12326e0d3bc76f94209"
+  },
+  "fixed_input_header": {
+    "magic": 1314145614,
+    "count": 100,
+    "width": 640,
+    "height": 640,
+    "channels": 3,
+    "numpy_shape": [100, 3, 640, 640]
+  },
+  "contract_probe": {
+    "input_512": "PASS -> [1,84,5376]",
+    "input_640": "FAIL -> size 5376 must match size 8400 at dimension 2"
+  },
+  "diagnosis": "The old TorchScript was traced at 512 and cannot be used in the registered 640 cross-framework comparison.",
+  "decision": "QUARANTINE_OLD_ARTIFACT_REEXPORT_SAME_CHECKPOINT_AT_640"
+}
+

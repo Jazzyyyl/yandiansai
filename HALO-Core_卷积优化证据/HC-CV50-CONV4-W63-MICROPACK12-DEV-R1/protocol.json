@@ -1,0 +1,61 @@
+{
+  "experiment_id": "HC-CV50-CONV4-W63-MICROPACK12-DEV-R1",
+  "status_class": "DEVELOPMENT_SCREEN",
+  "hypothesis": "Packing each native 12-tile group immediately reduces per-worker transform scratch pressure without fusing GEMM/output or changing arithmetic order.",
+  "frozen_parent": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3",
+  "implementation": {
+    "shape": "conv4: F(6x6,3x3), M=8, N=729, K=16, B=64, output=160x160",
+    "tile_n": 92,
+    "micro_n": 12,
+    "unchanged_functions": [
+      "conv3x3s1_winograd63_transform_input_tile_fp16sa",
+      "conv3x3s1_winograd_transpose_pack_B_tile_fp16",
+      "conv3x3s1_winograd_gemm_transB_packed_tile_fp16sa",
+      "conv3x3s1_winograd63_transform_output_tile_fp16sa"
+    ],
+    "scratch_per_worker_bytes": {"c1_t92": 188416, "c2_micro12": 24576},
+    "input_phase_active_set_per_worker_bytes": {"c1_t92": 376832, "c2_micro12": 212992},
+    "private_l2_bytes": 524288
+  },
+  "routes": {
+    "parent": "frozen HC44 binary",
+    "c0": "same HC50 binary, stock F63 tile heuristic",
+    "c1": "same HC50 binary, TILE_N=92, full 92-tile per-worker transform scratch",
+    "c2": "same HC50 binary, TILE_N=92, transform/pack in 12/8/4/2/1 native groups"
+  },
+  "correctness": {
+    "synthetic_fills": [0.0, 1.0, -1.0, 0.25, -0.25, 0.01337, 3.5],
+    "outputs": ["11", "12", "out0"],
+    "fixed100_outputs": ["11", "12", "out0"],
+    "requirement": "c1 and c2 byte-identical for every registered output"
+  },
+  "timing": {
+    "data": "100 frozen real video tensors",
+    "threads": 8,
+    "warmup": 10,
+    "valid_blocks": 5,
+    "orders": [
+      "parent-c0-c1-c2",
+      "c2-c1-c0-parent",
+      "c0-c2-parent-c1",
+      "c1-parent-c2-c0",
+      "parent-c1-c0-c2"
+    ],
+    "cpu_affinity": "0-7",
+    "omp_dynamic": false,
+    "omp_wait_policy": "PASSIVE",
+    "omp_proc_bind": false
+  },
+  "promotion_gates": {
+    "parent_vs_c0_absolute_median_delta_max_ms": 0.15,
+    "c2_vs_c1_median_and_trimmed_saving_min_ms": 0.05,
+    "c2_vs_c1_wins": "4/5",
+    "c2_vs_c1_p95_median_nonnegative": true,
+    "c2_vs_parent_median_and_trimmed_saving_min_ms": 0.15,
+    "c2_vs_parent_wins": "4/5",
+    "c2_vs_parent_p95_median_nonnegative": true,
+    "all_route_cv_max_percent": 1.5,
+    "phase_input_median_saving_min_ms": 0.03
+  },
+  "claim_policy": "A SELECT authorizes a separate nine-restart formal gate only; no development result is a deployable speed claim."
+}

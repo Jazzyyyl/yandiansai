@@ -1,0 +1,148 @@
+{
+  "experiment_id": "HC-CV54-CONV4-SINGLE-OMP-TEAM-BARRIER-ALLOC-PRESERVE-DEV-R1",
+  "status": "PASS",
+  "decision": "DROP_HC54_SINGLE_TEAM_DEV",
+  "valid_blocks": 5,
+  "route_summary": {
+    "c3": {
+      "mean_of_block_means_ms": 24.53948,
+      "median_of_block_means_ms": 24.5485,
+      "cv_percent": 0.20662447527813946
+    },
+    "hc54": {
+      "mean_of_block_means_ms": 24.51202,
+      "median_of_block_means_ms": 24.4719,
+      "cv_percent": 0.3719314842121716
+    }
+  },
+  "comparison": {
+    "definition": "c3 minus hc54; positive means hc54 is faster",
+    "mean_savings_ms": [
+      -0.030699999999999505,
+      -0.1997,
+      0.15879999999999939,
+      0.10270000000000223,
+      0.10619999999999763
+    ],
+    "mean_saving_median_ms": 0.10270000000000223,
+    "mean_saving_20pct_trimmed_ms": 0.05940000000000012,
+    "p50_saving_median_ms": 0.0029000000000003467,
+    "p95_savings_ms": [
+      0.9311000000000007,
+      -0.4471000000000025,
+      -0.2632999999999974,
+      0.7631000000000014,
+      0.4756
+    ],
+    "p95_saving_median_ms": 0.4756,
+    "wins": 3
+  },
+  "phase": {
+    "c3": {
+      "samples": 100,
+      "input_median_ms": 0.20068,
+      "gemm_output_median_ms": 0.07637,
+      "total_median_ms": 0.27665999999999996,
+      "total_p95_ms": 0.3043
+    },
+    "hc54": {
+      "samples": 100,
+      "input_median_ms": 0.19483,
+      "gemm_output_median_ms": 0.07723,
+      "total_median_ms": 0.27196000000000004,
+      "total_p95_ms": 0.29059999999999997
+    },
+    "input_median_saving_ms": 0.005849999999999994,
+    "gemm_output_median_saving_ms": -0.0008599999999999997,
+    "total_median_saving_ms": 0.0046999999999999265,
+    "total_p95_saving_ms": 0.013700000000000045
+  },
+  "trace_audit": {
+    "events": [
+      [
+        "bt_live",
+        "1507328"
+      ],
+      [
+        "b_micro_create",
+        "1507328"
+      ],
+      [
+        "b_micro_release",
+        "1507328"
+      ],
+      [
+        "top_tile_create",
+        "753664"
+      ]
+    ],
+    "expected_events": [
+      [
+        "bt_live",
+        "1507328"
+      ],
+      [
+        "b_micro_create",
+        "1507328"
+      ],
+      [
+        "b_micro_release",
+        "1507328"
+      ],
+      [
+        "top_tile_create",
+        "753664"
+      ]
+    ],
+    "events_exact": true,
+    "mapping_present": true,
+    "input_owner": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "output_owner": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "same_iteration_owner": true,
+    "all_eight_threads_used": true
+  },
+  "source_audit": {
+    "exact_shape_guard_retained": true,
+    "single_new_env_guard": true,
+    "single_team_region": true,
+    "two_static_worksharing_loops_in_order": true,
+    "release_before_top_create": true,
+    "explicit_interstage_barrier": true,
+    "legacy_c3_branch_retained": true,
+    "task_map_trace_present": true,
+    "arithmetic_kernel_call_retained": true
+  },
+  "gates": {
+    "correctness_pass": true,
+    "source_audit_all_true": true,
+    "allocation_events_exact": true,
+    "task_mapping_present": true,
+    "same_iteration_owner": true,
+    "all_eight_threads_used": true,
+    "mean_median_saving_ge_0p08": true,
+    "mean_trimmed_saving_ge_0p08": false,
+    "wins_ge_4_of_5": false,
+    "whole_network_p95_median_nonnegative": true,
+    "local_total_p95_saving_ge_0p05": false,
+    "route_cv_le_1p5": true
+  },
+  "claim_policy": "development only; SELECT requires Slovenska600, fixed9 and full-video gates"
+}

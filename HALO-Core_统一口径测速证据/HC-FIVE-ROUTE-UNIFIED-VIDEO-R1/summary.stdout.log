@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "gates": {
+    "three_restarts_per_scene_route": true,
+    "all_source_and_output_frames_complete": true,
+    "inference_restart_cv_within_limit": true,
+    "model_post_restart_cv_within_limit": true,
+    "complete_restart_cv_within_limit": true
+  },
+  "summary_csv": "/home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-FIVE-ROUTE-UNIFIED-VIDEO-R1/summary.csv"
+}

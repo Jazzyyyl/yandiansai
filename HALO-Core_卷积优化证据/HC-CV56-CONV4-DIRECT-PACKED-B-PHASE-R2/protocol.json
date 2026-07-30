@@ -1,0 +1,17 @@
+{
+  "experiment_id": "HC-CV56-CONV4-DIRECT-PACKED-B-PHASE-R2",
+  "repair_of": "HC-CV56-CONV4-DIRECT-PACKED-B-PHASE-R1",
+  "repair_reason": "R1 stopped before build or inference because a source-audit assertion expected one arithmetic-expression occurrence while the untouched parent contains two legitimate occurrences",
+  "new_inference_in_r1": 0,
+  "parent": "HC51 allocation-preserved micro12 C3 in the same binary",
+  "only_change": "exact conv4 K=16 transform outputs use constant-lane NEON stores into final packed BT addresses; full B_microX allocation remains but is not touched by the direct route",
+  "correctness": "seven synthetic fills plus fixed100, outputs 11/12/out0, byte exact C3 vs direct",
+  "phase_protocol": "three reversed-order pairs, each 10 warmup plus 100 measured frames",
+  "gate": {
+    "median_input_phase_saving_ms_min": 0.08,
+    "positive_input_pairs_required": 3,
+    "median_total_phase_saving_ms_min": 0.0,
+    "dummy_allocation_bytes": 1507328
+  },
+  "promotion": "only a passing oracle advances to paired whole-network testing"
+}

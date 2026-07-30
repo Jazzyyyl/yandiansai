@@ -1,0 +1,11 @@
+experiment_id=HC-CV23-BOUNDED-TUNING-R1
+parent_hc_cv18b_variant=control
+selected_variant=t6_u1
+a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-B-R3/graphs/hc_cv18b_control.ncnn.param
+256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin
+643857c2ea880d080e08ba332509f018e13f1e2df5aaf42418dab032897d78a1  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV23/make_hc_cv23_params.py
+bbe627cf9a86d7f40b1eabda11bf6dd893565c01330053c3cc597948837c2fdf  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV23/summarize_hc_cv23.py
+f554018749d59fb2bacac365dac6f2c71c5eceef6923538735eeb828f10d212d  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/bin/ncnn_infer_bench_hc_cv23
+54ab68d6f0ec27f0c965f309ea711fe05033802bfd1ab28a8737b6d23f3e6b8a  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/HC-CV23-SUMMARY-R1.json
+1209eb7266a0ca9282294cf4c0cc49c86dcd5a3df95263b379918994d707643b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV23/graphs/HC-CV23-GRAPH-MANIFEST-R1.json

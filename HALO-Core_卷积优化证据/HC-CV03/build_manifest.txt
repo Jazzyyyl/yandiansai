@@ -1,0 +1,16 @@
+timestamp=2026-07-28T18:12:23+08:00
+experiment_id=HC-CV03
+parent_commit=56775de50990ab7f16627efdcf5529b49541206f
+source_status_begin
+ M src/layer/arm/convolution_arm_asimdhp.cpp
+source_status_end
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+governor=performance
+freq_khz=2500000
+4c0e3e80007d557956c5c5bb36182c9eb47da1cff6cce2b4487659421e6ed03c  /home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-RT7-1X1-R1/ncnn_1x1_aggressive.patch
+c362d145d6b6ba0b83f721f70e221f61384ddf6c731ee17f202999a41b634193  /home/thtf/hc_cv03_06_patch.py
+1eba47f45cb38b4d2c051301ced92564d92f6ae0c650e704987c65c8331fa192  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV03/convolution_arm_asimdhp.cpp
+56af9e04ab3c0e02db7f4ecd43fb7b2440c726b624603339116c0a08f433412a  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV03/libncnn.a
+c776ad51448fdc8b36ad22d50ffa707df23bfd52e7fffd1ebd0c60e4cbe6087c  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV03/halo_tail_benchmark_rt7v2_n4_k1
+6cb1c6a478b47ea1239233fb0bc61ab0c73a2cd150fc75ac04288f439917edea  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV03/ncnn_1x1_bypass_microbench
+7d6f9c888bbd2de4b03bee70fa22716c04a637e409dddf3274ecfb3e445893f5  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV03/cumulative.patch

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/smoke/pytorch_fused_first.npy",
+    "file_sha256": "637d3f4b24bdc7c70f5b242003b9f8822e9c88687c6f1a5340ec3a7049552d4e",
+    "shape": [
+      1,
+      84,
+      8400
+    ],
+    "dtype": "float32",
+    "elements": 705600,
+    "finite": true
+  },
+  "candidate": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/smoke/ort_first.npy",
+    "file_sha256": "6dd7cc8cbcf4155756a8bde7e2710c4d2b07d299c2861bfbef9b0488c5bd2ae9",
+    "shape": [
+      1,
+      84,
+      8400
+    ],
+    "dtype": "float32",
+    "elements": 705600,
+    "finite": true
+  },
+  "tolerances": {
+    "atol": 0.001,
+    "rtol": 0.0001
+  },
+  "metrics": {
+    "max_abs": 0.007110595703125,
+    "mean_abs": 2.022877673170045e-06,
+    "rmse": 2.3429198707745383e-05,
+    "cosine_similarity": 0.9999999999998931,
+    "allclose": true
+  }
+}

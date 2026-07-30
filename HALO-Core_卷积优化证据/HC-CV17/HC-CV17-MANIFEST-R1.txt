@@ -1,0 +1,18 @@
+experiment_id=HC-CV17-UPSTREAM-DIFFERENTIAL-R1
+created_at=2026-07-29T02:23:21+08:00
+base_commit=56775de50990ab7f16627efdcf5529b49541206f
+isolated_commit=92e0b8253bc9d16b0d77bd17693fe9a72fb64b64
+full_commit=e54f7b1f88434e1d844ea0551b880a1cfb079ce1
+full_state=REBASE_FAILED
+full_detail=error: 打补丁失败：src/layer/arm/neon_mathfun_fp16s.h:208 回落到三方合并... 应用补丁到 'src/layer/arm/neon_mathfun_fp16s.h' 存在冲突。 U src/layer/arm/neon_mathfun_fp16s.h 
+attribution=UPSTREAM_NOT_SELF_DEVELOPED
+eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param
+256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin
+a8e9cb15e25c5843eff94e850dc847d712f399b733f0a793c14f0ff8ac5aa648  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV16/bin/ncnn_infer_bench_release
+f9c823e960e634bd4d8b7c382d1f98d51054125e672049d6baf08162ca95fd46  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV16/bin/ncnn_dump_output_release
+6fff458bb5d14d53fe17b024d1e9c48ed0eab36937c9d518afc0b4c21d8625c7  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV17/summarize_hc_cv17.py
+650a68e6a375d453f572c91aa969d74e30cf2855b89c75feb6cfbfc13233f398  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/HC-CV17-ISOLATED-20240820-R1.patch
+ffa8f1a2b5750e410a96fc4a58fc7c67201f529ccf6942411996346d2d3f3171  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/HC-CV17-CURRENT-CUSTOM-RUNTIME-R1.patch
+69f09721d76b8564a445cef75f8ca946c9d7396af2b792ba738ea360fd839eb6  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/HC-CV17-SUMMARY-R1.json
+6b71f0d926e5d4da50c1095df4edb5a44cfc3b3d1d56dfb5127bc56135efab5b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/README.md

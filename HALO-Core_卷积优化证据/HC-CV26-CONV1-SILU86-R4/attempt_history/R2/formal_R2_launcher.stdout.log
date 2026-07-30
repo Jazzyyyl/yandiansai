@@ -1,0 +1,9 @@
+[A/7] Freeze inputs and host state
+/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/final/HC-CV24-RUNTIME-SOURCE-R1.patch: 成功
+/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/final/halo_core_hc_cv24_final.ncnn.param: 成功
+/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/final/halo_core_hc_cv24_final.ncnn.bin: 成功
+/home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin: 成功
+[B/7] Rebuild source, graphs, release, and profile binaries
+[C/7] Execute four-way byte-identity gates
+[D/7] Run branch, disassembly, and 300-frame profile audit
+HC-CV26 completed with DROP_PROFILE_REGRESSION

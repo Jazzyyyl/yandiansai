@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-AMENDMENT-A5",
+  "registered_at": "2026-07-30T01:10:07+08:00",
+  "status": "PRE_REGISTERED_BEFORE_FINAL_MODEL_ACCURACY_AND_TIMING",
+  "parent_amendment_sha256": "3865116a5a4714b9d33f1be10a6673123a751f4f8c093c6f53fb9f97f1878f97",
+  "reason": "A4 correctness work found two issues before its corrected timing began: packing=0 versus packing=1 missed the preregistered numeric gate, and the HC-CV12/32 convolution branch used weights different from the checkpoint supporting the final 0.389607 COCO mAP claim. The final primary table must use one accuracy-validated trained model artifact for both speed and accuracy. A4 and its failed gate remain immutable secondary evidence; no A4 timing result is claimed.",
+  "final_model": {
+    "identity": "HC-FINAL-NC1-R1 packed HALO model exported from the final HC-MAIN-R3 checkpoint",
+    "param_path": "results/halo_core_deploy/HC-FINAL-NC1-R1/halo_packed_raw.ncnn.param",
+    "param_sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb",
+    "bin_path": "results/halo_core_deploy/HC-FINAL-NC1-R1/halo_packed_raw.ncnn.bin",
+    "bin_sha256": "e8357bdfb16bd8561a4b3f274c9d8ac2838b3c96f2ebcaf9c0275b060fab38fa",
+    "existing_strict_fp32_coco_map50_95": 0.38960724873740676,
+    "existing_strict_fp32_accuracy_report": "results/halo_core_deploy/HC-FINAL-CV-R1_report.json"
+  },
+  "pre_timing_transfer_gate": {
+    "input": "all 100 frozen real preprocessed tensors",
+    "routes": ["stock_ncnn", "cumulative_halo_runtime_flags00", "hc39_flags10", "hc39_hc44_flags11"],
+    "self_describing_output_stream_sha256": "77be09ce692f2f0cf61b691c746b65645a9b7b654ca573c369cee6e19f90f99d",
+    "status": "PASS_BYTE_IDENTICAL",
+    "interpretation": "HC39 and HC44 transfer without changing any of the 100 final-model outputs; the cumulative patched runtime is also exact on this artifact."
+  },
+  "accuracy_extension": {
+    "arm": "final model, NCNN packing=1, default FP16 deployment options",
+    "dataset": "COCO2017 val5000",
+    "protocol": "imgsz640, class-aware multi-label NMS, conf0.001, IoU0.7, topk30000, max_det300, 8 threads, CPU0-7",
+    "reference_map50_95": 0.38960724873740676,
+    "absolute_min": 0.375,
+    "maximum_allowed_drop": 0.003,
+    "policy": "If the default-precision accuracy gate fails, default-precision final timing is descriptive only and cannot be paired with the strict-FP32 accuracy claim."
+  },
+  "final_deployment_matrix": {
+    "timing_boundary": "NCNN model forward only; fixed100 inputs; warmup 10; 8 threads; CPU0-7; default deployment precision; one pass per process; five valid complete order blocks.",
+    "arms": [
+      "ncnn_original_prod",
+      "final_stock",
+      "final_flags00",
+      "final_flags10",
+      "final_flags11"
+    ],
+    "orders": [
+      ["ncnn_original_prod", "final_stock", "final_flags00", "final_flags10", "final_flags11"],
+      ["final_stock", "final_flags00", "final_flags10", "final_flags11", "ncnn_original_prod"],
+      ["final_flags00", "final_flags10", "final_flags11", "ncnn_original_prod", "final_stock"],
+      ["final_flags10", "final_flags11", "ncnn_original_prod", "final_stock", "final_flags00"],
+      ["final_flags11", "ncnn_original_prod", "final_stock", "final_flags00", "final_flags10"]
+    ]
+  },
+  "claim_mapping": {
+    "framework_strict_fp32": "Use the already completed original-graph PyTorch/ONNX Runtime/stock NCNN matrix only.",
+    "model_architecture_composite": "ncnn_original_prod -> final_stock; report both mAP values and label model/weights/output-contract plus deployment-precision composite, not framework or kernel gain.",
+    "cumulative_self_developed_runtime": "final_stock -> final_flags00; identical graph, weights, options and all fixed100 outputs.",
+    "hc39_isolated": "final_flags00 -> final_flags10 only.",
+    "hc44_isolated": "final_flags10 -> final_flags11 only.",
+    "final_composite": "ncnn_original_prod -> final_flags11 may be shown only as the sum endpoint with an explicit decomposition.",
+    "packing_parameter": "No positive contribution is claimed because the A4 numeric equivalence gate failed."
+  },
+  "admission_and_analysis": {
+    "busy_percent_max": 10.0,
+    "temperature_c_max": 75.0,
+    "temperature_drift_c_max": 5.0,
+    "restart_cv_percent_max": 2.0,
+    "invalid_block_policy": "Retain and exclude the entire order block; do not cherry-pick arms.",
+    "primary_statistic": "mean of 100 per-input forward latencies, then mean across five process restarts",
+    "secondary_statistics": ["mean p50", "mean p95", "restart CV"]
+  }
+}

@@ -1,0 +1,6 @@
+attempt,valid_block,order,status,min_temperature_c,max_temperature_c,delta_c
+1,1,parent-c0-t32-t48-t64-t92,VALID,50.001,50.001,0.000
+2,2,t92-t64-t48-t32-c0-parent,VALID,51.001,51.001,0.000
+3,3,c0-t64-parent-t92-t32-t48,VALID,51.001,51.001,0.000
+4,4,t48-t32-t92-parent-t64-c0,VALID,51.001,51.001,0.000
+5,5,t64-parent-t32-c0-t92-t48,VALID,51.001,51.001,0.000

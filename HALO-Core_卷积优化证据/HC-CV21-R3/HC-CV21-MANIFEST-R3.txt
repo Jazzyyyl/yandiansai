@@ -1,0 +1,10 @@
+experiment_id=HC-CV21-ALL9-MEASUREMENT-CONFIRM-R3
+r2_disposition=DROP_CONTROL_CV_GT_2_PERCENT
+7681df7da02df23cb91b70375848b76d2ccae8c035efa10ddd939f57be336941  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/bin/ncnn_infer_bench_hc_cv21
+256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin
+a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/graphs/hc_cv21_control.ncnn.param
+960f314c79eb97ae278228e1654b9949f9f98719f6e741b76fd13b2300bef1b9  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/graphs/hc_cv21_all9.ncnn.param
+116773d0bd82000d691ba08b6f2e4944aeaf8d9c3aa36ddf07a3ae61bd61e669  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/HC-CV21-SUMMARY-R1.json
+ea28f741401ad20b9925b199fb30da001083ab81f860a521874d917b3ade9162  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R2/safety/asan_stress.json
+5160b5b49faf1bcb80152b3972441c6707219fb9a301f2c76cb749d48c39a156  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV21-R3/HC-CV21-SUMMARY-R3.json

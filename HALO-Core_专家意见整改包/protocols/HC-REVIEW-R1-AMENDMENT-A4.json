@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-REVIEW-R1-AMENDMENT-A4",
+  "registered_at": "2026-07-30T01:03:34+08:00",
+  "status": "PRE_REGISTERED_BEFORE_CORRECTED_DEPLOYMENT_TIMING",
+  "parent_protocol": "HC-REVIEW-R1-CROSS-FRAMEWORK",
+  "reason": "Post-timing numerical audit proved that the final fused HALO graph contains the custom Convolution activation_type=7 sentinel. Unmodified stock NCNN does not implement that sentinel, so the completed halo_stock_p0 and halo_stock_p1 timing arms exited successfully but produced functionally invalid outputs. Those arms and all deltas involving them are frozen as excluded negative evidence, not deleted.",
+  "unchanged_results": {
+    "strict_fp32_matrix": "Retain all five valid strict blocks without modification.",
+    "original_stock_production_arm": "Retain only as a descriptive composite endpoint; the corrected deployment matrix reruns it for order balance."
+  },
+  "portable_graph": {
+    "description": "Same trained HALO weights and packed-raw contract, but with standard separate Swish layers and no activation_type=7 graph/runtime sentinel.",
+    "param_path": "results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param",
+    "param_sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104",
+    "bin_path": "results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin",
+    "bin_sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+  },
+  "fused_graph": {
+    "description": "HALO B+C exact graph/runtime co-design with activation_type=7 fused SiLU and segmented INT8 input, requiring the cumulative HALO runtime.",
+    "param_path": "results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param",
+    "param_sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+    "bin_sha256": "256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b"
+  },
+  "pre_timing_correctness_observation": {
+    "input": "fixed100 sample 0",
+    "portable_stock_p1_sha256": "49f48ec8f02bef9202bec119542beeb5354744dc89e256d6ed7e6f2879e3b95e",
+    "portable_halo_runtime_flags00_sha256": "49f48ec8f02bef9202bec119542beeb5354744dc89e256d6ed7e6f2879e3b95e",
+    "fused_halo_runtime_flags00_sha256": "49f48ec8f02bef9202bec119542beeb5354744dc89e256d6ed7e6f2879e3b95e",
+    "interpretation": "The portable graph is a valid stock comparator, and the exact fused graph rewrite preserves the parent output on the supported HALO runtime."
+  },
+  "corrected_deployment_matrix": {
+    "timing_boundary": "NCNN model forward only; fixed100 inputs; warmup 10; 8 threads; CPU 0-7; one pass per process; five valid order blocks.",
+    "arms": [
+      "ncnn_original_prod",
+      "portable_stock_p0",
+      "portable_stock_p1",
+      "portable_flags00",
+      "fused_flags00",
+      "fused_flags10",
+      "fused_flags11"
+    ],
+    "orders": [
+      ["ncnn_original_prod", "portable_stock_p0", "portable_stock_p1", "portable_flags00", "fused_flags00", "fused_flags10", "fused_flags11"],
+      ["portable_stock_p0", "portable_stock_p1", "portable_flags00", "fused_flags00", "fused_flags10", "fused_flags11", "ncnn_original_prod"],
+      ["portable_stock_p1", "portable_flags00", "fused_flags00", "fused_flags10", "fused_flags11", "ncnn_original_prod", "portable_stock_p0"],
+      ["portable_flags00", "fused_flags00", "fused_flags10", "fused_flags11", "ncnn_original_prod", "portable_stock_p0", "portable_stock_p1"],
+      ["fused_flags00", "fused_flags10", "fused_flags11", "ncnn_original_prod", "portable_stock_p0", "portable_stock_p1", "portable_flags00"]
+    ]
+  },
+  "claim_mapping": {
+    "packing_parameter_gain": "portable_stock_p0 -> portable_stock_p1 only, subject to preregistered numeric equivalence gate.",
+    "cumulative_runtime_gain": "portable_stock_p1 -> portable_flags00 only; same portable graph and same bytes.",
+    "graph_runtime_codesign_gain": "portable_flags00 -> fused_flags00 only; same runtime and weights, exact output required.",
+    "hc39_gain": "fused_flags00 -> fused_flags10 only.",
+    "hc44_gain": "fused_flags10 -> fused_flags11 only.",
+    "composite_endpoint": "ncnn_original_prod -> fused_flags11 may be shown only as a composite deployment endpoint, never as a single self-developed kernel gain."
+  },
+  "correctness_gates": {
+    "cross_framework_original_fp32": "allclose(atol=1e-4, rtol=1e-4) for PyTorch/ORT/stock NCNN pairwise outputs on the same sample.",
+    "packing_p0_vs_p1": "shape equal, cosine similarity >= 0.9999 and mean absolute error <= 0.01.",
+    "exact_same_contract_routes": "portable_stock_p1, portable_flags00, fused_flags00, fused_flags10 and fused_flags11 must have identical self-describing output-stream SHA-256 across all fixed100 inputs.",
+    "nonfinite": "zero NaN and Inf in all inspected outputs.",
+    "unsupported_fused_stock": "Retain as negative evidence only; exclude from timing and gain tables."
+  },
+  "invalid_evidence_policy": "Preserve the original deployment matrix, failed consistency attempts, raw outputs and reason. Never overwrite or silently relabel them."
+}

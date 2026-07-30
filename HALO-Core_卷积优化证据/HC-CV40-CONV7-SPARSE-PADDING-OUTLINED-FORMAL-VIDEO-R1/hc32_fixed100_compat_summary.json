@@ -1,0 +1,66 @@
+{
+  "decision": "KEEP_CONV7_SPARSE_FIXED100",
+  "effects": {
+    "control_minus_candidate_median_mean_ms": 0.347800000000003,
+    "control_minus_candidate_median_p95_ms": 0.3200000000000003,
+    "control_minus_candidate_trimmed20_mean_ms": 0.36872857142857185,
+    "control_minus_candidate_wins": 8,
+    "parent_minus_candidate_mean_of_paired_ms": 0.5417000000000003,
+    "parent_minus_candidate_median_mean_ms": 0.4786999999999999,
+    "parent_minus_candidate_median_p95_ms": 0.6525999999999996,
+    "parent_minus_candidate_trimmed20_mean_ms": 0.5275285714285717,
+    "parent_minus_candidate_wins": 8,
+    "parent_minus_control_median_mean_ms": 0.04139999999999944
+  },
+  "experiment_id": "HC-CV40-CONV7-SPARSE-PADDING-OUTLINED-FORMAL-R1",
+  "gates": {
+    "all_route_cv_lte_1p5": true,
+    "control_median_p95_nonnegative": true,
+    "control_median_saving_gte_0p10": true,
+    "control_trimmed20_saving_gte_0p10": true,
+    "control_wins_gte_7_of_9": true,
+    "inherited_correctness_trace_disassembly": true,
+    "nine_valid_triplets": true,
+    "parent_control_abs_median_lte_0p15": true,
+    "parent_median_p95_nonnegative": true,
+    "parent_median_saving_gte_0p10": true,
+    "parent_trimmed20_saving_gte_0p10": true,
+    "parent_wins_gte_7_of_9": true
+  },
+  "invalid_attempts_preserved": 0,
+  "route_summary": {
+    "candidate": {
+      "cv_pct": 0.5902685351408226,
+      "mean_of_restart_means_ms": 29.826000000000004,
+      "median_restart_mean_ms": 29.7949
+    },
+    "control": {
+      "cv_pct": 0.2667810538287049,
+      "mean_of_restart_means_ms": 30.161533333333335,
+      "median_restart_mean_ms": 30.1557
+    },
+    "parent": {
+      "cv_pct": 1.1202015352452916,
+      "mean_of_restart_means_ms": 30.3677,
+      "median_restart_mean_ms": 30.2036
+    }
+  },
+  "valid_attempts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "selected_variant": "foundation",
+  "baseline_variant": "parent",
+  "correctness": {
+    "foundation": {
+      "byte_identical_to_000": true
+    }
+  }
+}

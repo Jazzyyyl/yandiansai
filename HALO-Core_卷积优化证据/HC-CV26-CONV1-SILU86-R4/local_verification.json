@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-07-29T13:06:00+08:00",
+  "formal_experiment": "HC-CV26-CONV1-SILU86-R4",
+  "decision": "DROP_BELOW_THRESHOLD",
+  "remote_manifest_entries": 321,
+  "local_files_checked": 321,
+  "missing_files": 0,
+  "sha256_mismatches": 0,
+  "formal_exit_code": 0,
+  "fixed100_json_count": 27,
+  "system_state_event_count": 27,
+  "valid_temperature_blocks": 9,
+  "invalid_temperature_blocks": 0,
+  "all_quiet_gates_passed": true,
+  "reproducibility_audit": "PASS",
+  "video_stage": "NOT_RUN_FIXED100_GATE"
+}

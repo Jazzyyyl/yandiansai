@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-06-17 09:49:21",
+  "row": {
+    "decision": "proceed_to_blob2_fused_kernel_probe",
+    "current_yuv_total_ms": 39.022666666666666,
+    "current_read_ms": 1.11552,
+    "current_preprocess_ms": 0.578846,
+    "current_inference_ms": 36.5429,
+    "current_residual_ms": 0.7854006666666606,
+    "tail_tap2_ms": 33.4468,
+    "current_boundary_equiv_ms": 3.674946,
+    "target_speedup": 1.02,
+    "target_total_ms": 38.25751633986928,
+    "allowed_fused_boundary_ms": 2.9097956732026162,
+    "required_boundary_saving_ms": 0.7651503267973836
+  },
+  "inputs": {
+    "yuv_repeat_json": "results/json/ffmpeg_yuv420p_direct_video_e2e_neon_omp8_repeat_summary.json",
+    "tail_tap2_json": "results/json/first_layer_tail_subgraph_tap2.json"
+  },
+  "artifact_paths": {
+    "json": "results/json/first_layer_fusion_budget.json",
+    "csv": "results/raw_csv/first_layer_fusion_budget.csv",
+    "md": "docs/report/first_layer_fusion_budget.md"
+  }
+}

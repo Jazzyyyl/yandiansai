@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R3",
+  "recorded_at": "2026-07-30T06:54:00+08:00",
+  "status": "FROZEN_POST_HOC_DECISION_PROTOCOL_BEFORE_ZERO_INFERENCE_REANALYSIS",
+  "classification": {
+    "kind": "post-hoc semantic gate repair over immutable R2 outputs",
+    "independent_preregistration": false,
+    "new_inference_allowed": false,
+    "new_coco_evaluation_allowed": false,
+    "metric_value_mutation_allowed": false,
+    "sample_filtering_allowed": false
+  },
+  "objective": "Accept or reject the already completed R2 full-COCO measurement using a directionally correct non-regression rule, while preserving R2 and its failed symmetric gate unchanged.",
+  "user_decision": {
+    "verbatim": "这精度没问题了",
+    "interpretation": "The directly measured HC-CV44 accuracy is accepted as the final deployment accuracy; no further accuracy rerun is requested."
+  },
+  "immutable_r2_inputs": {
+    "raw_evaluator_report": {
+      "sha256": "1226a2e2cc6a4a6a713c46fc5b3c76904da6c38fa4fe55ef093d3e896c6e40cf",
+      "status": "FAIL",
+      "meaning": "valid completed 5000-image measurement whose only false gate is reference_delta_within_atol"
+    },
+    "same_raw_comparison": {
+      "sha256": "1f5c9f30889299554c52669aa1710856da3cdcc2fe24b5ea25d8796b8036e8da",
+      "status": "PASS",
+      "compared_predictions": 3489
+    },
+    "formal_gate_failure_report": {
+      "sha256": "84b7a6717e55b503b3a6748be1e1716466a5f05a61e26d40fa424d544042a06c",
+      "status": "VALID_MEASUREMENT_GATE_FAIL"
+    },
+    "r2_protocol": {
+      "sha256": "95fc5b27139313b6440ab0da35ef1ca2583a1aac62a0e20a615287493fb68d11"
+    },
+    "fp32_parent_report": {
+      "sha256": "4a0ad24396d16f5e88ceabe2ae64894c8e68ef519a30db3f114821f96a71ab7e"
+    }
+  },
+  "r2_measurement_frozen_facts": {
+    "dataset": "COCO val2017",
+    "images": 5000,
+    "predictions": 879606,
+    "prediction_sha256": "803340f27b275678e97ae2248e8d6a758e0ec48847fb1c47d97f047e475cf972",
+    "current_map50_95": 0.37743136079164386,
+    "previous_final_map50_95": 0.3772110654284852,
+    "delta_vs_previous": 0.00022029536315865128,
+    "fp32_parent_map50_95": 0.379838604351121,
+    "delta_vs_fp32_parent": -0.0024072435594771434
+  },
+  "gate_semantics": {
+    "preserved_r2_gate": {
+      "expression": "abs(current_map50_95 - previous_final_map50_95) <= 0.0002",
+      "result": false,
+      "role": "reproducibility diagnostic only",
+      "reason_not_used_for_acceptance": "A symmetric absolute-difference gate rejects improvements as well as regressions."
+    },
+    "r3_primary_non_regression_gate": {
+      "expression": "current_map50_95 - previous_final_map50_95 >= -0.0002",
+      "result_expected": true,
+      "meaning": "No material accuracy regression relative to the prior accepted final result."
+    },
+    "r3_fp32_accuracy_budget_gate": {
+      "expression": "current_map50_95 - fp32_parent_map50_95 >= -0.003",
+      "result_expected": true,
+      "meaning": "The accepted mixed-precision deployment remains within the original 0.003 mAP50-95 budget relative to its FP32 parent."
+    }
+  },
+  "scope_gates": {
+    "exactly_5000_images": true,
+    "image_ids_sha256_exact": true,
+    "all_predictions_finite": true,
+    "same_raw_independent_decoder_smoke": true,
+    "exactly_four_routes_no_stock": true,
+    "new_inference_runs_exact": 0,
+    "new_coco_evaluations_exact": 0
+  },
+  "formal_routes": [
+    "PyTorch 原始 YOLO11n",
+    "ONNX Runtime 原始 YOLO11n",
+    "初赛最终 NCNN",
+    "当前最终 HC-CV44"
+  ],
+  "boundary_notes": [
+    "R3 cannot turn R2 into a preregistered PASS; it creates a transparent post-hoc decision record and leaves R2 FAIL intact.",
+    "The directly measured accuracy value comes only from R2. R3 performs no model execution and no COCOeval.",
+    "The first three routes use the original YOLO11n graph; HC-CV44 uses the accepted HALO mixed-precision graph, so cross-route accuracy deltas are not convolution-kernel attribution.",
+    "Accuracy-run timing is diagnostic and does not replace the strict tensor or weighted-video speed evidence."
+  ]
+}

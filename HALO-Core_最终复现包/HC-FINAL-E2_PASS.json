@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-28T10:16:25+0800",
+  "experiment_id": "HC-FINAL-E2",
+  "status": "PASS",
+  "checkpoint": {
+    "path": "/root/autodl-tmp/halo-core/outputs/halo_core/main/HC-MAIN-R3/weights/best.pt",
+    "sha256": "2336cf54d3355af57299af1330f1061d4aec41f95f69fe22c43df1b1e5a5bc37"
+  },
+  "config": {
+    "path": "/root/autodl-tmp/halo-core/configs/halo_core/hc_main.json",
+    "sha256": "0285aacd9d3e9c23640a62c1cf11f85102e722432dad7250299d593dab84851e",
+    "embedded_structure_match": true
+  },
+  "device": "cpu",
+  "seed": 20260728,
+  "imgsz": 640,
+  "opset": 12,
+  "versions": {
+    "torch": "2.0.0+cu118",
+    "onnx": "1.16.2",
+    "onnxruntime": "1.19.2"
+  },
+  "contract": {
+    "input": {
+      "name": "images",
+      "shape": [
+        1,
+        3,
+        640,
+        640
+      ],
+      "dtype": "float32"
+    },
+    "layout": "[4*K distribution logits][4 residual logits when enabled][80 class logits]",
+    "levels": [
+      {
+        "name": "p3",
+        "stride": 8,
+        "regmax": 12,
+        "residual_channels": 4,
+        "classes": 80,
+        "shape": [
+          1,
+          132,
+          80,
+          80
+        ]
+      },
+      {
+        "name": "p4",
+        "stride": 16,
+        "regmax": 12,
+        "residual_channels": 4,
+        "classes": 80,
+        "shape": [
+          1,
+          132,
+          40,
+          40
+        ]
+      },
+      {
+        "name": "p5",
+        "stride": 32,
+        "regmax": 16,
+        "residual_channels": 0,
+        "classes": 80,
+        "shape": [
+          1,
+          144,
+          20,
+          20
+        ]
+      }
+    ],
+    "decode": "softmax over K; expectation on linspace(0,15,K); P3/P4 add 0.5*expected_local_bin_width*tanh(residual); ltrb decoded from anchor centers then multiplied by stride"
+  },
+  "shapes_passed": true,
+  "numerics": {
+    "raw_tolerance": 0.001,
+    "decoded_tolerance": 0.01,
+    "packed_trace_tolerance": 1e-06,
+    "raw": [
+      {
+        "shape": [
+          1,
+          132,
+          80,
+          80
+        ],
+        "max_abs_error": 5.054473876953125e-05,
+        "mean_abs_error": 3.9686597119725775e-06,
+        "max_relative_error_abs_ref_ge_1e-3": 0.0077714137732982635,
+        "cosine_similarity": 0.9999999999999164
+      },
+      {
+        "shape": [
+          1,
+          132,
+          40,
+          40
+        ],
+        "max_abs_error": 6.29425048828125e-05,
+        "mean_abs_error": 6.1712762544630095e-06,
+        "max_relative_error_abs_ref_ge_1e-3": 0.0031710159964859486,
+        "cosine_similarity": 0.9999999999998088
+      },
+      {
+        "shape": [
+          1,
+          144,
+          20,
+          20
+        ],
+        "max_abs_error": 9.72747802734375e-05,
+        "mean_abs_error": 5.9543085626501124e-06,
+        "max_relative_error_abs_ref_ge_1e-3": 0.002289263065904379,
+        "cosine_similarity": 0.999999999999751
+      }
+    ],
+    "decoded": {
+      "shape": [
+        1,
+        84,
+        8400
+      ],
+      "max_abs_error": 0.00177001953125,
+      "mean_abs_error": 1.4588514432034572e-06,
+      "max_relative_error_abs_ref_ge_1e-3": 7.18132869224064e-05,
+      "cosine_similarity": 0.9999999999999787
+    },
+    "packed_constant_trace": {
+      "shape": [
+        1,
+        1113600
+      ],
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "max_relative_error_abs_ref_ge_1e-3": 0.0,
+      "cosine_similarity": 1.0
+    },
+    "passed": true
+  },
+  "artifacts": {
+    "raw_onnx": {
+      "path": "outputs/halo_core/export/HC-FINAL-E2/halo_raw.onnx",
+      "sha256": "e0ebd2dad109821963ecf69691eb90b250edcfb4ca406b6b3eab6f8359d7704f",
+      "bytes": 10385754
+    },
+    "decoded_onnx": {
+      "path": "outputs/halo_core/export/HC-FINAL-E2/halo_decoded.onnx",
+      "sha256": "1dbafda0a215163273769014a58cd6a40c674a219596d06e505f39b268e5c989",
+      "bytes": 10453503
+    },
+    "raw_torchscript": {
+      "path": "outputs/halo_core/export/HC-FINAL-E2/halo_raw.torchscript",
+      "sha256": "dcb21b31699b72f29a6dc5cbb6b1cbc6c3e805d38c415f3a8173092ae80d18cf",
+      "bytes": 10917945
+    },
+    "packed_raw_torchscript": {
+      "path": "outputs/halo_core/export/HC-FINAL-E2/halo_packed_raw.torchscript",
+      "sha256": "674478d046e93825c12b41ffd3e0626af0e86a0e84be75acc1a2499ec07586d4",
+      "bytes": 10951805,
+      "shape": [
+        1,
+        1113600
+      ]
+    },
+    "decoded_torchscript": {
+      "path": "outputs/halo_core/export/HC-FINAL-E2/halo_decoded.torchscript",
+      "sha256": "d36d718aa0557617e405f5882a6592631d267462d39a92445f8c81dd08be3a96",
+      "bytes": 11056067,
+      "shape": [
+        1,
+        84,
+        8400
+      ]
+    },
+    "golden_npz": {
+      "path": "outputs/halo_core/export/HC-FINAL-E2/golden_raw.npz",
+      "sha256": "962be1f7e574258e46e9412c5d2946867c497dff74f98e75dc39006da0b39541",
+      "bytes": 10816077
+    },
+    "constant_input_fp32": {
+      "path": "outputs/halo_core/export/HC-FINAL-E2/constant_input_fp32.bin",
+      "sha256": "2238ad3f2d9560bf6e835a4807d311c9052a008804c6a7af8467c51e6f0a2fb5",
+      "bytes": 4915200,
+      "fill": 0.01,
+      "shape": [
+        1,
+        3,
+        640,
+        640
+      ]
+    },
+    "packed_constant_fp32_reference": {
+      "path": "outputs/halo_core/export/HC-FINAL-E2/packed_constant_fp32_ref.bin",
+      "sha256": "10b839e472f731d8f45c85414da3d594f6e078bd6e432b214a3d4f29d7193f24",
+      "bytes": 4454400,
+      "fill": 0.01,
+      "shape": [
+        1,
+        1113600
+      ]
+    }
+  }
+}

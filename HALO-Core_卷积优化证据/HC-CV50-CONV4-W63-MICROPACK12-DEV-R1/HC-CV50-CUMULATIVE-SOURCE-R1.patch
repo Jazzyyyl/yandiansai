@@ -1,0 +1,642 @@
+diff --git a/src/layer/arm/convolution_3x3_winograd_fp16s.h b/src/layer/arm/convolution_3x3_winograd_fp16s.h
+index 7332d61a..1f0868e7 100644
+--- a/src/layer/arm/convolution_3x3_winograd_fp16s.h
++++ b/src/layer/arm/convolution_3x3_winograd_fp16s.h
+@@ -5893,6 +5893,35 @@ static void conv3x3s1_winograd63_fp16sa(const Mat& bottom_blob, Mat& top_blob, c
+     int TILE_M, TILE_N, TILE_K;
+     conv3x3s1_winograd_get_optimal_tile_mnk_fp16(M, N, K, B, TILE_M, TILE_N, TILE_K, nT);
+ 
++    // HC-CV46: conv_4 has only one output pack (M=8).  The stock cache
++    // heuristic therefore produces nn_M=1 and TILE_N=732, leaving the
++    // complete GEMM + output-transform phase on one thread.  Split only this
++    // exact F(6x6,3x3) shape along independent Winograd tiles.  K remains
++    // unsplit, so each output keeps the original accumulation order.
++    const bool hc_cv46_conv4_shape = M == 8 && N == 729 && K == 16 && outw == 160 && outh == 160;
++    int hc_cv46_tile_n = 0;
++    if (hc_cv46_conv4_shape)
++    {
++        const char* hc_cv46_tile_n_env = getenv("HC_CV46_CONV4_TILE_N");
++        if (hc_cv46_tile_n_env)
++            hc_cv46_tile_n = atoi(hc_cv46_tile_n_env);
++        if (hc_cv46_tile_n == 32 || hc_cv46_tile_n == 48 || hc_cv46_tile_n == 64 || hc_cv46_tile_n == 92)
++            TILE_N = hc_cv46_tile_n;
++        else
++            hc_cv46_tile_n = 0;
++    }
++    const bool hc_cv46_parallel_n = hc_cv46_tile_n != 0;
++    // HC-CV50: keep the proven T92 stage boundary, but reduce the transform
++    // scratch from one full 92-tile block per worker to the native 12-tile
++    // packing quantum.  The existing transform and transpose-pack routines
++    // are reused unchanged, so arithmetic and packed-B ordering stay fixed.
++    const bool hc_cv50_micro_pack = hc_cv46_tile_n == 92 && getenv("HC_CV50_CONV4_MICRO_PACK") != 0;
++    const bool hc_cv46_phase_trace = hc_cv46_conv4_shape && getenv("HC_CV46_PHASE_TRACE") != 0;
++    struct timespec hc_cv46_t0;
++    struct timespec hc_cv46_t1;
++    if (hc_cv46_phase_trace)
++        clock_gettime(CLOCK_MONOTONIC_RAW, &hc_cv46_t0);
++
+     const int nn_M = (M + TILE_M - 1) / TILE_M;
+     const int nn_N = (N + TILE_N - 1) / TILE_N;
+     const int nn_K = (K + TILE_K - 1) / TILE_K;
+@@ -5903,7 +5932,47 @@ static void conv3x3s1_winograd63_fp16sa(const Mat& bottom_blob, Mat& top_blob, c
+ 
+     const int nn_NK = nn_N * nn_K;
+ 
+-    if (nT > 1 && nn_NK < nT)
++    if (hc_cv50_micro_pack)
++    {
++        const int MICRO_N = 12;
++        Mat B_microX(MICRO_N * B * TILE_K, 1, nT, 2u, opt.workspace_allocator);
++
++        #pragma omp parallel for num_threads(nT) schedule(static)
++        for (int ppjk = 0; ppjk < nn_NK; ppjk++)
++        {
++            const int ppj = ppjk / nn_K;
++            const int ppk = ppjk % nn_K;
++
++            const int j = ppj * TILE_N;
++            const int k = ppk * TILE_K;
++
++            const int max_jj = std::min((N - j), TILE_N);
++            const int max_kk = std::min((K - k), TILE_K);
++
++            Mat B_micro = B_microX.channel(get_omp_thread_num());
++            Mat BT_tile = BT.channel(j / TILE_N).depth(k / TILE_K);
++
++            int local_j = 0;
++            size_t packed_offset = 0;
++            while (local_j < max_jj)
++            {
++                const int remain_jj = max_jj - local_j;
++                const int micro_jj = remain_jj >= 12 ? 12 : remain_jj >= 8 ? 8 : remain_jj >= 4 ? 4 : remain_jj >= 2 ? 2 : 1;
++
++                conv3x3s1_winograd63_transform_input_tile_fp16sa(bottom_blob, B_micro, j + local_j, micro_jj, k, max_kk, 1);
++
++                // Preserve BT's original row stride while advancing every
++                // row to the next packed tile group.
++                Mat BT_micro = BT_tile;
++                BT_micro.data = (unsigned char*)BT_tile.data + packed_offset * 2u;
++                conv3x3s1_winograd_transpose_pack_B_tile_fp16(B_micro, BT_micro, B, micro_jj, max_kk, 1);
++
++                packed_offset += (size_t)micro_jj * max_kk;
++                local_j += micro_jj;
++            }
++        }
++    }
++    else if (nT > 1 && nn_NK < nT)
+     {
+         Mat B_tile(TILE_N * B * TILE_K, 2u, opt.workspace_allocator);
+ 
+@@ -5953,19 +6022,24 @@ static void conv3x3s1_winograd63_fp16sa(const Mat& bottom_blob, Mat& top_blob, c
+         }
+     }
+ 
++    if (hc_cv46_phase_trace)
++        clock_gettime(CLOCK_MONOTONIC_RAW, &hc_cv46_t1);
++
+     Mat top_tileX(TILE_N * B * TILE_M, 1, nT, 2u, opt.workspace_allocator);
+ 
+-    #pragma omp parallel for num_threads(nT)
+-    for (int ppj = 0; ppj < nn_M; ppj++)
++    if (hc_cv46_parallel_n)
+     {
+-        const int i = ppj * TILE_M;
+-
+-        Mat top_tile = top_tileX.channel(get_omp_thread_num());
++        #pragma omp parallel for num_threads(nT) schedule(static)
++        for (int ppij = 0; ppij < nn_M * nn_N; ppij++)
++        {
++            const int ppj = ppij / nn_N;
++            const int ppn = ppij % nn_N;
++            const int i = ppj * TILE_M;
++            const int j = ppn * TILE_N;
+ 
+-        const int max_ii = std::min((M - i), TILE_M);
++            Mat top_tile = top_tileX.channel(get_omp_thread_num());
+ 
+-        for (int j = 0; j < N; j += TILE_N)
+-        {
++            const int max_ii = std::min((M - i), TILE_M);
+             const int max_jj = std::min((N - j), TILE_N);
+ 
+             for (int k = 0; k < K; k += TILE_K)
+@@ -5983,4 +6057,52 @@ static void conv3x3s1_winograd63_fp16sa(const Mat& bottom_blob, Mat& top_blob, c
+             conv3x3s1_winograd63_transform_output_tile_fp16sa(top_tile, top_blob, bias, i, max_ii, j, max_jj);
+         }
+     }
++    else
++    {
++        #pragma omp parallel for num_threads(nT)
++        for (int ppj = 0; ppj < nn_M; ppj++)
++        {
++            const int i = ppj * TILE_M;
++
++            Mat top_tile = top_tileX.channel(get_omp_thread_num());
++
++            const int max_ii = std::min((M - i), TILE_M);
++
++            for (int j = 0; j < N; j += TILE_N)
++            {
++                const int max_jj = std::min((N - j), TILE_N);
++
++                for (int k = 0; k < K; k += TILE_K)
++                {
++                    const int max_kk = std::min((K - k), TILE_K);
++
++                    const Mat AT_tile = AT.channel(i / TILE_M).depth(k / TILE_K);
++
++                    const Mat BT_tile = BT.channel(j / TILE_N).depth(k / TILE_K);
++
++                    conv3x3s1_winograd_gemm_transB_packed_tile_fp16sa(AT_tile, BT_tile, top_tile, B, max_ii, max_jj, k, max_kk, opt.use_a53_a55_optimized_kernel);
++                }
++
++                // transform output
++                conv3x3s1_winograd63_transform_output_tile_fp16sa(top_tile, top_blob, bias, i, max_ii, j, max_jj);
++            }
++        }
++    }
++
++    if (hc_cv46_phase_trace)
++    {
++        struct timespec hc_cv46_t2;
++        clock_gettime(CLOCK_MONOTONIC_RAW, &hc_cv46_t2);
++        const unsigned long long input_ns =
++            (unsigned long long)(hc_cv46_t1.tv_sec - hc_cv46_t0.tv_sec) * 1000000000ull +
++            (unsigned long long)(hc_cv46_t1.tv_nsec - hc_cv46_t0.tv_nsec);
++        const unsigned long long gemm_output_ns =
++            (unsigned long long)(hc_cv46_t2.tv_sec - hc_cv46_t1.tv_sec) * 1000000000ull +
++            (unsigned long long)(hc_cv46_t2.tv_nsec - hc_cv46_t1.tv_nsec);
++        fprintf(stderr,
++                "HC_CV46_CONV4_F63 tile_n=%d micro_pack=%d M=%d N=%d K=%d B=%d TILE_M=%d TILE_N=%d TILE_K=%d nn_M=%d nn_N=%d nn_K=%d input_tasks=%d output_tasks=%d input_ns=%llu gemm_output_ns=%llu\n",
++                hc_cv46_tile_n, hc_cv50_micro_pack ? 1 : 0, M, N, K, B, TILE_M, TILE_N, TILE_K, nn_M, nn_N, nn_K,
++                nn_N * nn_K, hc_cv46_parallel_n ? nn_M * nn_N : nn_M,
++                input_ns, gemm_output_ns);
++    }
+ }
+diff --git a/src/layer/arm/convolution_arm_asimdhp.cpp b/src/layer/arm/convolution_arm_asimdhp.cpp
+index b1a98ea2..88ba425f 100644
+--- a/src/layer/arm/convolution_arm_asimdhp.cpp
++++ b/src/layer/arm/convolution_arm_asimdhp.cpp
+@@ -16,6 +16,11 @@
+ 
+ #include "cpu.h"
+ 
++#include <sched.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <time.h>
++
+ #if __ARM_NEON
+ #include <arm_neon.h>
+ #endif // __ARM_NEON
+@@ -82,6 +87,304 @@ static void convolution_transform_kernel_packed_fp16s_neon(const Mat& weight_dat
+     }
+ }
+ 
++
++// PHYT_1X1_MICROKERNEL_CANDIDATE: shape-specific pack8 fp16 1x1 direct kernel.
++// HC-CV03 adds two-output-pack input reuse.  HC-CV04/05 change only these
++// compile-time search constants, preserving the exact accumulation order.
++#define PHYT_RT7V2_SPATIAL_TILE 6
++#define PHYT_RT7V2_K_UNROLL 1
++static NCNN_FORCEINLINE float16x8_t phyt_exact_silu_fp16(float16x8_t _v)
++{
++    const float16x8_t _one = vdupq_n_f16(1.f);
++    return vdivq_f16(_v, vaddq_f16(_one, exp_ps_f16(vnegq_f16(_v))));
++}
++
++template<int pixel_unroll>
++static int phyt_quantize_fp16sa_segmented_pack8_impl(const std::vector<Mat>& bottom_blobs, Mat& top_blob_int8, float quantize_scale, const Option& opt)
++{
++    if (bottom_blobs.size() < 2 || top_blob_int8.dims != 3 || top_blob_int8.elempack != 8 ||
++        top_blob_int8.elembits() != 8 || !(quantize_scale > 0.f))
++        return -233;
++
++    const int w = bottom_blobs[0].w;
++    const int h = bottom_blobs[0].h;
++    const int size = w * h;
++    int total_channels = 0;
++    for (size_t segment = 0; segment < bottom_blobs.size(); segment++)
++    {
++        const Mat& blob = bottom_blobs[segment];
++        if (blob.dims != 3 || blob.w != w || blob.h != h || blob.elempack != 8 || blob.elembits() != 16)
++            return -233;
++        total_channels += blob.c;
++    }
++    if (top_blob_int8.w != w || top_blob_int8.h != h || top_blob_int8.c != total_channels)
++        return -233;
++
++    // Identical to Quantize_arm::forward_fp16sa: fp32 scale is rounded once
++    // to fp16 and each fp16 lane is multiplied before float2int8.
++    const float16x8_t _scale = vdupq_n_f16((__fp16)quantize_scale);
++
++    #pragma omp parallel for num_threads(opt.num_threads) schedule(static)
++    for (int global_q = 0; global_q < total_channels; global_q++)
++    {
++        int segment_index = 0;
++        int local_q = global_q;
++        while (local_q >= bottom_blobs[segment_index].c)
++        {
++            local_q -= bottom_blobs[segment_index].c;
++            segment_index++;
++        }
++        const __fp16* ptr = bottom_blobs[segment_index].channel(local_q);
++        signed char* outptr = top_blob_int8.channel(global_q);
++
++        int i = 0;
++        if (pixel_unroll == 4)
++        {
++            for (; i + 3 < size; i += 4)
++            {
++                vst1_s8(outptr, float2int8(vmulq_f16(vld1q_f16(ptr), _scale)));
++                vst1_s8(outptr + 8, float2int8(vmulq_f16(vld1q_f16(ptr + 8), _scale)));
++                vst1_s8(outptr + 16, float2int8(vmulq_f16(vld1q_f16(ptr + 16), _scale)));
++                vst1_s8(outptr + 24, float2int8(vmulq_f16(vld1q_f16(ptr + 24), _scale)));
++                ptr += 32;
++                outptr += 32;
++            }
++        }
++        else
++        {
++            for (; i + 1 < size; i += 2)
++            {
++                vst1_s8(outptr, float2int8(vmulq_f16(vld1q_f16(ptr), _scale)));
++                vst1_s8(outptr + 8, float2int8(vmulq_f16(vld1q_f16(ptr + 8), _scale)));
++                ptr += 16;
++                outptr += 16;
++            }
++        }
++        for (; i < size; i++)
++        {
++            vst1_s8(outptr, float2int8(vmulq_f16(vld1q_f16(ptr), _scale)));
++            ptr += 8;
++            outptr += 8;
++        }
++    }
++
++    return 0;
++}
++
++int phyt_quantize_fp16sa_segmented_pack8(const std::vector<Mat>& bottom_blobs, Mat& top_blob_int8, float quantize_scale, int pixel_unroll, const Option& opt)
++{
++    if (pixel_unroll == 2)
++        return phyt_quantize_fp16sa_segmented_pack8_impl<2>(bottom_blobs, top_blob_int8, quantize_scale, opt);
++    if (pixel_unroll == 4)
++        return phyt_quantize_fp16sa_segmented_pack8_impl<4>(bottom_blobs, top_blob_int8, quantize_scale, opt);
++    return -233;
++}
++
++template<int spatial_tile>
++static void phyt_conv1x1s1_pack8_fp16sa_neon(const Mat& bottom_blob, Mat& top_blob, const Mat& weight_data_tm, const Mat& bias_data, bool fuse_exact_silu, const Option& opt)
++{
++    const int pixels = bottom_blob.w * bottom_blob.h;
++    const int in_pack = bottom_blob.c;
++    const int out_pack = top_blob.c;
++    const int blocks = (pixels + spatial_tile - 1) / spatial_tile;
++    const int out_pairs = out_pack / 2;
++
++    const __fp16* input = (const __fp16*)bottom_blob;
++    const __fp16* weights = (const __fp16*)weight_data_tm;
++    const __fp16* bias = bias_data.empty() ? 0 : (const __fp16*)bias_data;
++    __fp16* output = (__fp16*)top_blob;
++
++    #pragma omp parallel for collapse(2) num_threads(opt.num_threads) schedule(static)
++    for (int pair = 0; pair < out_pairs; pair++)
++    {
++        for (int b = 0; b < blocks; b++)
++        {
++            const int op = pair * 2;
++            const int n0 = b * spatial_tile;
++            const int remain = pixels - n0 >= spatial_tile ? spatial_tile : pixels - n0;
++            const float16x8_t bias0 = bias ? vld1q_f16(bias + op * 8) : vdupq_n_f16((__fp16)0.f);
++            const float16x8_t bias1 = bias ? vld1q_f16(bias + (op + 1) * 8) : vdupq_n_f16((__fp16)0.f);
++            float16x8_t acc0[spatial_tile];
++            float16x8_t acc1[spatial_tile];
++            #pragma GCC unroll 8
++            for (int n = 0; n < spatial_tile; n++)
++            {
++                acc0[n] = bias0;
++                acc1[n] = bias1;
++            }
++
++            const auto accumulate_ip = [&](int ip)
++            {
++                const __fp16* in0 = input + ((size_t)ip * pixels + n0) * 8;
++                const __fp16* wbase0 = weights + ((size_t)op * in_pack + ip) * 64;
++                const __fp16* wbase1 = weights + ((size_t)(op + 1) * in_pack + ip) * 64;
++                #pragma GCC unroll 8
++                for (int lane = 0; lane < 8; lane++)
++                {
++                    const float16x8_t wv0 = vld1q_f16(wbase0 + lane * 8);
++                    const float16x8_t wv1 = vld1q_f16(wbase1 + lane * 8);
++                    #pragma GCC unroll 8
++                    for (int n = 0; n < spatial_tile; n++)
++                    {
++                        if (n < remain)
++                        {
++                            const float16x8_t sx = vdupq_n_f16(in0[n * 8 + lane]);
++                            acc0[n] = vfmaq_f16(acc0[n], wv0, sx);
++                            acc1[n] = vfmaq_f16(acc1[n], wv1, sx);
++                        }
++                    }
++                }
++            };
++            int ip = 0;
++            for (; ip + PHYT_RT7V2_K_UNROLL <= in_pack; ip += PHYT_RT7V2_K_UNROLL)
++            {
++                accumulate_ip(ip);
++#if PHYT_RT7V2_K_UNROLL == 2
++                accumulate_ip(ip + 1);
++#endif
++            }
++            for (; ip < in_pack; ip++) accumulate_ip(ip);
++
++            __fp16* out0 = output + ((size_t)op * pixels + n0) * 8;
++            __fp16* out1 = output + ((size_t)(op + 1) * pixels + n0) * 8;
++            #pragma GCC unroll 8
++            for (int n = 0; n < spatial_tile; n++)
++            {
++                if (n < remain)
++                {
++                    // acc is already fp16, exactly matching the value that
++                    // the unfused path stores and Swish reloads.  Applying
++                    // SiLU here therefore removes traffic without moving the
++                    // numerical rounding boundary.
++                    const float16x8_t outv0 = fuse_exact_silu ? phyt_exact_silu_fp16(acc0[n]) : acc0[n];
++                    const float16x8_t outv1 = fuse_exact_silu ? phyt_exact_silu_fp16(acc1[n]) : acc1[n];
++                    vst1q_f16(out0 + n * 8, outv0);
++                    vst1q_f16(out1 + n * 8, outv1);
++                }
++            }
++        }
++    }
++}
++
++// HC-CV20: logically concatenate pack8 channel segments inside the K loop.
++// Segment order is the original Concat order, so global-ip/lane accumulation
++// remains bit-for-bit identical to the materialized tensor path.
++static void phyt_conv1x1s1_pack8_fp16sa_segmented_neon(const std::vector<Mat>& bottom_blobs, Mat& top_blob, const Mat& weight_data_tm, const Mat& bias_data, bool fuse_exact_silu, const Option& opt)
++{
++    const int pixels = bottom_blobs[0].w * bottom_blobs[0].h;
++    int in_pack = 0;
++    for (size_t segment = 0; segment < bottom_blobs.size(); segment++)
++        in_pack += bottom_blobs[segment].c;
++
++    const int out_pack = top_blob.c;
++    const int blocks = (pixels + PHYT_RT7V2_SPATIAL_TILE - 1) / PHYT_RT7V2_SPATIAL_TILE;
++    const int out_pairs = out_pack / 2;
++    const __fp16* weights = (const __fp16*)weight_data_tm;
++    const __fp16* bias = bias_data.empty() ? 0 : (const __fp16*)bias_data;
++    __fp16* output = (__fp16*)top_blob;
++
++    #pragma omp parallel for collapse(2) num_threads(opt.num_threads) schedule(static)
++    for (int pair = 0; pair < out_pairs; pair++)
++    {
++        for (int b = 0; b < blocks; b++)
++        {
++            const int op = pair * 2;
++            const int n0 = b * PHYT_RT7V2_SPATIAL_TILE;
++            const int remain = pixels - n0 >= PHYT_RT7V2_SPATIAL_TILE ? PHYT_RT7V2_SPATIAL_TILE : pixels - n0;
++            const float16x8_t bias0 = bias ? vld1q_f16(bias + op * 8) : vdupq_n_f16((__fp16)0.f);
++            const float16x8_t bias1 = bias ? vld1q_f16(bias + (op + 1) * 8) : vdupq_n_f16((__fp16)0.f);
++            float16x8_t acc0[PHYT_RT7V2_SPATIAL_TILE];
++            float16x8_t acc1[PHYT_RT7V2_SPATIAL_TILE];
++            #pragma GCC unroll 8
++            for (int n = 0; n < PHYT_RT7V2_SPATIAL_TILE; n++)
++            {
++                acc0[n] = bias0;
++                acc1[n] = bias1;
++            }
++
++            int global_ip = 0;
++            for (size_t segment = 0; segment < bottom_blobs.size(); segment++)
++            {
++                const Mat& segment_blob = bottom_blobs[segment];
++                const __fp16* segment_input = (const __fp16*)segment_blob;
++                for (int local_ip = 0; local_ip < segment_blob.c; local_ip++, global_ip++)
++                {
++                    const __fp16* in0 = segment_input + ((size_t)local_ip * pixels + n0) * 8;
++                    const __fp16* wbase0 = weights + ((size_t)op * in_pack + global_ip) * 64;
++                    const __fp16* wbase1 = weights + ((size_t)(op + 1) * in_pack + global_ip) * 64;
++                    #pragma GCC unroll 8
++                    for (int lane = 0; lane < 8; lane++)
++                    {
++                        const float16x8_t wv0 = vld1q_f16(wbase0 + lane * 8);
++                        const float16x8_t wv1 = vld1q_f16(wbase1 + lane * 8);
++                        #pragma GCC unroll 8
++                        for (int n = 0; n < PHYT_RT7V2_SPATIAL_TILE; n++)
++                        {
++                            if (n < remain)
++                            {
++                                const float16x8_t sx = vdupq_n_f16(in0[n * 8 + lane]);
++                                acc0[n] = vfmaq_f16(acc0[n], wv0, sx);
++                                acc1[n] = vfmaq_f16(acc1[n], wv1, sx);
++                            }
++                        }
++                    }
++                }
++            }
++
++            __fp16* out0 = output + ((size_t)op * pixels + n0) * 8;
++            __fp16* out1 = output + ((size_t)(op + 1) * pixels + n0) * 8;
++            #pragma GCC unroll 8
++            for (int n = 0; n < PHYT_RT7V2_SPATIAL_TILE; n++)
++            {
++                if (n < remain)
++                {
++                    const float16x8_t outv0 = fuse_exact_silu ? phyt_exact_silu_fp16(acc0[n]) : acc0[n];
++                    const float16x8_t outv1 = fuse_exact_silu ? phyt_exact_silu_fp16(acc1[n]) : acc1[n];
++                    vst1q_f16(out0 + n * 8, outv0);
++                    vst1q_f16(out1 + n * 8, outv1);
++                }
++            }
++        }
++    }
++}
++
++int Convolution_arm::forward_fp16sa_segmented(const std::vector<Mat>& bottom_blobs, Mat& top_blob, const Option& opt) const
++{
++    if (bottom_blobs.size() < 2 || kernel_w != 1 || kernel_h != 1 || dilation_w != 1 || dilation_h != 1 || stride_w != 1 || stride_h != 1)
++        return -233;
++    if (pad_left != 0 || pad_right != 0 || pad_top != 0 || pad_bottom != 0)
++        return -233;
++    if (activation_type != 0 && activation_type != 7)
++        return -233;
++
++    const int w = bottom_blobs[0].w;
++    const int h = bottom_blobs[0].h;
++    int total_in_pack = 0;
++    for (size_t segment = 0; segment < bottom_blobs.size(); segment++)
++    {
++        const Mat& blob = bottom_blobs[segment];
++        if (blob.dims != 3 || blob.w != w || blob.h != h || blob.elempack != 8 || blob.elembits() != 16)
++            return -233;
++        total_in_pack += blob.c;
++    }
++
++    const int expected_input = weight_data_size / num_output;
++    if (total_in_pack * 8 != expected_input || num_output % 16 != 0)
++        return -233;
++    const bool promoted_shape =
++        (w == 160 && h == 160 && expected_input == 48 && num_output == 64) ||
++        (w == 40 && h == 40 && expected_input == 192 && num_output == 128);
++    if (!promoted_shape || weight_data_tm.empty())
++        return -233;
++
++    top_blob.create(w, h, num_output / 8, (size_t)16u, 8, opt.blob_allocator);
++    if (top_blob.empty())
++        return -100;
++
++    phyt_conv1x1s1_pack8_fp16sa_segmented_neon(bottom_blobs, top_blob, weight_data_tm, bias_data_fp16, activation_type == 7, opt);
++    return 0;
++}
++
+ int Convolution_arm::create_pipeline_fp16s(const Option& opt)
+ {
+     const int maxk = kernel_w * kernel_h;
+@@ -184,9 +487,28 @@ int Convolution_arm::create_pipeline_fp16s(const Option& opt)
+     }
+ #endif // NCNN_GNU_INLINE_ASM
+ 
++    // PHYT_1X1_MICROKERNEL_PIPELINE: keep SGEMM weights and also prepare
++    // direct packed weights for layers that may use the custom microkernel.
++    const bool phyt_1x1_microkernel_layer =
++        kernel_w == 1 && kernel_h == 1 &&
++        dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 1 && stride_h == 1 &&
++        elempack == 8 && out_elempack == 8 &&
++        ((num_input == 32 && num_output == 32) ||
++         (num_input == 48 && num_output == 64) ||
++         (num_input == 64 && num_output == 64) ||
++         (num_input == 80 && num_output == 80) ||
++         (num_input == 96 && num_output == 128) ||
++         (num_input == 192 && num_output == 128) ||
++         (num_input == 256 && num_output == 64));
++
+     if (opt.use_fp16_arithmetic && ((opt.use_sgemm_convolution && prefer_sgemm) || (kernel_w == 1 && kernel_h == 1)))
+     {
+         convolution_im2col_gemm_transform_kernel_fp16sa(weight_data, weight_sgemm_data, num_input, num_output, kernel_w, kernel_h, opt);
++        if (phyt_1x1_microkernel_layer)
++        {
++            convolution_transform_kernel_packed_fp16s_neon(weight_data, weight_data_tm, num_input, num_output, kernel_w, kernel_h, elempack, out_elempack);
++        }
+ 
+         ncnn::cast_float32_to_float16(bias_data, bias_data_fp16, opt);
+ 
+@@ -298,6 +620,79 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+     const int kernel_extent_w = dilation_w * (kernel_w - 1) + 1;
+     const int kernel_extent_h = dilation_h * (kernel_h - 1) + 1;
+ 
++    const bool hc_cv30_target =
++        w == 640 && h == 640 && channels == 3 && elempack == 1 && bottom_blob.elembits() == 16 &&
++        num_output == 16 && kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 2 && stride_h == 2 && pad_left == 1 && pad_right == 1 && pad_top == 1 && pad_bottom == 1 &&
++        activation_type == 0 && !weight_data_tm.empty();
++    if (hc_cv30_target)
++    {
++        const size_t out_elemsize = elemsize / elempack * 8;
++        top_blob.create(320, 320, 2, out_elemsize, 8, opt.blob_allocator);
++        if (top_blob.empty())
++            return -100;
++        hc_cv30_conv3x3s2_pack1to8_fp16sa_neon_nopad_ho16(bottom_blob, top_blob, weight_data_tm, bias_data_fp16, opt);
++        return 0;
++    }
++
++    const bool hc_cv39_conv7_target =
++        w == 160 && h == 160 && channels == 8 && elempack == 8 && bottom_blob.elembits() == 16 &&
++        num_output == 64 && kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 2 && stride_h == 2 && pad_left == 1 && pad_right == 1 && pad_top == 1 && pad_bottom == 1 &&
++        activation_type == 0 && !weight_data_tm.empty();
++    static const bool hc_cv39_conv7_sparse_pad = []() {
++        const char* value = getenv("HC_CV39_CONV7_SPARSE_PAD");
++        return value && value[0] == '1' && value[1] == '\0';
++    }();
++    if (hc_cv39_conv7_target && hc_cv39_conv7_sparse_pad)
++    {
++        Mat hc_cv39_sparse_bordered;
++        hc_cv39_sparse_bordered.create(162, 162, 8, elemsize, 8, opt.workspace_allocator);
++        if (hc_cv39_sparse_bordered.empty())
++            return -100;
++        hc_cv39_materialize_conv7_sparse_padding(bottom_blob, hc_cv39_sparse_bordered, opt);
++
++        top_blob.create(80, 80, 8, elemsize, 8, opt.blob_allocator);
++        if (top_blob.empty())
++            return -100;
++        hc_cv39_conv3x3s2_pack8_fp16sa_neon_conv7_sparse_padding(
++            bottom_blob, hc_cv39_sparse_bordered, top_blob, weight_data_tm, bias_data_fp16, opt);
++        if (getenv("HC_CV39_TRACE_HITS"))
++            fprintf(stderr, "HC_CV39_CONV7_HIT sparse_pad=1 workspace_bytes=3359232\n");
++        return 0;
++    }
++
++    // Last recovery: reject non-target shapes before touching the feature flag.
++    const bool hc_cv44_conv2_target =
++        w == 320 && h == 320 && channels == 2 && elempack == 8 && bottom_blob.elembits() == 16 &&
++        num_output == 32 && kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 2 && stride_h == 2 && pad_left == 1 && pad_right == 1 && pad_top == 1 && pad_bottom == 1 &&
++        activation_type == 0 && !weight_data_tm.empty();
++    if (__builtin_expect(hc_cv44_conv2_target, 0))
++    {
++        static const bool hc_cv44_conv2_outlined = []() {
++            const char* value = getenv("HC_CV44_CONV2_OUTLINED");
++            return value && value[0] == '1' && value[1] == '\0';
++        }();
++        if (hc_cv44_conv2_outlined)
++        {
++            // Preserve the stock 322x322x2 allocation order without writing the pad.
++            Mat hc_cv44_workspace_reservation;
++            hc_cv44_workspace_reservation.create(322, 322, 2, elemsize, 8, opt.workspace_allocator);
++            if (hc_cv44_workspace_reservation.empty())
++                return -100;
++
++            top_blob.create(160, 160, 4, elemsize, 8, opt.blob_allocator);
++            if (top_blob.empty())
++                return -100;
++            hc_cv44_conv3x3s2_pack8_fp16sa_neon_conv2_outlined_h10(
++                bottom_blob, top_blob, weight_data_tm, bias_data_fp16, opt);
++            if (getenv("HC_CV44_TRACE_HITS"))
++                fprintf(stderr, "HC_CV44_CONV2_HIT tile_rows=10 no_pad=1 reservation=3317888 outlined=1 layout_isolated=1 shape_first=1\n");
++            return 0;
++        }
++    }
++
+     Mat bottom_blob_bordered;
+     make_padding(bottom_blob, bottom_blob_bordered, opt);
+     if (bottom_blob_bordered.empty())
+@@ -461,6 +856,36 @@ int Convolution_arm::forward_fp16sa(const Mat& bottom_blob, Mat& top_blob, const
+     }
+ #endif // NCNN_GNU_INLINE_ASM
+ 
++    // PHYT_1X1_MICROKERNEL_FORWARD: only use the custom kernel on promoted exact shapes.
++    const bool phyt_1x1_microkernel_candidate =
++        kernel_w == 1 && kernel_h == 1 &&
++        dilation_w == 1 && dilation_h == 1 &&
++        stride_w == 1 && stride_h == 1 &&
++        elempack == 8 && out_elempack == 8 &&
++        (activation_type == 0 || activation_type == 7) &&
++        !weight_data_tm.empty() &&
++        ((bottom_blob_bordered.w == 160 && bottom_blob_bordered.h == 160 && num_input == 32 && num_output == 32) ||
++         (bottom_blob_bordered.w == 160 && bottom_blob_bordered.h == 160 && num_input == 48 && num_output == 64) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 64 && num_output == 64) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 80 && num_output == 80) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 96 && num_output == 128) ||
++         (bottom_blob_bordered.w == 40 && bottom_blob_bordered.h == 40 && num_input == 192 && num_output == 128) ||
++         (bottom_blob_bordered.w == 80 && bottom_blob_bordered.h == 80 && num_input == 256 && num_output == 64));
++    if (phyt_1x1_microkernel_candidate)
++    {
++        if (hc_spatial_tile == 2)
++            phyt_conv1x1s1_pack8_fp16sa_neon<2>(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, activation_type == 7, opt);
++        else if (hc_spatial_tile == 4)
++            phyt_conv1x1s1_pack8_fp16sa_neon<4>(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, activation_type == 7, opt);
++        else if (hc_spatial_tile == 6)
++            phyt_conv1x1s1_pack8_fp16sa_neon<6>(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, activation_type == 7, opt);
++        else if (hc_spatial_tile == 8)
++            phyt_conv1x1s1_pack8_fp16sa_neon<8>(bottom_blob_bordered, top_blob, weight_data_tm, bias_data_fp16, activation_type == 7, opt);
++        else
++            return -233;
++        return 0;
++    }
++
+     if ((opt.use_sgemm_convolution && prefer_sgemm) || (kernel_w == 1 && kernel_h == 1))
+     {
+         int _nT = nT ? nT : opt.num_threads;

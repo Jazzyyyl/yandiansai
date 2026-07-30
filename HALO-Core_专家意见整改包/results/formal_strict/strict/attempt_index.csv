@@ -1,0 +1,6 @@
+attempt,valid_restart,order,status,min_temperature_c,max_temperature_c,delta_c
+1,1,pytorch-ort-halo_original-ncnn_stock_original,VALID,48.001,48.001,0.000
+2,2,ort-ncnn_stock_original-pytorch-halo_original,VALID,51.001,51.001,0.000
+3,3,ncnn_stock_original-halo_original-ort-pytorch,VALID,51.001,51.001,0.000
+4,4,halo_original-pytorch-ncnn_stock_original-ort,VALID,51.001,51.001,0.000
+5,5,pytorch-halo_original-ort-ncnn_stock_original,VALID,51.001,51.001,0.000

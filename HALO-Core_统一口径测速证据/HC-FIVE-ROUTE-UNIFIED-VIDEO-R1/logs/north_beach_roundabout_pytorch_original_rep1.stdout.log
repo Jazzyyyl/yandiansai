@@ -1,0 +1,1 @@
+{"frames": 1723, "inference_ms": 183.23051922555172, "model_post_ms": 184.27296647261403, "route": "pytorch_original", "total_ms": 203.03745265892402}

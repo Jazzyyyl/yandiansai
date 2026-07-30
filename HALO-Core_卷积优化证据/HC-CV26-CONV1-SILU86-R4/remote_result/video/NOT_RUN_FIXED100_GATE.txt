@@ -1,0 +1,2 @@
+decision=DROP_BELOW_THRESHOLD
+reason=video runs only after all fixed-100 KEEP gates pass

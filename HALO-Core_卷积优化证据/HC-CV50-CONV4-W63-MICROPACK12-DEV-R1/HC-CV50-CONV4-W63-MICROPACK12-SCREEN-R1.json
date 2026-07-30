@@ -1,0 +1,131 @@
+{
+  "experiment_id": "HC-CV50-CONV4-W63-MICROPACK12-DEV-R1",
+  "status": "PASS",
+  "decision": "DROP_MICROPACK12_SCREEN",
+  "valid_blocks": 5,
+  "route_summary": {
+    "parent": {
+      "mean_of_block_means_ms": 28.8079,
+      "median_of_block_means_ms": 28.7935,
+      "cv_percent": 0.2482888588333147
+    },
+    "c0": {
+      "mean_of_block_means_ms": 28.91162,
+      "median_of_block_means_ms": 28.9021,
+      "cv_percent": 0.37122767542561025
+    },
+    "c1": {
+      "mean_of_block_means_ms": 28.72772,
+      "median_of_block_means_ms": 28.7167,
+      "cv_percent": 0.2975001021436161
+    },
+    "c2": {
+      "mean_of_block_means_ms": 29.97382,
+      "median_of_block_means_ms": 29.9321,
+      "cv_percent": 0.695665303705404
+    }
+  },
+  "comparisons": {
+    "parent_vs_c0": {
+      "definition": "parent minus c0; positive means c0 is faster",
+      "mean_savings_ms": [
+        -0.2896000000000001,
+        -0.08539999999999992,
+        0.06330000000000169,
+        -0.057800000000000296,
+        -0.14910000000000068
+      ],
+      "mean_saving_median_ms": -0.08539999999999992,
+      "mean_saving_20pct_trimmed_ms": -0.09743333333333364,
+      "p50_saving_median_ms": -0.03480000000000061,
+      "p95_saving_median_ms": 0.15509999999999735,
+      "wins": 1
+    },
+    "c0_vs_c1": {
+      "definition": "c0 minus c1; positive means c1 is faster",
+      "mean_savings_ms": [
+        0.19640000000000057,
+        0.30379999999999896,
+        0.03049999999999997,
+        0.2961999999999989,
+        0.0926000000000009
+      ],
+      "mean_saving_median_ms": 0.19640000000000057,
+      "mean_saving_20pct_trimmed_ms": 0.1950666666666668,
+      "p50_saving_median_ms": 0.1860999999999997,
+      "p95_saving_median_ms": 0.34790000000000276,
+      "wins": 5
+    },
+    "c1_vs_c2": {
+      "definition": "c1 minus c2; positive means c2 is faster",
+      "mean_savings_ms": [
+        -1.1073999999999984,
+        -1.4078000000000017,
+        -0.9868999999999986,
+        -1.2575000000000003,
+        -1.4709000000000003
+      ],
+      "mean_saving_median_ms": -1.2575000000000003,
+      "mean_saving_20pct_trimmed_ms": -1.2575666666666667,
+      "p50_saving_median_ms": -1.3073000000000015,
+      "p95_saving_median_ms": -0.4527000000000001,
+      "wins": 0
+    },
+    "parent_vs_c2": {
+      "definition": "parent minus c2; positive means c2 is faster",
+      "mean_savings_ms": [
+        -1.200599999999998,
+        -1.1894000000000027,
+        -0.8930999999999969,
+        -1.0191000000000017,
+        -1.5274
+      ],
+      "mean_saving_median_ms": -1.1894000000000027,
+      "mean_saving_20pct_trimmed_ms": -1.1363666666666674,
+      "p50_saving_median_ms": -1.1323000000000008,
+      "p95_saving_median_ms": -1.0703999999999994,
+      "wins": 0
+    }
+  },
+  "phase": {
+    "c1": {
+      "samples": 100,
+      "input_median_ms": 0.32989,
+      "gemm_output_median_ms": 0.11706,
+      "total_median_ms": 0.44625000000000004
+    },
+    "c2": {
+      "samples": 100,
+      "input_median_ms": 0.20444,
+      "gemm_output_median_ms": 0.09049,
+      "total_median_ms": 0.29611
+    },
+    "input_median_saving_ms": 0.12545,
+    "gemm_output_median_delta_ms": 0.026569999999999996
+  },
+  "workspace_model": {
+    "c1_scratch_per_worker_bytes": 188416,
+    "c2_scratch_per_worker_bytes": 24576,
+    "scratch_reduction_bytes_per_worker": 163840,
+    "scratch_reduction_percent": 86.95652173913044,
+    "c1_input_active_set_per_worker_bytes": 376832,
+    "c2_input_active_set_per_worker_bytes": 212992,
+    "c1_l2_percent": 71.875,
+    "c2_l2_percent": 40.625
+  },
+  "gates": {
+    "correctness_pass": true,
+    "parent_vs_c0_abs_median_delta_le_0p15": true,
+    "c2_vs_c1_median_saving_ge_0p05": false,
+    "c2_vs_c1_trimmed_saving_ge_0p05": false,
+    "c2_vs_c1_wins_ge_4_of_5": false,
+    "c2_vs_c1_p95_median_nonnegative": false,
+    "c2_vs_parent_median_saving_ge_0p15": false,
+    "c2_vs_parent_trimmed_saving_ge_0p15": false,
+    "c2_vs_parent_wins_ge_4_of_5": false,
+    "c2_vs_parent_p95_median_nonnegative": false,
+    "all_route_cv_le_1p5": true,
+    "phase_input_median_saving_ge_0p03": true
+  },
+  "claim_policy": "development-only; SELECT requires a separate formal gate"
+}

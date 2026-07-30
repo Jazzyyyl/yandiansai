@@ -1,0 +1,46 @@
+{
+  "experiment_id": "HC-CV49-CONV4-W63-TOPOLOGY-BIND-FACTORIAL-R1",
+  "status_class": "DEVELOPMENT_FACTORIAL",
+  "objective": "Determine whether stable OpenMP worker placement recovers the HC-CV47 T92 tail-latency failure on the two four-core L3 clusters.",
+  "frozen_inputs": {
+    "binary": "HC-CV46 ncnn_infer_bench; same binary for all four routes",
+    "model_parent": "HC-CV44 video-kept route",
+    "data": "100 frozen real video tensors",
+    "cpu_affinity": "taskset 0-7",
+    "threads": 8,
+    "warmup": 10
+  },
+  "hardware_fact": {
+    "l2": "512 KiB private per core",
+    "l3": "4 MiB shared by CPUs 0-3 and 4 MiB shared by CPUs 4-7",
+    "l4": "8 MiB shared by CPUs 0-7"
+  },
+  "factors": {
+    "tile_n": [0, 92],
+    "binding": {
+      "unbound": "OMP_PROC_BIND=FALSE and no GOMP_CPU_AFFINITY",
+      "bound": "OMP_PROC_BIND=TRUE; GOMP_CPU_AFFINITY=0 1 2 3 4 5 6 7"
+    }
+  },
+  "routes": ["t0u", "t0b", "t92u", "t92b"],
+  "timing": {
+    "valid_blocks": 5,
+    "order": [
+      "t0u-t0b-t92u-t92b",
+      "t92b-t92u-t0b-t0u",
+      "t0b-t92b-t0u-t92u",
+      "t92u-t0u-t92b-t0b",
+      "t0u-t92u-t0b-t92b"
+    ]
+  },
+  "selection_gates": {
+    "t92b_vs_t0b_median_saving_ms": 0.15,
+    "t92b_vs_t0b_wins": "4/5",
+    "t92b_vs_t0b_p95_median_nonnegative": true,
+    "t92_binding_mean_median_regression_floor_ms": -0.05,
+    "t92_binding_p95_median_nonnegative": true,
+    "t0_binding_absolute_median_delta_max_ms": 0.15,
+    "all_route_cv_max_percent": 1.5
+  },
+  "claim_policy": "Development-only. A SELECT only authorizes a new parent/control/candidate formal gate; it is not a deployment speed claim."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "input_count": 96,
+  "registered_outputs": [
+    "20",
+    "21",
+    "out0"
+  ],
+  "expected_exact_routes": [
+    "hc32_conv1",
+    "hc40_control",
+    "hc40_conv7_on",
+    "hc44_control",
+    "hc44_final"
+  ],
+  "preliminary_runtime_final_model_is_compatibility_probe_only": true,
+  "preliminary_probe_matches_hc24": {
+    "20": true,
+    "21": true,
+    "out0": false
+  },
+  "preliminary_probe_compatible_at_final_out0": false,
+  "audits": {
+    "20": {
+      "reference_route": "hc24_parent",
+      "reference_sha256": "021fa3c11dda7c8da3ab3b2c5edb81101c9f62c5ffa689257e99c3be46083b40",
+      "matches_reference": {
+        "preliminary_runtime_final_model": true,
+        "hc24_parent": true,
+        "hc32_conv1": true,
+        "hc40_control": true,
+        "hc40_conv7_on": true,
+        "hc44_control": true,
+        "hc44_final": true
+      }
+    },
+    "21": {
+      "reference_route": "hc24_parent",
+      "reference_sha256": "18350bb3e9b29dbf477022d26bb4adabb5a442144ddf920fdab749c91c7695d5",
+      "matches_reference": {
+        "preliminary_runtime_final_model": true,
+        "hc24_parent": true,
+        "hc32_conv1": true,
+        "hc40_control": true,
+        "hc40_conv7_on": true,
+        "hc44_control": true,
+        "hc44_final": true
+      }
+    },
+    "out0": {
+      "reference_route": "hc24_parent",
+      "reference_sha256": "47eb83f8e71f0b452c03675d24658e9f47266bf768641204de57d6613fe54afe",
+      "matches_reference": {
+        "preliminary_runtime_final_model": false,
+        "hc24_parent": true,
+        "hc32_conv1": true,
+        "hc40_control": true,
+        "hc40_conv7_on": true,
+        "hc44_control": true,
+        "hc44_final": true
+      }
+    }
+  },
+  "accepted_runtime_chain_byte_identical": true
+}

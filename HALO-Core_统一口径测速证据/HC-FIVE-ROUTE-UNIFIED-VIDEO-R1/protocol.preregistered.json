@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-FIVE-ROUTE-UNIFIED-VIDEO-R1",
+  "registered_at": "2026-07-30T03:40:41+08:00",
+  "status": "PREREGISTERED_BEFORE_FORMAL_TIMING",
+  "purpose": "Re-measure five complete deployment routes on the exact source videos and complete frame set used by the current HC-CV44 final route.",
+  "routes": {
+    "pytorch_original": {
+      "label": "PyTorch 原始 YOLO11n",
+      "model": "/home/thtf/phytium_vision_turbo/models/raw/yolo11n.pt",
+      "precision": "FP32",
+      "engine": "Ultralytics PyTorch CPU",
+      "python_environment": "/home/thtf/phytium_yolov8n/.venv/bin/python; torch 2.4.1; ultralytics 8.3.0",
+      "cpu_policy": "historical original-route policy: torch intra-op 8, inter-op 2, no explicit affinity",
+      "reader": "OpenCV VideoCapture",
+      "preprocess": "Ultralytics route-native letterbox",
+      "encoder": "common ffmpeg mpeg4 q=4 yuv420p pipe"
+    },
+    "ort_original": {
+      "label": "ONNX Runtime 原始 YOLO11n",
+      "model": "/home/thtf/phytium_vision_turbo/models/onnx/yolo11n_640.onnx",
+      "precision": "FP32",
+      "engine": "ONNX Runtime CPUExecutionProvider",
+      "python_environment": "/home/thtf/phytium_yolov8n/.venv/bin/python; onnxruntime 1.17.3",
+      "cpu_policy": "route-native policy: intra-op 8, inter-op 1, sequential execution, no explicit affinity",
+      "reader": "OpenCV VideoCapture",
+      "preprocess": "registered YOLO letterbox, BGR-to-RGB, FP32 NCHW",
+      "encoder": "common ffmpeg mpeg4 q=4 yuv420p pipe"
+    },
+    "ncnn_stock_default": {
+      "label": "原始 YOLO11n + stock NCNN 默认部署",
+      "model": "/home/thtf/phytium_vision_turbo/models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param + model.ncnn.bin",
+      "precision": "stock NCNN production default",
+      "engine": "clean upstream NCNN commit 56775de50990ab7f16627efdcf5529b49541206f",
+      "cpu_policy": "do not import preliminary/final tuning; runner defaults are expected to resolve to threads=8, packing=1, preprocess_threads=0, no explicit affinity",
+      "reader": "stock runner default pipe",
+      "preprocess": "stock runner default current_scalar",
+      "encoder": "runner default ffmpeg mpeg4 q=4 yuv420p pipe"
+    },
+    "ncnn_preliminary_final": {
+      "label": "初赛最终 NCNN 版本",
+      "model": "/home/thtf/phytium_vision_turbo/models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param + model.ncnn.bin",
+      "precision": "preliminary production default",
+      "engine": "preliminary NCNN runtime with exact-SiLU patch and Phytium mathlib linkage",
+      "cpu_policy": "preserve preliminary system optimization: threads=8 and packing=1; no explicit affinity",
+      "reader": "pipe",
+      "preprocess": "current_scalar",
+      "encoder": "runner ffmpeg mpeg4 q=4 yuv420p pipe"
+    },
+    "halo_hc_cv44_final": {
+      "label": "当前最终版本 HC-CV44",
+      "model": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV32-CONV1-FINAL-R1/final/halo_core_hc_cv32_final.ncnn.param + .bin",
+      "precision": "accepted production mixed precision; COCO mAP50-95=0.377211065",
+      "engine": "HC-CV44 shape-first conv2 cumulative HALO runtime",
+      "cpu_policy": "preserve final system optimization: taskset CPU0-7, inference threads=8, preprocess threads=8, OMP_NUM_THREADS=2",
+      "reader": "ffmpeg_linked_yuv420p",
+      "preprocess": "yuv420p_direct_nearest_uv_omp",
+      "encoder": "runner ffmpeg mpeg4 q=4 yuv420p pipe"
+    }
+  },
+  "fixed_input_contract": {
+    "input_size": 640,
+    "batch": 1,
+    "source_order": [
+      "hanoi_traffic",
+      "north_beach_roundabout",
+      "slovenska_street"
+    ],
+    "source_files": [
+      {
+        "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/hanoi_traffic.ogv",
+        "sha256": "37c5cee5c687bbdf6d20cf754e1d1fbbc4e4f2368bd63fa321aae727e2996778",
+        "frames": 1223,
+        "width": 400,
+        "height": 300
+      },
+      {
+        "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/north_beach_roundabout.ogv",
+        "sha256": "458b66db2cb188e58aa6bce12d446721a6467d30d5fc8c52c1891a2a877b7d6a",
+        "frames": 1723,
+        "width": 1920,
+        "height": 1080
+      },
+      {
+        "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/slovenska_street.webm",
+        "sha256": "ae8f684c170da8e0ac10f00b62705d51c121a80a05414008c6726491ecd63db5",
+        "frames": 1353,
+        "width": 1920,
+        "height": 1080
+      }
+    ],
+    "frames_per_route_restart": 4299,
+    "confidence": 0.25,
+    "nms_iou": 0.7,
+    "max_keep": 300,
+    "draw": true,
+    "warmup": 5,
+    "independent_process_restarts": 3,
+    "output_codec_contract": "mpeg4 q=4 yuv420p"
+  },
+  "resource_policy": {
+    "rule": "Input data and timing boundaries are fixed; CPU affinity and thread settings remain route-native when they are part of preliminary/final system optimization.",
+    "stock_control_rule": "The stock control must not inherit the preliminary or final route's explicit affinity, preprocess-thread or custom-runtime settings.",
+    "execution": "strictly serial; an idle gate is required before every route run",
+    "idle_gate": "CPU0-7 aggregate busy <=20% over a two-second probe"
+  },
+  "balanced_orders": {
+    "restart_1": [
+      "pytorch_original",
+      "ort_original",
+      "ncnn_stock_default",
+      "ncnn_preliminary_final",
+      "halo_hc_cv44_final"
+    ],
+    "restart_2": [
+      "ncnn_preliminary_final",
+      "halo_hc_cv44_final",
+      "pytorch_original",
+      "ort_original",
+      "ncnn_stock_default"
+    ],
+    "restart_3": [
+      "ort_original",
+      "ncnn_stock_default",
+      "ncnn_preliminary_final",
+      "halo_hc_cv44_final",
+      "pytorch_original"
+    ]
+  },
+  "metric_contract": {
+    "backend_forward_ms": "backend model forward only; this is the metric corresponding to the historical HC-CV44 26.6732 ms headline",
+    "model_plus_post_ms": "backend forward plus decoded detections, class-aware NMS and result materialization; excludes video read and input preprocessing",
+    "complete_video_ms": "one source-frame read/decode + route-native preprocessing + route call through materialized detections + drawing + blocking write to the ffmpeg encoder pipe; excludes model startup, warm-up and encoder finalization",
+    "process_wall": "separately records complete process wall time including model load, warm-up and encoder finalization",
+    "comparison_rule": "All three boundaries must be shown. Historical 203.47, 68.463, 36.9476 and 26.6732 ms values are context only and are not used to calculate new speedups."
+  },
+  "validation_gates": {
+    "source_sha256_exact": true,
+    "all_4299_source_frames_per_route_restart": true,
+    "all_output_frames_equal_source_frames": true,
+    "reader_and_writer_status_zero": true,
+    "three_valid_restarts_per_scene_route": true,
+    "maximum_scene_route_restart_cv_percent": 5.0,
+    "route_effective_configuration_recorded_in_raw_json": true
+  },
+  "claim_boundaries": {
+    "pytorch_or_ort_to_stock": "framework/deployment context only; not HALO self-developed contribution",
+    "stock_to_preliminary": "same original graph and weights; preliminary runtime/system deployment increment",
+    "preliminary_to_final": "model, training, output-tail, precision, video path, system policy and cumulative runtime composite",
+    "stock_to_final": "complete final deployment composite, not a pure convolution or pure runtime claim",
+    "accuracy": "Timing does not replace independent COCO accuracy evidence. Current final accuracy remains the user-accepted 0.377211065 mAP50-95."
+  },
+  "stop_rules": [
+    "Do not run formal routes concurrently.",
+    "Do not change route settings after the first formal timing sample.",
+    "Do not silently retry a completed valid run to seek a better number.",
+    "If a formal route fails, retain its artifacts and mark this experiment incomplete before creating any successor experiment ID."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV18B-DUAL-SILU-INT8-R1",
+  "source": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-A/graphs/hc_cv18a_cat10.ncnn.param",
+  "source_sha256": "a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb",
+  "scale_source": "ncnn2int8 calibration.filtered.table row conv_12",
+  "variants": {
+    "control": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-B-R2/graphs/hc_cv18b_control.ncnn.param",
+      "sha256": "a836567fe2da8c5be75f80abd27f9f5968a7b63389b5b2c4d0283be5c25175bb"
+    },
+    "dual": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV18-B-R2/graphs/hc_cv18b_dual.ncnn.param",
+      "sha256": "771b9a479741be258729eef45facd3b0c2fb993725e16a28dd9dece52ed7fec6",
+      "rewrite": {
+        "producer": "conv_11",
+        "consumer": "conv_12",
+        "fp16_output": "36",
+        "removed_internal_quantize_input": "38",
+        "new_int8_sibling": "hc_cv18b_conv11_int8",
+        "quantize_scale_fp32_text": 70.734032,
+        "param_id": 21,
+        "numerical_contract": "dequant fp32 -> explicit fp16 round -> exact fp16 SiLU; sibling uses fp16-rounded scale, fp16 multiply, and identical float2int8 saturation"
+      }
+    }
+  }
+}

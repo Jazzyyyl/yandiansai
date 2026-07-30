@@ -1,0 +1,4 @@
+error: 打补丁失败：src/layer/arm/neon_mathfun_fp16s.h:208
+回落到三方合并...
+应用补丁到 'src/layer/arm/neon_mathfun_fp16s.h' 存在冲突。
+U src/layer/arm/neon_mathfun_fp16s.h

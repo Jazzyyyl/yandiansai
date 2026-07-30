@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "decision": "DROP_VIDEO_CONV4_W63_MICROPACK12_ALLOC",
+  "overall": {
+    "source_frames_per_route_per_restart": 4299,
+    "measured_frames_all_runs": 25794,
+    "parent_weighted_inference_mean_ms": 26.284196115375668,
+    "final_weighted_inference_mean_ms": 26.016452996820966,
+    "parent_weighted_total_mean_ms": 48.32070257424207,
+    "final_weighted_total_mean_ms": 48.08570796309219,
+    "parent_weighted_total_p95_ms": 60.72661455377219,
+    "final_weighted_total_p95_ms": 60.55855837791735,
+    "weighted_inference_save_ms": 0.26774311855470145,
+    "weighted_inference_speedup": 1.0102912998396598,
+    "weighted_complete_speedup": 1.0048869949326782
+  },
+  "gates": {
+    "fixed_synthetic_probe_output_byte_identical": true,
+    "representative_decoded_video_frames_identical": true,
+    "weighted_inference_save_ge_0p15_ms": true,
+    "each_scene_inference_save_positive": true,
+    "each_scene_paired_inference_wins_3_of_3": false,
+    "each_scene_inference_p95_non_regress": false,
+    "each_scene_complete_mean_non_regress": false,
+    "each_scene_complete_p95_regression_le_0p5_percent": true,
+    "restart_cv_le_2_percent": true,
+    "all_source_and_output_frames_complete": true
+  }
+}

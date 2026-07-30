@@ -1,0 +1,96 @@
+{
+  "experiment_id": "HC-CV56-CONV4-DIRECT-PACKED-B-PHASE-R2",
+  "status": "PASS",
+  "decision": "DROP_HC56_DIRECT_PACK_PHASE",
+  "phase_pairs": [
+    {
+      "c3": {
+        "samples": 100,
+        "input_median_ms": 0.21850999999999998,
+        "input_p95_ms": 0.24002,
+        "gemm_output_median_ms": 0.07966999999999999,
+        "total_median_ms": 0.29872,
+        "total_p95_ms": 0.3216
+      },
+      "direct": {
+        "samples": 100,
+        "input_median_ms": 0.20065,
+        "input_p95_ms": 0.24064,
+        "gemm_output_median_ms": 0.08539,
+        "total_median_ms": 0.28646,
+        "total_p95_ms": 0.32536
+      },
+      "input_median_saving_ms": 0.017859999999999987,
+      "input_p95_saving_ms": -0.0006199999999999817,
+      "total_median_saving_ms": 0.012259999999999993,
+      "total_p95_saving_ms": -0.0037599999999999856
+    },
+    {
+      "c3": {
+        "samples": 100,
+        "input_median_ms": 0.21763,
+        "input_p95_ms": 0.246,
+        "gemm_output_median_ms": 0.08612,
+        "total_median_ms": 0.30580999999999997,
+        "total_p95_ms": 0.34768
+      },
+      "direct": {
+        "samples": 100,
+        "input_median_ms": 0.20495,
+        "input_p95_ms": 0.2266,
+        "gemm_output_median_ms": 0.08656,
+        "total_median_ms": 0.29101,
+        "total_p95_ms": 0.3296
+      },
+      "input_median_saving_ms": 0.012679999999999997,
+      "input_p95_saving_ms": 0.0194,
+      "total_median_saving_ms": 0.01479999999999998,
+      "total_p95_saving_ms": 0.018079999999999985
+    },
+    {
+      "c3": {
+        "samples": 100,
+        "input_median_ms": 0.21937,
+        "input_p95_ms": 0.23952,
+        "gemm_output_median_ms": 0.08445,
+        "total_median_ms": 0.30184,
+        "total_p95_ms": 0.32898
+      },
+      "direct": {
+        "samples": 100,
+        "input_median_ms": 0.20446,
+        "input_p95_ms": 0.23812,
+        "gemm_output_median_ms": 0.08753,
+        "total_median_ms": 0.29259,
+        "total_p95_ms": 0.3338
+      },
+      "input_median_saving_ms": 0.014910000000000007,
+      "input_p95_saving_ms": 0.0014000000000000123,
+      "total_median_saving_ms": 0.00924999999999998,
+      "total_p95_saving_ms": -0.004819999999999991
+    }
+  ],
+  "aggregate": {
+    "input_median_saving_ms": 0.014910000000000007,
+    "input_savings_ms": [
+      0.017859999999999987,
+      0.012679999999999997,
+      0.014910000000000007
+    ],
+    "total_median_saving_ms": 0.012259999999999993,
+    "total_savings_ms": [
+      0.012259999999999993,
+      0.01479999999999998,
+      0.00924999999999998
+    ]
+  },
+  "gates": {
+    "correctness_pass": true,
+    "source_audit_all_true": true,
+    "dummy_allocation_exact": true,
+    "input_median_saving_ge_0p08": false,
+    "input_saving_3_of_3": true,
+    "total_median_nonregress": true
+  },
+  "claim_policy": "phase oracle only; SELECT requires a separate paired whole-network gate"
+}

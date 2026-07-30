@@ -1,0 +1,9 @@
+-- CMAKE_INSTALL_PREFIX = /home/thtf/opt/halo_conv_20260729/HC-CV21-slice-view-r1/build-cpu-hc-cv21/install
+-- NCNN_VERSION_STRING = 1.0.20260729
+-- Target arch: arm 64bit
+-- Found OpenMP_C: -fopenmp  
+-- Found OpenMP_CXX: -fopenmp  
+-- Found OpenMP: TRUE   
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/thtf/opt/halo_conv_20260729/HC-CV21-slice-view-r1/build-cpu-hc-cv21

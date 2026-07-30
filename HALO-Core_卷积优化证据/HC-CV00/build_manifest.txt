@@ -1,0 +1,18 @@
+timestamp=2026-07-28T17:32:09+08:00
+hostname=thtf-pc
+parent_commit=56775de50990ab7f16627efdcf5529b49541206f
+source_status_begin
+ M src/layer/arm/convolution_arm_asimdhp.cpp
+source_status_end
+compiler=c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0
+cmake=cmake version 3.16.3
+governor=performance
+freq_khz=2500000
+4c0e3e80007d557956c5c5bb36182c9eb47da1cff6cce2b4487659421e6ed03c  /home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-RT7-1X1-R1/ncnn_1x1_aggressive.patch
+5fa3ae30060f040dec866a5df0e15f62edae3cdaec24c1b37d8757b18f202edc  /home/thtf/opt/halo_conv_20260728/HC-CV00-rt7/src/layer/arm/convolution_arm_asimdhp.cpp
+511241e8b6780ee2af08478ae45e84f9ef21a95a85c2cb010a77c2bc0f7aeb73  /home/thtf/opt/halo_conv_20260728/HC-CV00-rt7/build-cpu/src/libncnn.a
+c5ff3f42e4e29b3d1911dffe8e18f0fa0095ab47ebbbe6450e12212ca7ff9fef  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV00/halo_tail_benchmark_rt7_clean
+bde67063984c88178492fea5c83cfd37f8a68ab0031927b8ce7808d5d7baed53  /home/thtf/phytium_vision_turbo/deploy/phytium/halo_tail_benchmark.cpp
+7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb  /home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-MID-NC1/halo_packed_raw.ncnn.param
+8983ec828b2dc3f633f0d98ea360728edc79b0afc22a61656d1a287afd8a65d4  /home/thtf/phytium_vision_turbo/results/halo_core_deploy/HC-MID-NC1/halo_packed_raw.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin

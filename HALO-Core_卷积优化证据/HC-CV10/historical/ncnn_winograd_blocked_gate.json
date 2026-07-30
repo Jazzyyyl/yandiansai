@@ -1,0 +1,101 @@
+{
+  "timestamp": "2026-06-17 08:29:25",
+  "decision": "positive_below_gate_hold",
+  "gates": {
+    "speedup": 1.02,
+    "mean_abs": 0.001,
+    "max_abs": 0.05,
+    "cosine": 0.99999
+  },
+  "row": {
+    "baseline_mean_ms": 35.9505,
+    "candidate_mean_ms": 35.7217,
+    "speedup": 1.0064050703074041,
+    "baseline_p50_ms": 35.206,
+    "candidate_p50_ms": 34.9941,
+    "baseline_p95_ms": 40.3531,
+    "candidate_p95_ms": 40.3732,
+    "diff_mean_abs": 0.0,
+    "diff_max_abs": 0.0,
+    "diff_cosine": 1.0,
+    "threads": 8,
+    "runs": 10,
+    "input_samples": 100,
+    "decision": "positive_below_gate_hold"
+  },
+  "output_diff": {
+    "count": 705600,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "cosine": 1.0
+  },
+  "baseline": {
+    "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+    "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+    "input": "in0",
+    "output": "out0",
+    "input_size": 640,
+    "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+    "input_samples": 100,
+    "threads": 8,
+    "packing": true,
+    "winograd": "default",
+    "sgemm": "default",
+    "bf16_storage": "default",
+    "fp16_storage": "default",
+    "fp16_arithmetic": "default",
+    "warmup": 3,
+    "runs": 10,
+    "mean_ms": 35.9505,
+    "p50_ms": 35.206,
+    "p95_ms": 40.3531,
+    "min_ms": 34.2127,
+    "max_ms": 46.9277,
+    "fps_mean": 27.816,
+    "output_shape": [
+      8400,
+      84,
+      1,
+      2
+    ]
+  },
+  "candidate": {
+    "param": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.param",
+    "bin": "models/ncnn/yolo11n_ultralytics_ncnn_model/model.ncnn.bin",
+    "input": "in0",
+    "output": "out0",
+    "input_size": 640,
+    "input_bin": "results/ablation/ncnn_video_input_tensors.bin",
+    "input_samples": 100,
+    "threads": 8,
+    "packing": true,
+    "winograd": "default",
+    "sgemm": "default",
+    "bf16_storage": "default",
+    "fp16_storage": "default",
+    "fp16_arithmetic": "default",
+    "warmup": 3,
+    "runs": 10,
+    "mean_ms": 35.7217,
+    "p50_ms": 34.9941,
+    "p95_ms": 40.3732,
+    "min_ms": 34.2391,
+    "max_ms": 51.2831,
+    "fps_mean": 27.9942,
+    "output_shape": [
+      8400,
+      84,
+      1,
+      2
+    ]
+  },
+  "artifact_paths": {
+    "baseline_json": "results/json/ncnn_winograd_blocked_gate_baseline.json",
+    "candidate_json": "results/json/ncnn_winograd_blocked_gate_candidate.json",
+    "baseline_bin": "results/ablation/ncnn_winograd_blocked_gate_baseline_out0.bin",
+    "candidate_bin": "results/ablation/ncnn_winograd_blocked_gate_candidate_out0.bin",
+    "json": "results/json/ncnn_winograd_blocked_gate.json",
+    "csv": "results/raw_csv/ncnn_winograd_blocked_gate.csv",
+    "md": "docs/report/ncnn_winograd_blocked_gate.md"
+  }
+}

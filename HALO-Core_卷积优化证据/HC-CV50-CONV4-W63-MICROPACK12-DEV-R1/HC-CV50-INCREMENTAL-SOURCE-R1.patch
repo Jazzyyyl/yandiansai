@@ -1,0 +1,74 @@
+--- /home/thtf/opt/halo_conv_20260729/HC-CV46-conv4-winograd63-nsplit-r1/src/layer/arm/convolution_3x3_winograd_fp16s.h	2026-07-29 20:37:25.433917791 +0800
++++ /home/thtf/opt/halo_conv_20260729/HC-CV50-conv4-w63-micropack12-r1/src/layer/arm/convolution_3x3_winograd_fp16s.h	2026-07-29 21:26:59.079095837 +0800
+@@ -5911,6 +5911,11 @@
+             hc_cv46_tile_n = 0;
+     }
+     const bool hc_cv46_parallel_n = hc_cv46_tile_n != 0;
++    // HC-CV50: keep the proven T92 stage boundary, but reduce the transform
++    // scratch from one full 92-tile block per worker to the native 12-tile
++    // packing quantum.  The existing transform and transpose-pack routines
++    // are reused unchanged, so arithmetic and packed-B ordering stay fixed.
++    const bool hc_cv50_micro_pack = hc_cv46_tile_n == 92 && getenv("HC_CV50_CONV4_MICRO_PACK") != 0;
+     const bool hc_cv46_phase_trace = hc_cv46_conv4_shape && getenv("HC_CV46_PHASE_TRACE") != 0;
+     struct timespec hc_cv46_t0;
+     struct timespec hc_cv46_t1;
+@@ -5927,7 +5932,47 @@
+ 
+     const int nn_NK = nn_N * nn_K;
+ 
+-    if (nT > 1 && nn_NK < nT)
++    if (hc_cv50_micro_pack)
++    {
++        const int MICRO_N = 12;
++        Mat B_microX(MICRO_N * B * TILE_K, 1, nT, 2u, opt.workspace_allocator);
++
++        #pragma omp parallel for num_threads(nT) schedule(static)
++        for (int ppjk = 0; ppjk < nn_NK; ppjk++)
++        {
++            const int ppj = ppjk / nn_K;
++            const int ppk = ppjk % nn_K;
++
++            const int j = ppj * TILE_N;
++            const int k = ppk * TILE_K;
++
++            const int max_jj = std::min((N - j), TILE_N);
++            const int max_kk = std::min((K - k), TILE_K);
++
++            Mat B_micro = B_microX.channel(get_omp_thread_num());
++            Mat BT_tile = BT.channel(j / TILE_N).depth(k / TILE_K);
++
++            int local_j = 0;
++            size_t packed_offset = 0;
++            while (local_j < max_jj)
++            {
++                const int remain_jj = max_jj - local_j;
++                const int micro_jj = remain_jj >= 12 ? 12 : remain_jj >= 8 ? 8 : remain_jj >= 4 ? 4 : remain_jj >= 2 ? 2 : 1;
++
++                conv3x3s1_winograd63_transform_input_tile_fp16sa(bottom_blob, B_micro, j + local_j, micro_jj, k, max_kk, 1);
++
++                // Preserve BT's original row stride while advancing every
++                // row to the next packed tile group.
++                Mat BT_micro = BT_tile;
++                BT_micro.data = (unsigned char*)BT_tile.data + packed_offset * 2u;
++                conv3x3s1_winograd_transpose_pack_B_tile_fp16(B_micro, BT_micro, B, micro_jj, max_kk, 1);
++
++                packed_offset += (size_t)micro_jj * max_kk;
++                local_j += micro_jj;
++            }
++        }
++    }
++    else if (nT > 1 && nn_NK < nT)
+     {
+         Mat B_tile(TILE_N * B * TILE_K, 2u, opt.workspace_allocator);
+ 
+@@ -6055,8 +6100,8 @@
+             (unsigned long long)(hc_cv46_t2.tv_sec - hc_cv46_t1.tv_sec) * 1000000000ull +
+             (unsigned long long)(hc_cv46_t2.tv_nsec - hc_cv46_t1.tv_nsec);
+         fprintf(stderr,
+-                "HC_CV46_CONV4_F63 tile_n=%d M=%d N=%d K=%d B=%d TILE_M=%d TILE_N=%d TILE_K=%d nn_M=%d nn_N=%d nn_K=%d input_tasks=%d output_tasks=%d input_ns=%llu gemm_output_ns=%llu\n",
+-                hc_cv46_tile_n, M, N, K, B, TILE_M, TILE_N, TILE_K, nn_M, nn_N, nn_K,
++                "HC_CV46_CONV4_F63 tile_n=%d micro_pack=%d M=%d N=%d K=%d B=%d TILE_M=%d TILE_N=%d TILE_K=%d nn_M=%d nn_N=%d nn_K=%d input_tasks=%d output_tasks=%d input_ns=%llu gemm_output_ns=%llu\n",
++                hc_cv46_tile_n, hc_cv50_micro_pack ? 1 : 0, M, N, K, B, TILE_M, TILE_N, TILE_K, nn_M, nn_N, nn_K,
+                 nn_N * nn_K, hc_cv46_parallel_n ? nn_M * nn_N : nn_M,
+                 input_ns, gemm_output_ns);
+     }

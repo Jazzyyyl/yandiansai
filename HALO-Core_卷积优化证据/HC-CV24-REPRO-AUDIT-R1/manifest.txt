@@ -1,0 +1,10 @@
+experiment_id=HC-CV24-REPRO-AUDIT-R1
+base_commit=56775de50990ab7f16627efdcf5529b49541206f
+ea4c0f2833a6765f08519b6216957a56f299305c740716385c7d3159733261ce  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/final/HC-CV24-RUNTIME-SOURCE-R1.patch
+ea4c0f2833a6765f08519b6216957a56f299305c740716385c7d3159733261ce  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/reproduced_source.patch
+0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/final/halo_core_hc_cv24_final.ncnn.param
+256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/final/halo_core_hc_cv24_final.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin
+f554018749d59fb2bacac365dac6f2c71c5eceef6923538735eeb828f10d212d  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/bin/ncnn_infer_bench_reproduced
+b438eaaf6ba7b85a22e3cea183436229f117f7ce93350e454b536850181c292f  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/bin/ncnn_batch_output_stream_reproduced
+ab584472474abacb48fa541a4c02a702524bc21ad76a4513d957813d2d2dc790  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-REPRO-AUDIT-R1/report.json

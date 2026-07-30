@@ -1,0 +1,42 @@
+--- /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV55A-CONV4-DEDICATED-THREADS-DEV-R1/source_snapshot/parent_header.h	2026-07-29 23:01:58.134268978 +0800
++++ /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV55A-CONV4-DEDICATED-THREADS-DEV-R1/source_snapshot/candidate_header.h	2026-07-29 23:01:58.134268978 +0800
+@@ -5926,6 +5926,19 @@
+     // the original stage ordering and the master preserves allocator order.
+     const bool hc_cv54_single_team = hc_cv51_alloc_preserve && getenv("HC_CV54_CONV4_SINGLE_TEAM") != 0;
+     const bool hc_cv54_trace = hc_cv54_single_team && getenv("HC_CV54_TRACE") != 0;
++    // HC-CV55A: isolate conv4 team size while nT and all physical
++    // workspace extents remain eight-thread sized.
++    int hc_cv55_team_threads = nT;
++    if (hc_cv54_single_team)
++    {
++        const char* hc_cv55_threads_env = getenv("HC_CV55_CONV4_THREADS");
++        if (hc_cv55_threads_env)
++        {
++            const int requested = atoi(hc_cv55_threads_env);
++            if (requested == 4 || requested == 6 || requested == 8)
++                hc_cv55_team_threads = requested;
++        }
++    }
+     const bool hc_cv46_phase_trace = hc_cv46_conv4_shape && getenv("HC_CV46_PHASE_TRACE") != 0;
+     struct timespec hc_cv46_t0;
+     struct timespec hc_cv46_t1;
+@@ -5956,7 +5969,7 @@
+             fprintf(stderr, "HC_CV54_ALLOC event=b_micro_create bytes=%zu\n", B_microX.total() * B_microX.elemsize);
+         }
+ 
+-        #pragma omp parallel num_threads(nT) shared(B_microX, hc_cv54_top_tileX, input_owner, output_owner)
++        #pragma omp parallel num_threads(hc_cv55_team_threads) shared(B_microX, hc_cv54_top_tileX, input_owner, output_owner)
+         {
+             #pragma omp for schedule(static)
+             for (int ppjk = 0; ppjk < nn_NK; ppjk++)
+@@ -6228,8 +6241,8 @@
+             (unsigned long long)(hc_cv46_t2.tv_sec - hc_cv46_t1.tv_sec) * 1000000000ull +
+             (unsigned long long)(hc_cv46_t2.tv_nsec - hc_cv46_t1.tv_nsec);
+         fprintf(stderr,
+-                "HC_CV46_CONV4_F63 tile_n=%d micro_pack=%d alloc_preserve=%d single_team=%d M=%d N=%d K=%d B=%d TILE_M=%d TILE_N=%d TILE_K=%d nn_M=%d nn_N=%d nn_K=%d input_tasks=%d output_tasks=%d input_ns=%llu gemm_output_ns=%llu\n",
+-                hc_cv46_tile_n, hc_cv50_micro_pack ? 1 : 0, hc_cv51_alloc_preserve ? 1 : 0, hc_cv54_single_team ? 1 : 0, M, N, K, B, TILE_M, TILE_N, TILE_K, nn_M, nn_N, nn_K,
++                "HC_CV46_CONV4_F63 tile_n=%d micro_pack=%d alloc_preserve=%d single_team=%d team_threads=%d M=%d N=%d K=%d B=%d TILE_M=%d TILE_N=%d TILE_K=%d nn_M=%d nn_N=%d nn_K=%d input_tasks=%d output_tasks=%d input_ns=%llu gemm_output_ns=%llu\n",
++                hc_cv46_tile_n, hc_cv50_micro_pack ? 1 : 0, hc_cv51_alloc_preserve ? 1 : 0, hc_cv54_single_team ? 1 : 0, hc_cv55_team_threads, M, N, K, B, TILE_M, TILE_N, TILE_K, nn_M, nn_N, nn_K,
+                 nn_N * nn_K, hc_cv46_parallel_n ? nn_M * nn_N : nn_M,
+                 input_ns, gemm_output_ns);
+     }

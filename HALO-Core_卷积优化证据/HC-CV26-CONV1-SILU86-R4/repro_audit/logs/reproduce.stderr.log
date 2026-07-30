@@ -1,0 +1,45 @@
+正克隆到 '/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1'...
+注意：正在切换到 '56775de50990ab7f16627efdcf5529b49541206f'。
+
+您正处于分离头指针状态。您可以查看、做试验性的修改及提交，并且您可以在切换
+回一个分支时，丢弃在此状态下所做的提交而不对分支造成影响。
+
+如果您想要通过创建分支来保留在此状态下所做的提交，您可以通过在 switch 命令
+中添加参数 -c 来实现（现在或稍后）。例如：
+
+  git switch -c <新分支名>
+
+或者撤销此操作：
+
+  git switch -
+
+通过将配置变量 advice.detachedHead 设置为 false 来关闭此建议
+
+HEAD 目前位于 56775de5 update readme download matrix, release 20240410 (#5418)
+CMake Warning at CMakeLists.txt:280 (message):
+  The compiler does not support armv8.4 bf16.  NCNN_ARM86BF16 will be OFF.
+
+
+CMake Warning at CMakeLists.txt:287 (message):
+  The compiler does not support armv8.4 i8mm.  NCNN_ARM84I8MM will be OFF.
+
+
+CMake Warning at CMakeLists.txt:322 (message):
+  The compiler does not support armv8.6 sve.  NCNN_ARM86SVE will be OFF.
+
+
+In file included from /home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/cpu.cpp:131:
+/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/ruapu.h: In function ‘int ruapu_detect_isa(ruapu_some_inst)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_mask’ [-Wmissing-field-initializers]
+  117 |     struct sigaction sa = { 0 };
+      |                               ^
+/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_flags’ [-Wmissing-field-initializers]
+/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/ruapu.h:117:31: warning: missing initializer for member ‘sigaction::sa_restorer’ [-Wmissing-field-initializers]
+/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/net.cpp: In member function ‘void ncnn::Extractor::set_num_threads(int)’:
+/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/net.cpp:2477:37: warning: unused parameter ‘num_threads’ [-Wunused-parameter]
+ 2477 | void Extractor::set_num_threads(int num_threads)
+      |                                 ~~~~^~~~~~~~~~~
+/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/layer/fold.cpp: In member function ‘virtual int ncnn::Fold::forward(const ncnn::Mat&, ncnn::Mat&, const ncnn::Option&) const’:
+/home/thtf/opt/halo_conv_20260729/HC-CV26-repro-audit-r1/src/layer/fold.cpp:44:15: warning: unused variable ‘size’ [-Wunused-variable]
+   44 |     const int size = bottom_blob.w;
+      |               ^~~~

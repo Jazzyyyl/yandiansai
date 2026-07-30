@@ -1,0 +1,41 @@
+experiment=HC-CONV-FINAL-R2
+created_at=2026-07-29T00:49:09+08:00
+ncnn_parent_commit=56775de50990ab7f16627efdcf5529b49541206f
+final_runtime=HC-CV01+HC-CV03+HC-CV04;HC-CV05_K2_excluded
+final_model=HC-CV12_three_island_mixed_QAT_INT8
+r1_primary_matrix=scenes:3,routes:5,restarts:3,video_runs:45
+r2_recovery_matrix=cases:2,routes:2,restarts:5,video_runs:20
+r1_scientific_decision=DROP
+r2_recovered_cells_decision=DROP
+formal_composite_decision=DROP
+independent_integrity_audit=PASS
+deployment_decision=KEEP
+formal_attribution_decision=DROP
+overall_label=KEEP_DEPLOYMENT_WITH_ATTRIBUTION_CAUTION
+r1_frames=64485
+r2_frames=29460
+total_frames=93945
+r1_video_runs=45
+r2_video_runs=20
+total_video_runs=65
+weighted_contribution_ms.HC-CV01_exp=1.812662726
+weighted_contribution_ms.HC-CV03_04_conv=0.410782000
+weighted_contribution_ms.HC-CV12_QAT_INT8=0.425083027
+4bc13cb6ddac74e591ff3d891a01866f42828d22fa3fec84d400bea842e7c31a  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/HC-CV14-MULTI-VARIANT-ATTRIBUTION-R1.json
+781d640b4ef1e23ba97d8f9aa975ee8318747ba429dcec7b800025f1dc6ac7c3  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV14/HC-CV14-K2-LEAVE-ONE-OUT-R2.json
+a49b48f2ba31da5f5cdbb2b24c20b53d27cb6a7d53b9957e229622ad46beb95c  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-FORMAL-VIDEO-R1/report.json
+da81dd33ed35020c526837ba3a135572c5e99a99c2808a3afbb3875b43f9a095  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-POST-AUDIT-R1.json
+d18620c03fa9bcd4bfe3a62f28eaf0484ab0110f4f78391c329c4be7fead9a78  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-LOO-RECOVERY-R2.json
+286052cf9f5c8371094239f9b6cbb97ac5bde1a8e88bb5cdc0843a9bb7c8bdd2  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-FORMAL-COMPOSITE-GATE-R2.json
+5d45a654dc8f3a22545d3dd080836ae89f18312307fe1bb8e438f385c1a2ff54  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-POST-AUDIT-R2.json
+4c7110b8a4818348bb56c5d4e89905adca71f253a1d4a3da8145f9b2ba8fdc6c  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV15/HC-CV15-DEPLOYMENT-AND-ATTRIBUTION-DECISION-R2.json
+82f7f2c743dab4ebf717e4e1dd18655fa017f5c0962717046f789f62191755de  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/HC-CV12-QAT-CPU-COMPOSITE-GATE-R2.json
+6fa223160e3575894ca7749f5db4e548e330a1feba6985331254ed155f6db505  docs/report/HC-CV15-FINAL-R2.md
+6410975abddabf7eaa330bdcf168bc7905ee3ce3882859440a19807877cad0bb  docs/report/HC-CV15-VALIDATION-R2.md
+414e021b3a5e06c5ed3563197daf794ba779b433af4a6397c462da5e644b6712  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CONV-FINAL-R2/HC-CV14-files.sha256
+c0ffedc4a436cce0d299f6f3ade1b2736e29c98bb99649dc46cde1cbf66dd37b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CONV-FINAL-R2/HC-CV15-files.sha256
+e5578f1452445e938dd846ca33cccec7f1931dc423b9b331b5d7a5ce0eb42e87  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CONV-FINAL-R2/HC-CV15-video-files-R1.sha256
+0882510c25a3902f95f567efe7b055ec7076aae5216a89fd696309224363fc7d  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CONV-FINAL-R2/HC-CV15-video-files-R2.sha256
+f249e941aff0dd6bf214d6fa6baff4398cd45ee740e215ec03dec0f7347a0ab7  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CONV-FINAL-R2/HC-CV14-EVIDENCE-R2.tar.gz
+8f27a74db3018b38c3816250d779f7cb34476c1e667363c81004298697a2cfb5  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CONV-FINAL-R2/HC-CV15-METADATA-EVIDENCE-R2.tar.gz
+daa2f84d77abd3e89437784145b1389c32ea604d1a18b3d7e474302d3531256f  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CONV-FINAL-R2/HC-CONV-FINAL-REPRO-R2.tar.gz

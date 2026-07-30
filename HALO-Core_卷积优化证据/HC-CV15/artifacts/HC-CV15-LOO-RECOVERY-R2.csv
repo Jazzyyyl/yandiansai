@@ -1,0 +1,3 @@
+scene,optimization,mean_inference_save_ms,paired_median_speedup,wins,final_inference_cv_percent,removed_inference_cv_percent,passed
+hanoi_traffic,HC-CV01_exp,4.691420000000001,1.0264586908133662,5,0.35520846768206227,23.570245078484277,False
+north_beach_roundabout,HC-CV03_04_conv,0.37483999999999895,1.011950104584133,5,0.20744415285018244,0.2756037166900105,True

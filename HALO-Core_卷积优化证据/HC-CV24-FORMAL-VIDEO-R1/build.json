@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-07-29T04:18:23+0800",
+  "machine": "aarch64",
+  "compiler": "c++ (Kylin 9.3.0-10kylin5k0.5) 9.3.0",
+  "runners": {
+    "parent": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-FORMAL-VIDEO-R1/bin/halo_video_e2e_parent",
+      "bytes": 4290768,
+      "sha256": "420e8c900947f18e3a23921f32360bb524e0d4691a1f9de6bdf6f43afb3bb075"
+    },
+    "final": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24-FORMAL-VIDEO-R1/bin/halo_video_e2e_final",
+      "bytes": 4325528,
+      "sha256": "687f76b6ff4031dd3dc904d6b6208de3e722d9b72855c344f92702ec291d2998"
+    }
+  },
+  "libraries": {
+    "parent": {
+      "path": "/home/thtf/opt/halo_conv_20260728/HC-CV14-combo-nok2/build-cpu/src/libncnn.a",
+      "bytes": 6616158,
+      "sha256": "1a0ecd3326ba67d4fde2b55a9bc818fd4e1afcb31b9da3fb0835221106eb74b0"
+    },
+    "final": {
+      "path": "/home/thtf/opt/halo_conv_20260729/HC-CV23-tuning-r1/build-cpu-hc-cv23/src/libncnn.a",
+      "bytes": 6654286,
+      "sha256": "13ce0593730b980f068fd61193cc62c3fe94e6a54ea9366031b4e5f2058c0ee7"
+    }
+  }
+}

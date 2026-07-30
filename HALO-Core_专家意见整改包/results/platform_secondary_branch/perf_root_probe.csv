@@ -1,0 +1,11 @@
+# started on Thu Jul 30 00:36:03 2026
+
+473092,,cycles,192780,100.00,,
+446961,,instructions,192780,100.00,0.94,insn per cycle
+<not supported>,,branches,0,100.00,,
+5069,,branch-misses,192780,100.00,,
+180207,,cache-references,192780,100.00,,
+5994,,cache-misses,192780,100.00,3.326,of all cache refs
+0,,context-switches,191260,100.00,,
+0,,cpu-migrations,191260,100.00,,
+36,,page-faults,191260,100.00,,

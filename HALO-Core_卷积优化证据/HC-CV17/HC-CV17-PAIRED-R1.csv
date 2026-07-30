@@ -1,0 +1,11 @@
+restart,sequence,order,variant,mean_ms,p50_ms,p95_ms,min_ms,max_ms,raw_json,raw_sha256
+1,1,base;isolated,base,30.4111,28.6317,32.8837,28.1392,141.949,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep1_1_base.json,0eac69a4d6ccc92f57d95ba390ce586cbaa11e686be2819e1ecf255327964c7c
+1,2,base;isolated,isolated,29.0163,28.5533,31.604,28.1659,35.5997,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep1_2_isolated.json,582e4790c71ad994f419846f5a858feae1a0b636171d2e338fa53856d3b4cd6e
+2,1,isolated;base,isolated,28.9249,28.5081,31.302,27.987,37.4347,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep2_1_isolated.json,2df2fa2102a09b61752ec9406fb884bc94d9b7c55c1b0100561dbd007fb9771a
+2,2,isolated;base,base,30.7038,28.6564,34.1079,28.213,140.122,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep2_2_base.json,518f091db1da1275b4ec4e355ff63ea4efdbfcc078978464f313d6ed98d2b0be
+3,1,base;isolated,base,28.9119,28.5043,31.7755,28.0178,34.2239,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep3_1_base.json,c48da197bf6b9b5ae6575a622cfefe6ace73fbb1cf952816ddd291d1a1ce088f
+3,2,base;isolated,isolated,28.9637,28.5718,31.0556,28.1255,37.0418,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep3_2_isolated.json,1a3b47e0e027cef49eaba8e398ddef008fd0b99291ccbb713ca36d16b9949c2c
+4,1,base;isolated,base,28.8877,28.519,31.5094,28.035,38.7146,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep4_1_base.json,6202b0ee3ace7cf12db478205c043645809f0cb68b7a1d9f3440eca170eb0a3b
+4,2,base;isolated,isolated,28.7776,28.3837,30.1174,27.9668,41.2439,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep4_2_isolated.json,f9ac02afaf9eb5b12da951068b6afbae3a8c76ec445375bc59fc27845663c1ce
+5,1,isolated;base,isolated,28.8475,28.4769,31.5675,27.8846,34.3608,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep5_1_isolated.json,9ee687e62c4c736d9c88d6ead19f6985e52849d8fa1aa98b801cd5adb080615c
+5,2,isolated;base,base,28.8935,28.4538,31.6081,27.9447,34.3591,/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV17/raw/rep5_2_base.json,b3cd541e1956b7d7e66ba09bbc4e512b85bbaca6ae0308d72442f938bf5767c2

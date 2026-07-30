@@ -1,0 +1,1926 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-TENSOR-ABLATION-FOUR-R1",
+  "created_at": "2026-07-30T05:57:01.762540+08:00",
+  "purpose": "shared backend-neutral input for the four-route tensor benchmark and HALO ablations",
+  "route_scope": [
+    "pytorch_original_yolo11n",
+    "onnxruntime_original_yolo11n",
+    "preliminary_final_ncnn",
+    "halo_hc_cv44_final"
+  ],
+  "explicit_exclusion": "stock NCNN is not a formal route and is absent from all comparisons",
+  "binary_format": {
+    "name": "NTEN",
+    "header": "little-endian uint32 magic,count,width,height,channels",
+    "magic_hex": "0x4E54454E",
+    "payload": "count contiguous tensors, each little-endian float32 planar RGB [C,H,W]",
+    "header_bytes": 20
+  },
+  "preprocessing": {
+    "input_size": 640,
+    "resize": "OpenCV INTER_LINEAR",
+    "gain": "min(input_size/source_height, input_size/source_width)",
+    "canvas": "uint8 BGR filled with 114",
+    "placement": "centered; left/top=int(round(pad-0.1))",
+    "color": "BGR to RGB",
+    "normalization": "float32 / 255.0",
+    "layout": "planar contiguous CHW; batch dimension added by each backend runner"
+  },
+  "count": 96,
+  "per_source": 32,
+  "shape_per_tensor": [
+    3,
+    640,
+    640
+  ],
+  "dtype": "little-endian float32",
+  "tensor_file": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_tensor/HC-TENSOR-ABLATION-FOUR-R1/formal/shared_tensor_96.bin",
+    "bytes": 471859220,
+    "sha256": "6a8aad49847089cac79ccbe835f459c5971da57adf1e76f3bb2cfe93ba28f737"
+  },
+  "sources": [
+    {
+      "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/hanoi_traffic.ogv",
+      "sha256": "37c5cee5c687bbdf6d20cf754e1d1fbbc4e4f2368bd63fa321aae727e2996778",
+      "frame_count": 1225,
+      "width": 400,
+      "height": 300,
+      "fps": 29.97002997002997,
+      "label": "hanoi_traffic",
+      "sampling": {
+        "method": "uniform_stratified_midpoint",
+        "formula": "floor((i + 0.5) * frame_count / per_source)",
+        "indices_zero_based": [
+          19,
+          57,
+          95,
+          133,
+          172,
+          210,
+          248,
+          287,
+          325,
+          363,
+          401,
+          440,
+          478,
+          516,
+          555,
+          593,
+          631,
+          669,
+          708,
+          746,
+          784,
+          823,
+          861,
+          899,
+          937,
+          976,
+          1014,
+          1052,
+          1091,
+          1129,
+          1167,
+          1205
+        ]
+      }
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/north_beach_roundabout.ogv",
+      "sha256": "458b66db2cb188e58aa6bce12d446721a6467d30d5fc8c52c1891a2a877b7d6a",
+      "frame_count": 1723,
+      "width": 1920,
+      "height": 1080,
+      "fps": 29.97,
+      "label": "north_beach_roundabout",
+      "sampling": {
+        "method": "uniform_stratified_midpoint",
+        "formula": "floor((i + 0.5) * frame_count / per_source)",
+        "indices_zero_based": [
+          26,
+          80,
+          134,
+          188,
+          242,
+          296,
+          349,
+          403,
+          457,
+          511,
+          565,
+          619,
+          673,
+          726,
+          780,
+          834,
+          888,
+          942,
+          996,
+          1049,
+          1103,
+          1157,
+          1211,
+          1265,
+          1319,
+          1373,
+          1426,
+          1480,
+          1534,
+          1588,
+          1642,
+          1696
+        ]
+      }
+    },
+    {
+      "path": "/home/thtf/phytium_vision_turbo/videos/input/open_source/slovenska_street.webm",
+      "sha256": "ae8f684c170da8e0ac10f00b62705d51c121a80a05414008c6726491ecd63db5",
+      "frame_count": 1355,
+      "width": 1920,
+      "height": 1080,
+      "fps": 25.0,
+      "label": "slovenska_street",
+      "sampling": {
+        "method": "uniform_stratified_midpoint",
+        "formula": "floor((i + 0.5) * frame_count / per_source)",
+        "indices_zero_based": [
+          21,
+          63,
+          105,
+          148,
+          190,
+          232,
+          275,
+          317,
+          359,
+          402,
+          444,
+          486,
+          529,
+          571,
+          613,
+          656,
+          698,
+          741,
+          783,
+          825,
+          868,
+          910,
+          952,
+          995,
+          1037,
+          1079,
+          1122,
+          1164,
+          1206,
+          1249,
+          1291,
+          1333
+        ]
+      }
+    }
+  ],
+  "samples": [
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 19,
+      "decoded_bgr_sha256": "05fc76c4fc23be22b89ab7cff24cec44469b7dec497270e4f0c37a5fe7cf8239",
+      "tensor_sha256": "4d3bf1618e1dd7d1376c489660a9338686223b298f561c0453aa4f6ab24e3e6f",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3032868976068615,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 57,
+      "decoded_bgr_sha256": "f23b3a46e5aa407ee4f4ad04d2726d27c4f86ea09ea2e8d7e73bbf454fd89e0b",
+      "tensor_sha256": "671281c129f0a590153b9e375233119c82b121e7d99846ebe75cc3e680e32bb6",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3166096772942399,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 95,
+      "decoded_bgr_sha256": "063727d4d91ef83a7b81e22360f06be3b26402289fa93a2b35f692b08ad7c8e9",
+      "tensor_sha256": "46dd1e65ec1632dbfb39fa94924c6224a69b7c89c63942053a06939b3368fa33",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3671888020168482,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 133,
+      "decoded_bgr_sha256": "356c6d0abafc05070f56d2a1df174b02f80bac4c02492354832270d169561cc7",
+      "tensor_sha256": "3e3068f767aa254f1bceecadd8c11e3899f484f3a716663ce5f3a64a970aa303",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.352267341640132,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 172,
+      "decoded_bgr_sha256": "e525ea8e641ec2559f4d5fff9f97f3526e5c4f2834b4832f5c9e7e34bc4ce9a9",
+      "tensor_sha256": "7f0a93df801b36514fe38542bfd54167010ccfd50957638e0869414a6d99a05a",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3055858405015397,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 210,
+      "decoded_bgr_sha256": "71c639dc44a019172330a8bb801fc1c6bdf52f807e81161aed831b3624eeb68d",
+      "tensor_sha256": "2490d0302a422b2e19d7ef0aa6a8fa769107952e98aa8f7ac209903d5aa813e9",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.29361532223503106,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 248,
+      "decoded_bgr_sha256": "f43480f54d015d4409273da7c40ddcf4fb50a533d1fd15ebd88bf0810868c281",
+      "tensor_sha256": "a0fbd2cb714b25c52571ff26478b269b52e1d1a74215e4a07f08b796c372c6b5",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.2945458714361151,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 287,
+      "decoded_bgr_sha256": "74f8979c9cd0cb3518ef5dee66f0aee53a7dc19b44ded78e4cb4ea920e0cd29b",
+      "tensor_sha256": "58d9dac41bc2ad220bb8337d9f8108477b8ad5048737a2ae7254c7ea41b5ef2c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.29608311491800426,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 325,
+      "decoded_bgr_sha256": "e59e7a1773eb37fe338ec00f8122bebc29e49cb9504cc18045f5ecb4486a8517",
+      "tensor_sha256": "27148027b0cd14dd670145e65468b1e0ff5688f20dfb0d57e4b1abfd0091d7d4",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.33717694550319227,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 363,
+      "decoded_bgr_sha256": "b04603622d956037bf359ff7e61a94e9511c114eb100f137ce9d2a7b3c29709b",
+      "tensor_sha256": "267e45cc382a9e9037bf69e7d26f83c6dfe1f1c54ddf4434775ce4e3c5e400f7",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.2803598718227681,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 401,
+      "decoded_bgr_sha256": "f2201927bbffea4b44712f804390989b6d28978bf5d7d373df169b0577eedb1b",
+      "tensor_sha256": "734076a0d2d8b8ff702b7e6830a9b7214a58d815bc6e6f34782c8d1df4ae0cfd",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.29271373178541316,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 440,
+      "decoded_bgr_sha256": "aa9cbcfce6e8b706f0d6b73aedb4caa2c7ab54b236df4bb43a7ff5dbdd521058",
+      "tensor_sha256": "8a46cf38adbb867527c6e5817ec51d2b6e187173c1815ad18608c07ec4af92b8",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.28977352910766174,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 478,
+      "decoded_bgr_sha256": "5c2705eddd8024e841068409f540ab01329175ca46883a2b1299995de0b5df21",
+      "tensor_sha256": "7dc2b20e371cb0060073a51deb003c0b07de66d9581822a9f439c154855cdaf5",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.2941117998151833,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 516,
+      "decoded_bgr_sha256": "48ea863ca60f6c07614338b505af00fdedc2159c8dfb77fe834dcc8d6a73be84",
+      "tensor_sha256": "851587be797cd861018e6f092bd16395f3428d2084963f4c294f87e1bc5d922e",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.2969982695210839,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 555,
+      "decoded_bgr_sha256": "9fe6f08d252d0cdf03e254dba17c86f99f1669448acdc1159edfcda19e41c86c",
+      "tensor_sha256": "751cfc6e22ba84c5c5a1f306d75c574e19c34ca6cd7975d49703a55b183a094f",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.2924680440643514,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 593,
+      "decoded_bgr_sha256": "686c100439f2f64cc022f032a727591e8bf2642bc809e3a72e1c374d6c5d5fb8",
+      "tensor_sha256": "17f49fe41b4e4e860a490e18e49002b03f11893b7734b36c7fa26037dbb000fa",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3034133119127284,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 631,
+      "decoded_bgr_sha256": "cf99583a1fbaa1900e493504c892f469acf2990fdcef4d2a2dbc56b88814c0c2",
+      "tensor_sha256": "5330922cd1064b7e7c8a1cbd4266bae06599b1aa6aa5acae0ff6e44223acd9c9",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.32772386567484585,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 669,
+      "decoded_bgr_sha256": "03d30278b29cbe8c404932975aa1fac89a405a7a9f4422abd55f145804172c5b",
+      "tensor_sha256": "221fa9ab127a9ef7d826a18884ab4a9bda5e989a2027a9dae8c955bede0ef952",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3346230628022079,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 708,
+      "decoded_bgr_sha256": "6a9a4bf641a301bfc285e97ec6b6b79692cef6ae989b2ae45d64d731d52bcf74",
+      "tensor_sha256": "4056202b94d2731200cd33540ab11faec3d37e7af9a514ff4754b0ee5f7ff6ec",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.29739352220193305,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 746,
+      "decoded_bgr_sha256": "a3ebdd9fb665e27da7b0138007c7369cca6243f7c4711d555df3c7a890f97647",
+      "tensor_sha256": "033650d9d4fec342c4bbac386349f6cb73877a877a50f145d732d787304da5b6",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.35629691670700786,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 784,
+      "decoded_bgr_sha256": "e18dc14f30d52cb9838a19406a647783b21f6b64558b14cb1f0fd89f5118c1b4",
+      "tensor_sha256": "bac1e089085ed098393769129f73d0e054a9e7c974d3830711b4070d38f8a773",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.39307500744720075,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 823,
+      "decoded_bgr_sha256": "00949dd2b24c3e5bc5471ed510633eb390961c5256303a0f58bdc58d6dc914e2",
+      "tensor_sha256": "304de4d23ba3f401fe8210addbbdba2b12f6d18edcd9606db6f4d17d54b52e6e",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4119569904321759,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 861,
+      "decoded_bgr_sha256": "d5dd4859e08060be11307ebde78c7e5948dc3fe5ecb7761e382f19ea30990491",
+      "tensor_sha256": "2e619f005d7caa9aff0559cd59aacd35619c942dee040863fb456032ddf5873d",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4158804420214881,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 899,
+      "decoded_bgr_sha256": "fc2dfe40950fa5ce252110b94c33fd568bc16adbd2fa76f7dd96c9111bf71d4a",
+      "tensor_sha256": "37092013d247b9a07a1d63701e7ca6164d136da8451b40cbdb6fd6caec73fa96",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.37481451717239905,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 937,
+      "decoded_bgr_sha256": "0cae179f4c5bfdd81b9b47f3fbfcf9d45da286c7a43bff7f73e637c2fea86f1b",
+      "tensor_sha256": "79906c738bfb0c4b287cdb1cfd688042c08088d4fd7179db2e873ac47fe091d8",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.31431039640424996,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 976,
+      "decoded_bgr_sha256": "d27c1287939cd8f26c432b3083a57130c5bd7c1dd30e094b6438e65ab624c3d9",
+      "tensor_sha256": "96670b87b86f307ebd0847bb5ca2db86552a5183f11f3c485cc629f99759290c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.34462218874880135,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 1014,
+      "decoded_bgr_sha256": "d73424624eca9b34a16af2218df45f24d9082c8660f2555cabe879ca01ea0b32",
+      "tensor_sha256": "30d6b279cfd051e19c7ab8ef79a544e4d1b58f142c32062182b77fd92c79981c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.30761248584821144,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 1052,
+      "decoded_bgr_sha256": "80f2fb19faaaedf072269c75ec71044c6e5af22a79d72017ce263dee312badef",
+      "tensor_sha256": "0b9b912f49f101c805bd852417578ce89463eb677e7628bd373634a020cc3af6",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3132895631642445,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 1091,
+      "decoded_bgr_sha256": "f2def530ac3c8b82104cee1c559503663ba0f9d3cd21a8bead9f25cfe06e08d0",
+      "tensor_sha256": "ec5d05c3ed0a47d719c065cdf02945db5dc2ef319153ce7257ca15e69ea379e6",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.3248835171827121,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 1129,
+      "decoded_bgr_sha256": "4f93dfffe2c322b85ca1d40fb1952cc7a36ffe2db85bb0c027ef39b2b58a09a9",
+      "tensor_sha256": "7c118adfa5d1f2f38f9f88053503408e0c47069048a94f72aefe141eb86387ce",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.36749947320738213,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 1167,
+      "decoded_bgr_sha256": "8c52c10601eef764cd5c80034ab61cd8d6d2590675e5474f5a121aa2c6369699",
+      "tensor_sha256": "791e2af81c14968e97d5555eddfa176efafa1ec4b6df6cc97ab3a6c9953998ba",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.2832785516495907,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "hanoi_traffic",
+      "frame_index_zero_based": 1205,
+      "decoded_bgr_sha256": "799a0ef9dbd8650872c59b9cdce81ba777e925b6bafe7d2a38ff8431d529d2d0",
+      "tensor_sha256": "8755e09712e493630935e979fc12317ffdc8e3f6f0a33672e891f752a73ac8f9",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.2784930282036593,
+      "letterbox": {
+        "gain": 1.6,
+        "resized_width": 640,
+        "resized_height": 480,
+        "pad_x": 0.0,
+        "pad_y": 80.0,
+        "left": 0,
+        "top": 80
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 26,
+      "decoded_bgr_sha256": "5bb4347c9e76aeae6cbf5099495c017ae41eefc236fa8902917367f8d65cc389",
+      "tensor_sha256": "c258c333868d1c57292ea5f7346e9f178045abe590222988ec4ec56b625862b9",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41216903700660396,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 80,
+      "decoded_bgr_sha256": "1e8f0c51a830463af5902fdaeb1ca3c6bb0e946325a68f5bf94a2c4dc2820363",
+      "tensor_sha256": "420b6da8dd6c2163d6ddcbcf85e6e4f17a815e0a4d2bc61aa610cc16b2b1147f",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4123973196468982,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 134,
+      "decoded_bgr_sha256": "cc89976f96f0cd618560ea26538c8da8aa457ba8504a9fc46457fb469dd1c868",
+      "tensor_sha256": "78cf4b6af84109ff9e0fce11e2ce858980ac99b49bd5b40f7689fbe9426f390c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41376240404072023,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 188,
+      "decoded_bgr_sha256": "0c9030d55ffc1fe901dc15b0a91d1a6dca18be265f70343865c3f2dabd2d8200",
+      "tensor_sha256": "d06a5a157b06b2ae7ffcf1a684088d2587060851d547b04fe5b2eb9531788bd7",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4132119738530533,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 242,
+      "decoded_bgr_sha256": "bbad10671463cb9b73358287a9eacdc639e685d9d958d1f7ff9550f854ed81e9",
+      "tensor_sha256": "476261a25d3782bb24b3a85b31423cba868e4793d0d745a98bb03a343f704078",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4132542245412837,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 296,
+      "decoded_bgr_sha256": "d9cd7035a80ebe7d9cfb133adaf6750efc7e652fd9904f0cf0d2d3941372f58a",
+      "tensor_sha256": "3cdffbc0f2ab56d63d7e26b29206b3147b3f0bb826dba85ece361dbbb83bc073",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41250741589968887,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 349,
+      "decoded_bgr_sha256": "3e3834a70d9aab0766a52f73b76f69ce35ab0ae9929dc67876d3c301e0f7773a",
+      "tensor_sha256": "7c46c0790294f5da3b200f43284e11144c02a7ccdad2799faa700277387a727d",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4068799424561833,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 403,
+      "decoded_bgr_sha256": "2d98e5ab2580b74057109c16d66e5d00b0a1d650b1e53395e1b9b3eaf8a1597a",
+      "tensor_sha256": "6277039a49ec764a85d5c11e4c97e5c0618e13186e8328fda99e51f418fa2dde",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4132029071320047,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 457,
+      "decoded_bgr_sha256": "1f990c2fbb42ce3b669e79ea97390175e11f944e67d368b7a7c37c433c69a310",
+      "tensor_sha256": "df3760bf25b79c374bd18770f8746e9de30fa54329fb5e0f14d7f0264cddf6f1",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4130896099290362,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 511,
+      "decoded_bgr_sha256": "6f1dc99676b4f465c44e9bf0aa3b847dec7230fa3fa1a9a273801f80fb6154e4",
+      "tensor_sha256": "2f6d0708a9488cf9bc123fae442e55ec4923bdae5c0f31f431a3f0babee1b90d",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4112315210279136,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 565,
+      "decoded_bgr_sha256": "8cc48e2c56426bb9aeab406f7b19c648eb030f1e0066f2c9128c595aa91f407b",
+      "tensor_sha256": "9dbb0256001649d8dcd911289171169d5d2381b2c522b925795dbebe9e0149d9",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41206288848107836,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 619,
+      "decoded_bgr_sha256": "9d291eadc4a698dcb5a5274bc84c35e33cc0420e008cc93db27ed9684bf112d1",
+      "tensor_sha256": "0c83621ca7b1a908932f01aa4d47b078b34d74620a46a2b88bf8a02fc8ad497a",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.40769386267902935,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 673,
+      "decoded_bgr_sha256": "af694998b7e9128379b2ada8b7d1d2661e0f6acdf8d4ab48203e3ba960302c53",
+      "tensor_sha256": "00782bf86102c9e0197083bdd5e8ab820ee34390db32e21fcecf73433a56aa1f",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.40944338081488996,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 726,
+      "decoded_bgr_sha256": "04c4ec32425d0ee439a3734c210c868043c1394bd7eb22e4ad79db761b4c1a34",
+      "tensor_sha256": "6b11d3c4a0ad1aa279a3bc965ac3c63636e83a393e047feae2ac5673e4761e0f",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4109245006166005,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 780,
+      "decoded_bgr_sha256": "c29b6afcbf96f5de38bbaf01e9037e7cb03a88816e85739d7cf56dbcce6e7d29",
+      "tensor_sha256": "6053cac626056c07337097be216cbe31df4452d088b3f549f087adc40b3442e4",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.40484422441799023,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 834,
+      "decoded_bgr_sha256": "52081f797e8b1adbe778ceebd1e1059413f0b8d10f1591ed6c0a2dd91f7e6527",
+      "tensor_sha256": "c2aff8e012148cbbe2d5c82992275e92a671b087f365f68c2afc0ee65a1e5f54",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41118587151712593,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 888,
+      "decoded_bgr_sha256": "b52a46d1eb307199ac09bb65757f9ca77d687d434252d486af346750540d7746",
+      "tensor_sha256": "74e57e8887e98fa1d09173fd094882b3c67d1168739e93bd2ee8820ce5661dd1",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.40572049149867856,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 942,
+      "decoded_bgr_sha256": "95668b63a5d94136a28354a1778d91bc70b66bba66b5a6b7c45adaf8931a67eb",
+      "tensor_sha256": "4207b69b234aa0c8349ef15f16cac9fbe182ab956358cf89fe6be1ffb6a57f97",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4081693496815319,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 996,
+      "decoded_bgr_sha256": "4233c665bde899ec263090feba86ca4f2d76988d6ad4bc4a0a8a5b410e1ed330",
+      "tensor_sha256": "4f6607b45855ac8f53269a60006b2d4bce03ce234f3f4a1f282845daf0fc9c34",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.40862698091957667,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1049,
+      "decoded_bgr_sha256": "5e94325d8107777235c26ec750ab176091d1a3bcdc799fffbb6aabd9237ea01d",
+      "tensor_sha256": "01b6fcf53660557d13faa823cddbd48f77601e3be08e63a26a14c461ed65f0e0",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41128054383047885,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1103,
+      "decoded_bgr_sha256": "fbcb6bf44410818d714a7a16505008524c85dc41762871563b43dc27dcd2df78",
+      "tensor_sha256": "c5b756c956a1ed371035321af962167fb6806256cee75d3e864d9e0a38ee4fa7",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.40860214240065945,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1157,
+      "decoded_bgr_sha256": "607eb90f8e785e1d80e0da18bb5fefcd4b60ec304414e64fc4a10d7196d708f6",
+      "tensor_sha256": "6134d00c4969996fc306319307313be12f0727fd35f136097bc5cf7cc5d749b1",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41001412735139486,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1211,
+      "decoded_bgr_sha256": "e8ba52d21674c1a24e68e7b9902cebef4e01442b4eb049ccc1bd8a3c8d0025d5",
+      "tensor_sha256": "b440babb6c4a53be2cdb4adc7b3ba661cb62464d26a1e8dccd5b930f7e557556",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4114591622225896,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1265,
+      "decoded_bgr_sha256": "ebc23fa24dbfd642e25279b060c399647086708f56ca116aec6bc2f0b845ebee",
+      "tensor_sha256": "d917f17cbb3a0ae523a323ba754a23748f81c8458ea4e81de31c2534d3ce73bb",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41076326249624645,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1319,
+      "decoded_bgr_sha256": "5d21dc7604e5c617bff252fcd828bf5f7bbd36d061af9f0456af827eb8762585",
+      "tensor_sha256": "d1dcbfe1e14b6885a73df4d4870e0d2db0f5f7bc74dc506cd097e770c9d18c04",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.40753879670155885,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1373,
+      "decoded_bgr_sha256": "0cf42f741dbe7c911e933348847caf2d918d7baef9b82c1439bbb95ae7faab93",
+      "tensor_sha256": "f1b381ae3cca03fb8f409e0f3e549d8c3020ca3605573f40591c8c92e324d71e",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4159110873098549,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1426,
+      "decoded_bgr_sha256": "7822fae3b56f85eafd27f0a958b3ac9e1a1d6e63c10615eb9b0bc658cb90ab46",
+      "tensor_sha256": "b84f933f482764b5f909754104fa943928b9694d029a7c1cf422e9473773f6d1",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.40979579220450435,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1480,
+      "decoded_bgr_sha256": "82e476712ad5c7de9a437f3a7beffad8e152e544c708c2ea62d8405fdab52b89",
+      "tensor_sha256": "4e5feb52d25a55cbebed974ff07963d347b9a895a9d577f838fdd4d95d8d4169",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4346077403529326,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1534,
+      "decoded_bgr_sha256": "7d3190e5c83ee75cca976058ed29c48052c3cf95b736bf9f177807690879daf1",
+      "tensor_sha256": "4d4a87999a9d7881d2a24b814534239898bcad73f9fe80826a503cbea6418b10",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41667961308175755,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1588,
+      "decoded_bgr_sha256": "6f8741fece4f844f5451569f1ef18848c1120721d23b169ca325bccad4399f0b",
+      "tensor_sha256": "757ce0e786c6b8572bf4151178a802d9f36e233946b5bf90d23bae2fb0076bae",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4086422037647901,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1642,
+      "decoded_bgr_sha256": "095799a865b66c0aac7861e4295e3fb000761c86a6988d54cd8d3bb9b193b33e",
+      "tensor_sha256": "162a5275e9d5941b411a438a842d8e81f2cec996f75a8c681d760e120f719d1e",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.46131721252571234,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "north_beach_roundabout",
+      "frame_index_zero_based": 1696,
+      "decoded_bgr_sha256": "6870cd3950e493dfd9c0c10c98003235b108d33fe86ba77cd5c421bae73a4258",
+      "tensor_sha256": "477eec31487b0516ac0ed6bc1b5031e7f829db3e66d41a873055722409142fba",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.42521794207710323,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 21,
+      "decoded_bgr_sha256": "af37c221e95feaacb5d0f0c45afe2f3a9d6317fb64a9b47db274d02b29a9d223",
+      "tensor_sha256": "30fa6b081d745ead3338764591e2d0858f3a4570346d2e5d91c8feaf6def4193",
+      "tensor_min": 0.0,
+      "tensor_max": 0.4470588266849518,
+      "tensor_mean": 0.25350644330480276,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 63,
+      "decoded_bgr_sha256": "feea234e2133e2337f6ee686a73a51f678699b95eb2c228b4d2883018a11613e",
+      "tensor_sha256": "f6276608dce87297040e6385b2961c04513778e8cd120db6720632d7a2547c30",
+      "tensor_min": 0.0,
+      "tensor_max": 0.9882352948188782,
+      "tensor_mean": 0.392586215845497,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 105,
+      "decoded_bgr_sha256": "44639f167b1bdaf0500a1f355a0c8233f176a5784934485c351c89a2e9bca8eb",
+      "tensor_sha256": "1d4a896dc71194ed2d7e9d2c782bafc0179e57308742f79abe75dabd8606810e",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4418512220553896,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 148,
+      "decoded_bgr_sha256": "e69948d2725184df408898900e793bb56d60817ea969190712587d58c85b6e42",
+      "tensor_sha256": "de9dfddfe1d65bb434582794c48f0c7ba26717491cecfce11d5f61cc185fe550",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.44565207040897464,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 190,
+      "decoded_bgr_sha256": "eac9bcd6c231ea4d99febcc441f5191fdcd240d3dc705bac2b3deb6d02e4c77e",
+      "tensor_sha256": "6783e2d38e56b48568ef0d364ead35ae20e93b7741010893e5bb1665b13c358b",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.44796926178996616,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 232,
+      "decoded_bgr_sha256": "860698efe4a540fbcdaf40d1c149bc774defaa9d27b78e592b84d6fdb26b9155",
+      "tensor_sha256": "41867c388da60f5cfcd4054db57e5d2b7108b58772ba226601d9ebf71dfb7acf",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.45465952910084034,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 275,
+      "decoded_bgr_sha256": "ccce7e5bcb880a761500c1b184c10cbea3a5627498cc0307d489e655e24ae1ee",
+      "tensor_sha256": "5661db5e0d0657f4039eb1671f996ca2ed44b4f0689fb5e910baa77a555a7046",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4593851471221789,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 317,
+      "decoded_bgr_sha256": "93e89b3287439a0019d7b287f69e16a6d1452f2131c1c5da3841c274fdec77da",
+      "tensor_sha256": "657c80aee70fd7c12f5f90b9e75fc33043878018a415754472551445d98ae98c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4542446368959808,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 359,
+      "decoded_bgr_sha256": "5f9003687b25f27007fa29aa414b5af822caf1f5405961c9ac3f31038f183ddd",
+      "tensor_sha256": "dc0a5973e477a2d2f55cc36ff40d9bb20c8a6e3b3d257b47bcc6ebe448ddec5d",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.45244556627331195,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 402,
+      "decoded_bgr_sha256": "433052d511d4ec13e2411d3ed07384aa1e66af98e4e25e07a5c3e7b34e4f660b",
+      "tensor_sha256": "2beb9b3983a6a48c40e726965fe2df16bc472b449caf86c50c0356ff734c6285",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4540487597341708,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 444,
+      "decoded_bgr_sha256": "3cbbd0abf3114395d5cbc9d42a8c246bb3f126658868005c7a2082c4e713474c",
+      "tensor_sha256": "b9a36d252f6f51e153a725d6cfcfd1ef3590ba7e1cebcbf72be66ed0f3a1cd33",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4580004966171767,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 486,
+      "decoded_bgr_sha256": "d089efebe51e0f8bf2fd093f3878d7117e80c2670bc56518e2fbcf1322d2243b",
+      "tensor_sha256": "bb1d6748bb717afdd2cbec9cbe747db6e1cc772df05370db83fa2cb104972be0",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.46914578735153706,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 529,
+      "decoded_bgr_sha256": "fe970fa5c50607618edff2040c92c76ec28ebccd84a792fb2567349fc544d734",
+      "tensor_sha256": "29522f6349ecea8065529c1e4abf02d72b3501ed381a2029710a31689a2225e4",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.46246732495013665,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 571,
+      "decoded_bgr_sha256": "2ca5cefd32fbbbccc2019f832fd71123fa1c878671224fa142e7e878e52a1215",
+      "tensor_sha256": "15fc125dff6bdb8c1234e67b891723e843a97934de4e1b21f9210914642ac5ac",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4564982013007151,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 613,
+      "decoded_bgr_sha256": "874c8578e21e15e1b18a50afccd89b3fe5f963ce28ce35ee511e0eb68a7cecaf",
+      "tensor_sha256": "a4eadec8fb90b95df6cd86608ecd77e6833182318b0c27895724e4fcf3377811",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.45841202470960485,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 656,
+      "decoded_bgr_sha256": "b3d480a0deb267465397b11b898f05820c4c406ef7a072b9520055c5d293c15d",
+      "tensor_sha256": "027bdb7d3db731a2453d1d294872f6a77512463fb156d5039df1279f356eee30",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4539650685127075,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 698,
+      "decoded_bgr_sha256": "3360037759517214059a610d486005493074813504c6d11342fd2d1694511e0c",
+      "tensor_sha256": "978d3dca96fcf4eaa1c5269f4d48b004aa09fe643f4d71ea6b6de1b889c6486c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4493544743294255,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 741,
+      "decoded_bgr_sha256": "0e01132ef16f177b42a745c039b65a28042db1167af6012c5dbddd71066376c9",
+      "tensor_sha256": "83dee91336ad696c9b07381165b6b37836eaf15f3a0d86ec48cd0af89c9d421a",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.45887145938946977,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 783,
+      "decoded_bgr_sha256": "538e66baeac7613a2a658bc376ac8f749f27a8cad6c6e479f2bf76ed24a4ebc5",
+      "tensor_sha256": "cb79bcdfdaf111bae679968d13fe66f409fbf522d7c06a20c97647b3147b011f",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.45171027198079855,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 825,
+      "decoded_bgr_sha256": "3afe8e5102c831db86cc5bec4159f2c0e460ffa32209b898edc1241488cf08ab",
+      "tensor_sha256": "369489afeb6c36ef42dee1dfab4f7bed7dda56f48f0e3f8dcb15ec4e2f4cc6db",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4523672656441818,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 868,
+      "decoded_bgr_sha256": "4faf0d65c6cdb356c098c907514ad0e7589741ec2d1823325c42af12820301b6",
+      "tensor_sha256": "cd241488720bcb68b2fbfd365ffa998e6769220ac12cdb1a33065ccdc1403d9b",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4499684035191342,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 910,
+      "decoded_bgr_sha256": "29fab17d854cc7f7b2a029277e70b923a290bd5ebbd629915c9d844e834dfea2",
+      "tensor_sha256": "af6432c767962cf7d1b26f6cfdf77498ac62f7d466ce0fee62ae50f1b6c7aa3c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4447899088955675,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 952,
+      "decoded_bgr_sha256": "df5e1aa2353bd700cbbb55111f9c4a787974c1b4da823e96853a55596ee06cb3",
+      "tensor_sha256": "3100160c396bfb0efbb6da320377ffb6650b67f55be2fec731470329bce7256b",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.41292565914501855,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 995,
+      "decoded_bgr_sha256": "f2f6c12cec71a39e04a7f3414281146cbaa605c907eb164e0608c4d0707b6386",
+      "tensor_sha256": "03edc4ffd61f5745f017d2b656e243e787bab4c48103aca566dd3631ed640d3c",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.44149840662040335,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1037,
+      "decoded_bgr_sha256": "397629946327da17f4ceba02465749e02c5f06b51ebf0b34dabed20adb5c541d",
+      "tensor_sha256": "c0282d6fbcf053f6ad6881905669be6447fca20085272cc4ea782f79a0b9072d",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.5000717156458082,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1079,
+      "decoded_bgr_sha256": "3f0e3f1e19355d55352e520be7b8fc17af9fe8fb7e4651c2dc259e1d99e57a60",
+      "tensor_sha256": "e4aad54a237890f6e556fb50bf7f23d8d91b0f8e0fd20d22611a52a5bfce2d81",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4603423827255119,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1122,
+      "decoded_bgr_sha256": "b6bcc6ec20505acd74c9b5c5ba84599f0dc8b68a7f7627d72e97255d55cd35cd",
+      "tensor_sha256": "90ee83225617e44487c7e46434e9ccff54588b470a1872c51b28400cf5fd34a3",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.42954740152933063,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1164,
+      "decoded_bgr_sha256": "93ee94ec9dd3693367a94071e8dc25237daf4a38a1e588f95a8248cd84f58888",
+      "tensor_sha256": "3dad95267281ac0d2d7dd8b35ab4766d1af6bd18deeb18f659d584b1513ee828",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.4466740194890258,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1206,
+      "decoded_bgr_sha256": "dca5becaf846fa3db3395b2c35f6384abd1b1a5deae63524d8f7911af1778a4e",
+      "tensor_sha256": "d037c59445cdbf146ef07cd4d6df18f449a7e80687bebb77fd9814e7c3ca7d28",
+      "tensor_min": 0.019607843831181526,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.43814636543381463,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1249,
+      "decoded_bgr_sha256": "9a417d764c0a01ef4ac750a790ce611706fee980281ea58aaa9b1b8b8f05829a",
+      "tensor_sha256": "1b74e747048949eb304c2a4280ac2f4a3e5b181b29925522ebf8b6d63509231b",
+      "tensor_min": 0.0,
+      "tensor_max": 1.0,
+      "tensor_mean": 0.515996536096322,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1291,
+      "decoded_bgr_sha256": "a87f764cee05c30094462dd843b8d0f4eaace141e7cc92e655f370a458c7cd39",
+      "tensor_sha256": "0c9d7e87c7003b494ec0100c63db54c41b40a64647544da0e49a77ad564b706a",
+      "tensor_min": 0.0,
+      "tensor_max": 0.9607843160629272,
+      "tensor_mean": 0.4349568994857513,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    },
+    {
+      "source": "slovenska_street",
+      "frame_index_zero_based": 1333,
+      "decoded_bgr_sha256": "84cbd453c0071faf2476641ba94c948d4195e5c0af0ee71b1ff71783fa1263c1",
+      "tensor_sha256": "e7ef0c9281555cdfd2c19639992e0cbb28f1f9f4ab0937dae91308dfc0525cc3",
+      "tensor_min": 0.0,
+      "tensor_max": 0.4470588266849518,
+      "tensor_mean": 0.26874871405584294,
+      "letterbox": {
+        "gain": 0.3333333333333333,
+        "resized_width": 640,
+        "resized_height": 360,
+        "pad_x": 0.0,
+        "pad_y": 140.0,
+        "left": 0,
+        "top": 140
+      }
+    }
+  ],
+  "generator": {
+    "path": "/home/thtf/phytium_vision_turbo/scripts/experiments/HC-TENSOR-ABLATION-FOUR-R1/make_stratified_tensor_set.py",
+    "sha256": "cfc99c62cc815ae43ea27a47afc5b022682d586e99a025fa9c9697d6f5c6df35",
+    "python": "3.8.10",
+    "platform": "Linux-5.4.18-116-generic-aarch64-with-glibc2.29",
+    "machine": "aarch64",
+    "numpy": "1.24.4",
+    "opencv": "4.13.0",
+    "opencv_threads": 8
+  }
+}

@@ -1,0 +1,14 @@
+claim_id,status,category,allowed_wording,forbidden_wording,primary_evidence
+C01,HISTORICAL_ONLY,初赛部署,"初赛从 PyTorch FP32 203.47 ms 推进到 NCNN 640 36.9476 ms，取得 5.51× 历史整体部署加速","HALO 自研运行时加速 5.51×","初赛技术论文；final_route_profiles.json"
+C02,PRIMARY,最终复合收益,"统一检测级口径下 original stock NCNN 40.479020 ms 降至 HALO-Core 31.699122 ms，复合耗时降低 21.690%","纯卷积优化降低 21.690%","formal_final_model_confirm/report.json"
+C03,PRIMARY,自研运行时,"同一最终模型和同一精确尾部下 stock NCNN 36.939331 ms 降至 HALO runtime 31.699122 ms，自研运行时净降低 14.186%","NCNN 框架全部能力都是 HALO 自研","formal_final_model_confirm/report.json"
+C04,PRIMARY,模型结构与尾部,"原始 stock 到 final model+D4+stock 的 8.745% 是结构、训练和精确尾部复合收益","训练或 D4 单独贡献 8.745%","formal_final_model_confirm/report.json"
+C05,PRIMARY,准确率,"最终默认 NCNN mAP50-95 为 0.3892509604，相对原始 YOLO11n 下降 0.0010643011，保留率 99.7273%","精度完全零损失","final_default_accuracy/HC-REVIEW-R1-FINAL-DEFAULT-ACC.json"
+C06,PRIMARY,输出一致性,"最终四条运行时路线的 fixed100 原始输出流逐字节一致","所有历史分支和所有框架输出逐字节相同","final_model_consistency；formal_final_model_confirm/report.json"
+C07,PRIMARY,飞腾针对性,"飞腾 D3000 上 stock 到 final 的 cycles/input 下降 8.019%，IPC 提高 27.864%","每项优化都减少指令数和 cache miss 数","platform_final_model/report.json"
+C08,FRAMEWORK_ONLY,横向对比,"同原始图 strict FP32 中 PyTorch JIT 293.812 ms、ORT 58.951 ms、stock NCNN 98.153 ms","最终 HALO 31.699 ms 直接快于 ORT 58.951 ms","formal_strict/report.json"
+C09,NEGATIVE_EVIDENCE,通用性边界,"HALO runtime 在原始图上没有通用收益，最终优势来自目标图和 shape 协同","HALO 对任意 NCNN 模型均有 14.186% 加速","formal_strict/report.json"
+C10,RETIRED,packing,"packing 是初赛历史探索；最终严格数值门禁失败，贡献记 0","packing 为最终 14.186% 中的核心单项收益","consistency_failures；formal_final_model_confirm/report.json"
+C11,INVALID,错误融合图,"activation sentinel 分支数值不一致，相关速度结果作废并保留失败记录","该融合图证明无损加速","audits/initial_deployment_invalidation.json"
+C12,SECONDARY,初赛视频,"三段初赛公开视频展示 PyTorch 到 NCNN 约 6.64×–6.94× 的工程体验提升","公开视频加速可以与 fixed100 的 21.690% 继续相加","open_video_gt6_formal_best3.json"
+

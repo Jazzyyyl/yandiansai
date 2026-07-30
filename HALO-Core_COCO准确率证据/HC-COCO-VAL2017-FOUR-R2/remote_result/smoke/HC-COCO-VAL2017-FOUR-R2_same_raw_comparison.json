@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R1",
+  "scope": "first 20 frozen COCO val2017 images",
+  "status": "PASS",
+  "candidate": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/smoke/HC-COCO-VAL2017-FOUR-R2_smoke20_cpp_predictions.json",
+    "sha256": "4520d93d3528fe4325063cb0a0978d230b1a3b4714f9b3ad3a273a82ebd2486d",
+    "predictions": 3489
+  },
+  "reference": {
+    "path": "/home/thtf/phytium_vision_turbo/results/halo_accuracy/HC-COCO-VAL2017-FOUR-R2/smoke/HC-COCO-VAL2017-FOUR-R2_smoke20_python_same_raw_predictions.json",
+    "sha256": "4c26c6535f383b779fe6ef4becb1aa0a1340a24c8a7fe3923b6602be0be9298a",
+    "predictions": 3489
+  },
+  "compared_predictions": 3489,
+  "count_mismatches": [],
+  "max_score_abs": 4.974670675395032e-10,
+  "max_bbox_abs": 9.200585941471218e-05,
+  "score_atol": 1e-05,
+  "bbox_atol": 0.001,
+  "finite": true
+}

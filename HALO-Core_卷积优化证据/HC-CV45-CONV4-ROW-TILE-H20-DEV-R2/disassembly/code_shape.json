@@ -1,0 +1,11 @@
+{
+  "single_s1_worker_body": true,
+  "parent_worker_bytes": 3692,
+  "candidate_worker_bytes": 3980,
+  "parent_worker_fmla_static": 568,
+  "candidate_worker_fmla_static": 568,
+  "parent_vector_stack_spills": 4,
+  "candidate_vector_stack_spills": 4,
+  "inner_fmla_count_equal": true,
+  "no_new_vector_stack_spill": true
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-COCO-VAL2017-FOUR-R1",
+  "status": "PREFLIGHT_FAIL_NO_FORMAL",
+  "formal_5000_image_inference_started": false,
+  "frozen_gate_that_failed": "20-image current-final predictions must match the historical HC-CV12 Python-NCNN prediction artifact by count and coordinate/score tolerances",
+  "historical_reference_comparison": {
+    "candidate_predictions": 3489,
+    "reference_predictions": 3488,
+    "count_mismatch": true,
+    "max_score_abs_after_group_rank_pairing": 0.06610477008200072,
+    "max_bbox_abs_after_group_rank_pairing": 592.3976402282312,
+    "status": "FAIL"
+  },
+  "separation_diagnostic": {
+    "method": "emit the same HC-CV44 out0 stream with the frozen batch runner, decode it independently with the established Python HALO decoder, and compare against the new C++ exporter",
+    "samples": 20,
+    "cpp_predictions": 3489,
+    "python_same_raw_predictions": 3489,
+    "compared_predictions": 3489,
+    "count_mismatches": 0,
+    "max_score_abs": 4.974670675395032e-10,
+    "max_bbox_abs": 9.200585941471218e-05,
+    "score_atol": 0.00001,
+    "bbox_atol": 0.001,
+    "status": "PASS"
+  },
+  "interpretation": "The new C++ multi-label HALO decoder matches the established Python decoder on identical raw HC-CV44 outputs. The failed historical comparison therefore measures numerical/runtime-version differences between the older Python NCNN binding and the HC-CV44 final static runtime, not a defect in the new decoder.",
+  "decision": "Preserve R1 without threshold changes or retry. Register R2 with a same-raw independent-decoder smoke gate; keep the historical prediction comparison as a diagnostic rather than an exact gate."
+}

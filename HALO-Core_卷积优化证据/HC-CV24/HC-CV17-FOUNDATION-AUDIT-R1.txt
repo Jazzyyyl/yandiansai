@@ -1,0 +1,4 @@
+foundation=HC-CV17 isolated upstream opcode replacement
+comparison=byte-identical source file
+36c0f0ed515766e3c0f69dad2f96a828ac074f54ce2e2574e0e43d753924f6aa  /home/thtf/opt/halo_conv_20260729/HC-CV23-tuning-r1/src/layer/arm/convolution_3x3_pack1to8_fp16s.h
+36c0f0ed515766e3c0f69dad2f96a828ac074f54ce2e2574e0e43d753924f6aa  /home/thtf/opt/halo_conv_20260729/HC-CV17-isolated-20240820-r1/src/layer/arm/convolution_3x3_pack1to8_fp16s.h

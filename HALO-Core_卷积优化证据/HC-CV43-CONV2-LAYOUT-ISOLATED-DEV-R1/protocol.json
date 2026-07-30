@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV43-CONV2-LAYOUT-ISOLATED-DEV-R1",
+  "registered_at": "2026-07-29T19:30:00+08:00",
+  "status": "PRE_REGISTERED_BEFORE_BUILD_AND_TIMING",
+  "parent": "HC-CV40-CONV7-SPARSE-PADDING-OUTLINED-FORMAL-VIDEO-R1 / KEEP_VIDEO_CONV7_SPARSE",
+  "profile_trigger": {
+    "experiment": "HC-CV41-HC40-CURRENT-PROFILE-R2",
+    "decision": "PROFILE_ONLY_NO_SPEED_CLAIM",
+    "top_convolution": "conv_2",
+    "diagnostic_mean_ms": 1.3164
+  },
+  "failed_parent_screen": {
+    "experiment": "HC-CV42-CONV2-OUTLINED-H10-DEV-R1",
+    "decision": "DROP_OUTLINED_CONV2_SCREEN",
+    "reason": "same-binary control CV was 1.5486%, exceeding the frozen 1.5% gate; candidate CV was 1.0863% and all eight other gates passed",
+    "retained_signal_ms": {
+      "median": 0.7737,
+      "trimmed": 0.7762
+    }
+  },
+  "hypothesis": "Isolate the new conv2 functions in a dedicated text section, place the dispatcher after the promoted conv7 early-return, and test the feature flag before geometry. This should restore the parent hot-code offsets and remove the control-layout instability without changing H10/no-pad arithmetic.",
+  "candidate": {
+    "target_shape": "320x320x16 -> 160x160x32, 3x3 stride2 pad1, FP16 pack8",
+    "row_tile": 10,
+    "spatial_tasks": 16,
+    "workspace_reservation_bytes": 3317888,
+    "workspace_materialized_bytes": 0,
+    "boundary_groups_per_output_pack_input_pack": 199,
+    "direct_groups_per_output_pack_input_pack": 6201,
+    "candidate_flag": "HC_CV43_CONV2_OUTLINED=1",
+    "code_section": ".text.hc_cv43 aligned to 64 bytes",
+    "inherited_conv7_flag": "HC_CV39_CONV7_SPARSE_PAD=1"
+  },
+  "routes": {
+    "parent": "frozen HC-CV40 binary with conv7 enabled",
+    "control": "new HC-CV42 binary with conv7 enabled and conv2 disabled",
+    "candidate": "same HC-CV42 binary with conv7 and outlined conv2 enabled"
+  },
+  "pre_timing_gates": [
+    "seven synthetic fills for blob20, blob21 and out0 are byte-identical across parent/control/candidate",
+    "100 fixed tensors for blob20, blob21 and out0 are byte-identical across parent/control/candidate",
+    "exactly one conv2 hit, 16 H10 tasks and CPU0-7 coverage",
+    "single 288-FMLA thunk, no vector stack spill in the thunk, and no duplicated FMLA body in the conv2 OpenMP worker",
+    "stock conv3x3s2 pack8 and promoted conv7 worker object offsets equal HC-CV40, proving candidate text no longer shifts them",
+    "source diff check and frozen parent/source hashes pass"
+  ],
+  "screen": {
+    "valid_triplets": 5,
+    "fixed_inputs_per_route": 100,
+    "warmup": 10,
+    "threads": 8,
+    "affinity": "CPU0-7",
+    "orders": [
+      "parent-control-candidate",
+      "candidate-control-parent",
+      "control-parent-candidate",
+      "candidate-parent-control",
+      "parent-candidate-control"
+    ],
+    "whole_triplet_invalid_if": [
+      "temperature drift exceeds 5 C",
+      "mean/p50 exceeds 1.10 on any route",
+      "p50 or p95 exceeds 60 ms",
+      "CPU admission busy exceeds 20 percent after all retries"
+    ]
+  },
+  "select_gates": {
+    "control_to_candidate_median_mean_saving_ms": ">=0.15",
+    "control_to_candidate_20pct_trimmed_mean_saving_ms": ">=0.15",
+    "control_to_candidate_wins": ">=4/5",
+    "control_to_candidate_median_p95_saving_ms": ">=0",
+    "all_route_restart_cv_percent": "<=1.5",
+    "parent_to_control_absolute_median_mean_delta_ms": "<=0.15"
+  },
+  "decision_if_all_pass": "SELECT_LAYOUT_ISOLATED_CONV2_SCREEN",
+  "decision_otherwise": "DROP_LAYOUT_ISOLATED_CONV2_SCREEN",
+  "claim_boundary": "Development screen only. No deployment contribution until a separate 9-triplet fixed100 gate and complete-video gate pass."
+}

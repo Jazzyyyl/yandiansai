@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV46-CONV4-W63-NPAR-DEV-R1",
+  "parent_id": "HC-CV44-CONV2-SHAPE-FIRST-FORMAL-VIDEO-R3",
+  "purpose": "screen exact-shape Winograd F(6x6,3x3) N-axis task splitting for conv_4",
+  "hypothesis": "The stock M=8,N=729,K=16 tile choice creates one outer input tile and one GEMM/output task. Reducing TILE_N and parallelizing independent N tiles can use all eight cores without changing K accumulation order.",
+  "scope": {
+    "layer": "conv_4",
+    "input_shape": "162x162x16 pack8-padded",
+    "output_shape": "160x160x8 pack8",
+    "algorithm": "fp16 Winograd F63",
+    "exact_guard": "M=8,N=729,K=16,outw=160,outh=160",
+    "unchanged": [
+      "weights and model graph",
+      "Winograd transform equations",
+      "K=16 accumulation order",
+      "all non-matching convolution shapes",
+      "thread count and CPU affinity"
+    ]
+  },
+  "routes": {
+    "parent": "HC-CV44 binary",
+    "c0": "candidate binary with HC_CV46_CONV4_TILE_N=0",
+    "t32": "candidate binary with TILE_N=32",
+    "t48": "candidate binary with TILE_N=48",
+    "t64": "candidate binary with TILE_N=64",
+    "t92": "candidate binary with TILE_N=92"
+  },
+  "predicted_task_geometry": {
+    "c0": {"TILE_N": 732, "nn_N": 1, "outer_input_tasks": 1, "gemm_output_tasks": 1},
+    "t32": {"TILE_N": 32, "nn_N": 23, "outer_input_tasks": 23, "gemm_output_tasks": 23},
+    "t48": {"TILE_N": 48, "nn_N": 16, "outer_input_tasks": 16, "gemm_output_tasks": 16},
+    "t64": {"TILE_N": 64, "nn_N": 12, "outer_input_tasks": 12, "gemm_output_tasks": 12},
+    "t92": {"TILE_N": 92, "nn_N": 8, "outer_input_tasks": 8, "gemm_output_tasks": 8}
+  },
+  "correctness": {
+    "synthetic_constants": [-1.0, -0.25, -0.0, 0.0, 0.01337, 0.25, 1.0],
+    "spatial_patterns": ["corner_tl", "corner_tr", "corner_bl", "corner_br", "edge_top", "edge_bottom", "edge_left", "edge_right"],
+    "registered_outputs": ["11", "12", "out0"],
+    "fixed100": true,
+    "gate": "byte-identical parent/c0/every TILE_N route for every registered artifact"
+  },
+  "timing": {
+    "input": "the frozen 100-tensor video input set",
+    "threads": 8,
+    "affinity": "taskset CPU 0-7",
+    "warmup": 10,
+    "runs": 1,
+    "valid_blocks": 5,
+    "maximum_attempts": 12,
+    "route_order": "balanced six-route cyclic rotations",
+    "admission": {"busy_percent_lte": 20, "temperature_c_lt": 75, "block_delta_c_lte": 5},
+    "gross_contamination": {"mean_over_p50_lte": 1.10, "p50_ms_lte": 60, "p95_ms_lte": 60}
+  },
+  "phase_diagnostic": {
+    "warmup": 10,
+    "measured_traces": 100,
+    "clock": "CLOCK_MONOTONIC_RAW",
+    "phase_1": "BT allocation plus input transform and transpose-pack",
+    "phase_2": "top-tile allocation plus GEMM and output transform",
+    "selection_independent": true
+  },
+  "selection_gate_per_candidate": {
+    "median_mean_saving_ms_gte": 0.10,
+    "trimmed_mean_saving_ms_gte": 0.10,
+    "wins_gte": "4/5",
+    "median_p95_saving_ms_gte": 0.0,
+    "route_cv_percent_lte": 1.5
+  },
+  "global_gates": {
+    "parent_c0_abs_median_ms_lte": 0.15,
+    "correctness": true,
+    "trace_geometry": true,
+    "five_valid_blocks": true
+  },
+  "ranking": "Among candidates passing every gate, select the largest 20%-trimmed paired mean saving; ties within 0.02 ms prefer fewer tasks.",
+  "promotion": "A selected development candidate must pass a separate fixed100 formal experiment and real-video gate before deployment.",
+  "source_base_commit": "56775de50990ab7f16627efdcf5529b49541206f",
+  "candidate_cumulative_diff_sha256": "9af07fbe553278cffa0dbd6c0272951d85ce783781ff39da71014999da19203e"
+}

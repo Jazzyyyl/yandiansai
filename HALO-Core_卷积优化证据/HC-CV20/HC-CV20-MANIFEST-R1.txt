@@ -1,0 +1,12 @@
+experiment_id=HC-CV20-SEGMENTED-CONCAT-1X1-R1
+parent_hc_cv19_variant=highlow
+target_pairs=cat0,cat3,cat9,cat12,cat13
+excluded_int8_pairs=cat1,cat10
+63a9ff30183044b63653e92009f11b49e9055e22bd56ecbd118cee97826a0557  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV19-R3/graphs/hc_cv19_highlow.ncnn.param
+256b15026159ea4a66a02beb1ccd20abbc6d38622867002ac067a55a3cabdf0b  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.bin
+6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a  /home/thtf/phytium_vision_turbo/results/ablation/ncnn_video_input_tensors.bin
+add4b6bef3eb1a13829592be43337b817eb231dea841fd069e54b686bbfaf8cf  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV20/make_hc_cv20_params.py
+fde9cd89a0d117a80dce0122415be0c3666d4ef0cef78d334a091c2e066c9679  /home/thtf/phytium_vision_turbo/scripts/conv_optimization/HC-CV20/summarize_hc_cv20.py
+091bed2ee29b42b59fa9557378c4118c9e7f58d39cc0a09cdf4678ac549c3a46  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV20/bin/ncnn_infer_bench_hc_cv20
+e368301edbf0849b04edcd079cf8379b9c33ce467b5691234471ed923c3b6759  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV20/HC-CV20-SUMMARY-R1.json
+505528453a6ae66928ce37ee3a9b86ee0f5da0c32cc40d1b91590efb7798ecd2  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV20/graphs/HC-CV20-GRAPH-MANIFEST-R1.json

@@ -1,0 +1,7 @@
+{
+  "hostname": "thtf-pc",
+  "perf_binary": null,
+  "perf_event_paranoid": "3",
+  "status": "UNAVAILABLE",
+  "reason": "perf binary is absent and perf_event_paranoid=3; source timers and wall-time remain authoritative"
+}

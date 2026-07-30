@@ -1,0 +1,4 @@
+﻿optimization,scope,pairs,median_control_ms,median_candidate_ms,median_saving_ms,median_saving_percent,wins,additive
+Conv1 飞腾定向实现,isolated runtime A/B,6,31.591900000000003,30.534750000000003,1.08075,3.4231667655948437,6,no
+Conv7 稀疏 padding 路径,isolated runtime A/B,6,30.49045,29.9492,0.5556999999999999,1.8231584233728269,6,no
+Conv2 shape-first outlined 路径,isolated runtime A/B,6,29.97485,29.20595,0.8562999999999992,2.863390562643027,6,no

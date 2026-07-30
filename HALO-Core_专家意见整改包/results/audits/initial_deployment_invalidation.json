@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "audit_id": "HC-REVIEW-R1-POST-TIMING-NUMERIC-AUDIT",
+  "status": "PARTIAL_INVALIDATION",
+  "source_report": {
+    "remote_path": "/home/thtf/phytium_vision_turbo/results/expert_review/HC-REVIEW-R1/formal/report.json",
+    "scope": "initial strict and deployment timing matrix"
+  },
+  "retained": {
+    "strict_original_graph_phase": true,
+    "reason": "PyTorch, ONNX Runtime, stock NCNN and patched-runtime NCNN used the same original FP32 graph; the independent numerical audit passed."
+  },
+  "invalidated": {
+    "initial_deployment_phase": true,
+    "arms": [
+      "halo_stock_p0",
+      "halo_stock_p1",
+      "halo_flags00",
+      "halo_flags10",
+      "halo_flags11"
+    ],
+    "reason": "The fused graph contains HALO activation_type=7 sentinel semantics. Stock NCNN can load and execute the file but does not implement those semantics; process success is not numerical validity.",
+    "observed_cosine_against_valid_route": 0.290947,
+    "claim_policy": "No latency, packing gain, runtime gain or endpoint gain from the invalidated phase is used in the final report. Raw files remain preserved."
+  },
+  "portable_packing_follow_up": {
+    "protocol": "HC-REVIEW-R1-AMENDMENT-A4",
+    "status": "FAIL_NUMERIC_GATE",
+    "max_abs": 7.125,
+    "mean_abs": 0.160729314,
+    "cosine": 0.999899823,
+    "decision": "The measured 24.7% packing timing difference is not an admissible no-loss parameter contribution; contribution is recorded as zero."
+  },
+  "replacement_primary_matrix": "formal_final_model_confirm under amendments A6 and A7, using the exact final model and a unified detection-level output contract"
+}

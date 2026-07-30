@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV25-CURRENT-FINAL-PROFILE-R1",
+  "timestamp": "2026-07-29T12:00:02+0800",
+  "status": "PASS",
+  "selected_graph": "a0_b1_c1",
+  "protocol": {
+    "fixed_tensors": 100,
+    "release_process_restarts": 3,
+    "profile_measured_frames": 300,
+    "threads": 8,
+    "affinity": "0-7",
+    "release_warmup": 10,
+    "profile_warmup": 0,
+    "profile_build_is_not_used_for_speed_decisions": true
+  },
+  "release_control": {
+    "count": 3,
+    "mean_ms": 27.258033333333334,
+    "median_ms": 27.2665,
+    "p95_ms": 27.26893,
+    "min_ms": 27.2384,
+    "max_ms": 27.2692,
+    "stdev_ms": 0.013926553374360839,
+    "cv_percent": 0.051091556034346466
+  },
+  "profile_network_mean_ms": 29.0518,
+  "profile_layer_sum_ms": 26.3716,
+  "profile_layer_coverage_percent": 90.77440984723837,
+  "profiled_layers": 251,
+  "all_layers_have_300_calls": true,
+  "unparsed_nonempty_lines": [],
+  "correctness": {
+    "release_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+    "profile_sha256": "bba9f4ce912c4ab8c01203210378d61ee9834faee08748490eef5b27e880fa41",
+    "byte_identical": true
+  },
+  "graph_checks": {
+    "b_swishes_and_cat10_absent": true,
+    "a_swishes_retained": true
+  },
+  "groups": [
+    {
+      "type": "Convolution",
+      "layers": 82,
+      "per_frame_ms": 19.920366666666666,
+      "share_of_profile_network_percent": 68.56844211603641,
+      "share_of_layer_sum_percent": 75.53719405218744
+    },
+    {
+      "type": "Swish",
+      "layers": 71,
+      "per_frame_ms": 2.978,
+      "share_of_profile_network_percent": 10.250655725290688,
+      "share_of_layer_sum_percent": 11.29245096998286
+    },
+    {
+      "type": "Concat",
+      "layers": 22,
+      "per_frame_ms": 1.5145333333333333,
+      "share_of_profile_network_percent": 5.213216851738389,
+      "share_of_layer_sum_percent": 5.7430468129856855
+    },
+    {
+      "type": "Slice",
+      "layers": 10,
+      "per_frame_ms": 0.6201,
+      "share_of_profile_network_percent": 2.134463269057339,
+      "share_of_layer_sum_percent": 2.3513931653748728
+    },
+    {
+      "type": "ConvolutionDepthWise",
+      "layers": 7,
+      "per_frame_ms": 0.2523666666666667,
+      "share_of_profile_network_percent": 0.8686782459836109,
+      "share_of_layer_sum_percent": 0.9569638044967567
+    },
+    {
+      "type": "BinaryOp",
+      "layers": 15,
+      "per_frame_ms": 0.24836666666666668,
+      "share_of_profile_network_percent": 0.8549097359429251,
+      "share_of_layer_sum_percent": 0.9417959724349932
+    },
+    {
+      "type": "Softmax",
+      "layers": 1,
+      "per_frame_ms": 0.20296666666666666,
+      "share_of_profile_network_percent": 0.6986371469811393,
+      "share_of_layer_sum_percent": 0.7696410785339785
+    },
+    {
+      "type": "MatMul",
+      "layers": 2,
+      "per_frame_ms": 0.1948,
+      "share_of_profile_network_percent": 0.6705264389814056,
+      "share_of_layer_sum_percent": 0.7386734214078782
+    },
+    {
+      "type": "Flatten",
+      "layers": 3,
+      "per_frame_ms": 0.15443333333333334,
+      "share_of_profile_network_percent": 0.53157922515415,
+      "share_of_layer_sum_percent": 0.5856047161845823
+    },
+    {
+      "type": "Interp",
+      "layers": 2,
+      "per_frame_ms": 0.1046,
+      "share_of_profile_network_percent": 0.3600465375639375,
+      "share_of_layer_sum_percent": 0.3966388084151132
+    },
+    {
+      "type": "Pooling",
+      "layers": 3,
+      "per_frame_ms": 0.10366666666666666,
+      "share_of_profile_network_percent": 0.35683388522111076,
+      "share_of_layer_sum_percent": 0.39309964760070165
+    },
+    {
+      "type": "Reshape",
+      "layers": 3,
+      "per_frame_ms": 0.05263333333333334,
+      "share_of_profile_network_percent": 0.18117064461869262,
+      "share_of_layer_sum_percent": 0.19958339021270358
+    },
+    {
+      "type": "Permute",
+      "layers": 1,
+      "per_frame_ms": 0.0247,
+      "share_of_profile_network_percent": 0.08502054950123572,
+      "share_of_layer_sum_percent": 0.09366136298138907
+    },
+    {
+      "type": "Split",
+      "layers": 29,
+      "per_frame_ms": 6.666666666666667e-05,
+      "share_of_profile_network_percent": 0.00022947516734476582,
+      "share_of_layer_sum_percent": 0.0002527972010293902
+    }
+  ],
+  "top_layers": [
+    {
+      "type": "Convolution",
+      "name": "conv_1",
+      "count": 300,
+      "mean_ms": 2.0608999999999997,
+      "median_ms": 2.02,
+      "p95_ms": 2.2904999999999998,
+      "min_ms": 1.85,
+      "max_ms": 3.31,
+      "stdev_ms": 0.15537328170141312,
+      "cv_percent": 7.539098534689366,
+      "detail": "[640, 640,   3 *1] -> [320, 320,   2 *8]         kernel: 3 x 3     stride: 2 x 2",
+      "share_of_profile_network_percent": 7.093880585712416,
+      "share_of_layer_sum_percent": 7.814846274022052
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_2",
+      "count": 300,
+      "mean_ms": 1.4134,
+      "median_ms": 1.41,
+      "p95_ms": 1.58,
+      "min_ms": 1.12,
+      "max_ms": 3.18,
+      "stdev_ms": 0.2104450205318878,
+      "cv_percent": 14.88927554350416,
+      "detail": "[320, 320,   2 *8] -> [160, 160,   4 *8]         kernel: 3 x 3     stride: 2 x 2",
+      "share_of_profile_network_percent": 4.865103022876379,
+      "share_of_layer_sum_percent": 5.359553459024101
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_7",
+      "count": 300,
+      "mean_ms": 1.3389,
+      "median_ms": 1.31,
+      "p95_ms": 1.5005000000000002,
+      "min_ms": 1.12,
+      "max_ms": 3.64,
+      "stdev_ms": 0.25977385678059806,
+      "cv_percent": 19.402035759249987,
+      "detail": "[160, 160,   8 *8] -> [ 80,  80,   8 *8]         kernel: 3 x 3     stride: 2 x 2",
+      "share_of_profile_network_percent": 4.608664523368604,
+      "share_of_layer_sum_percent": 5.077052586873758
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_6",
+      "count": 300,
+      "mean_ms": 0.9991333333333333,
+      "median_ms": 0.98,
+      "p95_ms": 1.1305,
+      "min_ms": 0.79,
+      "max_ms": 2.15,
+      "stdev_ms": 0.14463027191966266,
+      "cv_percent": 14.475572688296124,
+      "detail": "[160, 160,   6 *8] -> [160, 160,   8 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 3.4391443329960047,
+      "share_of_layer_sum_percent": 3.788671651827471
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_4",
+      "count": 300,
+      "mean_ms": 0.9087666666666666,
+      "median_ms": 0.88,
+      "p95_ms": 1.02,
+      "min_ms": 0.79,
+      "max_ms": 2.11,
+      "stdev_ms": 0.11619873302044026,
+      "cv_percent": 12.786421122448768,
+      "detail": "[160, 160,   2 *8] -> [160, 160,   1 *8]         kernel: 3 x 3     stride: 1 x 1",
+      "share_of_profile_network_percent": 3.1280907436601746,
+      "share_of_layer_sum_percent": 3.4460050458321323
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_44",
+      "count": 300,
+      "mean_ms": 0.8639,
+      "median_ms": 0.86,
+      "p95_ms": 0.93,
+      "min_ms": 0.65,
+      "max_ms": 1.35,
+      "stdev_ms": 0.05568773054572555,
+      "cv_percent": 6.446085258215714,
+      "detail": "",
+      "share_of_profile_network_percent": 2.9736539560371473,
+      "share_of_layer_sum_percent": 3.2758725295393534
+    },
+    {
+      "type": "Swish",
+      "name": "silu_86",
+      "count": 300,
+      "mean_ms": 0.7810333333333334,
+      "median_ms": 0.77,
+      "p95_ms": 0.79,
+      "min_ms": 0.76,
+      "max_ms": 1.27,
+      "stdev_ms": 0.04629541613978165,
+      "cv_percent": 5.927457147340913,
+      "detail": "[320, 320,   2 *8] -> [320, 320,   2 *8]",
+      "share_of_profile_network_percent": 2.688416323027604,
+      "share_of_layer_sum_percent": 2.961645608659821
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_12",
+      "count": 300,
+      "mean_ms": 0.6729333333333333,
+      "median_ms": 0.65,
+      "p95_ms": 0.73,
+      "min_ms": 0.59,
+      "max_ms": 3.29,
+      "stdev_ms": 0.21349331501373892,
+      "cv_percent": 31.725774967367588,
+      "detail": "[ 80,  80,  16 *8] -> [ 40,  40,  16 *8]         kernel: 3 x 3     stride: 2 x 2",
+      "share_of_profile_network_percent": 2.3163223391780656,
+      "share_of_layer_sum_percent": 2.5517349471906643
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_63",
+      "count": 300,
+      "mean_ms": 0.6157666666666667,
+      "median_ms": 0.61,
+      "p95_ms": 0.6605000000000002,
+      "min_ms": 0.56,
+      "max_ms": 0.88,
+      "stdev_ms": 0.03458919227478756,
+      "cv_percent": 5.6172563646599185,
+      "detail": "[ 80,  80,   8 *8] -> [ 80,  80,   5 *8]         kernel: 3 x 3     stride: 1 x 1",
+      "share_of_profile_network_percent": 2.1195473831799294,
+      "share_of_layer_sum_percent": 2.3349613473079627
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_22",
+      "count": 300,
+      "mean_ms": 0.5087666666666667,
+      "median_ms": 0.5,
+      "p95_ms": 0.53,
+      "min_ms": 0.48,
+      "max_ms": 2.3,
+      "stdev_ms": 0.10908778829711213,
+      "cv_percent": 21.441614681998058,
+      "detail": "[ 40,  40,  16 *8] -> [ 20,  20,  32 *8]         kernel: 3 x 3     stride: 2 x 2",
+      "share_of_profile_network_percent": 1.7512397395915802,
+      "share_of_layer_sum_percent": 1.9292218396557914
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_40",
+      "count": 300,
+      "mean_ms": 0.4799,
+      "median_ms": 0.48,
+      "p95_ms": 0.51,
+      "min_ms": 0.39,
+      "max_ms": 1.56,
+      "stdev_ms": 0.07365453142882657,
+      "cv_percent": 15.34789152507326,
+      "detail": "[ 40,  40,  48 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.6518769921312966,
+      "share_of_layer_sum_percent": 1.8197606516100653
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_11",
+      "count": 300,
+      "mean_ms": 0.43413333333333337,
+      "median_ms": 0.43,
+      "p95_ms": 0.48,
+      "min_ms": 0.36,
+      "max_ms": 2.26,
+      "stdev_ms": 0.1103913442661556,
+      "cv_percent": 25.42798163378891,
+      "detail": "[ 80,  80,  12 *8] -> [ 80,  80,  16 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.494342289749115,
+      "share_of_layer_sum_percent": 1.646215373103389
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_5",
+      "count": 300,
+      "mean_ms": 0.39786666666666665,
+      "median_ms": 0.38,
+      "p95_ms": 0.42,
+      "min_ms": 0.36,
+      "max_ms": 2.68,
+      "stdev_ms": 0.14304585123503427,
+      "cv_percent": 35.95321327958301,
+      "detail": "[160, 160,   1 *8] -> [160, 160,   2 *8]         kernel: 3 x 3     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.3695077987135622,
+      "share_of_layer_sum_percent": 1.5086936957434005
+    },
+    {
+      "type": "Concat",
+      "name": "cat_0",
+      "count": 300,
+      "mean_ms": 0.36583333333333334,
+      "median_ms": 0.36,
+      "p95_ms": 0.42,
+      "min_ms": 0.29,
+      "max_ms": 1.02,
+      "stdev_ms": 0.050447717710737146,
+      "cv_percent": 13.789808941431566,
+      "detail": "",
+      "share_of_profile_network_percent": 1.2592449808044022,
+      "share_of_layer_sum_percent": 1.3872246406487787
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_3",
+      "count": 300,
+      "mean_ms": 0.34523333333333334,
+      "median_ms": 0.31,
+      "p95_ms": 0.45,
+      "min_ms": 0.24,
+      "max_ms": 3.0,
+      "stdev_ms": 0.18955459782225162,
+      "cv_percent": 54.90622704130104,
+      "detail": "[160, 160,   4 *8] -> [160, 160,   4 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.1883371540948695,
+      "share_of_layer_sum_percent": 1.309110305530697
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_47",
+      "count": 300,
+      "mean_ms": 0.3315666666666667,
+      "median_ms": 0.33,
+      "p95_ms": 0.36050000000000015,
+      "min_ms": 0.26,
+      "max_ms": 1.39,
+      "stdev_ms": 0.06675736330589724,
+      "cv_percent": 20.13391876120355,
+      "detail": "[ 80,  80,  12 *8] -> [ 80,  80,   8 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.1412947447891926,
+      "share_of_layer_sum_percent": 1.257286879319672
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_69",
+      "count": 300,
+      "mean_ms": 0.3268666666666667,
+      "median_ms": 0.32,
+      "p95_ms": 0.39,
+      "min_ms": 0.27,
+      "max_ms": 0.97,
+      "stdev_ms": 0.05055210733051151,
+      "cv_percent": 15.465666121918675,
+      "detail": "[ 80,  80,  10 *8] -> [ 80,  80,  10 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.1251167454913868,
+      "share_of_layer_sum_percent": 1.2394646766471002
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_53",
+      "count": 300,
+      "mean_ms": 0.3262,
+      "median_ms": 0.32,
+      "p95_ms": 0.35,
+      "min_ms": 0.31,
+      "max_ms": 0.86,
+      "stdev_ms": 0.04403286651279171,
+      "cv_percent": 13.498732836539457,
+      "detail": "[ 40,  40,  16 *8] -> [ 20,  20,  16 *8]         kernel: 3 x 3     stride: 2 x 2",
+      "share_of_profile_network_percent": 1.122821993817939,
+      "share_of_layer_sum_percent": 1.236936704636806
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_9",
+      "count": 300,
+      "mean_ms": 0.31256666666666666,
+      "median_ms": 0.3,
+      "p95_ms": 0.34,
+      "min_ms": 0.26,
+      "max_ms": 1.99,
+      "stdev_ms": 0.13438159182798148,
+      "cv_percent": 42.99293755827498,
+      "detail": "[ 80,  80,   4 *8] -> [ 80,  80,   2 *8]         kernel: 3 x 3     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.0758943220959343,
+      "share_of_layer_sum_percent": 1.1852396770262958
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_70",
+      "count": 300,
+      "mean_ms": 0.3081333333333333,
+      "median_ms": 0.3,
+      "p95_ms": 0.34,
+      "min_ms": 0.25,
+      "max_ms": 1.1,
+      "stdev_ms": 0.06314941716982739,
+      "cv_percent": 20.494185580861334,
+      "detail": "[ 40,  40,  16 *8] -> [ 40,  40,   6 *8]         kernel: 3 x 3     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.0606342234675075,
+      "share_of_layer_sum_percent": 1.1684286631578416
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_68",
+      "count": 300,
+      "mean_ms": 0.2909666666666667,
+      "median_ms": 0.28,
+      "p95_ms": 0.36,
+      "min_ms": 0.22,
+      "max_ms": 0.71,
+      "stdev_ms": 0.04419727241458333,
+      "cv_percent": 15.189806076726997,
+      "detail": "[ 80,  80,  10 *8] -> [ 80,  80,  10 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 1.0015443678762304,
+      "share_of_layer_sum_percent": 1.1033333838927737
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_49",
+      "count": 300,
+      "mean_ms": 0.27896666666666664,
+      "median_ms": 0.26,
+      "p95_ms": 0.31,
+      "min_ms": 0.23,
+      "max_ms": 2.75,
+      "stdev_ms": 0.1508131257181844,
+      "cv_percent": 54.06134271174013,
+      "detail": "[ 40,  40,  24 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 0.9602388377541724,
+      "share_of_layer_sum_percent": 1.0578298877074832
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_50",
+      "count": 300,
+      "mean_ms": 0.2696,
+      "median_ms": 0.26,
+      "p95_ms": 0.3,
+      "min_ms": 0.19,
+      "max_ms": 1.98,
+      "stdev_ms": 0.10390303171707743,
+      "cv_percent": 38.539700191794296,
+      "detail": "[ 40,  40,   8 *8] -> [ 40,  40,   4 *8]         kernel: 3 x 3     stride: 1 x 1",
+      "share_of_profile_network_percent": 0.9279975767422328,
+      "share_of_layer_sum_percent": 1.022311880962854
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_21",
+      "count": 300,
+      "mean_ms": 0.26056666666666667,
+      "median_ms": 0.26,
+      "p95_ms": 0.29,
+      "min_ms": 0.23,
+      "max_ms": 0.87,
+      "stdev_ms": 0.04084130534424949,
+      "cv_percent": 15.674033009178517,
+      "detail": "[ 40,  40,  24 *8] -> [ 40,  40,  16 *8]         kernel: 1 x 1     stride: 1 x 1",
+      "share_of_profile_network_percent": 0.8969036915670171,
+      "share_of_layer_sum_percent": 0.9880578602233715
+    },
+    {
+      "type": "Convolution",
+      "name": "conv_64",
+      "count": 300,
+      "mean_ms": 0.24676666666666666,
+      "median_ms": 0.24,
+      "p95_ms": 0.27,
+      "min_ms": 0.22,
+      "max_ms": 2.04,
+      "stdev_ms": 0.10480400225606315,
+      "cv_percent": 42.470891093906445,
+      "detail": "[ 80,  80,   5 *8] -> [ 80,  80,   5 *8]         kernel: 3 x 3     stride: 1 x 1",
+      "share_of_profile_network_percent": 0.8494023319266506,
+      "share_of_layer_sum_percent": 0.9357288396102879
+    }
+  ],
+  "remaining_budgets": {
+    "all_swish_ms": 2.978,
+    "highres_swish_86_87_89_90_ms": 1.3800333333333334,
+    "all_concat_ms": 1.5145333333333333,
+    "top5_concat": [
+      {
+        "name": "cat_0",
+        "mean_ms": 0.36583333333333334
+      },
+      {
+        "name": "cat_22",
+        "mean_ms": 0.2426
+      },
+      {
+        "name": "cat_8",
+        "mean_ms": 0.1369
+      },
+      {
+        "name": "cat_18",
+        "mean_ms": 0.13173333333333334
+      },
+      {
+        "name": "cat_1",
+        "mean_ms": 0.10203333333333334
+      }
+    ],
+    "all_slice_ms": 0.6201,
+    "conv1_conv2_conv7_ms": 4.8132
+  },
+  "high_resolution_conv_swish_pairs": [
+    {
+      "conv": "conv_1",
+      "conv_ms": 2.0608999999999997,
+      "swish": "silu_86",
+      "swish_ms": 0.7810333333333334,
+      "pair_ms": 2.841933333333333
+    },
+    {
+      "conv": "conv_2",
+      "conv_ms": 1.4134,
+      "swish": "silu_87",
+      "swish_ms": 0.21606666666666668,
+      "pair_ms": 1.6294666666666666
+    },
+    {
+      "conv": "conv_5",
+      "conv_ms": 0.39786666666666665,
+      "swish": "silu_90",
+      "swish_ms": 0.19173333333333334,
+      "pair_ms": 0.5896
+    },
+    {
+      "conv": "conv_4",
+      "conv_ms": 0.9087666666666666,
+      "swish": "silu_89",
+      "swish_ms": 0.1912,
+      "pair_ms": 1.0999666666666665
+    }
+  ],
+  "next_target": {
+    "rank": 1,
+    "layer": "silu_86",
+    "producer": "conv_1",
+    "reason": "largest remaining standalone exact Swish; same store-fusion mechanism already validated by HC-CV19",
+    "standalone_swish_budget_ms": 0.7810333333333334,
+    "gate": "same-binary byte-identical; paired median and trimmed save >=0.30 ms; 4/5 wins; both CV <=1.5%"
+  },
+  "interpretation_limits": [
+    "operator shares use the separate NCNN_BENCHMARK build and its own network wall time",
+    "release control is authoritative for absolute inference latency",
+    "instrumented layer milliseconds are diagnostic budgets and are not directly added to formal video savings",
+    "the HC-CV16-to-HC-CV25 layer difference includes run-to-run effects and fused work moving into producer convolutions"
+  ]
+}

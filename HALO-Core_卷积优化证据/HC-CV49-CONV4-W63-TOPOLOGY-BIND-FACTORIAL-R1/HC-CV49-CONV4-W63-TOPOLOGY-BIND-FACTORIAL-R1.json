@@ -1,0 +1,100 @@
+{
+  "experiment_id": "HC-CV49-CONV4-W63-TOPOLOGY-BIND-FACTORIAL-R1",
+  "status": "PASS",
+  "decision": "DROP_TOPOLOGY_BIND_RECOVERY",
+  "valid_blocks": 5,
+  "route_summary": {
+    "t0u": {
+      "mean_of_block_means_ms": 29.03552,
+      "median_of_block_means_ms": 29.0017,
+      "cv_percent": 0.670474526760605
+    },
+    "t0b": {
+      "mean_of_block_means_ms": 28.8899,
+      "median_of_block_means_ms": 28.9279,
+      "cv_percent": 0.4135555041812105
+    },
+    "t92u": {
+      "mean_of_block_means_ms": 28.6951,
+      "median_of_block_means_ms": 28.7145,
+      "cv_percent": 0.3773816956380762
+    },
+    "t92b": {
+      "mean_of_block_means_ms": 28.47692,
+      "median_of_block_means_ms": 28.3773,
+      "cv_percent": 0.5627758961551163
+    }
+  },
+  "effects": {
+    "tile_unbound_t0u_vs_t92u": {
+      "definition": "t0u minus t92u; positive means t92u is faster",
+      "mean_savings_ms": [
+        0.2553999999999981,
+        0.5163000000000011,
+        0.3642000000000003,
+        0.3855000000000004,
+        0.18070000000000164
+      ],
+      "mean_saving_median_ms": 0.3642000000000003,
+      "mean_saving_20pct_trimmed_ms": 0.3350333333333329,
+      "p50_saving_median_ms": 0.2923000000000009,
+      "p95_saving_median_ms": 0.17180000000000106,
+      "wins": 5
+    },
+    "tile_bound_t0b_vs_t92b": {
+      "definition": "t0b minus t92b; positive means t92b is faster",
+      "mean_savings_ms": [
+        0.5773999999999972,
+        0.6695000000000029,
+        0.11779999999999902,
+        0.5982000000000021,
+        0.10199999999999676
+      ],
+      "mean_saving_median_ms": 0.5773999999999972,
+      "mean_saving_20pct_trimmed_ms": 0.43113333333333276,
+      "p50_saving_median_ms": 0.4899000000000022,
+      "p95_saving_median_ms": 0.8780000000000001,
+      "wins": 5
+    },
+    "bind_at_t0_t0u_vs_t0b": {
+      "definition": "t0u minus t0b; positive means t0b is faster",
+      "mean_savings_ms": [
+        0.0470000000000006,
+        0.34779999999999944,
+        0.21310000000000073,
+        0.00689999999999813,
+        0.1133000000000024
+      ],
+      "mean_saving_median_ms": 0.1133000000000024,
+      "mean_saving_20pct_trimmed_ms": 0.1244666666666679,
+      "p50_saving_median_ms": 0.2027000000000001,
+      "p95_saving_median_ms": -0.7598999999999982,
+      "wins": 5
+    },
+    "bind_at_t92_t92u_vs_t92b": {
+      "definition": "t92u minus t92b; positive means t92b is faster",
+      "mean_savings_ms": [
+        0.3689999999999998,
+        0.5010000000000012,
+        -0.03330000000000055,
+        0.2195999999999998,
+        0.03459999999999752
+      ],
+      "mean_saving_median_ms": 0.2195999999999998,
+      "mean_saving_20pct_trimmed_ms": 0.20773333333333235,
+      "p50_saving_median_ms": 0.3144999999999989,
+      "p95_saving_median_ms": -0.2981000000000016,
+      "wins": 4
+    }
+  },
+  "gates": {
+    "t92b_vs_t0b_median_saving_ge_0p15": true,
+    "t92b_vs_t0b_wins_ge_4_of_5": true,
+    "t92b_vs_t0b_p95_median_nonnegative": true,
+    "t92_binding_mean_median_ge_minus_0p05": true,
+    "t92_binding_p95_median_nonnegative": false,
+    "t0_binding_abs_median_delta_le_0p15": true,
+    "all_route_cv_le_1p5": true
+  },
+  "claim_policy": "development-only; no deployment speed claim"
+}

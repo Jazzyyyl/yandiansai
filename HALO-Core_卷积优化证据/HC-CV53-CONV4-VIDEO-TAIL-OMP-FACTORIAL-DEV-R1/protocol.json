@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV53-CONV4-VIDEO-TAIL-OMP-FACTORIAL-DEV-R1",
+  "status": "DIAGNOSTIC_ONLY_NOT_A_PROMOTION_GATE",
+  "parent_failure": "HC52 full-video failed wins, inference-P95 and complete-mean gates on slovenska_street",
+  "same_binary": "frozen HC51-linked halo_video_e2e_final for all arms",
+  "scene_scope": "first 600 frames of slovenska_street, draw and encode enabled",
+  "factors": {
+    "conv4": ["C0 stock F63 heuristic", "TILE_N=92 plus micro-pack12 plus allocation preservation"],
+    "wait_policy": ["historical video default", "OMP_WAIT_POLICY=PASSIVE plus GOMP_SPINCOUNT=0"]
+  },
+  "blocks": 3,
+  "claim_boundary": "exploratory tail diagnosis only; no deployment or optimization contribution claim"
+}

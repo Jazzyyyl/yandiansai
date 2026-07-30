@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "experiment_id": "HC-CV24-FACTORIAL-R1",
+  "source": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV12-QAT/mixed_int8_r1/halo_packed_raw.mixed_int8.ncnn.param",
+  "source_sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104",
+  "factors": {
+    "A": "exact INT8 dequantize + FP16 SiLU fusion at conv11/12/44",
+    "B": "exact SiLU epilogue in high/low promoted FP16 1x1 kernels",
+    "C": "cat10-free exact segmented INT8 quantization"
+  },
+  "hc_cv23_selection": {
+    "spatial_tile": 6,
+    "pixel_unroll": 1
+  },
+  "variants": {
+    "a0_b0_c0": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a0_b0_c0.ncnn.param",
+      "sha256": "eadca546d16ae816693a1cedc0c217bb3518203c2739105d8d3c52320ed77104",
+      "levels": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "rewrites": []
+    },
+    "a0_b0_c1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a0_b0_c1.ncnn.param",
+      "sha256": "3c207f58d988cd72307fd082b993a36cfc81b6ea6bd8b593e785d4c4095e7550",
+      "levels": {
+        "A": 0,
+        "B": 0,
+        "C": 1
+      },
+      "rewrites": [
+        {
+          "factor": "C",
+          "removed_concat": "cat_10",
+          "consumer": "conv_44",
+          "segment_count": 2,
+          "segment_blobs": [
+            "175",
+            "37"
+          ],
+          "removed_blob": "176",
+          "pixel_unroll": 1,
+          "segmented_mode": 2
+        }
+      ]
+    },
+    "a0_b1_c0": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a0_b1_c0.ncnn.param",
+      "sha256": "3df436552d86ad45b23da9f6d00e63e088e129adfe3d2a7cb8fa19d3a21a54f2",
+      "levels": {
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "rewrites": [
+        {
+          "factor": "B",
+          "conv": "conv_3",
+          "removed_swish": "silu_88",
+          "new_output_blob": "6",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_6",
+          "removed_swish": "silu_91",
+          "new_output_blob": "19",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_21",
+          "removed_swish": "silu_106",
+          "new_output_blob": "71",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_43",
+          "removed_swish": "silu_125",
+          "new_output_blob": "172",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_49",
+          "removed_swish": "silu_131",
+          "new_output_blob": "199",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_52",
+          "removed_swish": "silu_134",
+          "new_output_blob": "212",
+          "spatial_tile": 6
+        }
+      ]
+    },
+    "a0_b1_c1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a0_b1_c1.ncnn.param",
+      "sha256": "0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384",
+      "levels": {
+        "A": 0,
+        "B": 1,
+        "C": 1
+      },
+      "rewrites": [
+        {
+          "factor": "B",
+          "conv": "conv_3",
+          "removed_swish": "silu_88",
+          "new_output_blob": "6",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_6",
+          "removed_swish": "silu_91",
+          "new_output_blob": "19",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_21",
+          "removed_swish": "silu_106",
+          "new_output_blob": "71",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_43",
+          "removed_swish": "silu_125",
+          "new_output_blob": "172",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "C",
+          "removed_concat": "cat_10",
+          "consumer": "conv_44",
+          "segment_count": 2,
+          "segment_blobs": [
+            "175",
+            "37"
+          ],
+          "removed_blob": "176",
+          "pixel_unroll": 1,
+          "segmented_mode": 2
+        },
+        {
+          "factor": "B",
+          "conv": "conv_49",
+          "removed_swish": "silu_131",
+          "new_output_blob": "199",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_52",
+          "removed_swish": "silu_134",
+          "new_output_blob": "212",
+          "spatial_tile": 6
+        }
+      ]
+    },
+    "a1_b0_c0": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a1_b0_c0.ncnn.param",
+      "sha256": "992c808587e11485c24ac85df2c3ba58b82abc01ff5ad71fc6190fd380b03952",
+      "levels": {
+        "A": 1,
+        "B": 0,
+        "C": 0
+      },
+      "rewrites": [
+        {
+          "factor": "A",
+          "conv": "conv_11",
+          "removed_swish": "silu_96",
+          "new_output_blob": "36",
+          "spatial_tile": null
+        },
+        {
+          "factor": "A",
+          "conv": "conv_12",
+          "removed_swish": "silu_97",
+          "new_output_blob": "40",
+          "spatial_tile": null
+        },
+        {
+          "factor": "A",
+          "conv": "conv_44",
+          "removed_swish": "silu_126",
+          "new_output_blob": "178",
+          "spatial_tile": null
+        }
+      ]
+    },
+    "a1_b0_c1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a1_b0_c1.ncnn.param",
+      "sha256": "ebe393205db3bac3b57f05c42b46f0d60cabc573b776f3669ecd48811941e218",
+      "levels": {
+        "A": 1,
+        "B": 0,
+        "C": 1
+      },
+      "rewrites": [
+        {
+          "factor": "A",
+          "conv": "conv_11",
+          "removed_swish": "silu_96",
+          "new_output_blob": "36",
+          "spatial_tile": null
+        },
+        {
+          "factor": "A",
+          "conv": "conv_12",
+          "removed_swish": "silu_97",
+          "new_output_blob": "40",
+          "spatial_tile": null
+        },
+        {
+          "factor": "C",
+          "removed_concat": "cat_10",
+          "consumer": "conv_44",
+          "segment_count": 2,
+          "segment_blobs": [
+            "175",
+            "37"
+          ],
+          "removed_blob": "176",
+          "pixel_unroll": 1,
+          "segmented_mode": 2
+        },
+        {
+          "factor": "A",
+          "conv": "conv_44",
+          "removed_swish": "silu_126",
+          "new_output_blob": "178",
+          "spatial_tile": null
+        }
+      ]
+    },
+    "a1_b1_c0": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a1_b1_c0.ncnn.param",
+      "sha256": "f4de192bf442378894ef956cdc470b0a065ef06398c706e99b138f05882238bd",
+      "levels": {
+        "A": 1,
+        "B": 1,
+        "C": 0
+      },
+      "rewrites": [
+        {
+          "factor": "B",
+          "conv": "conv_3",
+          "removed_swish": "silu_88",
+          "new_output_blob": "6",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_6",
+          "removed_swish": "silu_91",
+          "new_output_blob": "19",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "A",
+          "conv": "conv_11",
+          "removed_swish": "silu_96",
+          "new_output_blob": "36",
+          "spatial_tile": null
+        },
+        {
+          "factor": "A",
+          "conv": "conv_12",
+          "removed_swish": "silu_97",
+          "new_output_blob": "40",
+          "spatial_tile": null
+        },
+        {
+          "factor": "B",
+          "conv": "conv_21",
+          "removed_swish": "silu_106",
+          "new_output_blob": "71",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_43",
+          "removed_swish": "silu_125",
+          "new_output_blob": "172",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "A",
+          "conv": "conv_44",
+          "removed_swish": "silu_126",
+          "new_output_blob": "178",
+          "spatial_tile": null
+        },
+        {
+          "factor": "B",
+          "conv": "conv_49",
+          "removed_swish": "silu_131",
+          "new_output_blob": "199",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_52",
+          "removed_swish": "silu_134",
+          "new_output_blob": "212",
+          "spatial_tile": 6
+        }
+      ]
+    },
+    "a1_b1_c1": {
+      "path": "/home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV24/graphs/hc_cv24_a1_b1_c1.ncnn.param",
+      "sha256": "f096aad32d4109416c736abd0c3e43870ac8530697092687c573628125a415d4",
+      "levels": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "rewrites": [
+        {
+          "factor": "B",
+          "conv": "conv_3",
+          "removed_swish": "silu_88",
+          "new_output_blob": "6",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_6",
+          "removed_swish": "silu_91",
+          "new_output_blob": "19",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "A",
+          "conv": "conv_11",
+          "removed_swish": "silu_96",
+          "new_output_blob": "36",
+          "spatial_tile": null
+        },
+        {
+          "factor": "A",
+          "conv": "conv_12",
+          "removed_swish": "silu_97",
+          "new_output_blob": "40",
+          "spatial_tile": null
+        },
+        {
+          "factor": "B",
+          "conv": "conv_21",
+          "removed_swish": "silu_106",
+          "new_output_blob": "71",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_43",
+          "removed_swish": "silu_125",
+          "new_output_blob": "172",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "C",
+          "removed_concat": "cat_10",
+          "consumer": "conv_44",
+          "segment_count": 2,
+          "segment_blobs": [
+            "175",
+            "37"
+          ],
+          "removed_blob": "176",
+          "pixel_unroll": 1,
+          "segmented_mode": 2
+        },
+        {
+          "factor": "A",
+          "conv": "conv_44",
+          "removed_swish": "silu_126",
+          "new_output_blob": "178",
+          "spatial_tile": null
+        },
+        {
+          "factor": "B",
+          "conv": "conv_49",
+          "removed_swish": "silu_131",
+          "new_output_blob": "199",
+          "spatial_tile": 6
+        },
+        {
+          "factor": "B",
+          "conv": "conv_52",
+          "removed_swish": "silu_134",
+          "new_output_blob": "212",
+          "spatial_tile": 6
+        }
+      ]
+    }
+  }
+}

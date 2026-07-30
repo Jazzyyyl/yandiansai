@@ -1,0 +1,8 @@
+thread=0 cpu=5
+thread=1 cpu=4
+thread=2 cpu=3
+thread=3 cpu=7
+thread=4 cpu=2
+thread=5 cpu=1
+thread=6 cpu=0
+thread=7 cpu=6

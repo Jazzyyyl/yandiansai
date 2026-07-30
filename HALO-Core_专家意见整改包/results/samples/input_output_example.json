@@ -1,0 +1,48 @@
+{
+  "source": "HC-REVIEW-R1-FINAL-DEFAULT-ACC_predictions.json.gz",
+  "model_param_sha256": "7903337287c8c114795149c42f133f8c0dd23c052bffa528e30059416f3cdafb",
+  "model_bin_sha256": "e8357bdfb16bd8561a4b3f274c9d8ac2838b3c96f2ebcaf9c0275b060fab38fa",
+  "input_contract": {
+    "dtype": "float32",
+    "layout": "CHW",
+    "shape": [3, 640, 640],
+    "fixed100_container_sha256": "6b6702b3aa265e3c4fa7ed99a97a37b54e8b47c04c8599c63bb9bc1bede0746a"
+  },
+  "output_contract": {
+    "raw_output": "out0, 1113600 elements",
+    "coco_detection": "image_id, category_id, bbox[x,y,width,height], score"
+  },
+  "full_prediction_count_at_conf_0_001": 825422,
+  "first_five_real_predictions": [
+    {
+      "image_id": 139,
+      "category_id": 72,
+      "bbox": [6.313381195068359, 167.15634155273438, 148.51776504516602, 95.16403198242188],
+      "score": 0.9320833086967468
+    },
+    {
+      "image_id": 139,
+      "category_id": 62,
+      "bbox": [292.6625671386719, 218.07290649414062, 60.8167724609375, 99.23623657226562],
+      "score": 0.822474479675293
+    },
+    {
+      "image_id": 139,
+      "category_id": 1,
+      "bbox": [423.6092529296875, 156.16876220703125, 41.078369140625, 140.07418823242188],
+      "score": 0.6993570923805237
+    },
+    {
+      "image_id": 139,
+      "category_id": 64,
+      "bbox": [225.51522827148438, 175.79425048828125, 41.143768310546875, 37.55810546875],
+      "score": 0.658087968826294
+    },
+    {
+      "image_id": 139,
+      "category_id": 86,
+      "bbox": [549.7998046875, 299.6626281738281, 36.20880126953125, 100.59274291992188],
+      "score": 0.6175702810287476
+    }
+  ]
+}

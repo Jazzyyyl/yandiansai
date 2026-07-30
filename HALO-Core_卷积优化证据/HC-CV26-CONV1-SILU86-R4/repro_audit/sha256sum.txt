@@ -1,0 +1,15 @@
+0a2677e07d70de4ce296de653d2472554fbcc77f178a620f523e8c01c5680c9a  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/bin/ncnn_batch_output_stream_hc_cv26
+2346cae9ba3e5293307ef244f3aaf801b6830444834a5e3ac9948966cd8a9430  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/bin/ncnn_dump_output_hc_cv26
+c2039b55834b67906460479aaf4b7cd64cfed2fd11ff38ec0610ee5a2f049259  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/bin/ncnn_infer_bench_hc_cv26
+0e0b1883389a63ed734781f6d911081c20f5f200be4917cd6f4ae053e8768384  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/graphs/hc_cv26_c0.ncnn.param
+b4cdc5ab8c0241293df2dbebda70cadb29d00e5a85b9f76506d35df6c39d8d55  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/graphs/hc_cv26_f1.ncnn.param
+22dad8ffcacec9e1b73ea2f919a08a24e1541903ac488a0323713358c91c8925  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/graphs/HC-CV26-GRAPH-MANIFEST-R1.json
+308c1bbbbb22d55e1d78d72d0ec386f5cfc32d5699d44beebaa7348e0c9007be  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/HC-CV26-REPRO-AUDIT-R1.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/logs/batch_build.stderr.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/logs/batch_build.stdout.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/logs/bench_build.stderr.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/logs/bench_build.stdout.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/logs/dump_build.stderr.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/logs/dump_build.stdout.log
+dbe80cd81973ee38e69185a0f837aa399cf6e22442e85d3e3a1dc4f660fddc10  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/logs/reproduce.stderr.log
+1b5bdf3473faf48e7ea9e8535b667d23834377e25b1004551a5d7bd532f34529  /home/thtf/phytium_vision_turbo/results/halo_conv/HC-CV26-REPRO-AUDIT-R1/logs/reproduce.stdout.log
